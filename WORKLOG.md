@@ -3375,3 +3375,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-11-28 Search quality page: two sentences reworded (Ram's wording)
 - docsrc/search/search-quality.html and content/pages/docs/search-quality.txt: "how distinct their agent descriptions are ... In other tests we ran, search quality reached more than 99% when agents (and queries) were distinct."; "well under a second, depending on where they run the agent servers on the internet." Docs rebuilt. Local only.
 - Addresses review items on search-quality in content/review-2026-11-27-consistency.txt (D section). Next: Ram's further decisions on the review file.
+
+## 2026-11-28 Agent runtime page: note 2 last sentence (Ram's wording)
+- html/runtime.html (both copies of note 2) and content/pages/runtime.txt: "Validation rejects dunders and other dangerous constructs. See compile rules." with a link to docs/runtime/compile-rules.html. Local only.
