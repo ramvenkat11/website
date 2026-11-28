@@ -3387,3 +3387,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Left as is, to report: code-editor.html "inserted as var.1" (describes what the editor does); ai-prompts.html prompt block still says "person"; publishing.html still says another developer's draft "can publish new prompts or a new const without a new version" (conflicts with A12); data-privacy "full query stored encrypted on the execution record" unverified; schema texts (A14, A15, E9, C17 "Agent state is saved") belong to s2oserver.
 - Scripts: scratchpad fix/ (apply.py, a.py, b.py, c.py, c2.py, c3.py, d.py, e.py, links.py, ctx.py).
 - Wrote content/review-2026-11-27-applied.txt: the report on what was applied, with seven questions and "Answer:" lines for Ram. Next: his answers.
+
+## 2026-11-28 Review answers, second round
+- Applied Ram's answers in content/review-2026-11-27-applied.txt: A10 (db row limit fails), A17 (paid service future tense, 14 pages + billing/account/license), A18 ("shared (dedicated planned)" in index, pricing and parts-of-the-system figures; text on about/what-is-tactet), Q2 why.html wording b, Q5 (dynamic command and "Other regions will follow" removed; "Tactet is in open beta." on pricing.html).
+- Docs rebuilt, links clean, figures rendered. Local only.
+- Waiting: R1-R5 in section 5 of the applied file (conversation sentence, 200 ms vs well under a second, publish/version vs code, model names scope, s2oserver schema note).
