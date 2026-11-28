@@ -3395,3 +3395,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - 2026-11-28: R1 conversation.html sentence ("additional internal information for showing..."), R4 home figure and Model neutrality card use GPT, Claude, Gemini. R2 unchanged by decision. R3, R5 and docs vendor names still open.
 - 2026-11-28: R3 applied (publishing.html Versions paragraph: new version only when the definition changed; what-tactet-provides point 9 matches). Wrote content/note-for-s2oserver-schema-text.txt for Ram to paste into the s2oserver session. Vendor names in the docs (adapters, vendor column, key names) left as they are.
 - 2026-11-28: Ram updated the s2oserver field texts; docs rebuilt (147 pages) and the new texts verified in html/docs.
+- 2026-11-28: "tool error prompt" -> "tool error message" in llm.html and error-handling.html; installing-the-skill.html now names scripts/tactet.py (3 places), matching the local skill repository. Docs rebuilt.
