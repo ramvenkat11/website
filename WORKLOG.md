@@ -3378,3 +3378,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-11-28 Agent runtime page: note 2 last sentence (Ram's wording)
 - html/runtime.html (both copies of note 2) and content/pages/runtime.txt: "Validation rejects dunders and other dangerous constructs. See compile rules." with a link to docs/runtime/compile-rules.html. Local only.
+- Same task: added `.anno .al-note a` (light blue, underlined) in html/styles/styles.css so the new link reads on the dark code card below 1000px. Rendered runtime.html at all 9 widths light+dark, sweep 320-1280 clean; looked at 1280 light/dark, 700 light, 375 dark, 320 light. Note 2 is a figure note, so content/pages/runtime.txt has no copy of it.
