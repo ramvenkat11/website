@@ -3396,3 +3396,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - 2026-11-28: R3 applied (publishing.html Versions paragraph: new version only when the definition changed; what-tactet-provides point 9 matches). Wrote content/note-for-s2oserver-schema-text.txt for Ram to paste into the s2oserver session. Vendor names in the docs (adapters, vendor column, key names) left as they are.
 - 2026-11-28: Ram updated the s2oserver field texts; docs rebuilt (147 pages) and the new texts verified in html/docs.
 - 2026-11-28: "tool error prompt" -> "tool error message" in llm.html and error-handling.html; installing-the-skill.html now names scripts/tactet.py (3 places), matching the local skill repository. Docs rebuilt.
+- 2026-11-28: data-privacy.html request row corrected against the code: the request is not stored on the execution record; its first 200 characters become the encrypted conversation title. Docs rebuilt.
