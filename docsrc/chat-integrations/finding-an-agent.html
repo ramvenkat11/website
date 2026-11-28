@@ -1,4 +1,4 @@
-<p class="lead">The bot calls <code>search</code> with the person's question. The call returns up to two matching agents, best first, and the bot decides what to do with them.</p>
+<p class="lead">The bot calls <code>search</code> with the user's request. The call returns up to two matching agents, best first, and the bot decides what to do with them.</p>
 
 <x-code lang="json" title="The response">
 { "success": true,
@@ -12,22 +12,22 @@
 <tbody>
 <tr><td>Run the best match</td><td>Run the first result.</td></tr>
 <tr><td>Run only a lone match</td><td>Run the result when there is exactly one. Otherwise show the list.</td></tr>
-<tr><td>Show the matches</td><td>Show the list and let the person choose.</td></tr>
+<tr><td>Show the matches</td><td>Show the list and let the user choose.</td></tr>
 <tr><td>Keep the conversation's agent<br><small>for a follow-up</small></td><td>Keep using the agent already in the conversation.</td></tr>
 </tbody></table></div>
 <p>A bot that always runs the best match feels like a conversation rather than a search page, at the cost of never offering a choice when the match is uncertain. Either works, as long as the bot is consistent.</p>
 
-<h2>Letting the person choose</h2>
+<h2>Letting the user choose</h2>
 <p>When the bot shows the results, show them as buttons: one button per agent, labeled with the agent title. Search returns at most two, so the buttons fit in a single row.</p>
-<p>Letting the person choose works only when the bot does three things.</p>
+<p>Letting the user choose works only when the bot does three things.</p>
 <ul>
-  <li><strong>Carry the question, not only the choice.</strong> Running an agent needs the question, and a click only says which agent. Put a short identifier in the button and keep the question in your own store. A chat application limits how much a button can carry, and a question can be longer than that.</li>
-  <li><strong>Replace the message once somebody has chosen.</strong> Otherwise the buttons stay live, and a second click starts a second conversation on the same question. Showing which agent was chosen is also clearer.</li>
-  <li><strong>Accept the click only from the person who asked.</strong> In a channel anybody can click. A click from somebody else would run that question under their account and put it in their history.</li>
+  <li><strong>Carry the request, not only the choice.</strong> Running an agent needs the request, and a click only says which agent. Put a short identifier in the button and keep the request in your own store. A chat application limits how much a button can carry, and a request can be longer than that.</li>
+  <li><strong>Replace the message once somebody has chosen.</strong> Otherwise the buttons stay live, and a second click starts a second conversation on the same request. Showing which agent was chosen is also clearer.</li>
+  <li><strong>Accept the click only from the user who asked.</strong> In a channel anybody can click. A click from somebody else would run that request under their account and put it in their history.</li>
 </ul>
 
 <h2>When nothing matches</h2>
-<p>An empty result means no agent covers that question. Tell the person so. No directory of agents is needed: people ask, and the answer tells them whether an agent exists. See <a href="../search/how-matching-works.html">How matching behaves</a>.</p>
+<p>An empty result means no agent covers that request. Tell the user so. No directory of agents is needed: people ask, and the answer tells them whether an agent exists. See <a href="../search/how-matching-works.html">How matching works</a>.</p>
 
-<h2>Short questions</h2>
-<p>A question must be at least eight characters. Treat a shorter one as a greeting rather than showing an error.</p>
+<h2>Short requests</h2>
+<p>A request must be at least eight characters. Treat a shorter one as a greeting rather than showing an error.</p>

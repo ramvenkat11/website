@@ -1,7 +1,7 @@
-<p class="lead">A search returns the agents that match a query, best first. What an interface does with those matches, run the best one at once or show them for the user to choose from, is the interface's own behavior, not an account setting. The UI takes it from the agent server's configuration; an interface of your own decides for itself.</p>
+<p class="lead">A search returns the agents that match a request, best first. What a client does with those matches, run the best one at once or show them for the user to choose from, is the client's own behavior, not an account setting. The UI takes it from the agent server's configuration; a client of your own decides for itself.</p>
 
-<h2>What an interface can do with the matches</h2>
-<p>A search returns one or two agents, or none; see <a href="how-matching-works.html">How matching behaves</a>. The interface then chooses how to act:</p>
+<h2>What a client can do with the matches</h2>
+<p>A search returns one or two agents, or none; see <a href="how-matching-works.html">How matching works</a>. The client then chooses how to act:</p>
 <div class="tablewrap"><table class="fields data">
 <thead><tr><th>Behavior</th><th>What happens</th></tr></thead>
 <tbody>
@@ -9,10 +9,10 @@
 <tr><td>Run only a lone match</td><td>A single match runs at once. When two come back, they are offered as a choice.</td></tr>
 <tr><td>Show the matches</td><td>The matches are always shown and the user chooses. Nothing runs until the user chooses.</td></tr>
 </tbody></table></div>
-<p>When nothing matches, the interface says so rather than running anything.</p>
+<p>When nothing matches, the client says so rather than running anything.</p>
 
 <h2>Follow-ups</h2>
-<p>A follow-up is a query typed into a conversation that already exists. An interface can search it like a new query and keep the agent that answered last as a fallback or among the choices, or it can keep the whole conversation on the agent that started it. See <a href="how-matching-works.html#follow-ups">Follow-ups</a>.</p>
+<p>A follow-up is a request typed into a conversation that already exists. A client can search it like a new request and keep the agent that answered last as a fallback or among the choices, or it can keep the whole conversation on the agent that answered last. See <a href="how-matching-works.html#follow-ups">Follow-ups</a>.</p>
 
 <h2>The UI</h2>
 <p>The UI reads its behavior from the <code>uiConfig</code> object of the <a href="../system-management/agent-servers.html#the-ui-s-settings">agent server configuration</a> it is served by, so each agent server in an account can behave differently. By default the best match runs at once, and a follow-up is searched again with the previous agent as the fallback. A change takes effect when the agent server restarts and each user reloads the UI.</p>
@@ -35,5 +35,5 @@
 </tbody></table></div>
 <p><code>search.tag</code> is sent with every search the UI makes, follow-ups included. Empty searches every tag. See <a href="tags.html">Tags</a>.</p>
 
-<h2>Your own interface</h2>
-<p>The <a href="../rest-api/search.html"><code>search</code></a> call returns only the ranked matches. What a chat integration, an <a href="../skill-integration/overview.html">agent skill</a> or a client of your own runs is its choice. A chat bot that always runs the best match feels like a conversation. One that shows the matches feels like a search page. Either works, as long as it stays consistent.</p>
+<h2>Your own client</h2>
+<p>The <a href="../rest-api/search.html"><code>search</code></a> call returns only the ranked matches. What a chat integration, an <a href="../skill-integration/overview.html">Tactet skill</a> or a client of your own runs is its choice. A chatbot that always runs the best match feels like a conversation. One that shows the matches feels like a search page. Either works, as long as it stays consistent.</p>

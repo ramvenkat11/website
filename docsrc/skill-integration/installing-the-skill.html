@@ -1,4 +1,4 @@
-<p class="lead">You need a Tactet account with published agents, an agent server the person's machine can reach, and an integration token for each person who will use the skill. The skill is published at <a href="https://github.com/tactet-ai/tactet-skill">github.com/tactet-ai/tactet-skill</a>, and the same folder works in every client that implements the Agent Skills standard.</p>
+<p class="lead">You need a Tactet account with published agents, an agent server the user's machine can reach, and an integration token for each user who will use the skill. The skill is published at <a href="https://github.com/tactet-ai/tactet-skill">github.com/tactet-ai/tactet-skill</a>, and the same folder works in every client that implements the Agent Skills standard.</p>
 
 <h2>The folder</h2>
 <x-code lang="text">
@@ -7,11 +7,11 @@ tactet/
   reference.md      request and response shapes, result codes, output types
   scripts/s2o.py    the two calls, search and execAgent
 </x-code>
-<p><code>SKILL.md</code> holds the steps described in <a href="finding-and-running-an-agent.html">What the skill does</a>. <code>reference.md</code> is what the assistant reads for the details: the result codes and what to do with each, the output part types and the shape of a question. The script needs Python 3 and nothing else.</p>
+<p><code>SKILL.md</code> holds the steps described in <a href="finding-and-running-an-agent.html">What the skill does</a>. <code>reference.md</code> is what the harness reads for the details: the result codes and what to do with each, the output part types and the shape of a question. The script needs Python 3 and nothing else.</p>
 
 <h2>Authorization</h2>
-<p>The skill authenticates as the person, with an <a href="../chat-integrations/integration-tokens.html">integration token</a>: the same per-person, revocable token a chat bot uses, limited to searching, running agents and the person's own conversations, whatever the person's role. Runs made through the skill appear in the usage report under the person's name.</p>
-<p>Each person creates a token from their profile in the UI, as described in <a href="../chat-integrations/connecting-a-person.html">Connecting a person</a>. The token is never stored in the skill's files. Revoke a token when it is no longer needed, and revoke any token that has been pasted into a chat.</p>
+<p>The skill authenticates as the user, with an <a href="../chat-integrations/integration-tokens.html">integration token</a>: the same per-user, revocable token a chatbot uses, limited to searching, running agents and the user's own conversations, whatever the user's role. Runs made through the skill appear in the User usage report under the user's name.</p>
+<p>Each user creates a token from their profile in the UI, as described in <a href="../chat-integrations/connecting-a-person.html">Connecting a user</a>. The token is never stored in the skill's files. Revoke a token when it is no longer needed, and revoke any token that has been pasted into a chat.</p>
 
 <h2>Installing</h2>
 <p>Copy the <code>tactet</code> folder into the client's skills directory. For Claude Code:</p>
@@ -36,16 +36,16 @@ chmod 600 ~/.tactet/token
 python3 tactet/scripts/s2o.py search '{"query": "where is order 4182"}'
 python3 tactet/scripts/s2o.py execAgent '{"agentName": "order_status", "inputs": {"query": "where is order 4182"}}'
 </x-code>
-<p>Each call prints one JSON object. A failed call prints a message and exits with a non-zero status, so the assistant sees what went wrong: a refused token, a server it cannot reach, or a call the token may not make.</p>
+<p>Each call prints one JSON object. A failed call prints a message and exits with a non-zero status, so the harness sees what went wrong: a refused token, a server it cannot reach, or a call the token may not make.</p>
 
-<h2>Supported clients</h2>
-<p>Agent Skills is an open standard, published at agentskills.io, and the same folder works unmodified in every client that implements it, Claude Code, Cursor and OpenAI Codex among them.</p>
-<p>The script calls your agent server over the network. In a client that runs on your machine, such as Claude Code or Cursor, the script uses the machine's network and reaches the agent server directly. In a client that runs scripts in a hosted environment, whether that environment can reach your agent server depends on the network settings of the client's account.</p>
+<h2>Supported harnesses</h2>
+<p>Agent Skills is an open standard, published at agentskills.io, and the same folder works unmodified in every harness that implements it, Claude Code, Cursor and OpenAI Codex among them.</p>
+<p>The script calls your agent server over the network. In a harness that runs on your machine, such as Claude Code or Cursor, the script uses the machine's network and reaches the agent server directly. In a harness that runs scripts in a hosted environment, whether that environment can reach your agent server depends on the network settings of the harness's account.</p>
 <p>In Claude Code a skill can be distributed to a team through a plugin. Other clients have their own ways, and the folder is the same in each.</p>
 
 <h2>Adapting the skill to your company</h2>
 <h3>The description</h3>
-<p>The description in <code>SKILL.md</code> is the only thing the assistant reads to decide whether a request is for the company's agents. If it is too broad, general requests go to <code>search</code>; if it is too narrow, requests that should reach an agent never do. Edit its examples to name the kinds of work your agents do, then test several requests that should use the skill and several that should not.</p>
+<p>The description in <code>SKILL.md</code> is the only thing the harness reads to decide whether a request is for the company's agents. If it is too broad, general requests go to <code>search</code>; if it is too narrow, requests that should reach an agent never do. Edit its examples to name the kinds of work your agents do, then test several requests that should use the skill and several that should not.</p>
 <h3>Tag scoping</h3>
 <p><code>search</code> accepts a <a href="../search/tags.html">tag</a> and returns only the agents that carry it. A company that wants narrower triggers can install two copies of the skill, one for support agents and one for finance agents, each with its own name, its own description, and instructions that pass its tag to <code>search</code>.</p>
 <h3>Long-running agents</h3>

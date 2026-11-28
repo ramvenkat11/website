@@ -1,4 +1,4 @@
-<p class="lead">An agent is written in JSON. The string values in that JSON can be Python expressions; a key cannot. This page explains what Tactet does with an expression, from the moment a developer validates the agent to the moment the expression runs.</p>
+<p class="lead">An agent is written in JSONC. Its string values can be Python expressions; a key cannot. This page explains what Tactet does with an expression, from the moment a developer validates the agent to the moment the expression runs.</p>
 
 <h2>What counts as an expression</h2>
 <p>A string value is an expression when the whole string is wrapped in braces.</p>
@@ -70,7 +70,7 @@
 <h3>Rules for sys</h3>
 <p><code>sys</code> holds what the runtime provides, and can only be used as <code>sys.&lt;member&gt;</code>. An expression cannot pass <code>sys</code> to a function or store it in a variable.</p>
 <p>A secret can only be read as <code>sys.secret['NAME']</code>, with the name written out. A key held in a variable is refused, and so is <code>sys.secret</code> on its own. The name of every secret an agent uses is therefore visible in the definition; the values never are.</p>
-<p>A member of <code>sys</code> that does not exist is refused. <code>sys.inputs</code>, <code>sys.query</code>, <code>sys.secret</code> and <code>sys.exists</code> are always present. <code>sys.userEmail</code>, <code>sys.userSession</code>, <code>sys.serverIp</code> and <code>sys.cookies</code> are present only when an administrator enables them. See <a href="../runtime/system-variables.html">System variables</a>.</p>
+<p>A member of <code>sys</code> that does not exist is refused. <code>sys.inputs</code>, <code>sys.query</code>, <code>sys.secret</code> and <code>sys.exists</code> are always present. <code>sys.userEmail</code>, <code>sys.userSession</code>, <code>sys.serverIp</code> and <code>sys.cookies</code> are present only when a developer enables them. See <a href="../runtime/system-variables.html">System variables</a>.</p>
 <p>Inside a command, <code>command.&lt;field&gt;</code> reads a field that the same command has already set. A field the command does not have is refused.</p>
 
 <h3>Variables that nothing sets</h3>
@@ -81,7 +81,7 @@
 
 <h3>What the agent server checks</h3>
 <p>The cloud service does not know which functions the agent server provides or which secrets it holds. The cloud service therefore gives the agent server the names the expressions use and the secrets they read.</p>
-<p>The agent server refuses the agent when a name is not in the allowlist or a secret cannot be found. Each message gives the path of the first place the name or secret is used.</p>
+<p>The agent server refuses the agent when a name is not on the allowlist or a secret cannot be found. Each message gives the path of the first place the name or secret is used.</p>
 <p>Secrets from environment variables and files are stored on one machine. The check therefore tells a developer that the secret exists on the agent server that validated the agent. Another agent server in the same account must have the same secrets, and the same vault when secrets come from one.</p>
 
 <h3>The validation run</h3>
@@ -129,4 +129,4 @@
 <p>An expression that raises an error stops the command. The message gives the path of the command and the Python error. An <code>onError</code> block on the command or the function can handle the error instead. Inside that block <code>exc</code> holds the error.</p>
 
 <h3>Limits</h3>
-<p>The rules on this page decide what an expression can reach, not how much work it does. An expression runs on the agent server alongside every other agent run, so a very long computation delays the other runs. The limits that apply are the ones set in the configuration: run time, loop iterations, database rows and the operator rewrites described above. See <a href="../runtime/runtime-limits.html">Runtime limits</a>.</p>
+<p>The rules on this page decide what an expression can reach, not how much work it does. An expression runs on the agent server alongside every other agent run, so a very long computation delays the other runs. The limits that apply are the agent's <a href="../runtime/time-and-cost-bounds.html">time limit</a>, the account's <a href="../runtime/runtime-limits.html">runtime limits</a> on loop iterations and database rows, and the operator rewrites described above.</p>

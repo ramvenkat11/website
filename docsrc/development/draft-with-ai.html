@@ -2,7 +2,7 @@
 
 <h2>What it knows</h2>
 <p>Every request carries four things, and the AI works within all of them.</p>
-<p><strong>How an agent is built.</strong> The AI works from the same command schema the editor and validation use: every command, the fields each command takes, how blocks run in order, and how to use a command twice (<code>var</code>, then <code>var.1</code>). It also knows the rules validation enforces, so it avoids writing what would be refused:</p>
+<p><strong>How an agent is built.</strong> The AI works from the same command schema the editor and validation use: every command, the fields each command takes, how blocks run in order, and how to use a command twice (<code>var</code>, then <code>var.2</code>). It also knows the rules validation enforces, so it avoids writing what would be refused:</p>
 <ul>
   <li><code>ask</code> cannot go inside a <code>for</code> loop or an <code>onError</code> block. The AI uses a <code>while</code> loop, or has the handler set a variable and asks afterwards.</li>
   <li>A function used as a tool cannot <code>end</code>. The AI uses <code>fail</code>, or returns a value for the model to explain.</li>
@@ -24,7 +24,7 @@
 
 <h2>Using it</h2>
 <ol>
-  <li>Open a draft from Agents &rsaquo; Drafts, or create a new one.</li>
+  <li>Open a draft from Agents &gt; Drafts, or create a new one.</li>
   <li>Below the agent definition, select <strong>Draft with AI</strong>. It is selected when the page opens.</li>
   <li>Under <strong>Used profiles</strong>, tick the profiles the agent should use. They are saved with the draft, like its title.</li>
   <li>In the box, describe what you want, and select <strong>Send</strong> or press Ctrl+Enter (&#8984;&#9166; on a Mac). Enter at least a few words, up to 10,000 characters.</li>

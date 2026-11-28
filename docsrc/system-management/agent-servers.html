@@ -47,7 +47,7 @@
 <tr><td><code>apiTimeoutSeconds</code></td><td>Timeout, in seconds, for REST calls from the UI. Keep it above 60: submitting a description indexes the agent, which takes 15 to 30 seconds.</td><td><code>90</code></td></tr>
 <tr><td><code>toastDurationSeconds</code></td><td>How long a notification stays visible in the UI, in seconds.</td><td><code>10</code></td></tr>
 <tr><td><code>search.tag</code></td><td>The <a href="../search/tags.html">tag</a> the UI sends with every search, follow-ups included. Empty searches every tag.</td><td><code>""</code></td></tr>
-<tr><td><code>search.searchBehavior</code></td><td>What the UI does with the matches of a new search; see <a href="../search/search-settings.html#the-ui">Search behavior</a>.</td><td><code>executeTopMatch</code></td></tr>
+<tr><td><code>search.searchBehavior</code></td><td>What the UI does with the matches of a new search; see <a href="../search/search-settings.html#the-ui">Search settings</a>.</td><td><code>executeTopMatch</code></td></tr>
 <tr><td><code>search.followupBehavior</code></td><td>What the UI does with the matches of a follow-up in a conversation.</td><td><code>executeTopMatch</code></td></tr>
 </tbody></table></div>
 
@@ -55,7 +55,7 @@
 <p>Problems found at startup are written to the agent server's log. An allowlist entry the agent server cannot import is skipped, and the rest of the allowlist loads. A <a href="../hooks/index.html">hook</a> or an LLM adapter that cannot be loaded stops the agent server from running agents until it is fixed and the agent server restarted.</p>
 
 <h2>Running many agent servers</h2>
-<p>The agent server is stateless, so containerize it and run it load balanced; nothing more is needed. Every agent server picks up a configuration or profile change before its next agent run, so agent servers never drift from each other; see <a href="../runtime/overview.html">Runtime sync</a>. The exceptions are the settings on this page, which need a restart, and the license key: after a <a href="../security/license-rotation.html">rotation</a>, every agent server is restarted with the new key. When an agent is deleted, every agent server drops its cached copy at its next configuration refresh.</p>
+<p>The agent server is stateless, so containerize it and run it load-balanced; nothing more is needed. Every agent server picks up a configuration or profile change before its next agent run, so agent servers never drift from each other; see <a href="../runtime/overview.html">Runtime sync</a>. The exceptions are the settings on this page, which need a restart, and the license key: after a <a href="../security/license-rotation.html">rotation</a>, every agent server is restarted with the new key. When an agent is deleted, every agent server drops its cached copy at its next configuration refresh.</p>
 <p>When an agent server stops, the agents still running get <code>shutdownGrace</code> seconds to finish before they are stopped.</p>
 
 <h2>Health</h2>

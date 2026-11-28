@@ -4,9 +4,9 @@
 <!--figure:roles-->
 <ol>
   <li><strong>User</strong>: an end user. Runs searches, converses with agents, and manages a personal profile.</li>
-  <li><strong>Developer</strong>: creates, validates and publishes agents; views and edits the agent configuration (allowlist, compile rules, runtime limits, profiles); reads the agent reports; sees all published agents.</li>
-  <li><strong>Administrator</strong>: everything a developer can do, plus users and their roles, authentication, agent servers, connection pools, secrets and encryption, the license, and the user usage reports.</li>
-  <li><strong>Account owner</strong>: everything an administrator can do, plus billing and account-level settings.</li>
+  <li><strong>Developer</strong>: creates, validates and publishes agents; views and edits the guardrails (compile rules, allowlist, system variables, runtime limits) and the profiles; reads the Agent performance, Agent errors and LLM cost reports; sees all published agents.</li>
+  <li><strong>Administrator</strong>: everything a developer can do, plus users and their roles, authentication, agent servers, connection pools, secrets and encryption, the license, and the User usage report.</li>
+  <li><strong>Owner</strong>: everything an administrator can do, plus billing and account-level settings.</li>
 </ol>
 <p>A program that calls the API on its own behalf is a <a href="service-accounts.html">service account</a>: a user with a key instead of a password, and with its own role, any except owner.</p>
 
@@ -16,11 +16,11 @@
 <tbody>
 <tr><td>Run searches and agents</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
 <tr><td>Create, validate, publish and describe agents</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td></tr>
-<tr><td>View agent reports</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td></tr>
-<tr><td>View and modify the agent configuration and profiles</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>View the Agent performance, Agent errors and LLM cost reports</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>View and modify the guardrails and profiles</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td></tr>
 <tr><td>Manage users and roles</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td></tr>
 <tr><td>Configure system-level settings</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td></tr>
-<tr><td>View user usage reports</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td></tr>
+<tr><td>View the User usage report</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td></tr>
 <tr><td>Grant the owner role</td><td>✖</td><td>✖</td><td>✖</td><td>✔</td></tr>
 <tr><td>Manage the license</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td></tr>
 <tr><td>Billing and account-level settings</td><td>✖</td><td>✖</td><td>✖</td><td>✔</td></tr>

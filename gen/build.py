@@ -193,6 +193,8 @@ def scalar_table(field) -> str:
     )
 
 
+_MODELS_SHOWING_TYPE = ("AskInputModel", "FunctionArgModel")
+
 _COMMAND_FIELDS = {(f.alias or n): (n, f) for n, f in agentmodels.CommandBlock.model_fields.items()}
 
 
@@ -218,7 +220,7 @@ def command_fields(alias: str) -> str:
 # The command reference's one-line blurbs come from the model descriptions. A
 # description that goes into detail (shapes, examples) gets a short line here.
 _COMMAND_BLURBS = {
-    "output": "Adds text, HTML or images to the agent's output.",
+    "output": "Adds text or images to the agent's output.",
 }
 
 
@@ -292,7 +294,7 @@ def expand_placeholders(body: str, sslug: str | None = None) -> str:
         if kind == "fields" and a == "command":
             return command_fields(b)
         if kind == "fields" and a == "model":
-            return fields_table(model_by_name(b))
+            return fields_table(model_by_name(b), skip=() if b in _MODELS_SHOWING_TYPE else ("type",))
         if kind == "commands" and a == "groups":
             return commands_groups()
         if kind == "enum":

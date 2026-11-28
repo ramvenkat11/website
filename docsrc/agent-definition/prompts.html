@@ -17,12 +17,12 @@
 
 <h2>Fields</h2>
 <!--fields:model:AgentPromptModel-->
-<p>A prompt needs a system text, a user text, or both. A prompt name follows the same rules as other names in an agent: a letter first, then letters, digits and underscores. An agent may have up to 10 prompts, and the system text, the user text and the doc may each be up to 20,000 characters.</p>
+<p>A prompt needs a system text, a user text, or both. A prompt name follows the same rules as other names in an agent: a letter first, then letters, digits and underscores, ending with a letter or a digit, so a name is at least two characters long. An agent may have up to 10 prompts, and the system text, the user text and the doc may each be up to 20,000 characters.</p>
 
 <h2>Where prompts are edited</h2>
 <p>In the UI, an agent's prompts are on the <strong>Prompts</strong> tab of the draft page. <strong>Add prompt</strong> adds one. Prompts change only through a draft: edit them there, validate, and publish. Validation compiles each prompt with the draft, so a prompt that reads a variable the agent never sets is refused before it can run.</p>
 <p>A publish that changes only the prompts keeps the agent's version. The agent's next run uses the new text. A prompt that an <code>llm</code> command names cannot be dropped: remove the command's use of it in the same draft. Publishing records which prompts were added, removed or changed in the <a href="../system-management/audit-log.html">audit log</a>, by name, never their text.</p>
-<p>When the published agent's prompts, const, title or run limits changed after the draft was made from it, publishing the draft lists the fields that differ. You can merge those changes into the draft, or publish again to replace them with the draft's values. See <a href="../development/publishing.html#when-the-published-agent-changed-after-the-draft-was-made">Publishing</a>.</p>
+<p>When the published agent's prompts, const, title or time and cost limits changed after the draft was made from it, publishing the draft lists the fields that differ. You can merge those changes into the draft, or publish again to replace them with the draft's values. See <a href="../development/publishing.html#when-the-published-agent-changed-after-the-draft-was-made">Publishing</a>.</p>
 
 <h2>How a prompt is evaluated</h2>
 <p>The system and user text are written like any other string in an agent: plain text, or a <a href="python-expressions.html">Python expression</a> in braces. An expression is evaluated when the <code>llm</code> command runs, in the function where that command runs. It can read:</p>
@@ -119,7 +119,7 @@
   <li><strong>Tool functions:</strong> a function the model calls as a tool can run its own <code>llm</code> command, and its prompt sees the tool function's locals.</li>
   <li><strong>Parallel branches:</strong> each branch can run its own <code>llm</code> command.</li>
 </ul>
-<p>One rule applies to all of these: two <code>llm</code> commands that run at the same time must use different prompts. A tool function cannot use the prompt of the <code>llm</code> command that called it, and two parallel branches cannot use the same prompt. Doing so fails with <code>The prompt 'chat' is already in use by another llm command that has not finished: one in another parallel branch, or the llm command that called this tool. llm commands running at the same time must use different prompts.</code> Give each one its own prompt, for example <code>summarise_left</code> and <code>summarise_right</code>.</p>
+<p>One rule applies to all of these: two <code>llm</code> commands that run at the same time must use different prompts. A tool function cannot use the prompt of the <code>llm</code> command that called it, and two parallel branches cannot use the same prompt. Doing so fails with <code>The prompt 'chat' is already in use by another llm command that has not finished: one in another parallel branch, or the llm command that called this tool. llm commands running at the same time must use different prompts.</code> Give each one its own prompt, for example <code>summarize_left</code> and <code>summarize_right</code>.</p>
 
 <h2>Errors and when they are reported</h2>
 <p>When you validate a draft, before anything runs:</p>

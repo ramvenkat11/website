@@ -10,7 +10,7 @@
   <li>the secrets source and the encryption settings, described under <a href="../security/index.html">Security and privacy</a>;</li>
   <li>the <a href="../hooks/index.html">hooks</a>, imported once when the agent server starts.</li>
 </ul>
-<p>Beside the runtime, the agent server caches the agents it has run. A cached agent is dropped as soon as the cloud service reports a change to it, whether to its definition, title, tag, run limits, prompts or const, so a republished agent runs in its new form on its next request.</p>
+<p>Beside the runtime, the agent server caches the agents it has run. A cached agent is dropped as soon as the cloud service reports a change to it, whether to its definition, title, tag, time and cost limits, prompts or const, so a republished agent runs in its new form on its next request.</p>
 
 <h2>How a change reaches every agent server</h2>
 <!--figure:config-sync-->
@@ -21,7 +21,13 @@
   <li>The agent server builds a new runtime from the changed parts and the unchanged pieces of the old one, then swaps it in. The agent runs against it.</li>
 </ol>
 <p>A change is live on the next run, on every agent server, and two agent servers starting the same agent at the same moment run with the same runtime. Only the changed pieces are rebuilt: the allowlist is resolved again when it changes, connection pools are reopened when the pools change, database engines when a database profile changes, and LLM connections when an LLM profile changes.</p>
-<p>Two parts work differently. A changed compile rule applies when a draft is next validated or published, and does not touch an agent that is already published. A changed hook is imported when the agent server next starts, so it takes effect only after a restart.</p>
+<p>Some changes work differently. A changed compile rule applies to an agent when it is next validated or published, and does not touch an agent that is already published. These changes need a restart of the agent servers:</p>
+<ul>
+  <li><a href="../system-management/agent-servers.html">agent server settings</a>, including the UI's search behavior;</li>
+  <li>hooks, including <a href="../llm/llm-adapters.html">LLM adapters</a>;</li>
+  <li>a rotation of the <a href="../security/license-rotation.html">license key</a> or of the Tactet-managed <a href="../security/encryption.html">encryption key</a>;</li>
+  <li>a secret held in an environment variable.</li>
+</ul>
 
 <h2>Running agents are not disturbed</h2>
 <p>An agent keeps the runtime it started with for its whole run. When a runtime is replaced, the connection pools and database engines of the old one stay open until the last agent using them finishes, and are closed then. A configuration change never breaks an agent in the middle of a call.</p>
@@ -30,14 +36,14 @@
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Part</th><th>Where in the UI</th><th>Edited by</th></tr></thead>
 <tbody>
-<tr><td><a href="allowlist.html">Allowlist</a></td><td>Guardrails &rsaquo; Allowlist</td><td>Developer</td></tr>
-<tr><td><a href="system-variables.html">System variables</a></td><td>Guardrails &rsaquo; System variables</td><td>Developer</td></tr>
-<tr><td><a href="compile-rules.html">Compile rules</a></td><td>Guardrails &rsaquo; Compile rules</td><td>Developer</td></tr>
-<tr><td><a href="runtime-limits.html">Runtime limits</a></td><td>Guardrails &rsaquo; Runtime</td><td>Developer</td></tr>
-<tr><td><a href="connection-pools.html">Connection pools</a></td><td>Operations &rsaquo; Connection pools</td><td>Administrator</td></tr>
+<tr><td><a href="allowlist.html">Allowlist</a></td><td>Guardrails &gt; Allowlist</td><td>Developer</td></tr>
+<tr><td><a href="system-variables.html">System variables</a></td><td>Guardrails &gt; System variables</td><td>Developer</td></tr>
+<tr><td><a href="compile-rules.html">Compile rules</a></td><td>Guardrails &gt; Compile rules</td><td>Developer</td></tr>
+<tr><td><a href="runtime-limits.html">Runtime limits</a></td><td>Guardrails &gt; Runtime</td><td>Developer</td></tr>
+<tr><td><a href="connection-pools.html">Connection pools</a></td><td>Operations &gt; Connection pools</td><td>Administrator</td></tr>
 <tr><td><a href="../profiles/index.html">Profiles</a></td><td>Profiles</td><td>Developer</td></tr>
-<tr><td><a href="../security/secret-vault.html">Secrets</a> and <a href="../security/encryption.html">encryption</a></td><td>Operations &rsaquo; Secrets &amp; encryption</td><td>Administrator</td></tr>
-<tr><td><a href="../hooks/index.html">Hooks</a></td><td>Operations &rsaquo; Hooks</td><td>Administrator</td></tr>
+<tr><td><a href="../security/secret-vault.html">Secrets</a> and <a href="../security/encryption.html">encryption</a></td><td>Operations &gt; Secrets &amp; encryption</td><td>Administrator</td></tr>
+<tr><td><a href="../hooks/index.html">Hooks</a></td><td>Operations &gt; Hooks</td><td>Administrator</td></tr>
 </tbody></table></div>
 
 <h2>Versions and concurrency</h2>

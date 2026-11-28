@@ -65,9 +65,9 @@ TOC = [
     ]),
     ("search", "Search", [
         ("describing-an-agent", "Describing an agent"),
-        ("how-matching-works", "How matching behaves"),
+        ("how-matching-works", "How matching works"),
         ("tags", "Tags"),
-        ("search-settings", "Search behavior"),
+        ("search-settings", "Search settings"),
         ("search-quality", "Search quality"),
     ]),
     ("development", "Development process", [
@@ -84,7 +84,7 @@ TOC = [
         ("system-variables", "System variables"),
         ("compile-rules", "Compile rules"),
         ("runtime-limits", "Runtime limits"),
-        ("time-and-cost-bounds", "Time and cost bounds"),
+        ("time-and-cost-bounds", "Time and cost limits"),
         ("connection-pools", "Connection pools"),
     ]),
     ("profiles", "Profiles", [
@@ -148,7 +148,7 @@ TOC = [
     ]),
     ("chat-integrations", "Chat integrations", [
         ("overview", "How a chat integration works"),
-        ("connecting-a-person", "Connecting a person"),
+        ("connecting-a-person", "Connecting a user"),
         ("integration-tokens", "Integration tokens"),
         ("finding-an-agent", "Finding an agent"),
         ("running-an-agent", "Running an agent"),

@@ -1,4 +1,4 @@
-<p class="lead">Tactet ships with six adapters: OpenAI, Anthropic and Google Gemini for the three vendors, and Ollama, vLLM and SGLang for models you host. A new account has a profile for each of them. One API key, or one model running on your own machine, is enough to start.</p>
+<p class="lead">Tactet ships with six adapters: OpenAI, Anthropic and Google Gemini for the three vendors, and Ollama, vLLM and SGLang for models you host. A new account has eight profiles for them. One API key, or one model running on your own machine, is enough to start.</p>
 
 <h2>The key</h2>
 <p>Each vendor profile reads its key from the agent server's environment. Set the key for the vendor you use before starting the agent server:</p>
@@ -23,10 +23,10 @@ $ export GEMINI_API_KEY=...        # Google Gemini
 <tr><td><code>vllm_local</code></td><td>vLLM on the agent server's machine</td><td>Text, Qwen 2.5 7B</td></tr>
 <tr><td><code>sglang_local</code></td><td>SGLang on the agent server's machine</td><td>Text, Qwen 2.5 7B</td></tr>
 </tbody></table></div>
-<p>The prices on a vendor profile are the list prices when the account was created. Edit them to match your contract, so that the <a href="../reports/cost.html">cost report</a> is accurate. The hosted-model profiles are priced at zero.</p>
+<p>The prices on a vendor profile are the list prices when the account was created. Edit them to match your contract, so that the <a href="../reports/cost.html">LLM cost report</a> is accurate. The hosted-model profiles are priced at zero.</p>
 
 <h2>A profile for another model</h2>
-<p>A profile is one model at one vendor, so a second model needs a second profile. Create one under <strong>Profiles &rsaquo; LLM</strong> in the UI and set:</p>
+<p>A profile is one model at one vendor, so a second model needs a second profile. Create one under <strong>Profiles &gt; LLM</strong> in the UI and set:</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Field</th><th>What to set</th></tr></thead>
 <tbody>
@@ -39,7 +39,7 @@ $ export GEMINI_API_KEY=...        # Google Gemini
 <p>Every field is described in <a href="../profiles/llm-profiles.html">LLM profiles</a>. An agent changes model by naming a different profile. Nothing in the agent changes.</p>
 
 <h2>Models you host: Ollama, vLLM and SGLang</h2>
-<p>The <code>ollama</code>, <code>vllm</code> and <code>sglang</code> adapters connect to open models on your own hardware, served by <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>, <a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener">vLLM</a> or <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener">SGLang</a>. All three call the model server's OpenAI-compatible Responses API at <code>/v1/responses</code>. The seeded profiles expect the model server on the agent server's machine at its default port; for any other setup, create a profile under <strong>Profiles &rsaquo; LLM</strong> and set:</p>
+<p>The <code>ollama</code>, <code>vllm</code> and <code>sglang</code> adapters connect to open models on your own hardware, served by <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>, <a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener">vLLM</a> or <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener">SGLang</a>. All three call the model server's OpenAI-compatible Responses API at <code>/v1/responses</code>. The seeded profiles expect the model server on the agent server's machine at its default port; for any other setup, create a profile under <strong>Profiles &gt; LLM</strong> and set:</p>
 <div class="tablewrap"><table class="fields compare">
 <thead><tr><th>Field</th><th>Ollama</th><th>vLLM</th><th>SGLang</th></tr></thead>
 <tbody>

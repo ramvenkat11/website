@@ -1,4 +1,4 @@
-<p class="lead">The UI is Tactet&rsquo;s official interface: a single-page application bundled with the agent server. It uses the server&rsquo;s REST API and nothing else, and you can build interfaces of your own on the same API.</p>
+<p class="lead">The UI is Tactet&rsquo;s official client: a single-page application bundled with the agent server. It uses the server&rsquo;s REST API and nothing else, and you can build clients of your own on the same API.</p>
 
 <h2>Only the REST API</h2>
 <p>Every action in the UI is a call to the agent server&rsquo;s <a href="../rest-api/overview.html">REST API</a>. The UI has no private endpoints and no other channel, so everything it does is available to your own code.</p>
@@ -17,5 +17,5 @@
 <h2>Settings from the agent server</h2>
 <p>Everything else the UI needs, the REST timeout, how long a notification stays visible and the search behavior, is the <code>uiConfig</code> object of the <a href="../system-management/agent-servers.html#the-ui-s-settings">agent server configuration</a>. The UI fetches it with <code>POST /api/auth/getUiConfig</code> each time the page loads; the call needs no sign-in. A change takes effect when the agent server restarts and each user reloads the UI.</p>
 
-<h2>Your own interface</h2>
-<p>The UI is one client of the REST API, not a privileged one. A search box in your intranet, a chat bot, or a full application of your own can offer the same experience; see <a href="../rest-api/clients.html">Creating your own client</a> and <a href="../chat-integrations/index.html">Chat integrations</a>.</p>
+<h2>Your own client</h2>
+<p>The UI is one client of the REST API, not a privileged one. A search box in your intranet, a chatbot, or a full application of your own can offer the same experience; see <a href="../rest-api/clients.html">Creating your own client</a> and <a href="../chat-integrations/index.html">Chat integrations</a>.</p>

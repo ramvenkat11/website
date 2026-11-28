@@ -103,8 +103,8 @@
     <div class="container">
       <div class="section-head center">
         <h2>Agents written like a skill, validated like&nbsp;software</h2>
-        <p>Describe what an agent should do in plain English, and <a href="docs/development/draft-with-ai.html">Draft with AI</a> writes the&nbsp;agent. It understands the agent language: <a href="docs/commands/index.html">twenty commands</a>, written as structured <a href="development.html#first-agent">JSON with Python&nbsp;expressions</a> that can call any function on your <a href="docs/runtime/allowlist.html">allowlist</a>. Developers can refine the result in the <a href="docs/development/code-editor.html">schema&#8209;aware code&nbsp;editor</a>.</p>
-        <p>An agent runs as Python code, and it must pass <a href="docs/development/trace-and-validation.html">validation</a> before it is <a href="docs/development/publishing.html">published</a>. An agent refers to enterprise systems by <a href="docs/profiles/overview.html">profile</a> names, so it can run unchanged in dev and&nbsp;prod. <a href="docs/agent-definition/prompts.html">Prompts</a> also live outside the definition and change without a new&nbsp;version.</p>
+        <p>Describe what an agent should do in plain language, and <a href="docs/development/draft-with-ai.html">Draft with AI</a> writes the&nbsp;agent. It understands the agent language: <a href="docs/commands/index.html">20 commands</a>, written as structured <a href="development.html#first-agent">JSONC with Python&nbsp;expressions</a> that can call any function on your <a href="docs/runtime/allowlist.html">allowlist</a>. Developers can refine the result in the <a href="docs/development/code-editor.html">schema&#8209;aware code&nbsp;editor</a>.</p>
+        <p>An agent runs as Python code, and it must pass <a href="docs/development/trace-and-validation.html">validation</a> before it is <a href="docs/development/publishing.html">published</a>. An agent refers to company systems by <a href="docs/profiles/overview.html">profile</a> names, so it can run unchanged in dev and&nbsp;prod. <a href="docs/agent-definition/prompts.html">Prompts</a> also live outside the definition and change without a new&nbsp;version.</p>
       </div>
       <div class="fr" aria-label="The structure of an agent and the 20 commands. An agent is written in JSONC with Python expressions. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to numpy.mean([1, 2, 3]), a Python expression that uses the NumPy package and is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Observability.">
         <div class="fr-map"><span class="fr-map-t">Agent example</span>
@@ -159,7 +159,7 @@
     <div class="container">
       <div class="section-head center">
         <h2>Use agents where you already&nbsp;work</h2>
-        <p>Every client uses the same two calls: <code>search</code> finds the right agent, and <code>execAgent</code> runs&nbsp;it. An authorization token identifies the&nbsp;user. The rest is up to the&nbsp;client.</p>
+        <p>Every client uses the same two calls: <code>search</code> finds the right agent, and <code>execAgent</code> runs&nbsp;it. An integration token identifies the&nbsp;user. The rest is up to the&nbsp;client.</p>
         <p>A client can run the best match automatically or let the user choose. It can also use an LLM to split a request into parts and search for each part separately, as an agent harness&nbsp;does.</p>
       </div>
       <div class="ways">
@@ -172,13 +172,13 @@
         <article class="way">
           <svg class="hn-pic" viewBox="0 0 200 96" aria-hidden="true"><rect class="f" x="14" y="8" width="172" height="80" rx="8"/><path class="s" d="M58 8v80"/><path class="s" d="M24 24h24M24 36h18M24 48h22M24 60h16"/><rect class="n" x="70" y="22" width="22" height="22" rx="6"/><circle class="wd" cx="77" cy="32" r="2"/><circle class="wd" cx="85" cy="32" r="2"/><path class="w" d="M77 38h8"/><path class="s" d="M81 22v-5"/><circle class="d" cx="81" cy="15" r="2"/><rect class="c" x="100" y="22" width="74" height="26" rx="8"/><path class="s" d="M110 31h52M110 39h34"/><rect class="c" x="70" y="58" width="104" height="18" rx="8"/><path class="s" d="M80 67h40"/></svg>
           <h3>Chat apps</h3>
-          <p>Slack, Teams and others, through a&nbsp;bot</p>
+          <p>Slack, Microsoft Teams and Google&nbsp;Chat, through a&nbsp;bot</p>
           <a class="way-link" href="docs/chat-integrations/index.html">Chat integrations</a>
         </article>
         <article class="way">
           <svg class="hn-pic" viewBox="0 0 200 96" aria-hidden="true"><rect class="n" x="14" y="8" width="172" height="80" rx="8"/><circle class="wd" cx="25" cy="18" r="2.5"/><circle class="wd" cx="34" cy="18" r="2.5"/><circle class="wd" cx="43" cy="18" r="2.5"/><path class="w" d="m26 36 7 6-7 6"/><path class="w" d="M40 48h44"/><path class="wl" d="M26 62h96M26 72h64"/></svg>
           <h3>Agent harness</h3>
-          <p>Claude&nbsp;Code and others, with Tactet&#8209;skill</p>
+          <p>Claude&nbsp;Code and others, with the Tactet&nbsp;skill</p>
           <a class="way-link" href="harness.html">Agent harness</a>
         </article>
         <article class="way">
@@ -198,7 +198,7 @@
         <p>A newly published agent, or a change to a profile or to the configuration, is <a href="docs/runtime/overview.html#how-a-change-reaches-every-agent-server">live on the next agent run</a> on every agent&nbsp;server.</p>
       </div>
       <div class="ui-fig">
-      <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has three parts: an agent server and a UI in your organization, and a cloud service, which is shared or dedicated. The three are drawn in the same dark colour. A browser running the UI, used by users, developers and admins, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls enterprise systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server keeps no state: an encrypted link connects it to the cloud service, which provides state, search and reports.">
+      <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has three parts: an agent server and a UI in your organization, and a cloud service, which is shared or dedicated. The three are drawn in the same dark colour. A browser running the UI, used by users, developers and admins, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls company systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server keeps no state: an encrypted link connects it to the cloud service, which provides state, search and reports.">
           <div class="arch-flow">
             <div class="arch-org">
             <span class="arch-org-lbl">Your organization</span>
@@ -216,7 +216,7 @@
                 <span class="cc-server-links"><a href="docs/getting-started/registering-and-downloading.html#install">pip</a><i class="sep">&nbsp;&middot; </i><a href="docs/getting-started/registering-and-downloading.html#to-install-from-the-source">GitHub</a></span>
               </div>
               <div class="arch-sys">
-                <div class="arch-branch"><div class="arch-node"><i class="sys-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></i><strong><a href="docs/profiles/overview.html">Enterprise systems</a></strong><span><a href="docs/profiles/api-profiles.html">APIs</a><i class="sep">&nbsp;&middot; </i><a href="docs/profiles/db-profiles.html">Databases</a><i class="sep">&nbsp;&middot; </i><a href="docs/profiles/mcp-servers.html">MCP&nbsp;servers</a></span></div></div>
+                <div class="arch-branch"><div class="arch-node"><i class="sys-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></i><strong><a href="docs/profiles/overview.html">Company systems</a></strong><span><a href="docs/profiles/api-profiles.html">APIs</a><i class="sep">&nbsp;&middot; </i><a href="docs/profiles/db-profiles.html">Databases</a><i class="sep">&nbsp;&middot; </i><a href="docs/profiles/mcp-servers.html">MCP&nbsp;servers</a></span></div></div>
                 <div class="arch-branch"><div class="arch-node"><i class="sys-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg></i><strong><a href="docs/llm/vendors.html">Local LLMs</a></strong><span>Ollama<i class="sep">&nbsp;&middot; </i>vLLM<i class="sep">&nbsp;&middot; </i>SGLang<i class="sep">&nbsp;&middot; </i><a href="docs/llm/llm-adapters.html">Other</a></span></div></div>
                 <div class="arch-branch arch-branch-ext" aria-hidden="true"></div>
               </div>
@@ -234,7 +234,7 @@
               <div class="arch-node arch-ext">
                 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></span>
                 <strong><a href="docs/llm/vendors.html">External LLMs</a></strong>
-                <span>ChatGPT<i class="sep">&nbsp;&middot; </i>Claude<i class="sep">&nbsp;&middot; </i>Gemini</span>
+                <span>OpenAI<i class="sep">&nbsp;&middot; </i>Anthropic<i class="sep">&nbsp;&middot; </i>Gemini<i class="sep">&nbsp;&middot; </i>local&nbsp;models</span>
               </div>
             </div>
           </div>
@@ -263,7 +263,7 @@
         <article class="pcard">
           <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg></div>
           <h3>Change control</h3>
-          <p>Agents are <a href="docs/development/publishing.html#versions">versioned</a>. An <a href="docs/system-management/audit-log.html">audit trail</a> shows every change to agents and configuration. Changes to agents, configuration and profiles need <a href="docs/runtime/overview.html#how-a-change-reaches-every-agent-server">no server&nbsp;restart</a>.</p>
+          <p>Agents are <a href="docs/development/publishing.html#versions">versioned</a>. An <a href="docs/system-management/audit-log.html">audit log</a> records who changed what, and when. Changes to agents, profiles, guardrails and runtime limits take effect on the next run, with <a href="docs/runtime/overview.html#how-a-change-reaches-every-agent-server">no server&nbsp;restart</a>.</p>
         </article>
         <article class="pcard">
           <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div>

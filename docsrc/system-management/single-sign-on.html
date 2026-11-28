@@ -1,6 +1,6 @@
-<p class="lead">By default, people sign in to Tactet with an email and a password. With single sign-on they sign in through your company's identity provider instead: Microsoft Entra ID, Okta, Google Workspace, or any provider that speaks OpenID Connect. The identity provider checks who the person is. Tactet still decides everything else: whether the person is a user of your account, which role the person has, and how long the session lasts.</p>
+<p class="lead">By default, people sign in to Tactet with an email and a password. With single sign-on they sign in through your company's identity provider instead: Microsoft Entra ID, Okta, Google Workspace, or any provider that speaks OpenID Connect. The identity provider checks who the user is. Tactet still decides everything else: whether the user is a user of your account, which role the user has, and how long the session lasts.</p>
 
-<p>Password sign-in and single sign-on can be used together. An account keeps its password sign-in while single sign-on is set up and proven. After that, an administrator can turn password sign-in off so that single sign-on is the only way in, or leave both on. Single sign-on is configured on the Admin &rsaquo; Authentication page.</p>
+<p>Password sign-in and single sign-on can be used together. An account keeps its password sign-in while single sign-on is set up and proven. After that, an administrator can turn password sign-in off so that single sign-on is the only way in, or leave both on. Single sign-on is configured on the Admin &gt; Authentication page.</p>
 
 <h2>Before you start</h2>
 <ul>
@@ -16,7 +16,7 @@ https://tactet.example.com/ui
 <p>The provider then gives you a <strong>client ID</strong> and a <strong>client secret</strong>. Copy both before you leave the page; most providers show the secret only once. You also need the provider's <strong>issuer URL</strong>, the base address the provider publishes its configuration under. The exact form differs by provider; see the notes below.</p>
 
 <h2>Step 2: enter the details in Tactet</h2>
-<p>On the Admin &rsaquo; Authentication page, choose OpenID Connect as the single sign-on method and fill in the settings. The issuer is all Tactet needs to find the provider: everything else about the provider is read from <code>&lt;issuer&gt;/.well-known/openid-configuration</code>. The default scopes, claims and verified-email rule suit almost every provider.</p>
+<p>On the Admin &gt; Authentication page, choose OpenID Connect as the single sign-on method and fill in the settings. The issuer is all Tactet needs to find the provider: everything else about the provider is read from <code>&lt;issuer&gt;/.well-known/openid-configuration</code>. The default scopes, claims and verified-email rule suit almost every provider.</p>
 <!--fields:model:OidcAuthModel-->
 <p>The client secret is stored encrypted and never returned, so the settings page shows the field blank once the secret is saved. To replace the secret, type a new one. To change any other setting, leave the field blank and the stored secret is kept.</p>
 
@@ -25,7 +25,7 @@ https://tactet.example.com/ui
 <p>When single sign-on works, decide whether to turn password sign-in off.</p>
 <ul>
   <li><strong>Leave it on</strong> to let people use either method. This helps during a rollout, and it is necessary for anyone who is not in your identity provider, such as an outside contractor.</li>
-  <li><strong>Turn it off</strong> so that single sign-on is the only way in. Tactet refuses to turn password sign-in off until single sign-on is configured, so that an account always keeps a way to sign in. While it is off, a person can sign in only when your provider is available.</li>
+  <li><strong>Turn it off</strong> so that single sign-on is the only way in. Tactet refuses to turn password sign-in off until single sign-on is configured, so that an account always keeps a way to sign in. While it is off, a user can sign in only when your provider is available.</li>
 </ul>
 
 <h2>Per-provider notes</h2>
@@ -38,14 +38,14 @@ https://tactet.example.com/ui
 <p>Any other OpenID Connect provider works the same way: register a web application with your Tactet address as the redirect URI, and give Tactet the issuer, the client ID and the client secret.</p>
 
 <h2>What your users see</h2>
-<p>A person opening Tactet is sent to your identity provider to sign in, and returns to Tactet signed in, without typing a Tactet password. When both sign-in methods are on, the person is offered the choice.</p>
+<p>A user opening Tactet is sent to your identity provider to sign in, and returns to Tactet signed in, without typing a Tactet password. When both sign-in methods are on, the user is offered the choice.</p>
 
 <h2>Roles and membership</h2>
-<p>The identity provider says only who the person is. The person's <a href="users-and-roles.html">role</a> is set in Tactet, and signing in through the provider changes nobody's role. A user created automatically by the <em>Create user</em> setting starts with the <code>user</code> role; an administrator promotes the user from the Users page.</p>
+<p>The identity provider says only who the user is. The user's <a href="users-and-roles.html">role</a> is set in Tactet, and signing in through the provider changes nobody's role. A user created automatically by the <em>Create user</em> setting starts with the <code>user</code> role; an administrator promotes the user from the Users page.</p>
 
 <h2>Removing people</h2>
-<p>Tactet and your identity provider are separate. Disabling a person at the identity provider stops the person from starting a new Tactet session; sessions the person already has continue, and the person's <a href="../chat-integrations/integration-tokens.html">integration tokens</a> stay valid. When someone leaves, remove the person in Tactet as well, from the Users page.</p>
-<p>Signing out of Tactet ends the Tactet session only. The person stays signed in at your identity provider.</p>
+<p>Tactet and your identity provider are separate. Disabling a user at the identity provider stops the user from starting a new Tactet session; sessions the user already has continue, and the user's <a href="../chat-integrations/integration-tokens.html">integration tokens</a> stay valid. When someone leaves, remove the user in Tactet as well, from the Users page.</p>
+<p>Signing out of Tactet ends the Tactet session only. The user stays signed in at your identity provider.</p>
 
 <h2>What Tactet stores, and where the secret lives</h2>
-<p>For each user, Tactet stores the identity provider's permanent id for that person together with the issuer, so the same email address can never be quietly reassigned to a different person. The client secret is encrypted before it is written and never sent back out. The exchange with your identity provider happens in the cloud service; your agent server never holds the secret and never talks to the provider.</p>
+<p>For each user, Tactet stores the identity provider's permanent id for that user together with the issuer, so the same email address can never be quietly reassigned to a different person. The client secret is encrypted before it is written and never sent back out. The exchange with your identity provider happens in the cloud service; your agent server never holds the secret and never talks to the provider.</p>

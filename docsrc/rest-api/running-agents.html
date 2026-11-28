@@ -23,14 +23,14 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 <tr><td><code>resultCode</code></td><td>How the run ended; the values are listed below.</td></tr>
 <tr><td><code>convid</code></td><td>The conversation. Send it back to continue.</td></tr>
 <tr><td><code>agentName</code></td><td>The agent that ran.</td></tr>
-<tr><td><code>output</code></td><td>The agent's output: <code>agentName</code> and <code>parts</code>, a list of parts. A part is text (Markdown), html, or an image with a <code>mimeType</code>. Present only when the call did not stream.</td></tr>
+<tr><td><code>output</code></td><td>The agent's output: <code>agentName</code> and <code>parts</code>, a list of parts. A part is text (Markdown) or an image with a <code>mimeType</code>. Present only when the call did not stream.</td></tr>
 <tr><td><code>askInput</code></td><td>Present when the agent paused on <code>ask</code>: one or more blocks, each with a message and the list of inputs to collect. See below.</td></tr>
 <tr><td><code>error</code></td><td>Present when the run failed: <code>message</code>, written to be shown to the user, and <code>path</code>, the command where the error happened, when there is one.</td></tr>
 </tbody></table></div>
 
 <h2>Result codes</h2>
 <!--enum:AgentExecResult-->
-<p><code>success</code> and <code>ask</code> are the two normal endings. Every other code is recorded in the <a href="../reports/errors.html">error report</a>. A client receives <code>unknownConversation</code> when the conversation is unknown or has expired, when it is paused on an <code>ask</code> by a different agent, or when the agent that asked has been republished since, so the answers can no longer be used. The message says which. Start a new conversation.</p>
+<p><code>success</code> and <code>ask</code> are the two normal endings. Every other code is recorded in the <a href="../reports/errors.html">Agent errors report</a>. A client receives <code>unknownConversation</code> when the conversation is unknown or has expired, when it is paused on an <code>ask</code> by a different agent, or when the agent that asked has been republished since, so the answers can no longer be used. The message says which. Start a new conversation.</p>
 
 <h2>Answering an ask</h2>
 <p>When <code>resultCode</code> is <code>ask</code>, the agent has paused. <code>askInput</code> is a dictionary of <em>blocks</em>. A block is one form: a <code>message</code> to show and <code>inputs</code>, the list of inputs to collect. Each input has a <code>name</code>, a <code>type</code>, a label, a description, the options and a default. The types are <code>str</code>, <code>password</code>, <code>text</code>, <code>chooseOne</code> and <code>chooseMany</code>.</p>
@@ -61,7 +61,7 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 </x-code>
 
 <h2>Continuing a conversation</h2>
-<p>A call with a <code>convid</code> restores the conversation's state before the agent runs: agent and conversation variables and the prompt history. The agent named in the call does not need to be the one that ran before; a conversation moves from one agent to another, as it does after a follow-up search. A conversation expires 7 days after its last use, unless the user pinned it. The paid service has no such limit.</p>
+<p>A call with a <code>convid</code> restores the conversation's state before the agent runs: agent and conversation variables and the message history. The agent named in the call does not need to be the one that ran before; a conversation moves from one agent to another, as it does after a follow-up search. A conversation expires 7 days after its last use, unless the user pinned it. The paid service has no such limit.</p>
 
 <h2>Validating a draft</h2>
 <p><code>POST /api/dev/validateDraftStream</code> runs a developer's draft against its validation query, with tracing on. The request names the <code>draftid</code> and takes the same <code>inputs</code> and <code>stream</code> fields. The response adds <code>validationSuccess</code>, <code>validationErrors</code> and <code>runtimeError</code> to the fields above. The UI's validation view is this call with <code>stream: true</code>. An ask during validation arrives as the same blocks, and a call with <code>followup: true</code> and the answers in <code>inputs</code> continues the run.</p>

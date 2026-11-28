@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Agent harness — Tactet</title>
-<meta name="description" content="Tactet-skill connects an agent harness, such as Claude Code, to every published agent. One skill replaces a skill for each business workflow, and the work runs on your agent server.">
+<meta name="description" content="The Tactet skill connects an agent harness, such as Claude Code, to every published agent. One skill replaces a skill for each business workflow, and the work runs on your agent server.">
 <meta property="og:title" content="Agent harness — Tactet">
-<meta property="og:description" content="Tactet-skill connects an agent harness, such as Claude Code, to every published agent. One skill replaces a skill for each business workflow, and the work runs on your agent server.">
+<meta property="og:description" content="The Tactet skill connects an agent harness, such as Claude Code, to every published agent. One skill replaces a skill for each business workflow, and the work runs on your agent server.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/harness.html">
 <meta property="og:url" content="https://tactet.com/harness.html">
@@ -62,7 +62,7 @@
       <span class="kicker">Agent harness</span>
       <h1>Open your business workflows to Claude&nbsp;Code with one skill</h1>
       <p class="lead">A business workflow reads or changes one or more company systems and takes an action that a user understands: check an order, open a ticket, approve an expense. In Tactet, each workflow is an agent that runs on your agent server.</p>
-      <p class="lead"><a href="conversation.html">Conversations</a> are one way for end users to use those agents. An agent harness, such as Claude&nbsp;Code, is another. <a href="https://github.com/tactet-ai/tactet-skill" target="_blank" rel="noopener">Tactet&#8209;skill</a> connects the harness to every published agent. It works in any harness that supports the <a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a> standard.</p>
+      <p class="lead"><a href="conversation.html">Conversations</a> are one way for end users to use those agents. An agent harness, such as Claude&nbsp;Code, is another. <a href="https://github.com/tactet-ai/tactet-skill" target="_blank" rel="noopener">The Tactet&nbsp;skill</a> connects the harness to every published agent. It works in any harness that supports the <a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a> standard.</p>
     </div>
   </section>
 
@@ -71,7 +71,7 @@
       <div class="section-head">
         <h2>Two ways to open a workflow to a harness</h2>
       </div>
-      <div class="hn-ways" role="group" aria-label="Two ways to open a workflow to an agent harness. With a skill for each workflow, the agent harness on each user&rsquo;s machine calls MCP servers, APIs and databases directly, and the machine holds a skill for each workflow, scripts and a credential for each system. With an agent for each workflow, the agent harness calls the agent server, which runs the agents and calls the APIs, databases and MCP servers, and the machine holds Tactet-skill and one token.">
+      <div class="hn-ways" role="group" aria-label="Two ways to open a workflow to an agent harness. With a skill for each workflow, the agent harness on each user&rsquo;s machine calls MCP servers, APIs and databases directly, and the machine holds a skill for each workflow, scripts and a credential for each system. With an agent for each workflow, the agent harness calls the agent server, which runs the agents and calls the APIs, databases and MCP servers, and the machine holds the Tactet skill and one token.">
         <div class="hn-way">
           <h3>A skill for each workflow</h3>
           <p>The skill holds instructions that the model follows, or a script that the harness runs. Either way, the work reaches company systems from each user&rsquo;s machine, through MCP servers, command-line tools or direct API calls.</p>
@@ -87,7 +87,7 @@
           <div class="hx-path" aria-hidden="true"><span class="hx-zone"><b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9z"/><path d="M2 19h20"/></svg>User&rsquo;s machine</b><span class="hx-zc"><span class="hx-n">Agent harness</span></span></span><span class="hx-to is-cross"></span><span class="hx-zone"><b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Server machines</b><span class="hx-zc"><span class="hx-n is-srv">Agent server</span><span class="hx-fan"><svg viewBox="0 0 26 60" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6"><path vector-effect="non-scaling-stroke" d="M0 30C13 30 13 9 26 9M0 30H26M0 30C13 30 13 51 26 51"/></svg></span><span class="hx-sys"><i>APIs</i><i>Databases</i><i>MCP&nbsp;servers</i></span></span></span></div>
           <div class="hx-win" aria-hidden="true">
             <span class="hx-win-t">On each user&rsquo;s machine</span>
-            <span class="hx-toks"><span class="hx-b">Tactet&#8209;skill</span><span class="hx-b">One token</span></span>
+            <span class="hx-toks"><span class="hx-b">Tactet&nbsp;skill</span><span class="hx-b">One token</span></span>
           </div>
         </div>
       </div>
@@ -126,7 +126,7 @@
       </div>
       <div class="hn-row">
         <div class="fw-text">
-          <p><b>High-quality search, at no token cost.</b> There can be hundreds of workflows, and a harness has two ways to choose among them. The model can read every description, but a model&rsquo;s accuracy drops sharply as the list grows. Or the harness can search the list first with keyword matching, such as regex or BM25, which matches words and not meaning. Tactet does neither. Its <a href="search.html">semantic search</a> matches a request to an agent&rsquo;s description by meaning, without calling an LLM. This is what lets a single Tactet&#8209;skill replace a skill for each workflow. We test the search and <a href="docs/search/search-quality.html">publish the results</a>: with 1,000 agents, the right agent came first for 85.5% of 10,000 questions and was among the first two for 92.2%.</p>
+          <p><b>High-quality search, at no token cost.</b> There can be hundreds of workflows, and a harness has two ways to choose among them. The model can read every description, but a model&rsquo;s accuracy drops sharply as the list grows. Or the harness can search the list first with keyword matching, such as regex or BM25, which matches words and not meaning. Tactet does neither. Its <a href="search.html">semantic search</a> matches a request to an agent&rsquo;s description by meaning, without calling an LLM. This is what lets a single Tactet&nbsp;skill replace a skill for each workflow. We test the search and <a href="docs/search/search-quality.html">publish the results</a>: with 1,000 agents, the right agent came first for 85.5% of 10,000 questions and was among the first two for 92.2%.</p>
         </div>
         <div class="hn-art" role="group" aria-label="Three ways to choose among hundreds of workflows. The model reads every description: accuracy drops as the list grows. Keyword search with regex or BM25: matches words, not meaning. Tactet semantic search: matches meaning, with no LLM call. In published tests with 1,000 agents and 10,000 questions, the right agent came first for 85.5% and was among the first two for 92.2%.">
           <span class="hn-art-t">Choosing among hundreds of workflows</span>
@@ -141,9 +141,9 @@
       </div>
       <div class="hn-row">
         <div class="fw-text">
-          <p><b>A small context.</b> With a skill for each workflow, the harness context holds the skills, the tool definitions, the steps the model writes and every intermediate result. With Tactet, it holds Tactet&#8209;skill and each agent&rsquo;s result.</p>
+          <p><b>A small context.</b> With a skill for each workflow, the harness context holds the skills, the tool definitions, the steps the model writes and every intermediate result. With Tactet, it holds the Tactet&nbsp;skill and each agent&rsquo;s result.</p>
         </div>
-        <div class="hn-art" role="group" aria-label="What the harness context holds. With a skill for each workflow: skills, tool definitions, the steps the model writes, intermediate results and the result. With Tactet: Tactet-skill and the result.">
+        <div class="hn-art" role="group" aria-label="What the harness context holds. With a skill for each workflow: skills, tool definitions, the steps the model writes, intermediate results and the result. With Tactet: the Tactet skill and the result.">
           <span class="hn-art-t">Harness context</span>
           <div class="hx-win" aria-hidden="true">
             <span class="hx-win-t">A skill for each workflow</span>
@@ -151,7 +151,7 @@
           </div>
           <div class="hx-win is-tactet" aria-hidden="true">
             <span class="hx-win-t">With Tactet</span>
-            <span class="hx-toks"><span class="hx-b">Tactet&#8209;skill</span><span class="hx-b">Result</span></span>
+            <span class="hx-toks"><span class="hx-b">Tactet&nbsp;skill</span><span class="hx-b">Result</span></span>
           </div>
         </div>
       </div>
@@ -184,9 +184,9 @@
         <div class="fw-text">
           <p><b>Access is managed on the server.</b> Not every person can have access to every company system. With a skill for each workflow, each user&rsquo;s machine needs a route and a credential for every system that the skills reach. Agent gateways were created to solve this: a gateway sits between the harnesses and the company systems, handles the credentials, decides which user may call which tool, and records every call. Tactet takes the same place and also runs the agents. A user&rsquo;s machine holds one revocable token for the agent server, and credentials for company systems stay in a <a href="docs/security/secret-vault.html">secret vault</a>.</p>
         </div>
-        <div class="hn-art" role="group" aria-label="Where Tactet sits. Users&rsquo; machines hold an agent harness, Tactet-skill and one revocable token. They call the agent server, which checks each user&rsquo;s token, runs the published agents, holds the secret vault and records every run. The agent server calls the company systems: APIs, databases and MCP servers.">
+        <div class="hn-art" role="group" aria-label="Where Tactet sits. Users&rsquo; machines hold an agent harness, the Tactet skill and one revocable token. They call the agent server, which checks each user&rsquo;s token, runs the published agents, holds the secret vault and records every run. The agent server calls the company systems: APIs, databases and MCP servers.">
           <div class="hn-stack" aria-hidden="true">
-            <div class="hn-layer"><b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9z"/><path d="M2 19h20"/></svg>Users&rsquo; machines</b><span class="hx-toks"><span class="hx-b">Agent harness</span><span class="hx-b">Tactet&#8209;skill</span><span class="hx-b">One revocable token</span></span></div>
+            <div class="hn-layer"><b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9z"/><path d="M2 19h20"/></svg>Users&rsquo; machines</b><span class="hx-toks"><span class="hx-b">Agent harness</span><span class="hx-b">Tactet&nbsp;skill</span><span class="hx-b">One revocable token</span></span></div>
             <span class="hn-down"></span>
             <div class="hn-layer is-srv"><b><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Agent server</b><span class="hx-toks"><span class="hx-b">Checks each user&rsquo;s token</span><span class="hx-b">Runs published agents</span><span class="hx-b">Secret vault</span><span class="hx-b">Records every run</span></span></div>
             <span class="hn-down"></span>
@@ -195,7 +195,7 @@
         </div>
       </div>
       <div class="hn-points">
-        <div class="hn-point"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><p><b>Which systems are called is decided when an agent is published.</b> In a harness, the model decides at run time what to call, within that person&rsquo;s access. A harness with Tactet&#8209;skill can only choose which published agent runs.</p></div>
+        <div class="hn-point"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg><p><b>Which systems are called is decided when an agent is published.</b> In a harness, the model decides at run time what to call, within that person&rsquo;s access. A harness with the Tactet&nbsp;skill can only choose which published agent runs.</p></div>
         <div class="hn-point"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><p><b>Every run is recorded.</b> Tactet <a href="docs/reports/index.html">records</a> who ran which agent, which version ran, how long it took, the result and the LLM cost. Session telemetry from a harness has to be collected separately.</p></div>
         <div class="hn-point"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><p><b>One skill to retest.</b> A skill is a set of instructions for a model, and Anthropic advises retesting skills when the model changes. With Tactet, a single skill is due a retest when the harness model changes. An agent&rsquo;s own LLM steps stay on the models that its <a href="docs/profiles/llm-profiles.html">profiles</a> name.</p></div>
         <div class="hn-point"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><p><b>Publish once.</b> A new or corrected agent is available to every user on the next request. Nothing is installed on a user&rsquo;s machine.</p></div>
@@ -224,11 +224,11 @@
   <section class="fw-sec" id="how">
     <div class="container">
       <div class="section-head">
-        <h2>How Tactet&#8209;skill works</h2>
-        <p>Tactet&#8209;skill makes two calls on your agent server. <code>search</code> takes the user&rsquo;s request and returns the matching agents. <code>execAgent</code> runs the agent that the harness chooses and returns its output. When nothing matches, the harness answers as it normally would.</p>
+        <h2>How the Tactet&nbsp;skill works</h2>
+        <p>The Tactet&nbsp;skill makes two calls on your agent server. <code>search</code> takes the user&rsquo;s request and returns the matching agents. <code>execAgent</code> runs the agent that the harness chooses and returns its output. When nothing matches, the harness answers as it normally would.</p>
       </div>
-      <div class="hn-seq" role="group" aria-label="The two calls. The agent harness, with Tactet-skill, sends the user&rsquo;s request to search on the agent server and receives the matching agents. It then sends the agent it chooses to execAgent and receives the agent&rsquo;s output.">
-        <div class="hn-end" aria-hidden="true"><b>Agent harness</b><span>Tactet&#8209;skill</span></div>
+      <div class="hn-seq" role="group" aria-label="The two calls. The agent harness, with the Tactet skill, sends the user&rsquo;s request to search on the agent server and receives the matching agents. It then sends the agent it chooses to execAgent and receives the agent&rsquo;s output.">
+        <div class="hn-end" aria-hidden="true"><b>Agent harness</b><span>Tactet&nbsp;skill</span></div>
         <ol class="hn-msgs" aria-hidden="true">
           <li class="is-to"><span><code>search</code> the user&rsquo;s request</span></li>
           <li class="is-from"><span>The matching agents</span></li>
@@ -247,7 +247,7 @@
     <div class="container">
       <div class="section-head">
         <h2>Get started</h2>
-        <p><a href="https://github.com/tactet-ai/tactet-skill" target="_blank" rel="noopener">Tactet&#8209;skill</a> is on GitHub. See <a href="docs/skill-integration/index.html">Skill integration</a> in the documentation for installing it and adapting it to your company.</p>
+        <p><a href="https://github.com/tactet-ai/tactet-skill" target="_blank" rel="noopener">The Tactet&nbsp;skill</a> is on GitHub. See <a href="docs/skill-integration/index.html">Skill integration</a> in the documentation for installing it and adapting it to your company.</p>
       </div>
     </div>
   </section>

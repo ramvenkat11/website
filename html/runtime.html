@@ -76,7 +76,7 @@
         <span class=key>&quot;api&quot;</span>: {
           <span class="al" data-n="1"><span class=key>&quot;profile&quot;</span>: <span class=str>&quot;orders&quot;</span>,</span>
 <span class="al-note" style="margin-left:10ch"><span class="an">1</span>The profile holds the host, credentials, and headers; the agent never sees them. Profiles are shared across the account, so an agent can reach only the destinations named by those profiles.</span>          <span class="al" data-n="2"><span class=key>&quot;path&quot;</span>: <span class=str>&quot;{ f&#x27;/orders/{orderId}&#x27; }&quot;</span></span>
-<span class="al-note" style="margin-left:10ch"><span class="an">2</span>A Python expression runs with the account&rsquo;s allowlist instead of Python&rsquo;s built-ins. Any name not on the allowlist is unavailable to the agent. Validation catches <code>import</code>, names that begin with an underscore, and other constructs rejected by the compile rules.</span>        },
+<span class="al-note" style="margin-left:10ch"><span class="an">2</span>A Python expression runs with the account&rsquo;s allowlist instead of Python&rsquo;s built-ins. Any name not on the allowlist is unavailable to the agent. Validation rejects dunders and other dangerous constructs. See <a href="docs/runtime/compile-rules.html">compile rules</a>.</span>        },
         <span class=key>&quot;return&quot;</span>: <span class=str>&quot;{ result }&quot;</span>
       }
     },
@@ -87,16 +87,16 @@
 <span class="al-note" style="margin-left:10ch"><span class="an">3</span>The LLM profile holds the model, key, and prices. After every call, the agent server adds the cost to the run&rsquo;s total and stops the run when it exceeds the agent&rsquo;s cost limit.</span>          <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;orders&quot;</span>,
           <span class=key>&quot;functions&quot;</span>: [<span class=str>&quot;getOrder&quot;</span>],
           <span class="al" data-n="4"><span class=key>&quot;streamOutput&quot;</span>: <span class=kw>true</span></span>
-<span class="al-note" style="margin-left:10ch"><span class="an">4</span>The runtime also handles streaming, conversation memory, pauses for a person&rsquo;s answer, and the run&rsquo;s time limit. The agent does not specify any of them.</span>        }
+<span class="al-note" style="margin-left:10ch"><span class="an">4</span>The runtime also handles streaming, conversation state, pauses for a user&rsquo;s answer, and the run&rsquo;s time limit. The agent does not specify any of them.</span>        }
       }
     }
   }
 }</code></pre></div>
         <ol class="anno-notes">
           <li data-n="1"><span class="an">1</span>The profile holds the host, credentials, and headers; the agent never sees them. Profiles are shared across the account, so an agent can reach only the destinations named by those profiles.</li>
-          <li data-n="2"><span class="an">2</span>A Python expression runs with the account&rsquo;s allowlist instead of Python&rsquo;s built-ins. Any name not on the allowlist is unavailable to the agent. Validation catches <code>import</code>, names that begin with an underscore, and other constructs rejected by the compile rules.</li>
-          <li data-n="3"><span class="an">3</span>The LLM profile holds the model, key, and prices. After every call, the agent server adds the cost to the run&rsquo;s total and stops the run when it exceeds the agent&rsquo;s cost limit.</li>
-          <li data-n="4"><span class="an">4</span>The runtime also handles streaming, conversation memory, pauses for a person&rsquo;s answer, and the run&rsquo;s time limit. The agent does not specify any of them.</li>
+          <li data-n="2"><span class="an">2</span>A Python expression runs with the account&rsquo;s allowlist instead of Python&rsquo;s built-ins. Any name not on the allowlist is unavailable to the agent. Validation rejects dunders and other dangerous constructs. See <a href="docs/runtime/compile-rules.html">compile rules</a>.</li>
+          <li data-n="3"><span class="an">3</span>The LLM profile holds the model, key, and prices. After every call, the agent server adds the cost to the run&rsquo;s total and stops the run when it exceeds the agent&rsquo;s LLM cost limit.</li>
+          <li data-n="4"><span class="an">4</span>The runtime also handles streaming, conversation state, pauses for a user&rsquo;s answer, and the run&rsquo;s time limit. The agent does not specify any of them.</li>
         </ol>
         <svg class="anno-svg" aria-hidden="true"></svg>
       </figure>
@@ -110,7 +110,7 @@
     <div class="container">
       <div class="section-head">
         <h2>What the runtime holds</h2>
-        <p>An agent server stores no state of its own, but it holds a runtime in memory. The runtime contains everything an agent needs and is built from the account&rsquo;s configuration. Every part of the runtime can be edited from the UI. Every agent that starts after a change, on any agent server, uses the new value.</p>
+        <p>An agent server stores no state of its own, but it holds a runtime in memory. The runtime contains everything an agent needs and is built from the account&rsquo;s configuration. The runtime is edited from the UI. Every agent that starts after a change, on any agent server, uses the new value. Hooks are the exception: a changed hook needs a restart of the agent servers.</p>
       </div>
       <figure class="fw-struct" aria-label="The parts of the runtime: guardrails, profiles and operations">
         <div class="st-box st-agent">
@@ -153,7 +153,7 @@
         <p>Every agent has two limits and is published and run with both.</p>
       </div>
       <div class="fw-text">
-        <p>The time limit is the number of seconds one agent run may take. A run that exceeds it ends with the result code <code>timedOut</code>. The cost limit is the amount, in US dollars, that one run may spend on LLM calls. The agent server calculates the cost of every call using the LLM profile, stops the run when the total exceeds the limit, and tells the user why. An agent that looks up one record can be limited to a few seconds and a few cents; an agent that researches a question can receive more of both. A draft starts with default limits, and its validation run must stay within them. Publishing applies the same limits to the agent. A developer can change the limits on a published agent, and the <a href="docs/reports/index.html">reports</a> show how much time and money each agent&rsquo;s runs use. See <a href="docs/runtime/time-and-cost-bounds.html">Time and cost bounds</a> in the docs.</p>
+        <p>The time limit is the number of seconds one agent run may take. A run that exceeds it ends with the result code <code>timedOut</code>. The LLM cost limit is the amount, in US dollars, that one run may spend on LLM calls. The agent server calculates the cost of every call using the LLM profile, stops the run when the total exceeds the limit, and tells the user why. An agent that looks up one record can be limited to a few seconds and a few cents; an agent that researches a question can receive more of both. A draft starts with default limits, and its validation run must stay within them. Publishing applies the same limits to the agent. A developer can change the limits on a published agent, and the <a href="docs/reports/index.html">reports</a> show how much time and money each agent&rsquo;s runs use. See <a href="docs/runtime/time-and-cost-bounds.html">Time and cost limits</a> in the docs.</p>
       </div>
     </div>
   </section>
@@ -180,7 +180,7 @@
         </div>
       </div>
       <div class="fw-text fw-after-steps">
-        <p>An agent keeps the runtime it started with for the entire run. The old runtime&rsquo;s connections stay open until the last agent using them finishes, so a change never interrupts an agent in the middle of a call. The agent server is a stateless process. It runs within your organization&rsquo;s chosen isolation and in a <a href="docs/system-management/agent-servers.html">cluster</a>.</p>
+        <p>An agent keeps the runtime it started with for the entire run. The old runtime&rsquo;s connections stay open until the last agent using them finishes, so a change never interrupts an agent in the middle of a call. The agent server is a stateless process. The agent servers run in your own environment, as a load-balanced <a href="docs/system-management/agent-servers.html">cluster</a>.</p>
       </div>
     </div>
   </section>
@@ -189,7 +189,7 @@
     <div class="container">
       <div class="section-head">
         <h2>What leaves the agent server</h2>
-        <p>The cloud service receives the search request and conversation state, which are <a href="docs/security/encryption.html">encrypted</a> before they leave the agent server. API, database, MCP, and LLM traffic goes to the destinations specified by the profiles. Everything else the agent handles, including API responses, database rows, credentials, and variables, stays on the agent server for the duration of the run. <a href="docs/security/data-privacy.html">Data privacy</a> explains where each kind of data goes.</p>
+        <p>The cloud service receives the search request in plain form, and search neither saves nor logs it. The conversation state is <a href="docs/security/encryption.html">encrypted</a> before it leaves the agent server. API, database, MCP, and LLM traffic goes to the destinations specified by the profiles. What an agent handles during a run (API responses, database rows, credentials, variables) stays on the agent server. <a href="docs/security/data-privacy.html">Data privacy</a> lists what the cloud service stores.</p>
       </div>
     </div>
   </section>
