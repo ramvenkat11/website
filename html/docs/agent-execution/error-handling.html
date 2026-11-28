@@ -130,7 +130,7 @@
 
 <h2 id="errors-in-tools">Errors in tools</h2>
 <p>A function the model calls as a tool handles errors like any other function: its commands' <code>onError</code> blocks and its own <code>onError</code> apply. An error that leaves the function is not given to the model. It ends the run, with the model's answer never produced. A tool that should let the model recover catches the error itself and returns a value that says what went wrong.</p>
-<p>A tool on an <a href="../profiles/mcp-servers.html">MCP server</a> is different. An error the server reports as a tool error, or a JSON-RPC error whose code the MCP profile lists as retryable, goes back to the model together with the profile's tool error prompt, and the model can correct its arguments or stop calling the tool. Any other MCP error ends the run.</p>
+<p>A tool on an <a href="../profiles/mcp-servers.html">MCP server</a> is different. An error the server reports as a tool error, or a JSON-RPC error whose code the MCP profile lists as retryable, goes back to the model together with the profile's tool error message, and the model can correct its arguments or stop calling the tool. Any other MCP error ends the run.</p>
 <p><code>fail</code> inside a tool ends the run with its message. <code>end</code> is not allowed in a tool. <code>ask</code> pauses the run, and the model's tool loop resumes when the user answers.</p>
 
 <h2 id="errors-in-parallel-branches">Errors in parallel branches</h2>

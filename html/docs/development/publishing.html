@@ -69,7 +69,7 @@
       <p class="lead">A <a href="trace-and-validation.html">validated</a> draft can be published. The published agent is visible to every developer and runnable by users, and the draft is retired.</p>
 
 <h2 id="versions">Versions</h2>
-<p>Every publish creates a new version of the agent. Past versions are kept for 7 days and can be viewed from the agent's page. The paid service has no such limit. The <a href="../agent-definition/structure.html#definition-and-agent-meta">agent meta</a>, that is the prompts, the const, the title and the time and cost limits, is kept outside the definition. Changing it is not a publish, so the version number stays the same; the agent's next run uses the new values. A past version is shown without prompts.</p>
+<p>Publishing a draft creates a new version when the definition changed. Past versions are kept for 7 days and can be viewed from the agent's page. The paid service, expected in early 2027, will not have this limit. The <a href="../agent-definition/structure.html#definition-and-agent-meta">agent meta</a>, that is the prompts, the const, the title and the time and cost limits, is kept outside the definition. The prompts and the const are kept in the draft beside the definition. A publish that changes only them keeps the version; the agent's next run uses the new values. A past version is shown without prompts.</p>
 <p>Every publish writes an entry in the <a href="../system-management/audit-log.html">audit log</a>, naming the agent, the version and the fields that changed.</p>
 
 <h2 id="when-the-published-agent-changed-after-the-draft-was-made">When the published agent changed after the draft was made</h2>

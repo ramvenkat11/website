@@ -124,7 +124,7 @@
 <h3 id="9-the-same-request-takes-the-same-steps">9. The same request takes the same steps</h3>
 <p>A skill guides what Claude does; it does not define it. Anthropic lists <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise" target="_blank" rel="noopener">instruction following</a> among the things to evaluate in a skill, with Claude skipping validation steps as its example of failure.</p>
 <p>A skill can bundle a script for the fixed parts, and Anthropic recommends it. The script still runs on the laptop, with the user's access.</p>
-<p>An agent <a href="../introduction/tactet-agents.html">takes the same path through its commands</a> on every run, except where an <code>llm</code> step chooses which functions to call. Nothing is published without a real validation run. Every publish creates a version, each run is recorded against the version that ran, and a failure names the command it failed at.</p>
+<p>An agent <a href="../introduction/tactet-agents.html">takes the same path through its commands</a> on every run, except where an <code>llm</code> step chooses which functions to call. Nothing is published without a real validation run. Every change to the definition creates a version, each run is recorded against the version that ran, and a failure names the command it failed at.</p>
 <p>The output of an <code>llm</code> step can also vary, as any model call does.</p>
 
 <h3 id="10-every-run-is-recorded-in-one-place">10. Every run is recorded in one place</h3>
@@ -141,7 +141,7 @@
 <p>From the UI or a chatbot, search chooses the agent with no model call. A run whose <code>llm</code> steps use a model you host then has no per-token charge at all.</p>
 
 <h3 id="12-state-outlives-the-session">12. State outlives the session</h3>
-<p>Agents in one conversation share state that Tactet saves: the message history and conversation variables, <a href="../security/data-privacy.html">stored encrypted and kept</a> for 7 days after the last use, with no such limit on the paid service. Two agents written by different developers build on each other's work without knowing about each other.</p>
+<p>Agents in one conversation share state that Tactet saves: the message history and conversation variables, <a href="../security/data-privacy.html">stored encrypted and kept</a> for 7 days after the last use. The paid service, expected in early 2027, will not have this limit. Two agents written by different developers build on each other's work without knowing about each other.</p>
 <p>An agent can pause to ask the user a question and continue when the answer arrives. A password is <a href="finding-and-running-an-agent.html">never typed into the chat</a>; the harness gives the user a link to the conversation in the UI instead.</p>
 <p>That state does not depend on Claude's context. If the session is compacted or closed, the conversation is still there, under the user's account.</p>
 
