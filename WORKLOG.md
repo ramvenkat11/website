@@ -3393,3 +3393,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Docs rebuilt, links clean, figures rendered. Local only.
 - Waiting: R1-R5 in section 5 of the applied file (conversation sentence, 200 ms vs well under a second, publish/version vs code, model names scope, s2oserver schema note).
 - 2026-11-28: R1 conversation.html sentence ("additional internal information for showing..."), R4 home figure and Model neutrality card use GPT, Claude, Gemini. R2 unchanged by decision. R3, R5 and docs vendor names still open.
+- 2026-11-28: R3 applied (publishing.html Versions paragraph: new version only when the definition changed; what-tactet-provides point 9 matches). Wrote content/note-for-s2oserver-schema-text.txt for Ram to paste into the s2oserver session. Vendor names in the docs (adapters, vendor column, key names) left as they are.
