@@ -3392,3 +3392,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Applied Ram's answers in content/review-2026-11-27-applied.txt: A10 (db row limit fails), A17 (paid service future tense, 14 pages + billing/account/license), A18 ("shared (dedicated planned)" in index, pricing and parts-of-the-system figures; text on about/what-is-tactet), Q2 why.html wording b, Q5 (dynamic command and "Other regions will follow" removed; "Tactet is in open beta." on pricing.html).
 - Docs rebuilt, links clean, figures rendered. Local only.
 - Waiting: R1-R5 in section 5 of the applied file (conversation sentence, 200 ms vs well under a second, publish/version vs code, model names scope, s2oserver schema note).
+- 2026-11-28: R1 conversation.html sentence ("additional internal information for showing..."), R4 home figure and Model neutrality card use GPT, Claude, Gemini. R2 unchanged by decision. R3, R5 and docs vendor names still open.
