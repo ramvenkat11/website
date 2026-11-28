@@ -198,7 +198,7 @@
         <p>A newly published agent, or a change to a profile or to the configuration, is <a href="docs/runtime/overview.html#how-a-change-reaches-every-agent-server">live on the next agent run</a> on every agent&nbsp;server.</p>
       </div>
       <div class="ui-fig">
-      <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has three parts: an agent server and a UI in your organization, and a cloud service, which is shared. A dedicated cloud service is planned. The three are drawn in the same dark colour. A browser running the UI, used by users, developers and admins, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls company systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server keeps no state: an encrypted link connects it to the cloud service, which provides state, search and reports.">
+      <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has three parts: an agent server and a UI in your organization, and a cloud service, which is shared or dedicated. The three are drawn in the same dark colour. A browser running the UI, used by users, developers and admins, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls company systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server keeps no state: an encrypted link connects it to the cloud service, which provides state, search and reports.">
           <div class="arch-flow">
             <div class="arch-org">
             <span class="arch-org-lbl">Your organization</span>
@@ -228,7 +228,7 @@
               <div class="arch-node cloud">
                 <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
                 <strong><a href="docs/security/data-privacy.html">Cloud service</a></strong>
-                <span class="cloud-what cloud-mode">shared (dedicated&nbsp;planned)</span>
+                <span class="cloud-what cloud-mode">shared or dedicated</span>
                 <span class="cloud-what"><a href="docs/agent-execution/conversation-state.html">State</a>&nbsp;&middot; <a href="search.html">Search</a>&nbsp;&middot; <a href="docs/reports/index.html">Reports</a></span>
               </div>
               <div class="arch-node arch-ext">
