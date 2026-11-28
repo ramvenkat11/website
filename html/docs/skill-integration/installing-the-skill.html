@@ -72,7 +72,7 @@
 <figure class=code data-lang=text><pre><code>tactet/
   SKILL.md          the instructions, and the description that triggers the skill
   reference.md      request and response shapes, result codes, output types
-  scripts/s2o.py    the two calls, search and execAgent</code></pre></figure>
+  scripts/tactet.py the two calls, search and execAgent</code></pre></figure>
 <p><code>SKILL.md</code> holds the steps described in <a href="finding-and-running-an-agent.html">What the skill does</a>. <code>reference.md</code> is what the harness reads for the details: the result codes and what to do with each, the output part types and the shape of a question. The script needs Python 3 and nothing else.</p>
 
 <h2 id="authorization">Authorization</h2>
@@ -92,8 +92,8 @@ echo -n &lt;the integration token&gt; &gt; ~/.tactet/token
 chmod 600 ~/.tactet/token</code></pre></figure>
 
 <h2 id="testing-the-skill">Testing the skill</h2>
-<figure class=code data-lang=text><pre><code>python3 tactet/scripts/s2o.py search &#x27;{&quot;query&quot;: &quot;where is order 4182&quot;}&#x27;
-python3 tactet/scripts/s2o.py execAgent &#x27;{&quot;agentName&quot;: &quot;order_status&quot;, &quot;inputs&quot;: {&quot;query&quot;: &quot;where is order 4182&quot;}}&#x27;</code></pre></figure>
+<figure class=code data-lang=text><pre><code>python3 tactet/scripts/tactet.py search &#x27;{&quot;query&quot;: &quot;where is order 4182&quot;}&#x27;
+python3 tactet/scripts/tactet.py execAgent &#x27;{&quot;agentName&quot;: &quot;order_status&quot;, &quot;inputs&quot;: {&quot;query&quot;: &quot;where is order 4182&quot;}}&#x27;</code></pre></figure>
 <p>Each call prints one JSON object. A failed call prints a message and exits with a non-zero status, so the harness sees what went wrong: a refused token, a server it cannot reach, or a call the token may not make.</p>
 
 <h2 id="supported-harnesses">Supported harnesses</h2>
