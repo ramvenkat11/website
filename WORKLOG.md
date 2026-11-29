@@ -3432,3 +3432,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Review 2026-11-28 decisions were already applied earlier; held items unchanged.
 - Ram: the term is "test request", not "validation request". Replaced in docsrc, html/development.html and its text file; rebuilt. Built field tables from s2oserver models may still say "validation request" (schema text).
 - Ram reverted: the term is "validation request" again (UI is going back to it). All "test request" in docsrc, html/development.html and its text file put back; UI labels quoted as "Validation request" and "Start over with the validation request"; rebuilt.
+- Deploy stopped on gen/check_examples.py: the llm example in prompts.html has "functions": [...] (a command field) and the checker took any "functions" for a whole agent. Checker now treats a block as an agent only when "functions" is followed by an object. 35 checked, 0 invalid.
