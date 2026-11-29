@@ -3405,3 +3405,9 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Read all 15 site pages and 147 built docs pages (six parallel readers over extracted text, plus a cross-page comparison of 2,110 extracted facts). Findings curated and every quote checked against the page text.
 - Report: content/review-2026-11-28-consistency.txt (A 38 contradictions, B 11 site vs docs, C 14 naming, D 27 vague, E 19 small, F s2oserver schema texts). Nothing changed on the site.
 - Next: Ram writes decisions; then apply.
+
+## 2026-11-29 Second consistency review applied
+- Applied Ram's decisions from `content/review-2026-11-28-consistency.txt` (sections A to E): about 290 text edits in docsrc, the site pages and their text files; docs rebuilt (147 pages).
+- Visual changes: home figure chat box now "Slack · Teams · Google Chat" (wraps to two or three lines when narrow; client row columns 1.2/1.1/.9/.8) and "Tactet skill" chip; runtime.html orders agent copied from development.html. Rendered and inspected.
+- Held, for Ram: A1 (compiler refuses function-body variables in a function's onError, so error-handling.html was right); D26 "everything else is a developer's" (the UI shows Operations to administrators only); service-account refused actions (no list); E15 and other schema text (s2oserver); "Draft with AI is not a chatbot" kept; docs page title "Agents building on each other" kept.
+- Nothing uploaded.
