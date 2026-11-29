@@ -99,16 +99,16 @@
 <tbody>
 <tr><td>Matches by</td><td>Words</td><td>Meaning</td><td>Meaning</td></tr>
 <tr><td>Short requests against short descriptions</td><td>Misses when the words differ</td><td>Works</td><td>Works</td></tr>
-<tr><td>As the number of agents grows</td><td>Returns more unrelated matches</td><td>Accuracy drops sharply</td><td>Accuracy holds; see <a href="#accuracy-as-the-number-of-agents-grows">below</a></td></tr>
+<tr><td>As the number of agents grows</td><td>Returns more unrelated matches</td><td>Accuracy drops sharply</td><td>Measured up to 10,000 agents; see <a href="#accuracy-as-the-number-of-agents-grows">below</a></td></tr>
 <tr><td>Tokens for each request</td><td>None</td><td>The whole list of descriptions</td><td>None</td></tr>
-<tr><td>Time for each request</td><td>Milliseconds</td><td>A model call</td><td>About 200 milliseconds</td></tr>
+<tr><td>Time for each request</td><td>Milliseconds</td><td>A model call</td><td>Under a second</td></tr>
 <tr><td>Other languages</td><td>Only when the words are the same</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Published accuracy</td><td>—</td><td>—</td><td>This page</td></tr>
 </tbody></table></div>
 
 <h2 id="how-search-was-tested">How search was tested</h2>
 <p>Everything below was measured against the live search service, with the code and the settings we ship. Nothing is modeled or extrapolated.</p>
-<p>We built five catalogs of agents, each for a different kind of business, and one very large catalog to test scale. Every question has one known correct agent.</p>
+<p>We built seven catalogs of agents: five for different kinds of business, one of 1,000 agents that spans fifty business areas, and one of 10,000 agents to test scale. Every question has one known correct agent.</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Catalog</th><th>Agents</th><th>Questions asked</th></tr></thead>
 <tbody>
@@ -118,30 +118,35 @@
 <tr><td>A large corporation's departments</td><td>100</td><td>1,000</td></tr>
 <tr><td>A retailer's supply chain and merchandising</td><td>100</td><td>1,000</td></tr>
 <tr><td>A catalog spanning fifty business areas</td><td>1,000</td><td>10,000</td></tr>
+<tr><td>A general internet assistant</td><td>10,000</td><td>29,959</td></tr>
 </tbody></table></div>
-<p>That is 15,000 questions in total, typed in plain language as a user would type them. None names an agent.</p>
+<p>That is 44,959 questions in total, typed in plain language as a user would type them. None names an agent.</p>
 <p>The catalogs differ in how much their agents overlap. A university's agents sit well apart, and a retailer's supply chain agents share a great deal of ground. That difference decides how hard search is, and it is why we do not report a single number.</p>
+<p>The catalog of 10,000 agents is a stress test. It imitates a general internet assistant, not a company: 25 broad areas such as health, travel, law and cooking, each with 20 domains of 20 agents. The same kind of job repeats on different material: one agent compares prices for flights, another for laptops, another for insurance. A company catalog does not usually repeat itself this way. Each of its questions was written from one agent's description alone, without sight of the other 9,999 agents.</p>
 
 <h2 id="how-often-search-finds-the-right-agent">How often search finds the right agent</h2>
-<p>Search returns the single best match or the two that are plausible, never more. So two numbers matter.</p>
+<p>Search returns one agent, two or three, or none. So two numbers matter: how often the right agent comes first, and how often it is among the agents returned.</p>
 <div class="tablewrap"><table class="fields">
-<thead><tr><th>Catalog</th><th>Right agent first</th><th>Right agent among the first two</th></tr></thead>
+<thead><tr><th>Catalog</th><th>Right agent first</th><th>Right agent among those returned</th></tr></thead>
 <tbody>
-<tr><td>A university</td><td>91.0%</td><td>96.8%</td></tr>
-<tr><td>A clinic group</td><td>90.6%</td><td>97.4%</td></tr>
-<tr><td>A software company's internal agents</td><td>89.0%</td><td>95.8%</td></tr>
-<tr><td>A large corporation's departments</td><td>85.5%</td><td>92.3%</td></tr>
-<tr><td>A retailer's supply chain and merchandising</td><td>83.8%</td><td>94.3%</td></tr>
-<tr><td>A catalog spanning fifty business areas</td><td>85.5%</td><td>92.2%</td></tr>
+<tr><td>A university</td><td>91.0%</td><td>96.6%</td></tr>
+<tr><td>A clinic group</td><td>90.6%</td><td>97.2%</td></tr>
+<tr><td>A software company's internal agents</td><td>89.0%</td><td>96.3%</td></tr>
+<tr><td>A large corporation's departments</td><td>85.5%</td><td>94.2%</td></tr>
+<tr><td>A retailer's supply chain and merchandising</td><td>83.8%</td><td>93.8%</td></tr>
+<tr><td>A catalog spanning fifty business areas</td><td>85.5%</td><td>93.2%</td></tr>
+<tr><td>A general internet assistant</td><td>64.7%</td><td>80.4%</td></tr>
 </tbody></table></div>
-<p>The spread between catalogs is larger than the spread between any settings we tried: the easiest and the hardest are about seven points apart. What separates them is how distinct their agent descriptions are. You control that when you write your agent descriptions. In other tests we ran, search quality reached more than 99% when agents (and queries) were distinct. <a href="describing-an-agent.html">Describing an agent</a> covers what makes a description distinct.</p>
+<p>These are the figures as of November 2026. The lowest is at 10,000 agents, where the right agent is still among those returned for about 80% of questions. We are improving search constantly, and we publish new results on this page as we have them.</p>
+<p>Among the six business catalogs, the spread between catalogs is larger than the spread between any settings we tried: the easiest and the hardest are about seven points apart. What separates them is how distinct their agent descriptions are. You control that when you write your agent descriptions. In other tests we ran, search quality reached more than 99% when agents (and queries) were distinct. <a href="describing-an-agent.html">Describing an agent</a> covers what makes a description distinct.</p>
 
 <h2 id="accuracy-as-the-number-of-agents-grows">Accuracy as the number of agents grows</h2>
-<p>This is where selection by an LLM fails. A catalog of a thousand agents scores 85.5, within the 83.8 to 89.0 range of the three catalogs of a hundred. Adding agents does not make search worse. Adding agents that overlap does.</p>
+<p>This is where selection by an LLM fails. A catalog of a thousand agents scores 85.5, within the 83.8 to 89.0 range of the three catalogs of a hundred. Up to a thousand agents, adding agents does not make search worse. Adding agents that overlap does.</p>
+<p>At 10,000 agents the right agent comes first for 64.7% of questions and is among those returned for 80.4%. Size is not the only cause of the drop. The catalog of 10,000 is a different kind of catalog, built to be confusing, and its questions were written differently. We have not yet separated these causes. Subject matters more than size: within that catalog, the right agent comes first for 77.3% of questions about games and hobbies and for 46.0% about languages and translation. Areas about concrete things do best. Areas where many agents apply one method to different material do worst.</p>
 
-<h2 id="one-answer-or-two">One answer or two</h2>
-<p>When the best match is clearly ahead, search returns that one. When the top two are close, it returns both, and the client decides what to do with them.</p>
-<p>A single wrong answer is worse than two that include the right one, so we set the line by checking every single answer against a reviewer's judgment (see <a href="#limits-of-these-numbers">Limits of these numbers</a>).</p>
+<h2 id="one-answer-two-or-three">One answer, two or three</h2>
+<p>When the best match is clearly ahead, search returns that one. When more than one agent is plausible, it returns two or three, best first, and the client decides what to do with them. On the business catalogs three agents come back for 12% to 24% of questions; at 10,000 agents, for 48%.</p>
+<p>A single wrong answer is worse than several that include the right one, so we set the line by checking every single answer against a reviewer's judgment (see <a href="#limits-of-these-numbers">Limits of these numbers</a>).</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Catalog</th><th>Questions answered with one result</th><th>Of all questions, a single answer that was wrong</th></tr></thead>
 <tbody>
@@ -152,15 +157,16 @@
 <tr><td>A retailer's supply chain and merchandising</td><td>65.0%</td><td>1.1%</td></tr>
 <tr><td>A catalog spanning fifty business areas</td><td>64.6%</td><td>0.6%</td></tr>
 </tbody></table></div>
+<p>At 10,000 agents search is more cautious: it returns a single agent for 39.9% of questions. That single agent differed from the answer key for 3.7% of all questions. A reviewer has not judged those answers, so 3.7% is an upper bound and cannot be compared with the column above.</p>
 
 <h2 id="returning-no-match-when-no-agent-fits">Returning no match when no agent fits</h2>
 <p>A search that always answers is harmful, because the wrong agent will act. We test two kinds of question that should be turned away.</p>
 <p><strong>Questions about something else entirely.</strong> "How to replace brake pads on a 2012 Honda Civic", asked of a university's catalog. These are refused 100% of the time.</p>
 <p><strong>Questions about the customer's own world that no agent covers.</strong> Asking a university about appealing a parking ticket when nobody has built a parking agent. These are harder, because something in the catalog always looks close. They are refused 82% to 86% of the time, depending on the catalog.</p>
-<p>The second case is the one that matters in practice: users ask about the one thing nobody has built an agent for yet. <a href="how-matching-works.html">How matching works</a> covers what the user sees when search returns two agents, or none.</p>
+<p>The second case is the one that matters in practice: users ask about the one thing nobody has built an agent for yet. <a href="how-matching-works.html">How matching works</a> covers what the user sees when search returns more than one agent, or none.</p>
 
 <h2 id="speed-and-cost">Speed and cost</h2>
-<p>A search takes about 200 milliseconds in the cloud service, a little more with a thousand agents. Search does not get slower as the catalog grows. End to end, a user can expect an answer in well under a second, depending on where they run the agent servers on the internet. The cloud service is served from the US East region today.</p>
+<p>A search takes under a second.</p>
 <p>Search calls no LLM, so it spends no tokens.</p>
 
 <h2 id="across-languages">Across languages</h2>
@@ -181,6 +187,7 @@
 <tr><td>A retailer's supply chain and merchandising</td><td>83.8%</td><td>87.0%</td></tr>
 <tr><td>A catalog spanning fifty business areas</td><td>85.5%</td><td>89.2%</td></tr>
 </tbody></table></div>
+<p>The catalog of 10,000 agents has not been judged this way. We expect it to have more answers that are fair but differ from the key than any other catalog, because each question was written without sight of the other agents.</p>
 <p>Real users ask what they mean, in their own words, and we expect search to do better on those. The fastest way to measure your own catalog is to add your own agents and ask your own questions.</p>
 
 <h2 id="sources">Sources</h2>
@@ -195,7 +202,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../search/search-settings.html'><small>Previous</small>Search settings</a><a class=next href='../development/index.html'><small>Next</small>Development process</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#three-ways-to-choose-an-agent'>Three ways to choose an agent</a></li><li class=l3><a href='#keyword-search'>Keyword search</a></li><li class=l3><a href='#selection-by-an-llm'>Selection by an LLM</a></li><li class=l3><a href='#semantic-search'>Semantic search</a></li><li class=l2><a href='#how-search-was-tested'>How search was tested</a></li><li class=l2><a href='#how-often-search-finds-the-right-agent'>How often search finds the right agent</a></li><li class=l2><a href='#accuracy-as-the-number-of-agents-grows'>Accuracy as the number of agents grows</a></li><li class=l2><a href='#one-answer-or-two'>One answer or two</a></li><li class=l2><a href='#returning-no-match-when-no-agent-fits'>Returning no match when no agent fits</a></li><li class=l2><a href='#speed-and-cost'>Speed and cost</a></li><li class=l2><a href='#across-languages'>Across languages</a></li><li class=l2><a href='#limits-of-these-numbers'>Limits of these numbers</a></li><li class=l3><a href='#the-numbers-are-likely-lower-than-real-use'>The numbers are likely lower than real use</a></li><li class=l2><a href='#sources'>Sources</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#three-ways-to-choose-an-agent'>Three ways to choose an agent</a></li><li class=l3><a href='#keyword-search'>Keyword search</a></li><li class=l3><a href='#selection-by-an-llm'>Selection by an LLM</a></li><li class=l3><a href='#semantic-search'>Semantic search</a></li><li class=l2><a href='#how-search-was-tested'>How search was tested</a></li><li class=l2><a href='#how-often-search-finds-the-right-agent'>How often search finds the right agent</a></li><li class=l2><a href='#accuracy-as-the-number-of-agents-grows'>Accuracy as the number of agents grows</a></li><li class=l2><a href='#one-answer-two-or-three'>One answer, two or three</a></li><li class=l2><a href='#returning-no-match-when-no-agent-fits'>Returning no match when no agent fits</a></li><li class=l2><a href='#speed-and-cost'>Speed and cost</a></li><li class=l2><a href='#across-languages'>Across languages</a></li><li class=l2><a href='#limits-of-these-numbers'>Limits of these numbers</a></li><li class=l3><a href='#the-numbers-are-likely-lower-than-real-use'>The numbers are likely lower than real use</a></li><li class=l2><a href='#sources'>Sources</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

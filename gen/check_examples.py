@@ -27,6 +27,9 @@ _XCODE = re.compile(r'<x-code lang="jsonc"([^>]*)>\n?(.*?)</x-code>', re.S)
 _COMMENT = re.compile(r'("(?:[^"\\]|\\.)*")|//[^\n]*|/\*.*?\*/', re.S)
 
 
+_AGENT_FUNCTIONS = re.compile(r'"functions"\s*:\s*\{')
+
+
 def strip_jsonc(text: str) -> str:
     return _COMMENT.sub(lambda m: m.group(1) or "", text)
 
@@ -42,7 +45,7 @@ def main() -> int:
             total += 1
             text = strip_jsonc(code).strip().rstrip(",")
             try:
-                if '"functions"' in text:
+                if _AGENT_FUNCTIONS.search(text):
                     obj = json.loads(text if text.startswith("{") else "{" + text + "}")
                     AgentModel.model_validate(obj)
                 elif '"commands"' in text:

@@ -1,4 +1,4 @@
-<p class="lead">The bot calls <code>search</code> with the user's request. The call returns up to two matching agents, best first, and the bot decides what to do with them.</p>
+<p class="lead">The bot calls <code>search</code> with the user's request. The call returns up to three matching agents, best first, and the bot decides what to do with them.</p>
 
 <x-code lang="json" title="The response">
 { "success": true,
@@ -18,7 +18,7 @@
 <p>A bot that always runs the best match feels like a conversation rather than a search page, at the cost of never offering a choice when the match is uncertain. Either works, as long as the bot is consistent.</p>
 
 <h2>Letting the user choose</h2>
-<p>When the bot shows the results, show them as buttons: one button per agent, labeled with the agent title. Search returns at most two, so the buttons fit in a single row.</p>
+<p>When the bot shows the results, show them as buttons: one button per agent, labeled with the agent title. Search returns at most three, so the buttons fit in a single row.</p>
 <p>Letting the user choose works only when the bot does three things.</p>
 <ul>
   <li><strong>Carry the request, not only the choice.</strong> Running an agent needs the request, and a click only says which agent. Put a short identifier in the button and keep the request in your own store. A chat application limits how much a button can carry, and a request can be longer than that.</li>

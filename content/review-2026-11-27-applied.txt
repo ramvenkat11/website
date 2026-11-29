@@ -1,0 +1,249 @@
+REVIEW DECISIONS: WHAT WAS APPLIED
+2026-11-28. Follows content/review-2026-11-27-consistency.txt.
+
+The decisions in sections A, B, C, D and E are applied. Everything is local;
+nothing is uploaded or committed.
+
+The docs are rebuilt, and no link or anchor is broken. The home, Agent
+development, Pricing and Agent harness pages were rendered and looked at, at
+1280 and 375. No width from 320 to 1280 overflows.
+
+Write your answer on each "Answer:" line.
+
+
+======================================================================
+1. QUESTIONS
+======================================================================
+
+Q1. A17 and A18 (paid and dedicated service)
+  Your decisions say "recommended". Do I apply them, so the docs speak of
+  both in the future tense and the home figure reads "shared (dedicated
+  planned)"?
+  For billing.html and the upgrade text on account.html and license.html: do
+  I mark them as "when the paid service launches", or hold them back?
+  Answer: Future tense
+
+Q2. D4 (why.html)
+  You explained the meaning but gave no wording. Options:
+    a. "It comes with tools made for those products, as Agentforce has for
+       Salesforce."
+    b. "Each might have tools built for its own products, which you may need."
+  Answer: b
+
+Q3. D12 (conversation.html)
+  Name the purposes or drop the sentence? The sentence already names two:
+  showing the conversation history and restoring an agent that waits for
+  input. I would drop only "that is used for other purposes".
+  Answer:  yes, drop the sentence
+
+Q4. D16 (search quality)
+  The review file says: "Search returns its matches in well under a second.
+  The agent's answer then takes as long as the agent's work."
+  Earlier the same day you gave me: "...well under a second, depending on
+  where they run the agent servers on the internet". That one is on the page
+  now. Which one stays?
+  Answer: Consistently say well under a second
+
+Q5. D20
+  Do I drop the "future dynamic command" sentence (code-from-llm.html) and
+  "Other regions will follow" (license.html), or do you have dates?
+  Is "open beta" the official status? If yes, it goes on pricing.html too.
+  Answer: Remove them. Yes, official status
+
+Q6. A12 (publishing.html)
+  The page still says another developer's draft "can publish new prompts or
+  a new const without a new version". If changing prompts is not a publish,
+  what do I call what the draft does?
+  Answer: Draft only changes the agent code. Prompts live outside the code.
+
+Q7. B2 (home cards)
+  You asked for a link from the home card to the 7-day limits. The card's
+  "versioned" and "recorded" links already lead to docs pages that state the
+  7 days. Is that enough, or do you want a link to the Pricing list?
+  Answer: That is enough
+
+
+======================================================================
+2. NOT APPLIED
+======================================================================
+
+A10. Waits for the row cut-off in the code, as you wrote.
+
+I have changed it back to what it was: Agent raises an error when the max rows are reached.
+
+B9, card. The Model neutrality card is left as you worded it on November
+  27. Only the figure changed, to "OpenAI · Anthropic · Gemini · local
+  models".
+
+Use model names everywhere - not vendor names
+
+E5, code-editor.html. It says the editor inserts var.1, then var.2. That
+  describes what the editor does, so it is left.
+
+ok
+
+C8, ai-prompts.html. The prompt block for the AI assistant still says
+  "person". It also uses "chat-application user id", so a blind replace
+  would confuse the two.
+
+ok
+
+Schema text (A14, A15, E9, "Agent state is saved" in C17). These belong to
+  s2oserver.
+
+Don't understand this. We can work on this last.
+
+======================================================================
+3. CHANGES THAT GO BEYOND THE LETTER OF THE REVIEW FILE
+======================================================================
+
+A3, data-privacy.html. "The full request is stored encrypted on the
+  execution record" is kept. Your decision did not cover it, and it was not
+  checked against the code.
+
+D19. The type rows were hidden by our own gen/build.py, so the fix is
+  there. The output command's "text, HTML or images" summary was also in
+  that file, so it is fixed too (it was listed under s2oserver).
+
+E10, functions.html. "Validation refuses an expression in the block that
+  reads anything else" is removed, since it contradicts your correction.
+
+E10, langchain.html. The two read-on dates are dropped; the two entries are
+  kept.
+
+C8. The page title "Connecting a person" is now "Connecting a user". The
+  file name is unchanged.
+
+C11. "Tactet skill" without the hyphen needed an article in running text.
+  harness.html now says "The Tactet skill connects..." and "How the Tactet
+  skill works".
+
+C20. "agent reports" became "the Agent performance, Agent errors and LLM
+  cost reports" where the three are meant.
+
+C7. "query" and "question" became "request" only where they mean what the
+  user types. Database queries, memory queries, the validation query and
+  "agents answer questions" are unchanged.
+
+D1. The Pricing list needed one style rule so that it keeps the paragraph
+  width.
+
+D7, development.html. Your suggested sentence ended "which the editor and
+  the validator use", and the next sentence on the page says the same. The
+  page now reads: "Every command and setting is defined by a schema. Draft
+  with AI, the agent editor and validation work from that schema, ..."
+
+E8. Menu paths now use ">" everywhere (20 places used a different arrow).
+
+
+======================================================================
+4. HIDDEN TEXT UPDATED
+======================================================================
+
+development.html: meta descriptions (agent language, JSONC, 20 commands,
+  agent editor) and the figure labels for the .jsonc file names.
+
+demo-search.html: meta descriptions now start "Chat with agents".
+
+harness.html: meta descriptions and figure labels say "the Tactet skill".
+
+index.html: the architecture figure's label says "company systems".
+
+
+======================================================================
+5. SECOND ROUND, 2026-11-28
+======================================================================
+
+APPLIED FROM YOUR ANSWERS
+
+A10. runtime-limits.html now says: "A db command that returns more rows
+  than the row limit fails." The check is in tactet/database/db.py.
+
+Q1, paid service. 14 docs pages now say: "The paid service, expected in
+  early 2027, will not have this limit." billing.html, the Account and
+  Invoices sections of account.html and the Pricing section of license.html
+  are in the future tense ("When the paid service launches, ...").
+
+Q1, dedicated service. The figures on the home page, the Pricing page and
+  Parts of the system say "shared (dedicated planned)". about.html,
+  parts-of-the-system.html and what-is-tactet.html say: "The cloud service
+  is shared. A dedicated cloud service is planned." The Pricing figure was
+  not in the review file; it is the same figure, so it changed too.
+
+Q2. why.html: "Each might have tools built for its own products, which you
+  may need."
+
+Q5. "Other regions will follow." is removed. On code-from-llm.html the two
+  sentences about the dynamic command are removed, and the middle paragraph
+  now reads: "An agent is a set of commands. Its expressions run in the
+  agent runtime, under the allowlist and the limits, and every run produces
+  a trace. Arbitrary code would bypass all of that, which is why it is
+  ruled out rather than restricted."
+  pricing.html, under "Get started, no credit card needed", now begins:
+  "Tactet is in open beta."
+
+Hidden text updated: the figure labels on index.html, pricing.html and
+  parts-of-the-system.html say the cloud service is shared and that a
+  dedicated cloud service is planned.
+
+Checked: docs rebuilt, no broken link. The three figures were rendered at
+  all widths, light and dark; I looked at 1280, 860, 375 and 320. No width
+  from 320 to 1280 overflows.
+
+
+QUESTIONS
+
+R1. Q3 (conversation.html). Do I remove the whole sentence, or only the
+  words "that is used for other purposes"?
+    a. Remove the whole sentence.
+    b. Keep: "A conversation also keeps internal information for showing
+       the conversation history and restoring an agent that is waiting for
+       user input."
+  Answer:
+
+R2. Q4 (well under a second). Four places say search takes "about 200
+  milliseconds" in the cloud service: search.html, search-quality.html,
+  how-it-fits-together.html and what-tactet-provides.html. Do they all
+  become "well under a second", or does the 200 milliseconds figure stay
+  for the cloud side?
+  Answer:
+
+R3. Q6 (publishing.html). The code does this (s2oserver,
+  persistence/draft.py): a draft carries the title, the limits, the const
+  and the prompts as well as the definition. Publishing a draft replaces
+  all of them on the agent. When the definition is unchanged, the version
+  number stays the same.
+  So a draft can change prompts, and that step is a publish that creates no
+  version. This contradicts "Every publish creates a version". Which is
+  right for the docs?
+    a. "Publishing a draft creates a new version when the definition
+       changed. A publish that changes only the prompts or the const keeps
+       the version."
+    b. The docs say prompts and const are changed only outside a draft
+       (then I need to know where in the UI).
+  Answer:
+
+R4. B9 (model names, not vendor names). Three vendor lists exist:
+    1. Home figure, External LLMs: "OpenAI · Anthropic · Gemini · local
+       models".
+    2. Home card, Model neutrality: "OpenAI, Anthropic, Gemini, Ollama,
+       vLLM, SGLang and compatible LLMs".
+    3. Docs and other pages, where the name is the adapter, the vendor
+       column of a profile, or the owner of an API key (LLM vendors, LLM
+       adapters, LLM profiles, Getting started, the profile card on the
+       Agent development page).
+  Which model names do I use: "GPT · Claude · Gemini"?
+  Ollama, vLLM and SGLang are model servers, not models. Do they stay on
+  the card?
+  Does "everywhere" include group 3? There the vendor name is the fact
+  (the API key comes from OpenAI, the adapter is named openai).
+  Answer:
+
+R5. Schema text, explained. The field tables in the docs are not written
+  in this project. The build copies each field's description from the model
+  files in s2oserver. Four of those descriptions were flagged in the review
+  (A14, A15, E9 and "Agent state is saved" in C17). I cannot edit
+  s2oserver, so they must be fixed in the s2oserver session. I can write
+  the four changes as a short note for you to paste there. Do you want
+  that?
+  Answer:

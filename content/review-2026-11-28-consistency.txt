@@ -1,0 +1,1188 @@
+CONSISTENCY AND VAGUENESS REVIEW, SECOND ROUND
+2026-11-28. Local state of the site, after the first round was applied.
+
+WHAT WAS READ
+The 15 site pages and all 147 docs pages, in full, as visitors see them
+(the built pages, so the generated field tables are included). About
+79,000 words. Six readers each read one part and listed its checkable
+facts (2,110 of them); the lists were then compared across pages.
+Not read: the four legal pages, the text inside the live demo, figures as
+images (only their labels).
+
+HOW TO USE THIS FILE
+Same as the first round. Write your decision on each "Decision:" line.
+Nothing has been changed. Every quoted sentence was checked against the
+page text. Where I could check the code, I say so.
+"Schema text" means the sentence is generated from s2oserver, so the fix
+belongs there (collected again in section F).
+
+LEFT OUT ON PURPOSE
+Things you have already decided: "person" in the AI-assistant prompt block,
+var.1 on the agent editor page, "shared or dedicated" in the figures,
+"plain English" on the home page, the wording you gave for why.html and
+for the search quality page.
+
+Sections
+  A. Statements that contradict each other          (38 findings)
+  B. Site pages against the docs                    (11)
+  C. One thing with several names                   (14)
+  D. Vague statements                               (27)
+  E. Small things                                   (19)
+  F. Things that belong to other projects           (list)
+
+Three findings come from my own edits in the first round: A34, A37 and C4.
+
+
+======================================================================
+A. STATEMENTS THAT CONTRADICT EACH OTHER
+======================================================================
+
+A1. What a function's onError block can see
+  docsrc/agent-execution/error-handling.html: "its onError block sees only
+    the function's arguments, what the block itself sets, exc and result".
+  docsrc/agent-definition/functions.html: "Its onError block sees the
+    function's arguments, exc, and any variables the function set before
+    the error."
+  Decision: functions.html is right. The onError block runs in the
+    function's own frame, so it sees the arguments, exc, every local the
+    function set before the error, and what the block itself sets. Drop
+    "only" on error-handling.html and use the functions.html sentence there.
+
+A2. Who sets the runtime limits
+  docsrc/agent-definition/structure.html: "The limit is an administrator
+    setting in Runtime limits."
+  docsrc/runtime/runtime-limits.html: "Developers edit them in the UI under
+    Guardrails". docsrc/gui/guardrails.html: "Developers edit these
+    settings, and they apply to every agent".
+  Decision: Developers. Every configuration part except Authentication is
+    edited by developers; only Authentication needs an administrator. Fix
+    structure.html: "The limit is a runtime limit, set under Guardrails >
+    Runtime."
+
+A3. What the agent meta holds, and what can be changed on the agent's page
+  docsrc/development/drafts.html: "The agent meta: the title, the tag, the
+    time and cost limits ..., the prompts and the const." and "The title,
+    the time and cost limits and the tag can also be changed on the agent's
+    page."
+  docsrc/development/publishing.html: "The agent meta, that is the prompts,
+    the const, the title and the time and cost limits" (no tag) and "The
+    title and the time and cost limits can be changed on the agent's page".
+  docsrc/gui/agents.html: "change its tag or title" (no limits).
+  Three lists for the agent's page: title, limits and tag; title and
+  limits; tag and title. Publishing also does not say what happens to the
+  tag when a draft is published.
+  Decision: The tag is not part of the agent meta. The meta (what publishing
+    compares and lists as changed) is the title, the time and cost limits,
+    the prompts and the const. On the agent's page the title, the time and
+    cost limits and the tag can all be changed. Fix drafts.html (drop the
+    tag from the meta list; keep the agent's page sentence), publishing.html
+    (add the tag to the agent's page list) and gui/agents.html (add the
+    limits). Add to publishing.html: "A new agent takes the draft's tag.
+    Republishing keeps the agent's current tag, whatever the draft says;
+    change it on the agent's page."
+
+A4. The suffix of a repeated command
+  docsrc/development/code-editor.html: "the next one is inserted as var.1,
+    then var.2."
+  docsrc/development/draft-with-ai.html: "how to use a command twice (var,
+    then var.2)". Every example in the docs also starts at .2 (api, then
+    api.2).
+  The editor code does insert .1 first (ui1, monacoSchemas.ts). Any suffix
+  is valid, so nothing is wrong, but the two pages look as if they
+  disagree.
+  Decision: Not a contradiction; leave the examples. Make draft-with-ai.html
+    match the editor: "how to use a command twice (var, then var.1)".
+    code-editor.html can add "Any suffix works; the editor counts from 1."
+
+A5. A password in a Slack form
+  docsrc/chat-integrations/running-an-agent.html: "Every chat application
+    can render all five in a form" (the five include a password).
+  docsrc/chat-integrations/chat-applications.html: "Slack has no masked
+    input, so never collect a password or a token in a Slack form."
+  docsrc/chat-integrations/ai-prompts.html (Slack instructions): "str to
+    plain text, password to plain text".
+  Decision: This documentation is enough. We are not the ones implementing slack bot and slack might implement this in the future. Let's just leave it as is.
+
+A6. The result code mustLogin for a bot
+  docsrc/chat-integrations/running-an-agent.html: "A bot handles four
+    cases." The fourth is "Anything else | The run failed."
+  docsrc/chat-integrations/ai-prompts.html: "mustLogin the token no longer
+    works; forget it and run CONNECTING A PERSON again".
+  docsrc/rest-api/running-agents.html: "mustLogin | Session timed out in
+    the middle of an agent execution" (schema text).
+  mustLogin is a fifth case, and its meaning differs between the pages.
+  Decision: ai-prompts.html is right. mustLogin is returned when the cloud
+    service rejects the user's session or token (HTTP 401) during a run,
+    which for a bot means its integration token has expired or been revoked.
+    running-an-agent.html: "A bot handles five cases", with mustLogin: "The
+    token no longer works. Forget it and connect the user again." The
+    result-code text is schema text (s2oserver): "The user's session or
+    token is no longer valid; the user must sign in again."
+
+A7. Which LLM adapters are bundled
+  docsrc/skill-integration/what-tactet-provides.html: "OpenAI, Anthropic
+    and Gemini are bundled. ... Models you host with Ollama, vLLM or SGLang
+    are supported as well."
+  Everywhere else: six bundled adapters.
+  Decision: Six are bundled. what-tactet-provides.html: "Six LLM adapters
+    are bundled: OpenAI, Anthropic and Gemini, and Ollama, vLLM and SGLang
+    for models you host."
+
+A8. Which changes need a restart
+  docsrc/gui/operations.html (Hooks): "Unlike every other page here, a
+    change takes effect only after the agent servers restart."
+  docsrc/system-management/agent-servers.html (the Agent servers page is in
+    the same group): "These settings are read once, at startup, so a change
+    takes effect when the agent server restarts."
+  The same page lists the exceptions to "next agent run" as "the settings
+    on this page, which need a restart, and the license key". It omits
+    hooks and the encryption key (docsrc/security/encryption.html: "An
+    agent server begins using the new key only when it is restarted.").
+  html/index.html: "A newly published agent, or a change to a profile or to
+    the configuration, is live on the next agent run on every agent
+    server." No exception is named.
+  docsrc/runtime/overview.html already has the full list of exceptions.
+  Decision: Keep the full list only on runtime/overview.html and link to it.
+    operations.html: drop "Unlike every other page here"; say "A change
+    takes effect after the agent servers restart" on both the Agent servers
+    and the Hooks sections. agent-servers.html: replace its own list of
+    exceptions with a link to the overview. index.html: "... is live on the
+    next agent run on every agent server. Hooks and agent server settings
+    need a restart."
+
+A9. An MCP error that the model cannot correct
+  docsrc/profiles/mcp-servers.html: "When a tool call fails with one of the
+    retryable error codes, the error is returned to the model so that it
+    can correct the call. Any other error fails the command."
+  docsrc/agent-execution/error-handling.html: "An error the server reports
+    as a tool error, or a JSON-RPC error whose code the MCP profile lists
+    as retryable, goes back to the model ... Any other MCP error ends the
+    run."
+  Two differences: which errors go back to the model, and "fails the
+  command" (an onError block could catch it) against "ends the run".
+  Decision: error-handling.html is right about which errors go back: a tool
+    error the server reports, or a JSON-RPC error whose code is in the MCP
+    profile's retryable codes. mcp-servers.html is right that any other
+    error fails the llm command: its onError block can catch it, and without
+    one the error goes up as usual. mcp-servers.html: "When the server
+    reports a tool error, or a JSON-RPC error whose code the profile lists
+    as retryable, the error is returned to the model so that it can correct
+    the call. Any other error fails the llm command." error-handling.html:
+    "Any other MCP error fails the llm command."
+
+A10. An error in a function used as a tool
+  docsrc/commands/llm.html: "An error that leaves the function ends the
+    run; it is not given to the model."
+  docsrc/agent-definition/commands.html: "Without an onError block on the
+    command, the error goes to the function's onError, and then to the
+    caller."
+  Can the llm command's own onError block catch it, or does the run end?
+  Decision: commands.html is right. An error that leaves a tool function
+    fails the llm command. The llm command's onError block can catch it;
+    without one it goes to the calling function's onError, and then up. It
+    is not given to the model. llm.html: "An error that leaves the function
+    fails the llm command, like any error in a command; it is not given to
+    the model."
+
+A11. "Four things" that limit an expression
+  docsrc/runtime/allowlist.html: "Four things decide what an expression may
+    do." Five follow: the allowlist, the compile rules, the runtime limits,
+    each agent's time and cost limits, the scope rules.
+  docsrc/runtime/index.html names a different four: "the allowlist, the
+    system variables, the compile rules and the runtime limits".
+  Decision: Two different lists. allowlist.html: "Five things decide what an
+    expression may do." runtime/index.html lists the four Guardrails pages;
+    say so: "The guardrails are four pages: the allowlist, the system
+    variables, the compile rules and the runtime limits."
+
+A12. "Three places" errors come from
+  docsrc/agent-execution/error-handling.html: "An agent meets errors from
+    three places: its own expressions, the systems it calls, and the limits
+    the runtime enforces." The list below it has seven entries. "A function
+    called again while it is still running." and "A hook that raises." fit
+    none of the three.
+  Decision: "An agent meets errors from four places: its own commands and
+    expressions, the systems it calls, the account's hooks, and the limits
+    the runtime enforces." A function called again while running belongs to
+    its own commands.
+
+A13. Database drivers
+  docsrc/profiles/db-profiles.html, field text (schema text): "sqlite+aiosqlite,
+    mysql+aiomysql, postgresql+asyncpg or oracle+oracledb."
+  Same page, prose: the list also has "mssql+aioodbc".
+  Decision: The prose is right: mssql+aioodbc is supported (the mssql extra
+    in pyproject.toml). The field text is schema text (systemconfig.py, both
+    repos). Note: of the five, sqlite and postgres have been run against the
+    new row check; mysql, oracle and mssql have not.
+
+A14. System variables
+  docsrc/runtime/system-variables.html: "Four names are always there."
+  Same page, field text (schema text): "'inputs' and 'query' are always
+    available."
+  Same page: "Enable cookies only for an agent that needs them". The
+  setting is one list for the whole account, so it cannot be enabled for
+  one agent.
+  Decision: Four is right: inputs, query, secret and exists are always there
+    (the cloud's alwaysSysMembers has the same four). Schema text (both
+    repos): "'inputs', 'query', 'secret' and 'exists' are always available."
+    Cookies: "Enable cookies only when an agent needs them. The setting is
+    for the whole account, so every agent can then read them."
+
+A15. Memory limits
+  docsrc/commands/memory.html: "One agent may use at most 10 distinct
+    labels across its definition. A single command may store up to 25
+    memories."
+  A memory is stored under a label, and labels are written in the
+  definition. With at most 10 labels, how can one command store 25?
+  Decision: The 25 could not be reached: the cloud refuses an agent with
+    more than 10 distinct labels. Fixed: the store field now allows 10
+    (s2oserver agentmodels.py), and the agent server keeps a memory up to
+    2,000 characters and deletes at most 25 labels per agent in a run, as
+    the cloud does. memory.html: "One agent may use at most 10 distinct
+    labels, so one command stores at most 10 memories. A memory is at most
+    2,000 characters."
+
+A16. Reading a conversation variable that another agent set
+  docsrc/agent-definition/variables.html: "one agent leaves a result in
+    conv.order, and the next agent reads it."
+  docsrc/agent-definition/python-expressions.html: "An agent. or conv.
+    variable passes when any var command in the agent sets it."
+  By the second sentence, the second agent fails validation, since nothing
+  in it sets conv.order. If sys.exists is the way around this, the
+  validation rule should say so.
+  Decision: python-expressions.html is wrong for commands. An agent. or
+    conv. variable read in a command is not checked at validation, because
+    an earlier run or another agent may have set it. It is checked only in a
+    prompt's text: there it must be set by some var command in the agent.
+    Fix python-expressions.html to say that. Then variables.html is right,
+    except when the second agent reads conv.order in a prompt. Recommend
+    saying so on prompts.html. This prompt rule blocks a handoff through a
+    prompt; that is s2oserver's to decide (compile_prompt in
+    agentcompiler.py).
+
+A17. How long a for loop variable lives
+  docsrc/commands/for.html: "The loop variables are locals of the function,
+    removed when the loop ends."
+  docsrc/agent-definition/variables.html: "A local variable lives in the
+    function that set it and disappears when that function returns.
+    Function arguments and for loop variables are locals."
+  Decision: for.html is right: the loop variables are removed when the loop
+    ends. variables.html: "Function arguments are locals. A for loop's
+    variables are locals that are removed when the loop ends."
+
+A18. Reaching a limit or passing it
+  Loops: "A for or while that reaches the account's max loop iterations
+    setting." (error-handling.html) against "A loop that exceeds the
+    iteration limit fails the run." (runtime-limits.html).
+  Time: "A run is stopped when it exceeds the agent's time limit."
+    (order-of-execution.html) against "A run that reaches the limit is
+    stopped at that moment" (time-and-cost-bounds.html).
+  LLM cost: "Reaching it ends the run at once" (error-handling.html)
+    against "Once the total passes the limit, the run stops" and "the call
+    that crosses the limit is completed and paid for" (time-and-cost-
+    bounds.html).
+  Decision: Use "exceeds" for all three. The loop check raises when the
+    count goes past the limit, and the cost check is llmCost > max_cost. For
+    cost, keep "the call that crosses the limit is completed and paid for".
+    error-handling.html: "Exceeding it ends the run after that LLM call."
+
+A19. When the time limit stops a run
+  docsrc/runtime/time-and-cost-bounds.html: "A run that reaches the limit
+    is stopped at that moment, including an LLM, API or database call in
+    progress."
+  Same page: "The stop takes effect while the agent waits on a call, or
+    between commands."
+  Decision: Merge into one sentence. The limit is an asyncio timeout, so it
+    stops the run at the next point where it waits. "A run that reaches the
+    limit is stopped at the next point where it waits: an LLM, API, database
+    or MCP call in progress is cancelled. Otherwise the run stops between
+    commands, or within yieldLoopsAfter iterations of a loop. A single
+    expression that computes for a long time is not interrupted."
+
+A20. When a secret is read
+  docsrc/hooks/secrets-and-encryption.html: "Before an agent runs, once for
+    each secret the agent reads with sys.secret".
+  docsrc/security/secret-vault.html: "A secret is kept in the agent
+    server's memory for cacheMinutes after it is read".
+  docsrc/profiles/overview.html: "a credential is a sys.secret reference
+    read at call time". docsrc/llm/vendors.html: "so the key is read at
+    call time".
+  Before the run, or at call time? And with the cache, the hook is not
+  called before every run.
+  Decision: Before the run. The agent server fetches every secret the agent
+    uses before it starts, from the cache when the cached copy has not
+    expired, and otherwise from the source (the vault hook, environment or
+    file). secrets-and-encryption.html: "Before an agent runs, once for each
+    secret the agent reads with sys.secret that is not in the cache."
+    profiles/overview.html and vendors.html: "read at call time" becomes
+    "evaluated at each call", since the sys.secret expression is evaluated
+    at the call from that copy.
+
+A21. What the 7 days of a conversation count from
+  docsrc/agent-execution/conversation-state.html: "counted from the last
+    time an agent ran in the conversation or the conversation was read,
+    whichever is later."
+  docsrc/hooks/conversation-state.html: "with the encrypted title and the
+    time of the last run, under the 7-day retention".
+  Decision: Both are right for their case, and the difference should be
+    said. A read resets the clock for a conversation stored in the cloud
+    service. For a conversation whose state is in the hooks, reading does
+    not reset it; only a run does. conversation-state.html: add "When the
+    state is kept by the conversation state hooks, only a run resets it."
+
+A22. Search time for a thousand agents
+  docsrc/search/search-quality.html: "takes about 200 milliseconds on the
+    cloud side, for a hundred agents or a thousand."
+  Same page: "A search takes about 200 milliseconds in the cloud service,
+    and a little over 200 milliseconds for a thousand agents. Search does
+    not get slower as the catalog grows."
+  Decision: One sentence on the page: "A search takes about 200 milliseconds
+    in the cloud service, a little more with a thousand agents. Search does
+    not get slower as the catalog grows." Drop the first sentence.
+
+A23. When a new command reaches the agent editor
+  docsrc/development/code-editor.html: "A command or field added to Tactet
+    appears in the editor at once".
+  Same page: "The schema is loaded the first time you open the editor and
+    kept for the rest of the session."
+  Decision: The second sentence is right. code-editor.html: "A command or
+    field added to Tactet appears in the editor the next time the UI is
+    loaded."
+
+A24. "Every call carries one of three"
+  docsrc/rest-api/authentication.html: "Every call carries one of three: a
+    cookie, a service account key or an integration token."
+  docsrc/rest-api/overview.html: the /api/auth/ calls are open to "Anyone".
+  docsrc/chat-integrations/connecting-a-person.html: "startConnect,
+    getConnectRequest and getConnectToken need no token of their own."
+  Decision: authentication.html: "Every call that acts for a user carries
+    one of three: a cookie, a service account key or an integration token.
+    The sign-in calls and the three connect calls need none." connect calls:
+    startConnect, getConnectRequest and getConnectToken (getConnectToken is
+    authenticated by its connect secret).
+
+A25. How long a pause on ask lasts
+  docsrc/rest-api/running-agents.html: "The pause survives any delay: the
+    answers may arrive the next day, from another client."
+  Same page: "A conversation expires 7 days after its last use, unless the
+    user pinned it."
+  Decision: "The pause survives any delay while the conversation lasts: the
+    answers may arrive the next day, from another client. A conversation
+    expires 7 days after its last use, unless the user pinned it."
+
+A26. Reports and the developer role
+  docsrc/rest-api/automating-with-an-llm.html: "the developer role is
+    enough when a report is all that is needed."
+  Same page: "the administrator role covers users and the User usage
+    report."
+  Decision: The agent reports need a developer; the User usage and User
+    detail reports need an administrator. automating-with-an-llm.html: "the
+    developer role is enough when an agent report is all that is needed."
+
+A27. "Every response is a JSON object with success"
+  docsrc/rest-api/overview.html says so. The getConnectToken response shown
+    in docsrc/chat-integrations/ai-prompts.html has status, token,
+    tokenType, expiresIn, userEmail and userName, and no success field.
+  Decision: The example is incomplete. getConnectToken returns success like
+    every other call. Add "success": true to the example on ai-prompts.html.
+
+A28. Who sees the audit log
+  docsrc/system-management/audit-log.html: "An entry is visible to the
+    roles that could have made the change: an administrator-only setting
+    produces an entry only administrators see."
+  Same page: "Through the REST API, getAuditLog returns the same entries to
+    developers and above."
+  docsrc/gui/index.html: "the audit log for administrators".
+  docsrc/gui/account.html: "is for administrators and the owner too."
+  Does a developer see the audit log in the UI at all?
+  Decision: Developers see it, in the UI and through the REST API. The UI
+    shows the Audit log to developers and above, and getAuditLog needs a
+    developer. Each role sees the entries for changes it could make, so only
+    administrators see Authentication changes. Fix gui/index.html ("the
+    audit log for developers and above") and gui/account.html.
+
+A29. Replacing the license key "at any time"
+  docsrc/security/license-rotation.html: "An administrator can replace the
+    key at any time, without downtime."
+  Same page: "A new rotation cannot start while the old key of a previous
+    rotation is still valid."
+  Decision: "An administrator can replace the key without downtime, unless a
+    previous rotation's old key is still in its grace period." The cloud
+    refuses that case (oldLicenseKeyNotExpired).
+
+A30. Agent server sizing
+  docsrc/system-management/agent-server-sizing.html: "Every agent run costs
+    an agent server about 20 to 24 milliseconds of processor time, whatever
+    the agent does."
+  Same page: "A computing agent finishes in around half a second and uses
+    the processor for all of it."
+  Same page: "These agents never fill a core. What reaches its limit first
+    is the agent server's responsiveness" against "Add agent servers while
+    each one is near a full core. A server at half a core is waiting rather
+    than working".
+  Decision: Qualify both by kind of agent. Suggested: "An agent that mostly
+    waits on calls costs an agent server about 20 to 24 milliseconds of
+    processor time per run. A computing agent uses the processor for its
+    whole run, around half a second." On when to add servers: "Waiting
+    agents never fill a core: add agent servers when responses slow down.
+    Computing agents do: add agent servers when each is near a full core."
+
+A31. "Any agent server can serve any request"
+  docsrc/system-management/agent-servers.html: "any agent server can serve
+    any request."
+  Same page: "Separate configurations suit agent servers that differ in
+    what they serve, for example one that serves the UI and one that
+    answers only REST calls."
+  Same page, uiPath: "The path the bundled UI is served at." (schema text)
+    against "The UI path may point anywhere the agent server can read".
+    One is a URL path, the other a place on disk.
+  Decision: Two fixes. (1) "Agent servers that share a configuration can
+    serve any request any of them can." (2) uiPath is a URL path. The files
+    are always the bundled UI, so "The UI path may point anywhere the agent
+    server can read" is wrong. Drop it, or say "The UI path is the address
+    the bundled UI is served at, such as /ui." The schema text is right.
+
+A32. Secrets "never leave the agent server"
+  docsrc/security/data-privacy.html: "Secrets read with sys.secret never
+    leave the agent server, whichever source they come from".
+  docsrc/security/secret-vault.html: "A secret read through sys.secret
+    still reaches whatever the agent sends it to".
+  The first sentence means: is never sent to the cloud service.
+  Decision: data-privacy.html: "Secrets read with sys.secret are never sent
+    to the cloud service, whichever source they come from."
+
+A33. What is stored in plain form
+  docsrc/security/data-privacy.html lists the configuration, with
+    authentication, under "What leaves and is stored in plain form", and
+    names only passwords and license keys as exceptions.
+  docsrc/system-management/single-sign-on.html: "The client secret is
+    stored encrypted and never returned".
+  Service account keys and integration tokens are in no category.
+  Decision: Add both to data-privacy.html. The SSO client secret goes beside
+    passwords and license keys, as the exception: it is stored encrypted and
+    never returned. Service account keys and integration tokens: "are not
+    stored. The cloud service keeps only an ID for each, and the key or
+    token is shown once, when it is made."
+
+A34. "Tactet encrypts the data listed in Data privacy"
+  docsrc/security/encryption.html: "Tactet encrypts the data listed in Data
+    privacy before it is stored." (first-round wording, D18)
+  Data privacy also lists the data stored in plain form, so the sentence
+  claims too much.
+  Decision: Accept the suggestion and add descriptions: "Tactet encrypts the
+    const, the conversation state, the conversation title, the long-term
+    memories and the stored copy of each description before they are stored;
+    see Data privacy."
+
+A35. When the user text of a prompt is evaluated
+  docsrc/agent-definition/prompts.html, field text (schema text):
+    "Evaluated at each LLM call that uses this prompt."
+  Same page, prose: "The user text is evaluated once per llm command and
+    added to the history as one user turn."
+  One llm command makes several LLM calls when the model calls tools.
+  Decision: The prose is right: the user text is evaluated once per llm
+    command, before the first call. The field text is schema text (s2oserver
+    promptmodels.py, both repos): "Evaluated once at each llm command that
+    uses this prompt."
+
+A36. Which commands add to the output
+  docsrc/agent-execution/output.html: "The parts are text, images, and
+    whatever an llm command with streamOutput produces."
+  Same page: "Two commands add to the answer: output, and end".
+  Decision: Three commands add to the answer: output, end, and llm with
+    streamOutput. output.html: "Three commands add to the answer: output,
+    end, and an llm command with streamOutput."
+
+A37. "Every run produces a trace"
+  docsrc/llm/code-from-llm.html: "every run produces a trace" (my wording
+    in the first round).
+  docsrc/commands/trace.html: "Traces are not sent to the user and are not
+    stored." and "The command has no effect in production."
+  Decision: Accept the suggestion: "and a validation run shows every step in
+    the trace".
+
+A38. What a draft's limits start as
+  html/runtime.html: "A draft starts with default limits".
+  docsrc/runtime/time-and-cost-bounds.html: "a draft made from a published
+    agent starts with that agent's limits".
+  Decision: Both are right. runtime.html: "A new draft starts with default
+    limits".
+
+
+======================================================================
+B. SITE PAGES AGAINST THE DOCS
+======================================================================
+
+B1. A follow-up that matches nothing
+  html/conversation.html: "If no new agent matches, the agent that answered
+    last answers again."
+  html/search.html: "If nothing fits, no agent runs."
+  Both may be true (a first request, and a follow-up), but neither page
+  says which case it means.
+  Decision: Both true; say which. conversation.html: "If no new agent
+    matches a follow-up, the agent that answered last answers again."
+    search.html: "If nothing fits a new request, no agent runs."
+
+B2. When users can run a published agent
+  docsrc/introduction/how-it-fits-together.html: "The developer publishes
+    the validated draft. Every developer can see the published agent, and
+    users can run it."
+  html/development.html: "An agent goes through five steps before users can
+    run it." The fifth is Describe.
+  Decision: Users find an agent through search only after it is described.
+    how-it-fits-together.html: "Every developer can see the published agent.
+    Once it is described, users can find it and run it." development.html
+    stays.
+
+B3. How the UI treats matches
+  html/conversation.html: "The default setting in the UI runs the best
+    match immediately; it can be set to show the matches".
+  html/demo-search.html: "it can run the best match at once, run only a
+    single match, or always show the matches."
+  Two choices on one page, three on the other.
+  Decision: Three. The UI's search behavior is executeTopMatch (default),
+    executeOnlyMatch or showResults. conversation.html: "By default the UI
+    runs the best match immediately; it can be set to run only a single
+    match, or always show the matches."
+
+B4. "The best match runs"
+  docsrc/comparisons/langchain.html: "a request is matched against all of
+    them, and the best match runs."
+  html/search.html: "Search only finds matches. The client calls execAgent
+    ... either immediately or after asking the user to choose."
+  Decision: langchain.html: "a request is matched against all of them, and
+    the client runs the best match or lets the user choose."
+
+B5. What stays on the agent server
+  html/runtime.html: "What an agent handles during a run (API responses,
+    database rows, credentials, variables) stays on the agent server."
+  docsrc/skill-integration/what-tactet-provides.html: "The agent's
+    commands, API responses, database rows and variables stay on the agent
+    server."
+  Conversation variables are saved in the cloud service (encrypted), and
+  the definition is stored there in plain form.
+  Decision: Use the first-round A4 wording on both pages: "What an agent
+    handles during a run (API responses, database rows, credentials,
+    variables) stays on the agent server. Data privacy lists what the cloud
+    service stores." Drop "commands" from what-tactet-provides.html, since
+    the definition is stored in the cloud service.
+
+B6. "The cloud service holds all state"
+  docsrc/introduction/parts-of-the-system.html says so, and lists
+    conversation state.
+  docsrc/introduction/how-it-fits-together.html: "An account can keep the
+    state in its own organization instead." It does not say how (the
+    conversation state hooks).
+  Decision: how-it-fits-together.html: "An account can keep the conversation
+    state in its own organization instead, through the conversation state
+    hooks." parts-of-the-system.html: "holds all state, unless the account
+    keeps conversation state through its hooks".
+
+B7. LangChain's languages
+  html/why.html: "tools for building a general purpose agent application in
+    Python."
+  docsrc/comparisons/langchain.html: "open-source libraries for building an
+    agent in Python or TypeScript."
+  Decision: Python and TypeScript (LangChain has both). why.html: "in Python
+    or TypeScript".
+
+B8. A reference to text that is not there
+  docsrc/comparisons/langchain.html: "The kinds of agent the Focused agents
+    page sets aside, a general assistant that takes any question, or an
+    analysis workbench ...".
+  The Focused agents page names neither. It says a focused agent does not
+  call other agents and does not generate and run arbitrary code.
+  Decision: Drop the reference. langchain.html: "Kinds of agent that Tactet
+    is not built for, such as a general assistant that takes any question or
+    an analysis workbench, ..."
+
+B9. "The orders agent from the Agent development page"
+  html/runtime.html shows it, but its getOrder function has no description
+  (the Agent development page says a tool function has one), and the
+  progress, log and trace commands are gone.
+  Decision: Copy the orders agent from development.html as it is, with the
+    description and the progress, log and trace commands. If it is too long
+    for runtime.html, say "based on the orders agent" instead.
+
+B10. Where prompts live
+  html/demo-draft.html: "The AI does not write the prompts or the profiles.
+    Both are defined outside the agent, and the draft refers to them by
+    name."
+  html/development.html: "Edited with the draft, on its Prompts tab."
+  Prompts belong to the draft; profiles belong to the account. The first
+  sentence puts them on the same footing.
+  Decision: demo-draft.html: "The AI does not write the prompts or the
+    profiles. The prompts are edited with the draft, on its Prompts tab; the
+    profiles belong to the account. The definition refers to both by name."
+
+B11. Home page, small
+  The figure says "Slack · Teams"; the card on the same page says "Slack,
+    Microsoft Teams and Google Chat".
+  The card says "Changes to agents, profiles, guardrails and runtime
+    limits"; the runtime limits are one of the four guardrails.
+  Decision: Figure: "Slack · Teams · Google Chat". Card: "Changes to agents,
+    profiles and guardrails".
+
+
+======================================================================
+C. ONE THING WITH SEVERAL NAMES
+======================================================================
+These deviate from the terms settled in the first round.
+
+C1. "person", "people", "end user", "somebody" for user. About 40 left:
+  Site: search.html ("the end user"), harness.html ("end users", "that
+    person's access", "Not every person"), about.html ("People across the
+    organization", "End users"), why.html ("every person who uses it",
+    "Give people an agent").
+  Docs: what-is-tactet, parts-of-the-system, asking-the-docs ("End users
+    cannot"), langchain, users-and-roles ("User: an end user"),
+    authentication, single-sign-on (seven, with the heading "Removing
+    people"), service-accounts (three), integration-tokens (three),
+    chat-integrations/index, finding-an-agent, connecting-a-person ("Tell
+    people to compare"), skill-integration overview and what-tactet-
+    provides, rest-api/workflows ("Approval by another person"),
+    search-quality (three).
+  Some are fair uses ("two hundred people run the same workflow", an approval by
+  another person).
+  Decision: "user" everywhere, except the fair uses you list: "two hundred
+    people", approval by another person, and "person" where it contrasts
+    with a program (service accounts). "Removing people" becomes "Removing
+    users". users-and-roles.html: "User: runs agents".
+
+C2. "question" and "query" for request. Left:
+  trace-and-validation.html: the heading "Follow-up questions", the label
+    "Follow-up question", and the message "Validation cannot be run on the
+    follow-up query". If these copy the UI, the UI has two names too.
+  gettingstarted.html ("Ask a question."), your-first-agent.html,
+    demo-search.html ("Ask a follow-up question."), about.html and
+    what-is-tactet.html ("They ask a question or make a request."),
+    service-accounts.html, prompts.html, const.html ("alongside the
+    query").
+  Test questions on the search quality pages ("10,000 questions") read
+  naturally; I would leave them.
+  Decision: "request" in prose. Keep "query" only where it names a field
+    (sys.query, the validation query). The test questions stay. The UI label
+    "Follow-up question" (ui1, DraftQueryField.tsx) is the UI session's
+    change.
+
+C3. "in the allowlist" and "allowlisted" for "on the allowlist"
+  python-expressions.html (five), prompts.html (one), allowlist.html ("An
+    allowlisted class", "an allowlisted object").
+  Decision: "on the allowlist" everywhere. "An allowlisted class" becomes "A
+    class on the allowlist".
+
+C4. The Tactet skill
+  docsrc/search/search-settings.html: "an Tactet skill". docsrc/search/
+    tags.html: "An Tactet skill searches the same way." (my rename left the
+    wrong article).
+  docsrc/introduction/parts-of-the-system.html: "through one skill,
+    tactet-skill". The home figure also says "tactet-skill". That is the
+    repository's name; the folder a user installs is "tactet".
+  docsrc/skill-integration/finding-and-running-an-agent.html: "the Slack,
+    Teams and Google Chatbots" (should be "Google Chat bots").
+  Decision: "a Tactet skill" on both pages. Call it "the Tactet skill", and
+    when naming what is installed, the folder "tactet". "tactet-skill" only
+    where the repository is meant; the home figure and
+    parts-of-the-system.html say "Tactet skill". "Google Chat bots".
+
+C5. "client" and "assistant" for agent harness
+  docsrc/skill-integration/installing-the-skill.html: "every client that
+    implements the Agent Skills standard", "the client's skills directory",
+    "Other clients have their own ways". The same page also says "every
+    harness that implements it".
+  what-tactet-provides.html: "for every user, surface and assistant".
+  Decision: "agent harness" (short: harness) everywhere, including
+    installing-the-skill.html. "for every user, surface and assistant"
+    becomes "for every user and harness".
+
+C6. "chatbot", "bot", "chat application", "chat platform"
+  Chat integration pages say "bot". Elsewhere "chatbot(s)": search.html,
+    installing-the-skill.html, what-tactet-provides.html (three),
+    building-on-each-other.html, ask.html. Also "chat platform" and "chat
+    workspace" (chat-integrations).
+  Decision: "bot" everywhere; "chat application" for Slack, Teams and Google
+    Chat. Drop "chatbot", "chat platform" and "chat workspace" (use "Slack
+    workspace" where Slack is meant).
+
+C7. "agent editor" means two things
+  code-editor.html (titled "Agent editor"): the box where the definition is
+    typed, also called "The Agent definition editor" and "the editor".
+  gui/agents.html and trace-and-validation.html: the whole page, with its
+    tabs, Draft with AI and Validate. That page is also "the draft page"
+    and "the editor page".
+  The validation output has four names on trace-and-validation.html:
+    "output panel", "the panel", "output console", "Validation output
+    console".
+  Decision: The whole page is the draft page. The box is the agent editor,
+    and the code-editor.html title stays "Agent editor". Drop "editor page"
+    and "Agent definition editor". The validation output is the "output
+    panel", matching the UI label if it differs.
+
+C8. Report names
+  docsrc/gui/reports.html uses the short names (Performance, Cost, Errors,
+    Usage); everywhere else the long ones. running-agents.html says "error
+    report" (schema text) beside "the Agent errors report".
+  Decision: Long names everywhere except inside gui/reports.html, where the
+    short tab labels can stay once the long name is given. The "error
+    report" in running-agents.html is schema text (s2oserver): "the Agent
+    errors report".
+
+C9. The time limit and the LLM cost limit, remaining variants
+  "run time limit" (commands/while.html), "run limit" (audit-log.html),
+  "LLM spend" (allowlist.html, drafts.html, gui/guardrails.html), "max
+  agent runtime setting" (running-agents.html, schema text), and "the
+  agent's cost limit" in one of the two copies of note 3 on runtime.html.
+  Decision: Settled terms: "time limit" and "LLM cost limit". while.html:
+    "time limit". audit-log.html: "time and cost limits". "LLM spend"
+    becomes "LLM cost". The timedOut text "max agent runtime setting" is
+    schema text (s2oserver): "the agent's time limit". runtime.html note 3:
+    "the agent's LLM cost limit" in both copies.
+
+C10. Search terms
+  "indexed" and "remove it from the index" (gui/agents.html) against
+    "described" and "Removing the description" (describing-an-agent.html).
+  "pool" and "catalog" for the agents that share a tag, both on tags.html;
+    search-quality.html uses "catalog" for all of an account's agents.
+  "search behavior" (conversation.html) and "matching behavior" (demo-
+    search.html).
+  Decision: "described" and "Removing the description", as on
+    describing-an-agent.html. gui/agents.html: "described" and "remove its
+    description". "catalog" for all of an account's agents; for agents
+    sharing a tag, "the agents with that tag" (drop "pool"). "search
+    behavior" on both pages: it is the setting's name.
+
+C11. Pairs of names, one line each
+  "enterprise" for organization: building-on-each-other.html, conversation-
+    state.html ("in its own enterprise").
+  "the server" for the agent server: hooks pages, allowlist.html, sizing.
+  "language model" for LLM: hooks pages, agent-server-sizing.html.
+  "Tactet-managed key" and "cloud service-managed key": encryption.html.
+  "Secrets vault" and "Secret vault": secrets-and-encryption.html.
+  "Google Gemini" (vendors.html) and "Gemini".
+  "hosted-model profiles" (vendors.html) for the models you host.
+  "controlled runtime" (home, why, about) and "controlled execution"
+    (runtime.html, what-is-tactet).
+  "twenty commands" (what-is-tactet) and "20 commands".
+  One page, two names on conversation.html: "How agents build on each
+    other" and "Agents building on each other".
+  Decision: organization; agent server; LLM; Tactet-managed key; Secret
+    vault; Gemini; "profiles for models you host"; controlled runtime; 20
+    commands; and "How agents build on each other" (the page's title).
+
+C12. JSON for JSONC
+  html/development.html: the figure's hidden label says "a JSON outline"
+    (the home page says "a JSONC outline" for the same figure), and the
+    file label reads "JSON with Python expressions".
+  docsrc/comparisons/langchain.html: "named commands in JSON".
+  Decision: "JSONC" in all three: "a JSONC outline", "JSONC with Python
+    expressions", "named commands in JSONC".
+
+C13. Who shows the ask form, and "application"
+  docsrc/commands/ask.html: "tells the UI, or the chatbot, what to ask",
+    "sent back by the application", "Sent back by the UI" (schema text).
+    The settled word is client.
+  docsrc/system-management/agent-servers.html uses "application" for the
+    UI; secret-vault.html uses it for the agent server (schema text).
+  Decision: "client". ask.html: "tells the client what to ask" and "sent
+    back by the client". The hidden field text is schema text (s2oserver).
+    agent-servers.html: "the UI" where the UI is meant. On secret-vault.html
+    "application" means the agent server; that is schema text and also
+    belongs in F. I also missed one last round: connectPageUrl
+    (systemconfig.py, both repos) still says "follows the application path
+    above" and "an application of your own"; it should say "the UI path
+    above" and "a UI of your own".
+
+C14. Structure words
+  A function's commands are "an ordered list" (agent-definition/index),
+    "an ordered object" (structure.html) and "an ordered dict" (caption).
+  The suffix "is only a label" (structure.html) and "is only a name"
+    (commands/index.html).
+  "three scopes: local, agent and conversation" (variables.html) against
+    "function, agent, or conversation scope" (var, schema text).
+  A tool is "a function with a description" (functions.html) and "a
+    function offered to the LLM" (end.html).
+  Decision: "an ordered list of named commands" (first-round C5) in all
+    three places. The suffix "is only a label" in both. Scopes: "local,
+    agent and conversation". The var field text is schema text (s2oserver):
+    "local, agent, or conversation scope". A tool: "a function with a
+    description, offered to the LLM" in both.
+
+
+======================================================================
+D. VAGUE STATEMENTS
+======================================================================
+
+D1. docsrc/commands/llm.html: "The loop repeats until the model answers
+  with text or maxToolCallLoops is reached." What happens then: an error,
+  or a result?
+  Decision: An error. Reaching maxToolCallLoops fails the llm command with
+    "Max number of tool calls (N) exceeded.", which its onError block can
+    catch. Say so on llm.html.
+
+D2. docsrc/commands/llm.html: "The LLM profile caps how many tools one call
+  may carry." No setting name, no default.
+  Decision: maxTools ("Max tools") on the LLM profile, default 10. It counts
+    agent functions plus MCP tools.
+
+D3. docsrc/commands/llm.html: "Only timeouts, connection errors and HTTP
+  429 and 5xx responses are retried, with a short wait that grows on each
+  attempt." How many times?
+  Decision: The profile's retries field, default 1, so two attempts in all.
+    The wait is 1 second times the attempt number. llm.html: "... are
+    retried as many times as the profile's retries setting (default 1),
+    waiting 1 second, then 2, and so on."
+
+D4. docsrc/commands/llm.html and error-handling.html: "together with the
+  profile's tool error message". Which profile? The error is an MCP error,
+  the message is a field of the LLM profile.
+  Decision: The LLM profile's tool error message (toolErrorPrompt), from the
+    profile the llm command uses. It is added after any failed tool call
+    that goes back to the model, function or MCP. Say "the LLM profile's
+    tool error message" on both pages.
+
+D5. docsrc/commands/memory.html: "only memories that are relevant enough."
+  No threshold, no setting.
+  Decision: A fixed cut-off on how close in meaning a memory is to the query
+    (distance 0.35), set in the cloud service and not a setting.
+    memory.html: "Only memories close enough in meaning to the query come
+    back; the cut-off is fixed. limit caps how many."
+
+D6. docsrc/commands/output.html: "An agent that runs to answer a request
+  must write output." What happens when it writes none? end.html allows
+  "An empty string ends the agent quietly."
+  Decision: No error. A run that ends without output succeeds, and the
+    answer is "Agent executed successfully without an output." That also
+    applies to end with an empty string, so end.html is wrong: the user sees
+    that text. output.html: "An agent that runs to answer a request should
+    write output; without it the user sees 'Agent executed successfully
+    without an output.'" Fix end.html to match, or ask s2oserver/search2o
+    for a quiet end if that is what you want.
+
+D7. docsrc/agent-definition/commands.html: ask is not allowed "Inside a for
+  block", because "A pause cannot be resumed mid-iteration." ask.html says
+  every "loop ... in progress" is saved. Is ask allowed inside while?
+  Decision: Yes, ask is allowed inside while; only for refuses it. ask.html:
+    "every while loop in progress" in place of "every loop in progress".
+
+D8. docsrc/agent-definition/python-expressions.html: "The defaults are a
+  depth of 4 and 3 for clauses." Reads two ways. Suggested: "a depth of 4,
+  and 3 for clauses in one comprehension".
+  Decision: Accept, with the setting names: "comprehensions may be nested 4
+    deep, and one comprehension may have 3 for clauses".
+
+D9. docsrc/agent-definition/python-expressions.html: "An expression is
+  checked twice and run once." The page then says validation also runs the
+  agent, so "run once" is unclear.
+  Decision: "An expression is checked when the agent is validated, by the
+    cloud service and then by the agent server, and evaluated each time its
+    command runs, in a validation run as in any other."
+
+D10. docsrc/profiles/api-profiles.html: "replaced by the command's value
+  only when the profile marks it as one a command may override". No field
+  in the table does the marking.
+  Decision: Each header and query parameter in an API profile is an object
+    with value and override; "override": true lets a command replace it.
+    Name the field on api-profiles.html, and have the table show the
+    ValueModel fields (value, override) instead of the type name (F).
+
+D11. docsrc/runtime/connection-pools.html: "the calls to the cloud service,
+  the LLM calls, and the calls made by api commands". agent-servers.html
+  says the cloud pool "is deliberately not one of the API connection
+  pools". MCP calls are not mentioned on either page.
+  Decision: API connection pools serve the LLM profiles and the API
+    profiles; each names one in connectionPoolName. Calls to the cloud
+    service use the agent server's own cloud pool (Agent servers page). MCP
+    calls use their own connections and no pool. Fix connection-pools.html
+    to say this, and add the MCP sentence to both pages.
+
+D12. docsrc/runtime/system-variables.html: "only when a developer enables
+  them here" and the heading "Enabled here". The page does not name the
+  place (Guardrails > System variables).
+  Decision: "only when a developer enables them under Guardrails > System
+    variables".
+
+D13. docsrc/runtime/overview.html: "A changed compile rule applies ... when
+  it is next validated or published ... These changes need a restart of the
+  agent servers:". "These changes" reads as the compile rules.
+  Decision: Reorder: put the restart list first, under its own lead ("These
+    changes need a restart of the agent servers:"), then the compile rule
+    sentence as a separate paragraph.
+
+D14. docsrc/hooks/llm-and-api-calls.html: "These hooks see every call and
+  can refuse it." They cover LLM calls and api commands, not db or MCP
+  calls, and afterLlmCall runs after the call, so it cannot refuse it.
+  Decision: "These hooks see every LLM call and every api command (db and
+    MCP calls are not covered). beforeLlmCall and beforeApiCall can refuse a
+    call before it is sent. afterLlmCall sees the response and can refuse
+    it, which stops the run; the call has already been made and paid for."
+
+D15. docsrc/hooks/overview.html: "Hooks are Python functions and classes of
+  your own" and then "Every hook is an async function that takes one dict."
+  Decision: "Hooks are async functions of your own; each takes one dict. LLM
+    adapters, entered on the same page, are classes."
+
+D16. docsrc/hooks/adapters-and-validators.html: "Two boxes on the Hooks
+  page take classes and functions" and "one validator function per kind of
+  profile". Four kinds of profile: how are four functions entered?
+  Decision: The validators box takes a map from kind of profile to function:
+    llm, api, db and mcp, each with its own function path. Show it as JSON
+    on the page.
+
+D17. docsrc/llm/vendors.html and llm/index.html: "OpenAI, Anthropic and
+  Google Gemini for the three vendors". "The three vendors" refers to
+  nothing. Suggested: "three for vendors' APIs (OpenAI, Anthropic and
+  Gemini) and three for models you host".
+  Decision: Accept the suggestion.
+
+D18. docsrc/profiles/llm-profiles.html: "The LLM cost report and each
+  agent's LLM cost limit are computed from them." The limit is set, not
+  computed. Suggested: "The LLM cost report is computed from them, and a
+  run's cost is checked against the agent's LLM cost limit."
+  Decision: Accept the suggestion.
+
+D19. docsrc/development/publishing.html: "Publishing it first shows which
+  fields differ". It does not say that this first publish is refused.
+  Also: "the draft is retired". Deleted, hidden or kept?
+  Decision: Yes, refused. When the agent's meta has changed since the draft
+    was checked out, the first publish fails and lists the fields that
+    differ (metaFieldsChanged). Publishing again with overwrite replaces
+    them. "Retired" is "deleted": the draft is deleted when it is published.
+    Checking out the agent makes a new draft.
+
+D20. docsrc/development/trace-and-validation.html: "Set it up where your
+  secrets are kept." Names no page; the line beside it names the Allowlist
+  page.
+  Decision: Name the page: "Add it where your secrets are kept: the
+    environment, the secret files, or the vault (see Secrets & encryption)."
+
+D21. docsrc/gui/guardrails.html: "Comprehensions are limited too."
+  docsrc/gui/profiles.html: "the model with its prices, and limits."
+  Neither says which limits.
+  Decision: guardrails.html: "Comprehensions are limited too: how deeply
+    they nest, and how many for clauses each may have." profiles.html: "the
+    model with its prices, its max tokens, retries and max tools".
+
+D22. docsrc/search/describing-an-agent.html: "may be in any major
+  language". html/search.html: "(English and others)". Which languages?
+  Decision: Use "most major languages" on both pages.
+
+D23. docsrc/chat-integrations: getConnectRequest is named twice ("Three
+  calls need no token at all") and never described.
+  Decision: Describe it where it is named: "getConnectRequest is called by
+    the approval page, before the user signs in, to show who is asking: the
+    client's name, the code to compare, and how long the request has left."
+
+D24. docsrc/chat-integrations/overview.html: "What happens to an agent that
+  produces HTML. ... See Showing the answer." That page says a part is text
+  or an image and does not mention HTML.
+  Decision: Drop the HTML item from overview.html (output is text and
+    images), or turn it into "What happens to an image" with the same link.
+
+D25. docsrc/chat-integrations/integration-tokens.html: "The account sets
+  the longest a token may last, in days; the default is a year." The
+  setting and its page are not named.
+  Decision: Name it: "Integration token max age (days)" in the
+    Authentication settings (administrators). Default 365; empty means
+    tokens do not expire.
+
+D26. docsrc/system-management/users-and-roles.html: "billing and account-
+  level settings" (owner) and "system-level settings" (administrator).
+  Neither is named.
+  docsrc/system-management/service-accounts.html: "Some actions that only a
+  user can take, such as changing a password, are refused".
+  Decision: Name them from the code. Owner: the account's name, deleting the
+    account, invoices and starting the paid service. Administrator: users
+    and roles, service accounts, the Authentication settings, license and
+    encryption key rotation, freezing the account, and the user reports.
+    Everything else in the configuration is a developer's. Service accounts:
+    name the refused actions or link to the list.
+
+D27. docsrc/system-management/agent-servers.html, routes: "The list of
+  routes to serve." (schema text). No default, and the seven route names
+  are not explained.
+  Same page, apiTimeoutSeconds: "Keep it above 60: submitting a description
+  indexes the agent, which takes 15 to 30 seconds." The reason does not
+  explain 60.
+  Decision: routes: empty (the default) serves all seven. Explain each: auth
+    (sign-in and the connect calls), user (the user's profile, conversations
+    and integration tokens), exec (search and running agents), dev (drafts,
+    agents, descriptions, the audit log, asking the docs), admin (users,
+    service accounts, key rotation, freezing, and the configuration and
+    profiles, which developers also call), reports (all reports), owner (the
+    account and billing). The text is schema text (F). apiTimeoutSeconds:
+    "Keep it well above 30: submitting a description indexes the agent,
+    which takes 15 to 30 seconds." Or keep 60 and say it is a margin.
+
+
+======================================================================
+E. SMALL THINGS
+======================================================================
+
+E1. British spelling: "colour" (home figure label; parts-of-the-system
+  figure label), "labelled" (commands/api.html), "greyed out" (trace-and-
+  validation.html), "acknowledgement" (ai-prompts.html), "cancelled"
+  (running-agents.html, schema text).
+  Decision: American spelling: color, labeled, grayed out, acknowledgment,
+    canceled. "cancelled" is schema text (F).
+
+E2. "a LLM cost limit" (error-handling.html). "Agent ended in a ask
+  command" (running-agents.html, schema text).
+  Decision: "an LLM cost limit". "an ask command" is schema text (F).
+
+E3. The same advice twice on building-on-each-other.html: "An agent reads a
+  conv. variable only after checking it is set, because a follow-up can
+  reach it in any order." and "A follow-up can reach an agent in any order,
+  so read a conv. variable only after checking it is set."
+  Decision: Keep the first one, in the list. Drop the second.
+
+E4. docsrc/gui/reports.html: the Performance sentence appears twice in a
+  row (figure caption, then the list item).
+  docsrc/search/how-matching-works.html: "What comes back" and "What a
+  search returns", one after the other (heading, then caption).
+  Decision: reports.html: drop the caption's sentence, or make the caption a
+    label ("Performance report"). how-matching-works.html: keep the heading,
+    drop or change the caption.
+
+E5. docsrc/chat-integrations/integration-tokens.html: "Two points to plan
+  for." Three follow.
+  Decision: "Three points to plan for."
+
+E6. docsrc/system-management/service-accounts.html and system-management/
+  index.html: "A service account is a user that is a program rather than a
+  user."
+  Decision: "A service account is a user account for a program rather than a
+    person."
+
+E7. docsrc/system-management/users-and-roles.html: "Nobody can change their
+  own role." sits at the end of "Adding users".
+  Decision: Move it to the section on roles.
+
+E8. docsrc/agent-definition/const.html: "the definition and the prompts are
+  stored in the cloud service in plain form, the const is stored
+  encrypted." (comma splice)
+  Same page: "Use top-level keys that are valid names, letters, digits and
+  underscores, so they can be read as const.name."
+  Decision: "... are stored in the cloud service in plain form; the const is
+    stored encrypted." "Use top-level keys that are valid names (letters,
+    digits and underscores), so they can be read as const.name."
+
+E9. docsrc/commands/for.html uses a variable named d ("{ d.items() }"). The
+  name rule says a name is at least two characters long.
+  Decision: Rename it. A one-letter name fails validation (the name pattern
+    needs at least two characters, loopVar included). Use a name such as
+    totals.
+
+E10. docsrc/commands/index.html: "an example that runs as written". The
+  examples on continue.html, for.html and memory.html read variables that
+  nothing in the example sets.
+  Decision: Fix the examples. Each sets what it reads, for example a var
+    command before the loop. The promise is worth keeping.
+
+E11. docsrc/agent-definition/prompts.html: the example prompt's doc says
+  "with the getOrder tool", but the llm command beside it offers no
+  functions.
+  Decision: Add "functions": ["getOrder"] to the llm command beside it (and
+    the getOrder function, if the example is to validate).
+
+E12. docsrc/rest-api/search.html and chat-integrations/finding-an-agent.
+  html show the agent hr_policy with two titles: "HR policies and
+  entitlements" and "HR policy".
+  Decision: One title in both: "HR policies and entitlements".
+
+E13. docsrc/rest-api/running-agents.html: "Each input has a name, a type, a
+  label, a description, the options and a default." The example below also
+  has hidden.
+  Decision: Add hidden: "... the options, a default, and whether it is
+    hidden."
+
+E14. docsrc/security/data-privacy.html: "For each, the tables below say who
+  can read the data". The first of the four categories has no table.
+  Decision: "For each category that is stored, the tables below say who can
+    read the data." Or add a one-row table for the first.
+
+E15. docsrc/system-management/single-sign-on.html: "client ID" and "client
+  id"; a hyphen used as a dash ("redirect URI - the two must match"); the
+  fragment "One address for the account."
+  Decision: "client ID" both times; "redirect URI: the two must match";
+    "There is one address for the account."
+
+E16. docsrc/agent-execution/building-on-each-other.html: "and when nothing
+  new matches the agent that answered last answers again." A comma is
+  missing after "matches".
+  Decision: Add the comma.
+
+E17. docsrc/reports/index.html: "Tactet keeps a record of every agent
+  execution" and, two paragraphs later, "Validation runs of drafts are not
+  recorded."
+  Decision: "Tactet keeps a record of every agent run except validation runs
+    of drafts." Drop the later sentence or keep it as the detail.
+
+E18. docsrc/runtime/runtime-limits.html: "The limits are checked while the
+  agent runs." The definition length is checked on the draft text. The
+  table also holds two settings that are not limits (yieldLoopsAfter, the
+  stream heartbeat).
+  Decision: "Most limits are checked while the agent runs; the agent length
+    is checked when the draft is validated. The table also holds two runtime
+    settings: yieldLoopsAfter and the stream heartbeat."
+
+E19. docsrc/system-management/audit-log.html lists the configuration parts
+  as "agent servers, encryption, secrets, authentication, compile rules,
+  runtime limits, allowlist, search settings, connection pools, hooks".
+  System variables are missing, and search-settings.html says search
+  behavior is "not an account setting".
+  Decision: The ten parts are agent servers, encryption, secrets,
+    authentication, compile rules, runtime limits, allowlist, system
+    variables, connection pools and hooks. Add system variables and drop
+    search settings, which are part of the agent server settings.
+
+
+======================================================================
+F. THINGS THAT BELONG TO OTHER PROJECTS
+======================================================================
+Schema text in s2oserver, shown in the docs tables. Not for this
+repository.
+
+  - timedOut: "based on the max agent runtime setting" (it is the agent's
+    time limit). (C9)
+  - mustLogin: "Session timed out in the middle of an agent execution"
+    (A6).
+  - Result codes: "(Not included in error report)", "a ask command",
+    "cancelled". (C8, E1, E2)
+  - Database URL: the driver list lacks mssql+aioodbc. (A13)
+  - sysVariables: "'inputs' and 'query' are always available" (four names
+    are). (A14)
+  - Prompt user text: "Evaluated at each LLM call" (A35).
+  - llm mcp field: "Each element should be in the form MCP_NAME.TOOL_NAME"
+    (the prose also allows a bare server name).
+  - llm: "Tools provided by the vendor ... Passed unchanged to the LLM
+    provider" (vendor and provider for one thing).
+  - ask hidden input: "Sent back by the UI" (any client). (C13)
+  - output: "An agent that answers a query must set its output."
+  - var: "function, agent, or conversation scope" (the docs say local).
+    (C14)
+  - Function argument: "Description of this argument, which is needed only
+    when used in tool calling."
+  - API profile: "Whether command can add path to the base URL".
+  - Database profile: poolTimeout has no unit; isolationLevel says "such
+    as" for a list of exactly two values.
+  - System variables: "This can be used in logging server specific
+    activity."
+  - Runtime limits: "How often a noop is sent" (the prose says "a
+    keep-alive line").
+  - Agent server: uiPath (A31), routes (D27), "until the application
+    stops" (the agent server).
+  - Authentication: the sso type lists Saml2AuthModel though only OpenID
+    Connect is offered; httponly has type "True"; "Only addresses in this
+    domain may have accounts"; "the person's name"; "somebody signs in".
+  - Internal type names shown in tables: SafeJsonValue, PromptText,
+    ValueModel, ApiConnectionPoolModel.
+
+
+======================================================================
+NOT FOUND
+======================================================================
+The facts settled in the first round agree everywhere they appear: 20
+commands, eight seeded LLM profiles, the 7-day limits, 10 drafts, 100
+memories, "expected in early 2027", the $40 price, port 9020, Python 3.12,
+the 200 milliseconds, the profile limits (25, 25, 100, 100), and the
+search quality figures. Apart from A7, the six adapters agree too.

@@ -1,0 +1,55 @@
+NOTE FOR THE S2OSERVER SESSION: FIELD TEXTS SHOWN IN THE WEBSITE DOCS
+2026-11-28. From the website review (content/review-2026-11-27-consistency.txt
+in the website project).
+
+The website build copies these texts into the docs tables. Please change
+them in s2oserver/models. The same files are mirrored in
+search2o/tactet/models, so the mirror needs the same change.
+
+DECIDED BY RAM
+
+1. models/systemconfig.py, line 212, LLM profile field "adapter".
+   Now:  "The adapter class that connects to this LLM. It must implement
+         the LlmAdapter interface and be on the allowlist."
+   Wrong part: "be on the allowlist". A custom adapter is listed under LLM
+         adapters on the Hooks page, and the profile names it.
+   New:  "The adapter that connects to this LLM: a bundled adapter, or a
+         custom adapter class that implements the LlmAdapter interface and
+         is listed under LLM adapters on the Hooks page."
+
+2. models/schemaobjects.py, lines 216 and 218, comments on the result
+   codes (shown in the REST API docs).
+   callFailed, now:  "Call to an external system failed"
+   callFailed, new:  "A call to the cloud service failed"
+   errorInAgent, now: "Agent has some coding error"
+   errorInAgent, new: "The agent failed: an error in the agent, a failed
+         call to an outside system, or the LLM cost limit was passed"
+
+3. models/promptmodels.py, lines 25 and 26, fields "system" and "user".
+   Now:  "The system prompt. ..." and "The user prompt. ..."
+   New:  "The system text. ..." and "The user text. ..."
+   Reason: the docs use "prompt" for the whole object, so its two fields
+         are the system text and the user text.
+   models/systemconfig.py, line 225, toolErrorPrompt.
+   Now:  "The user prompt sent to the LLM when a tool call fails."
+   New:  "The message sent to the LLM when a tool call fails."
+
+4. models/agentmodels.py, line 701 (end), and the same words on fail.
+   Now:  "... Agent state is saved."
+   New:  "... Conversation state is saved."
+
+ALSO FLAGGED IN THE REVIEW, NOT YET DECIDED
+
+5. "the Tactet application" for the UI (ask, fail, uiPath, returnUrl,
+   passwordRules). The docs say "the UI".
+6. progress: "Streams a progress message to the UI". The message reaches
+   any client.
+7. api headers and queryParams: "With a profile, these are merged", though
+   a profile is required.
+8. prompts doc field: "Shown to draft help". The feature is named Draft
+   with AI.
+9. models/systemconfig.py, line 392, yieldLoopsAfter: "so the runtime limit
+   can be checked". It is the agent's time limit.
+
+After the change, the website session rebuilds the docs with
+python3 gen/build.py.

@@ -70,7 +70,7 @@
 
 <h2 id="one-skill-for-all-the-agents-in-tactet">One skill for all the agents in Tactet</h2>
 <p>Every harness loads the name and description of each installed skill into its context, and chooses among them by reading those descriptions. As of October 2026, Anthropic <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise" target="_blank" rel="noopener">recommends keeping the number small</a>, because selection gets less reliable as the list grows. Its API allows <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">20 skills per request</a>; for more capabilities, it recommends routing requests to different skill sets by task type.</p>
-<p>Tactet does that routing. The skill takes one slot in the harness's list. Behind it, Tactet matches the request against the descriptions of every published agent, with accuracy measured and published at a thousand agents; see <a href="../search/search-quality.html">Search quality</a>. The harness decides whether a request is for the company's systems at all. Tactet decides which agents fit.</p>
+<p>Tactet does that routing. The skill takes one slot in the harness's list. Behind it, Tactet matches the request against the descriptions of every published agent, with accuracy measured and published at up to ten thousand agents; see <a href="../search/search-quality.html">Search quality</a>. The harness decides whether a request is for the company's systems at all. Tactet decides which agents fit.</p>
 
 <h2 id="the-two-calls">The two calls</h2>
 <p>The skill uses two calls on the Tactet REST API, the same API the UI and the Slack, Teams and Google Chat bots use.</p>
@@ -83,7 +83,7 @@
 <h2 id="a-request-step-by-step">A request, step by step</h2>
 <ol>
   <li>The harness judges from the skill's description that the request is for a company agent. It sends the request to <code>search</code> as the user wrote it. Tactet refuses a request shorter than eight characters, so a message such as "thanks" is treated as conversation.</li>
-  <li>It reads the titles of the matches and runs the one that fits. It asks the user only when two titles fit equally well and the choice changes what happens. When nothing matches, it says that no internal agent covers the request and answers as it normally would. Tactet never guesses an agent to run.</li>
+  <li>It reads the titles of the matches and runs the one that fits. It asks the user only when more than one title fits equally well and the choice changes what happens. When nothing matches, it says that no internal agent covers the request and answers as it normally would. Tactet never guesses an agent to run.</li>
   <li>It calls <code>execAgent</code> with the user's request as the <code>request</code> input, passing the conversation id from earlier in the same chat if there is one. It remembers the id that comes back, and which agent ran.</li>
   <li>If the agent asks questions, the harness puts them to the user and runs the same agent again, with the same conversation id and the answers as inputs, under the keys the questions arrived under. A password is never collected in the chat: the harness gives the user the link to the conversation in the UI instead. While a question is unanswered, only that agent can run in the conversation.</li>
   <li>It shows the output. Text is shown as it is, and an image is described.</li>
