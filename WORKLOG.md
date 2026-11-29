@@ -3417,3 +3417,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-11-29 Home page changes reverted
 - Ram had all home page changes from the review reverted (restart sentence, card text, aria spelling). Home page lines are his; ask before changing them.
+
+## 2026-11-29 Home: change-is-live sentence
+- Ram reworded the home sentence to "A change to an agent, a profile or the runtime settings is live on the next agent run on every agent server."
