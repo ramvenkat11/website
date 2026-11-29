@@ -3446,3 +3446,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Rendered home .as-agents, harness .hn-stats, docs figure at nine widths; fine. Not uploaded.
 - Left: "about 200 milliseconds" caption inside the docs figure on how-matching-works; old content/*.md.
 - Ram: "200 milliseconds" removed everywhere, replaced with "under a second" (not "well under"); the 0.6 s split dropped too. Docs (how-it-fits-together, how-matching-works, search-quality, what-tactet-provides), two figures in gen/figures.py, html/search.html, text files. Rebuilt.
+- Ram: removed the end-to-end / internet latency and US East sentences from search-quality Speed and cost (+ txt). Lifecycle figure step label "about 200 ms" -> "under a second". license.html still says the cloud service runs from US East (lowest latency there); reported, not changed.
