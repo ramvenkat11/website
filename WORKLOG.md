@@ -3445,3 +3445,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - html/index.html: only "Hundreds of agents" -> "Thousands of agents" (label and aria).
 - Rendered home .as-agents, harness .hn-stats, docs figure at nine widths; fine. Not uploaded.
 - Left: "about 200 milliseconds" caption inside the docs figure on how-matching-works; old content/*.md.
+- Ram: "200 milliseconds" removed everywhere, replaced with "under a second" (not "well under"); the 0.6 s split dropped too. Docs (how-it-fits-together, how-matching-works, search-quality, what-tactet-provides), two figures in gen/figures.py, html/search.html, text files. Rebuilt.
