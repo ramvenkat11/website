@@ -70,7 +70,7 @@
 <h3>Rules for sys</h3>
 <p><code>sys</code> holds what the runtime provides, and can only be used as <code>sys.&lt;member&gt;</code>. An expression cannot pass <code>sys</code> to a function or store it in a variable.</p>
 <p>A secret can only be read as <code>sys.secret['NAME']</code>, with the name written out. A key held in a variable is refused, and so is <code>sys.secret</code> on its own. The name of every secret an agent uses is therefore visible in the definition; the values never are.</p>
-<p>A member of <code>sys</code> that does not exist is refused. <code>sys.inputs</code>, <code>sys.query</code>, <code>sys.secret</code> and <code>sys.exists</code> are always present. <code>sys.userEmail</code>, <code>sys.userSession</code>, <code>sys.serverIp</code> and <code>sys.cookies</code> are present only when a developer enables them. See <a href="../runtime/system-variables.html">System variables</a>.</p>
+<p>A member of <code>sys</code> that does not exist is refused. <code>sys.inputs</code>, <code>sys.request</code>, <code>sys.secret</code> and <code>sys.exists</code> are always present. <code>sys.userEmail</code>, <code>sys.userSession</code>, <code>sys.serverIp</code> and <code>sys.cookies</code> are present only when a developer enables them. See <a href="../runtime/system-variables.html">System variables</a>.</p>
 <p>Inside a command, <code>command.&lt;field&gt;</code> reads a field that the same command has already set. A field the command does not have is refused.</p>
 
 <h3>Variables that nothing sets</h3>
@@ -85,7 +85,7 @@
 <p>Secrets from environment variables and files are stored on one machine. The check therefore tells a developer that the secret exists on the agent server that validated the agent. Another agent server in the same account must have the same secrets, and the same vault when secrets come from one.</p>
 
 <h3>The validation run</h3>
-<p>Validation also runs the agent once with the developer's validation query. An expression that fails on real data fails here, before the agent can be published. See <a href="../development/trace-and-validation.html">Trace and validation</a>.</p>
+<p>Validation also runs the agent once with the developer's validation request. An expression that fails on real data fails here, before the agent can be published. See <a href="../development/trace-and-validation.html">Trace and validation</a>.</p>
 
 <h2>Stage two: running</h2>
 

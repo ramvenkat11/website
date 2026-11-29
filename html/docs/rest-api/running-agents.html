@@ -73,14 +73,14 @@
 <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td><code>agentName</code></td><td>The agent to run.</td></tr>
-<tr><td><code>inputs</code></td><td>A JSON object. The agent reads it as <code>sys.inputs</code>. The value under <code>query</code> is what the agent reads as <code>sys.query</code>; the search box sends the user's text there.</td></tr>
+<tr><td><code>inputs</code></td><td>A JSON object. The agent reads it as <code>sys.inputs</code>. The value under <code>request</code> is what the agent reads as <code>sys.request</code>; the search box sends the user's text there.</td></tr>
 <tr><td><code>convid</code></td><td>Leave it out to start a new conversation. Send the id from an earlier response to continue that conversation.</td></tr>
 <tr><td><code>stream</code></td><td><code>false</code> (the default) returns one response when the agent finishes. <code>true</code> streams the run; see <a href="streaming.html">Streaming</a>.</td></tr>
 </tbody></table></div>
 <figure class=code data-lang=bash><pre><code><span class=ps1>$ </span>curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
     -H <span class=str>&quot;Authorization: Bearer $TACTET_SERVICE_KEY&quot;</span> -H <span class=str>&quot;Content-Type: application/json&quot;</span> \
     -d <span class=str>&#x27;{&quot;agentName&quot;: &quot;morning_briefing&quot;,
-         &quot;inputs&quot;: {&quot;query&quot;: &quot;what changed overnight&quot;, &quot;team&quot;: &quot;payments&quot;}}&#x27;</span></code></pre></figure>
+         &quot;inputs&quot;: {&quot;request&quot;: &quot;what changed overnight&quot;, &quot;team&quot;: &quot;payments&quot;}}&#x27;</span></code></pre></figure>
 
 <h2 id="the-response">The response</h2>
 <div class="tablewrap"><table class="fields">
@@ -124,7 +124,7 @@
 <p>A call with a <code>convid</code> restores the conversation's state before the agent runs: agent and conversation variables and the message history. The agent named in the call does not need to be the one that ran before; a conversation moves from one agent to another, as it does after a follow-up search. A conversation expires 7 days after its last use, unless the user pinned it. The paid service, expected in early 2027, will not have this limit.</p>
 
 <h2 id="validating-a-draft">Validating a draft</h2>
-<p><code>POST /api/dev/validateDraftStream</code> runs a developer's draft against its validation query, with tracing on. The request names the <code>draftid</code> and takes the same <code>inputs</code> and <code>stream</code> fields. The response adds <code>validationSuccess</code>, <code>validationErrors</code> and <code>runtimeError</code> to the fields above. The UI's validation view is this call with <code>stream: true</code>. An ask during validation arrives as the same blocks, and a call with <code>followup: true</code> and the answers in <code>inputs</code> continues the run.</p>
+<p><code>POST /api/dev/validateDraftStream</code> runs a developer's draft against its validation request, with tracing on. The request names the <code>draftid</code> and takes the same <code>inputs</code> and <code>stream</code> fields. The response adds <code>validationSuccess</code>, <code>validationErrors</code> and <code>runtimeError</code> to the fields above. The UI's validation view is this call with <code>stream: true</code>. An ask during validation arrives as the same blocks, and a call with <code>followup: true</code> and the answers in <code>inputs</code> continues the run.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../rest-api/authentication.html'><small>Previous</small>Authentication</a><a class=next href='../rest-api/streaming.html'><small>Next</small>Streaming</a></nav>

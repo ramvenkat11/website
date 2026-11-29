@@ -84,7 +84,7 @@
 <tbody>
 <tr><td>Name</td><td><code>chat</code></td></tr>
 <tr><td>System</td><td><code>{ 'You are the support assistant for ' + const.product + '. Answer in ' + const.language + '.' }</code></td></tr>
-<tr><td>User</td><td><code>{ sys.query }</code></td></tr>
+<tr><td>User</td><td><code>{ sys.request }</code></td></tr>
 </tbody></table></div>
 <p><code>sys.exists('const', 'maxItems')</code> tells you whether a key is present.</p>
 
@@ -131,7 +131,7 @@
 <tbody>
 <tr><td>Name</td><td><code>chat</code></td></tr>
 <tr><td>System</td><td><code>{ 'You support ' + const.product + '. Reply in ' + const.language + ', in at most ' + str(const.maxItems) + ' sentences.' }</code></td></tr>
-<tr><td>User</td><td><code>{ sys.query }</code></td></tr>
+<tr><td>User</td><td><code>{ sys.request }</code></td></tr>
 <tr><td>Scope</td><td><code>agent</code></td></tr>
 <tr><td>Doc</td><td>Text questions from the customer.</td></tr>
 </tbody></table></div>
@@ -139,7 +139,7 @@
 <tbody>
 <tr><td>Name</td><td><code>with_photo</code></td></tr>
 <tr><td>System</td><td><code>{ 'You support ' + const.product + '. Describe what you see, then answer. Reply in ' + const.language + '.' }</code></td></tr>
-<tr><td>User</td><td><code>{ [sys.query, {'contentType': 'image', 'data': sys.inputs['photo'], 'mimeType': 'image/jpeg'}] }</code></td></tr>
+<tr><td>User</td><td><code>{ [sys.request, {'contentType': 'image', 'data': sys.inputs['photo'], 'mimeType': 'image/jpeg'}] }</code></td></tr>
 <tr><td>Scope</td><td><code>agent</code></td></tr>
 <tr><td>Doc</td><td>Questions that come with a photo of the device.</td></tr>
 </tbody></table></div>

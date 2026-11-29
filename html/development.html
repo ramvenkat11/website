@@ -79,8 +79,8 @@
 <span class="al-note" style="margin-left:4ch"><span class="an">1</span>Every run starts in the function named <code>main</code>.</span>      <span class=key>&quot;commands&quot;</span>: {
         <span class="al" data-n="2"><span class=key>&quot;api&quot;</span>: {</span>
 <span class="al-note" style="margin-left:8ch"><span class="an">2</span>The <code>api</code> command calls the API that the <code>knowledgeBase</code> profile names. The URL and the credentials are in the profile.</span>          <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;knowledgeBase&quot;</span>,
-          <span class="al" data-n="3"><span class=key>&quot;queryParams&quot;</span>: { <span class=key>&quot;q&quot;</span>: <span class=str>&quot;<span class=ex>{ sys.query }</span>&quot;</span> }</span>
-<span class="al-note" style="margin-left:10ch"><span class="an">3</span>A string enclosed in braces is a Python expression. <code>sys.query</code> contains the user&rsquo;s request.</span>        },
+          <span class="al" data-n="3"><span class=key>&quot;queryParams&quot;</span>: { <span class=key>&quot;q&quot;</span>: <span class=str>&quot;<span class=ex>{ sys.request }</span>&quot;</span> }</span>
+<span class="al-note" style="margin-left:10ch"><span class="an">3</span>A string enclosed in braces is a Python expression. <code>sys.request</code> contains the user&rsquo;s request.</span>        },
         <span class=key>&quot;var&quot;</span>: {
           <span class="al" data-n="4"><span class=key>&quot;passages&quot;</span>: <span class=str>&quot;<span class=ex>{ [hit[&#x27;text&#x27;] for hit in result[:5]] }</span>&quot;</span></span>
 <span class="al-note" style="margin-left:10ch"><span class="an">4</span><code>result</code> contains what the last command returned. This expression keeps the text of the first five hits in a variable named <code>passages</code>.</span>        },
@@ -96,7 +96,7 @@
         <ol class="anno-notes">
           <li data-n="1"><span class="an">1</span>Every run starts in the function named <code>main</code>.</li>
           <li data-n="2"><span class="an">2</span>The <code>api</code> command calls the API that the <code>knowledgeBase</code> profile names. The URL and the credentials are in the profile.</li>
-          <li data-n="3"><span class="an">3</span>A string enclosed in braces is a Python expression. <code>sys.query</code> contains the user&rsquo;s request.</li>
+          <li data-n="3"><span class="an">3</span>A string enclosed in braces is a Python expression. <code>sys.request</code> contains the user&rsquo;s request.</li>
           <li data-n="4"><span class="an">4</span><code>result</code> contains what the last command returned. This expression keeps the text of the first five hits in a variable named <code>passages</code>.</li>
           <li data-n="5"><span class="an">5</span>The <code>llm</code> command names a prompt. The prompt&rsquo;s text is kept outside the definition and reads <code>passages</code>. The answer is streamed to the user.</li>
         </ol>
@@ -272,7 +272,7 @@
               <span class="pl-kind"><a href="docs/agent-definition/prompts.html">Prompt</a></span>
               <span class="pl-name">ticket_status</span>
               <span class="pl-row"><span>System</span><span>You are the IT helpdesk. Say where each open ticket stands, in under 80 words.</span></span>
-              <span class="pl-row"><span>User</span><span><code>{ f'{sys.query} Open tickets: {tickets}' }</code></span></span>
+              <span class="pl-row"><span>User</span><span><code>{ f'{sys.request} Open tickets: {tickets}' }</code></span></span>
               <span class="pl-row"><span>Scope</span><span>conversation</span></span>
               <span class="pl-foot">Edited with the draft, on its Prompts tab.</span>
             </div>
@@ -306,7 +306,7 @@
         </div>
         <div class="step-sec">
           <h2>Validate</h2>
-          <p>Validation checks the definition against the schema and the security rules. It also confirms that everything the agent names exists in the account. The agent server then runs the draft against a sample request, the validation query, and shows the <a href="docs/development/trace-and-validation.html">trace</a>: every command that ran, the values it received, and what it returned. A draft cannot be published until it validates.</p>
+          <p>Validation checks the definition against the schema and the security rules. It also confirms that everything the agent names exists in the account. The agent server then runs the draft against a sample request, the validation request, and shows the <a href="docs/development/trace-and-validation.html">trace</a>: every command that ran, the values it received, and what it returned. A draft cannot be published until it validates.</p>
           <p>The <a href="demo-trace.html">Trace demo</a> shows a trace of a running agent.</p>
         </div>
         <div class="step-sec">

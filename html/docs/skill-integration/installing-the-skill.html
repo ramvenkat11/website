@@ -92,8 +92,8 @@ echo -n &lt;the integration token&gt; &gt; ~/.tactet/token
 chmod 600 ~/.tactet/token</code></pre></figure>
 
 <h2 id="testing-the-skill">Testing the skill</h2>
-<figure class=code data-lang=text><pre><code>python3 tactet/scripts/tactet.py search &#x27;{&quot;query&quot;: &quot;where is order 4182&quot;}&#x27;
-python3 tactet/scripts/tactet.py execAgent &#x27;{&quot;agentName&quot;: &quot;order_status&quot;, &quot;inputs&quot;: {&quot;query&quot;: &quot;where is order 4182&quot;}}&#x27;</code></pre></figure>
+<figure class=code data-lang=text><pre><code>python3 tactet/scripts/tactet.py search &#x27;{&quot;request&quot;: &quot;where is order 4182&quot;}&#x27;
+python3 tactet/scripts/tactet.py execAgent &#x27;{&quot;agentName&quot;: &quot;order_status&quot;, &quot;inputs&quot;: {&quot;request&quot;: &quot;where is order 4182&quot;}}&#x27;</code></pre></figure>
 <p>Each call prints one JSON object. A failed call prints a message and exits with a non-zero status, so the harness sees what went wrong: a refused token, a server it cannot reach, or a call the token may not make.</p>
 
 <h2 id="supported-harnesses">Supported harnesses</h2>

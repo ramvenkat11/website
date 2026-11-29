@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Running an agent — Tactet docs</title>
-<meta name="description" content="The bot calls execAgent with the agent name and the user&#x27;s request. The request goes in inputs under the name query.">
+<meta name="description" content="The bot calls execAgent with the agent name and the user&#x27;s request. The request goes in inputs under the name request.">
 <link rel="canonical" href="https://tactet.com/docs/chat-integrations/running-an-agent.html">
 <meta property="og:title" content="Running an agent — Tactet docs">
-<meta property="og:description" content="The bot calls execAgent with the agent name and the user&#x27;s request. The request goes in inputs under the name query.">
+<meta property="og:description" content="The bot calls execAgent with the agent name and the user&#x27;s request. The request goes in inputs under the name request.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/chat-integrations/running-an-agent.html">
 <meta property="og:image" content="https://tactet.com/images/og13.png">
@@ -66,10 +66,10 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../chat-integrations/index.html'>Chat integrations</a></div>
     <article class="docs-article">
       <h1>Running an agent</h1>
-      <p class="lead">The bot calls <code>execAgent</code> with the agent name and the user's request. The request goes in <code>inputs</code> under the name <code>query</code>.</p>
+      <p class="lead">The bot calls <code>execAgent</code> with the agent name and the user's request. The request goes in <code>inputs</code> under the name <code>request</code>.</p>
 
 <figure class=code data-lang=json><div class=bar><span>The request</span></div><pre><code>{ &quot;agentName&quot;: &quot;hr_policy&quot;,
-  &quot;inputs&quot;: { &quot;query&quot;: &quot;how much vacation have I accrued&quot; },
+  &quot;inputs&quot;: { &quot;request&quot;: &quot;how much vacation have I accrued&quot; },
   &quot;convid&quot;: &quot;…&quot; }</code></pre></figure>
 <p>Leave <code>convid</code> out to start a conversation. The response carries the new identifier. Pass that identifier on every later call to continue the same conversation. Leave the field out altogether rather than sending an empty string, which is rejected.</p>
 

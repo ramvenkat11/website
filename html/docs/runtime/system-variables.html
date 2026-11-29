@@ -71,7 +71,7 @@
 <h2 id="always-present">Always present</h2>
 <ul>
   <li><code>sys.inputs</code> is the inputs the agent was called with.</li>
-  <li><code>sys.query</code> is the user's request.</li>
+  <li><code>sys.request</code> is the user's request.</li>
   <li><code>sys.secret</code> reads a secret by name, as <code>sys.secret['name']</code>; see <a href="../security/secret-vault.html">Secret vault</a>.</li>
   <li><code>sys.exists</code> answers whether a variable exists, as <code>sys.exists(scope, name)</code>; see <a href="../agent-definition/python-expressions.html#checking-whether-a-variable-exists">Python expressions</a>.</li>
 </ul>
@@ -79,7 +79,7 @@
 <h2 id="enabled-here">Enabled here</h2>
 <div class=tablewrap><table class=fields><thead><tr><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>userEmail</code></td><td>Email of the user.</td></tr><tr><td><code>userSession</code></td><td>A hashed value of the session ID of the user in the agent server. This can be used to store data that is specific to the current user session.</td></tr><tr><td><code>serverIp</code></td><td>IP address of the agent server as seen by the cloud service. This can be used in logging server specific activity.</td></tr><tr><td><code>cookies</code></td><td>User cookies in the request. This can expose the raw session ID of the user and other such secret values. This needs to be used carefully.</td></tr></tbody></table></div>
 <p><code>cookies</code> needs care. The cookies carry the user's raw session ID, and an agent that writes them into its output, a variable or a call to an outside system has given that session away. Enable <code>cookies</code> only when an agent needs them, and never let the value leave the agent server. The setting is for the whole account, so every agent can then read them.</p>
-<div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>sysVariables</code></td><td class=ty>list of &quot;userEmail&quot; | &quot;userSession&quot; | &quot;serverIp&quot; | &quot;cookies&quot;</td><td class=dflt></td><td>Which system variables agents can read from the &#x27;sys&#x27; namespace. &#x27;inputs&#x27; and &#x27;query&#x27; are always available.</td></tr></tbody></table></div>
+<div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>sysVariables</code></td><td class=ty>list of &quot;userEmail&quot; | &quot;userSession&quot; | &quot;serverIp&quot; | &quot;cookies&quot;</td><td class=dflt></td><td>Which system variables agents can read from the &#x27;sys&#x27; namespace. &#x27;inputs&#x27;, &#x27;request&#x27;, &#x27;secret&#x27; and &#x27;exists&#x27; are always available.</td></tr></tbody></table></div>
 
     </article>
     <nav class=prevnext><a class=prev href='../runtime/allowlist.html'><small>Previous</small>Allowlist</a><a class=next href='../runtime/compile-rules.html'><small>Next</small>Compile rules</a></nav>

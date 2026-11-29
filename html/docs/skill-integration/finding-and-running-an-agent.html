@@ -84,7 +84,7 @@
 <ol>
   <li>The harness judges from the skill's description that the request is for a company agent. It sends the request to <code>search</code> as the user wrote it. Tactet refuses a request shorter than eight characters, so a message such as "thanks" is treated as conversation.</li>
   <li>It reads the titles of the matches and runs the one that fits. It asks the user only when two titles fit equally well and the choice changes what happens. When nothing matches, it says that no internal agent covers the request and answers as it normally would. Tactet never guesses an agent to run.</li>
-  <li>It calls <code>execAgent</code> with the user's request as the <code>query</code> input, passing the conversation id from earlier in the same chat if there is one. It remembers the id that comes back, and which agent ran.</li>
+  <li>It calls <code>execAgent</code> with the user's request as the <code>request</code> input, passing the conversation id from earlier in the same chat if there is one. It remembers the id that comes back, and which agent ran.</li>
   <li>If the agent asks questions, the harness puts them to the user and runs the same agent again, with the same conversation id and the answers as inputs, under the keys the questions arrived under. A password is never collected in the chat: the harness gives the user the link to the conversation in the UI instead. While a question is unanswered, only that agent can run in the conversation.</li>
   <li>It shows the output. Text is shown as it is, and an image is described.</li>
 </ol>

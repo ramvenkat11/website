@@ -13,7 +13,7 @@
 <div class="tablewrap"><table class="fields data">
 <thead><tr><th>Hook</th><th>When it is called</th><th>The dict holds</th></tr></thead>
 <tbody>
-<tr><td><code>onAgentStart</code><small>On agent start</small></td><td>Before the agent runs. If it raises, the agent stops and the user sees the message.</td><td><code>convid</code>, <code>agentName</code>, <code>agentVersion</code>, <code>userEmail</code>, <code>query</code>, <code>inputs</code>, <code>isValidation</code>, <code>isNewConversation</code>, and <code>startFromAsk</code>, true when the run answers an <code>ask</code>.</td></tr>
+<tr><td><code>onAgentStart</code><small>On agent start</small></td><td>Before the agent runs. If it raises, the agent stops and the user sees the message.</td><td><code>convid</code>, <code>agentName</code>, <code>agentVersion</code>, <code>userEmail</code>, <code>request</code>, <code>inputs</code>, <code>isValidation</code>, <code>isNewConversation</code>, and <code>startFromAsk</code>, true when the run answers an <code>ask</code>.</td></tr>
 <tr><td><code>onAgentEnd</code><small>On agent end</small></td><td>After the agent finishes successfully or pauses on an <code>ask</code>, before the run is recorded. If it raises, the agent fails.</td><td>The same keys, plus <code>resultCode</code>, <code>endWithAsk</code> and <code>output</code>, the agent's output as JSON.</td></tr>
 <tr><td><code>onAgentError</code><small>On agent error</small></td><td>After the agent fails, before the run is recorded. If it raises, its message is reported as the error instead.</td><td>The same keys, plus <code>resultCode</code>, <code>errorMessage</code> and <code>path</code>, the command path where the agent failed.</td></tr>
 </tbody></table></div>

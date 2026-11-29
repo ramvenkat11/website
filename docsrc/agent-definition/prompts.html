@@ -5,7 +5,7 @@
 <tbody>
 <tr><td>Name</td><td><code>orders</code></td></tr>
 <tr><td>System</td><td><code>You answer questions about orders. Answer in under 100 words.</code></td></tr>
-<tr><td>User</td><td><code>{ sys.query }</code></td></tr>
+<tr><td>User</td><td><code>{ sys.request }</code></td></tr>
 <tr><td>Scope</td><td><code>conversation</code></td></tr>
 <tr><td>Doc</td><td>Answers questions about orders, with the getOrder tool.</td></tr>
 </tbody></table></div>
@@ -30,12 +30,12 @@
   <li>local variables set earlier in the same function: <code>{ city }</code>;</li>
   <li>the function's arguments: <code>{ topic }</code> in a function called with <code>topic</code>;</li>
   <li>agent and conversation variables: <code>{ agent.mood }</code>, <code>{ conv.lang }</code>;</li>
-  <li>the <code>sys</code> namespace: <code>{ sys.query }</code>, <code>{ sys.userEmail }</code>;</li>
+  <li>the <code>sys</code> namespace: <code>{ sys.request }</code>, <code>{ sys.userEmail }</code>;</li>
   <li>the agent's <a href="const.html">const</a>: <code>{ const.city }</code>.</li>
 </ul>
 <x-code lang="jsonc" nocheck>
 "system": "{ 'You answer questions about ' + const.product + '. Reply in ' + const.language + '.' }",
-"user": "{ f'{sys.query} (customer tier: {tier})' }"
+"user": "{ f'{sys.request} (customer tier: {tier})' }"
 </x-code>
 <p>The rules of every other expression apply: only functions on the allowlist, no dunder or private names, and printable ASCII inside the braces. Text outside ASCII is allowed in values, including const values, but not directly inside <code>{ ... }</code>. Use an escape such as <code>\u00e9</code>, or keep the text in const.</p>
 <p>Prompt texts are stored in the cloud service in plain form. Text that is sensitive belongs in the <a href="const.html">const</a>, which is stored encrypted, and the prompt reads it as <code>{ const.name }</code>.</p>
@@ -67,7 +67,7 @@
 <p>The <strong>system</strong> text must evaluate to text.</p>
 <p>The <strong>user</strong> text may evaluate to:</p>
 <ul>
-  <li>text: <code>{ sys.query }</code>;</li>
+  <li>text: <code>{ sys.request }</code>;</li>
   <li>a content part, either text, <code>{"contentType": "text", "text": "..."}</code>, or an image, <code>{"contentType": "image", "data": "&lt;base64&gt;", "mimeType": "image/png"}</code>;</li>
   <li>a list of those, which becomes one user turn with several parts.</li>
 </ul>

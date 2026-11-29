@@ -92,7 +92,7 @@
 
 <h2 id="rules">Rules</h2>
 <ul>
-  <li>An input cannot be named <code>query</code>.</li>
+  <li>An input cannot be named <code>request</code>.</li>
   <li><code>ask</code> is not allowed inside a <code>for</code> block or in error handling, nor in any function called from those places. The agent fails validation.</li>
   <li><code>ask</code> is allowed in a function run by <a href="parallel.html#asking-from-a-branch"><code>parallel</code></a>. The command waits for every branch, sends the questions of all the paused branches together, and resumes each branch with its own answers.</li>
   <li><code>ask</code> is allowed inside a function that the LLM calls as a tool. The tool loop resumes where the agent paused.</li>

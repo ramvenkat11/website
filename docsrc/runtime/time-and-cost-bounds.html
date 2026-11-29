@@ -5,7 +5,7 @@
 
 <h2>Time limit</h2>
 <p>The time limit is the number of seconds one run may take, a whole number of at least 1. It covers everything in the run: the commands, the LLM calls, the API and database calls, and the tool calls.</p>
-<p>A run that exceeds the limit is stopped at the next point where it waits: an LLM, API, database or MCP call in progress is canceled. Otherwise the run stops between commands. The run ends with the result code <code>timedOut</code>, and the message gives the number of seconds and names the limit. The stop cannot be caught by <a href="../agent-execution/error-handling.html"><code>onError</code></a>.</p>
+<p>A run that exceeds the limit is stopped at the next point where it waits: an LLM, API, database or MCP call in progress is canceled. Otherwise the run stops between commands. The run ends with the result code <code>timedOut</code>, and the user reads <em>This request took longer than this agent's time limit allows.</em> The error recorded for the developer gives the number of seconds. The stop cannot be caught by <a href="../agent-execution/error-handling.html"><code>onError</code></a>.</p>
 <p>A loop of plain expressions yields to the agent server at the interval that the <em>yield loops after</em> setting in <a href="runtime-limits.html">Runtime limits</a> gives, so that the limit applies inside the loop too. A single expression that computes for a long time is not interrupted.</p>
 
 <h2>LLM cost limit</h2>

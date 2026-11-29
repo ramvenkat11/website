@@ -33,8 +33,8 @@ chmod 600 ~/.tactet/token
 
 <h2>Testing the skill</h2>
 <x-code lang="text">
-python3 tactet/scripts/tactet.py search '{"query": "where is order 4182"}'
-python3 tactet/scripts/tactet.py execAgent '{"agentName": "order_status", "inputs": {"query": "where is order 4182"}}'
+python3 tactet/scripts/tactet.py search '{"request": "where is order 4182"}'
+python3 tactet/scripts/tactet.py execAgent '{"agentName": "order_status", "inputs": {"request": "where is order 4182"}}'
 </x-code>
 <p>Each call prints one JSON object. A failed call prints a message and exits with a non-zero status, so the harness sees what went wrong: a refused token, a server it cannot reach, or a call the token may not make.</p>
 

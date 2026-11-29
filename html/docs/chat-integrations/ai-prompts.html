@@ -109,7 +109,7 @@ CONNECTING A PERSON  (run once per person, no password is ever handled by the bo
 
 FINDING AN AGENT
   POST BASE/api/exec/search
-    in : { &quot;query&quot;: &quot;the person&#x27;s question&quot; }        at least 8 characters
+    in : { &quot;request&quot;: &quot;the person&#x27;s question&quot; }        at least 8 characters
     out: { &quot;success&quot;: true,
            &quot;searchResults&quot;: [ { &quot;agentName&quot;: &quot;...&quot;, &quot;agentTitle&quot;: &quot;...&quot; } ] }
   Up to two results, best first. You decide what to do with them: run the first
@@ -119,7 +119,7 @@ FINDING AN AGENT
 
 RUNNING AN AGENT
   POST BASE/api/exec/execAgent
-    in : { &quot;agentName&quot;: &quot;...&quot;, &quot;inputs&quot;: { &quot;query&quot;: &quot;the person&#x27;s question&quot; },
+    in : { &quot;agentName&quot;: &quot;...&quot;, &quot;inputs&quot;: { &quot;request&quot;: &quot;the person&#x27;s question&quot; },
            &quot;stream&quot;: false, &quot;convid&quot;: &quot;...&quot; }
          Leave convid out to start a conversation. Pass it to continue one.
     out: { &quot;success&quot;: true, &quot;convid&quot;: &quot;...&quot;, &quot;agentName&quot;: &quot;...&quot;,
@@ -242,7 +242,7 @@ RULES YOU MUST FOLLOW
   <li>The connect flow never returns the token to the browser. Code that reads a token from a redirect or from the page has invented that.</li>
   <li>The token comes back once. Code that expects to fetch the token again later is wrong.</li>
   <li><code>unknownConversation</code> means start a new conversation. Code that treats it as a failure shows people an error when a conversation simply expired.</li>
-  <li>The request goes in <code>inputs</code> under the name <code>query</code>. The request is not a top-level field.</li>
+  <li>The request goes in <code>inputs</code> under the name <code>request</code>. The request is not a top-level field.</li>
   <li><code>convid</code> is left out to start a conversation. The field is not set to null and not set to an empty string.</li>
   <li>An agent that asks needs the same <code>convid</code> on the next call, or the agent starts again from the beginning.</li>
   <li>In Slack, opening a form directly from a message event cannot work. Generated code that does that fails the first time an agent asks for anything.</li>
