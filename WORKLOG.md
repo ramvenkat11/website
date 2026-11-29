@@ -3411,3 +3411,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Visual changes: home figure chat box now "Slack · Teams · Google Chat" (wraps to two or three lines when narrow; client row columns 1.2/1.1/.9/.8) and "Tactet skill" chip; runtime.html orders agent copied from development.html. Rendered and inspected.
 - Held, for Ram: A1 (compiler refuses function-body variables in a function's onError, so error-handling.html was right); D26 "everything else is a developer's" (the UI shows Operations to administrators only); service-account refused actions (no list); E15 and other schema text (s2oserver); "Draft with AI is not a chatbot" kept; docs page title "Agents building on each other" kept.
 - Nothing uploaded.
+
+## 2026-11-29 Home figure reverted
+- Ram had the home figure changes reverted: chat box back to "Slack · Teams", chip back to "tactet-skill", column widths and CSS restored (styles.css has no diff). The aria-label keeps only the "color" spelling.
