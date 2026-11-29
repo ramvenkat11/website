@@ -3423,3 +3423,10 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-11-29 Intellectual property page
 - Removed the "Search that executes" trademark paragraph from html/legal/intellectual.html at Ram's request. Hidden text still mentions trademarks; asked Ram.
+
+## 2026-11-29 query -> request rename (s2oserver release 38)
+- docsrc (25 pages), gen/figures.py (3 figures), html/development.html, html/search.html figure key, content/pages/development.txt: sys.query -> sys.request, inputs.query -> inputs.request, {"query"} -> {"request"} for search/execAgent, getConversation .request, hook argument request, ask reserved name request, validation query -> validation request. Memory command "query", queryParams and SQL left alone.
+- trace-and-validation.html quotes the real ui1 labels: "Test request", "Follow-up request", "Start over with the test request" (the note said "Validation request"; ui1 DraftQueryField.tsx says Test request). Told Ram.
+- memory.html: one run deletes at most 25 labels. time-and-cost-bounds.html: user message for the time limit.
+- Rebuilt 147 pages. Left: html/demo-agents/* and html/demo-agents.json (s2oserver copies), html/demo/demo.js (ui1 build), old content/*.md sources.
+- Review 2026-11-28 decisions were already applied earlier; held items unchanged.
