@@ -3414,3 +3414,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-11-29 Home figure reverted
 - Ram had the home figure changes reverted: chat box back to "Slack · Teams", chip back to "tactet-skill", column widths and CSS restored (styles.css has no diff). The aria-label keeps only the "color" spelling.
+
+## 2026-11-29 Home page changes reverted
+- Ram had all home page changes from the review reverted (restart sentence, card text, aria spelling). Home page lines are his; ask before changing them.
