@@ -195,7 +195,7 @@
       <div class="section-head center">
         <h2>Stateless agent servers scale horizontally and stay in&nbsp;sync</h2>
         <p>An agent server is <a href="docs/introduction/parts-of-the-system.html">stateless</a>: the cloud service provides state, search and&nbsp;reporting. Run one agent server or several in a <a href="docs/system-management/agent-servers.html">cluster</a>, and any agent server can serve any&nbsp;request.</p>
-        <p>A newly published agent, or a change to a profile or to the configuration, is <a href="docs/runtime/overview.html#how-a-change-reaches-every-agent-server">live on the next agent run</a> on every agent&nbsp;server.</p>
+        <p>A change to an agent, a profile or the runtime settings is <a href="docs/runtime/overview.html#how-a-change-reaches-every-agent-server">live on the next agent run</a> on every agent&nbsp;server.</p>
       </div>
       <div class="ui-fig">
       <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has three parts: an agent server and a UI in your organization, and a cloud service, which is shared or dedicated. The three are drawn in the same dark colour. A browser running the UI, used by users, developers and admins, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls company systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server keeps no state: an encrypted link connects it to the cloud service, which provides state, search and reports.">
