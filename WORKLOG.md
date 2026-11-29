@@ -3430,3 +3430,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - memory.html: one run deletes at most 25 labels. time-and-cost-bounds.html: user message for the time limit.
 - Rebuilt 147 pages. Left: html/demo-agents/* and html/demo-agents.json (s2oserver copies), html/demo/demo.js (ui1 build), old content/*.md sources.
 - Review 2026-11-28 decisions were already applied earlier; held items unchanged.
+- Ram: the term is "test request", not "validation request". Replaced in docsrc, html/development.html and its text file; rebuilt. Built field tables from s2oserver models may still say "validation request" (schema text).
