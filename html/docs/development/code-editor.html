@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Agent editor — Tactet docs</title>
-<meta name="description" content="An agent is written as a definition: a JSONC document with a functions object, each function holding the commands it runs. The Agent definition editor on the…">
+<meta name="description" content="An agent is written as a definition: a JSONC document with a functions object, each function holding the commands it runs. The agent editor on the draft page…">
 <link rel="canonical" href="https://tactet.com/docs/development/code-editor.html">
 <meta property="og:title" content="Agent editor — Tactet docs">
-<meta property="og:description" content="An agent is written as a definition: a JSONC document with a functions object, each function holding the commands it runs. The Agent definition editor on the…">
+<meta property="og:description" content="An agent is written as a definition: a JSONC document with a functions object, each function holding the commands it runs. The agent editor on the draft page…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/development/code-editor.html">
 <meta property="og:image" content="https://tactet.com/images/og13.png">
@@ -66,10 +66,10 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../development/index.html'>Development process</a></div>
     <article class="docs-article">
       <h1>Agent editor</h1>
-      <p class="lead">An agent is written as a definition: a JSONC document with a <code>functions</code> object, each function holding the commands it runs. The <strong>Agent definition</strong> editor on the draft page is where you write it. The editor is built on Monaco, the editor inside Visual Studio Code, and it knows the Tactet agent language, so it suggests what comes next and points out mistakes as you type.</p>
+      <p class="lead">An agent is written as a definition: a JSONC document with a <code>functions</code> object, each function holding the commands it runs. The agent editor on the draft page is where you write it. The editor is built on Monaco, the editor inside Visual Studio Code, and it knows the Tactet agent language, so it suggests what comes next and points out mistakes as you type.</p>
 
 <h2 id="what-the-editor-knows">What the editor knows</h2>
-<p>The editor learns the agent language from the agent schema that the cloud service publishes: the same schema validation checks your agent against. The schema covers every command, the fields each command takes, what type each field holds, and a sentence describing each one. A command or field added to Tactet appears in the editor at once, and what the editor suggests is what validation accepts.</p>
+<p>The editor learns the agent language from the agent schema that the cloud service publishes: the same schema validation checks your agent against. The schema covers every command, the fields each command takes, what type each field holds, and a sentence describing each one. A command or field added to Tactet appears in the editor the next time the UI is loaded, and what the editor suggests is what validation accepts.</p>
 <p>The schema is loaded the first time you open the editor and kept for the rest of the session. If it cannot be loaded, the editor still works as a plain JSON editor, without the suggestions and checks described below.</p>
 
 <h2 id="adding-a-command">Adding a command</h2>
@@ -88,7 +88,7 @@
 <tr><td>Observability</td><td><code>progress</code>, <code>trace</code>, <code>log</code></td></tr>
 </tbody></table></div>
 <p>Keep typing to filter the list. Up and Down move through it, and the box under the list describes the highlighted command. Enter, Tab or a click inserts the command; Escape closes the list. The list shows only the commands allowed where you are typing.</p>
-<p>Choosing a command inserts it with the fields you will almost always need: <code>if</code> arrives with <code>condition</code>, <code>then</code> and <code>else</code>; <code>for</code> with <code>iter</code>, <code>loopVar</code> and <code>do</code>; <code>api</code> with <code>profile</code>, <code>path</code>, <code>queryParams</code> and <code>body</code>. Each field is given a starter value to replace: <code>"{  }"</code> for a Python expression, <code>{}</code> for a block of commands, one empty object for a list of objects, the first value for a field with a fixed set of values, and the default for a field that has one. A block cannot hold the same key twice, so when it already has a <code>var</code>, the next one is inserted as <code>var.1</code>, then <code>var.2</code>. The command is indented to match its surroundings, a comma is added to the previous entry if it needs one, and the cursor is placed where you type next.</p>
+<p>Choosing a command inserts it with the fields you will almost always need: <code>if</code> arrives with <code>condition</code>, <code>then</code> and <code>else</code>; <code>for</code> with <code>iter</code>, <code>loopVar</code> and <code>do</code>; <code>api</code> with <code>profile</code>, <code>path</code>, <code>queryParams</code> and <code>body</code>. Each field is given a starter value to replace: <code>"{  }"</code> for a Python expression, <code>{}</code> for a block of commands, one empty object for a list of objects, the first value for a field with a fixed set of values, and the default for a field that has one. A block cannot hold the same key twice, so when it already has a <code>var</code>, the next one is inserted as <code>var.1</code>, then <code>var.2</code>. Any suffix works; the editor counts from 1. The command is indented to match its surroundings, a comma is added to the previous entry if it needs one, and the cursor is placed where you type next.</p>
 
 <h2 id="suggestions-as-you-type">Suggestions as you type</h2>
 <p>Everywhere else a key belongs, the editor shows the next likely key as gray text ahead of the cursor. Tab or Enter accepts it; keep typing to ignore it. Inside a function: <code>description</code>, <code>args</code>, <code>commands</code> and <code>onError</code>. Inside a function argument: <code>type</code>, <code>description</code> and <code>required</code>. Inside a command: that command's fields, required ones first, so that a deleted <code>condition</code> is the first thing suggested back. Inside a list of objects, such as an <code>ask</code>'s <code>inputs</code>: the fields each entry takes. Only keys that are not already there are suggested, and the suggestion appears even on an empty line, so an unfinished object shows what it is still missing.</p>

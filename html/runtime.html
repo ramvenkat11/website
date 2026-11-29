@@ -69,22 +69,29 @@
     <div class="container">
       <figure class="anno" aria-label="The orders agent, annotated with what the runtime supplies">
         <div class="codecard"><div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">orders.jsonc</span></div><pre><code>{
+  <span class=cm>// Answers questions about orders.</span>
+  <span class=cm>// The model calls getOrder when it needs one.</span>
   <span class=key>&quot;functions&quot;</span>: {
     <span class=key>&quot;getOrder&quot;</span>: {
+      <span class=key>&quot;description&quot;</span>: <span class=str>&quot;Looks up one order by its number.&quot;</span>,
       <span class=key>&quot;args&quot;</span>: { <span class=key>&quot;orderId&quot;</span>: { <span class=key>&quot;type&quot;</span>: <span class=str>&quot;str&quot;</span> } },
       <span class=key>&quot;commands&quot;</span>: {
+        <span class=key>&quot;progress&quot;</span>: <span class=str>&quot;Looking up the order&quot;</span>,
+        <span class=key>&quot;log&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;Order {orderId} requested by {sys.userEmail}&#x27; }</span>&quot;</span>,
         <span class=key>&quot;api&quot;</span>: {
           <span class="al" data-n="1"><span class=key>&quot;profile&quot;</span>: <span class=str>&quot;orders&quot;</span>,</span>
-<span class="al-note" style="margin-left:10ch"><span class="an">1</span>The profile holds the host, credentials, and headers; the agent never sees them. Profiles are shared across the account, so an agent can reach only the destinations named by those profiles.</span>          <span class="al" data-n="2"><span class=key>&quot;path&quot;</span>: <span class=str>&quot;{ f&#x27;/orders/{orderId}&#x27; }&quot;</span></span>
+<span class="al-note" style="margin-left:10ch"><span class="an">1</span>The profile holds the host, credentials, and headers; the agent never sees them. Profiles are shared across the account, so an agent can reach only the destinations named by those profiles.</span>          <span class="al" data-n="2"><span class=key>&quot;path&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;/orders/{orderId}&#x27; }</span>&quot;</span></span>
 <span class="al-note" style="margin-left:10ch"><span class="an">2</span>A Python expression runs with the account&rsquo;s allowlist instead of Python&rsquo;s built-ins. Any name not on the allowlist is unavailable to the agent. Validation rejects dunders and other dangerous constructs. See <a href="docs/runtime/compile-rules.html">compile rules</a>.</span>        },
-        <span class=key>&quot;return&quot;</span>: <span class=str>&quot;{ result }&quot;</span>
+        <span class=key>&quot;trace&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;Status: {result[&#x27;status&#x27;]}&#x27; }</span>&quot;</span>,
+        <span class=key>&quot;progress.done&quot;</span>: <span class=str>&quot;Found the order&quot;</span>,
+        <span class=key>&quot;return&quot;</span>: <span class=str>&quot;<span class=ex>{ result }</span>&quot;</span>   <span class=cm>// the order goes back to the model</span>
       }
     },
     <span class=key>&quot;main&quot;</span>: {
       <span class=key>&quot;commands&quot;</span>: {
         <span class=key>&quot;llm&quot;</span>: {
           <span class="al" data-n="3"><span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>,</span>
-<span class="al-note" style="margin-left:10ch"><span class="an">3</span>The LLM profile holds the model, key, and prices. After every call, the agent server adds the cost to the run&rsquo;s total and stops the run when it exceeds the agent&rsquo;s cost limit.</span>          <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;orders&quot;</span>,
+<span class="al-note" style="margin-left:10ch"><span class="an">3</span>The LLM profile holds the model, key, and prices. After every call, the agent server adds the cost to the run&rsquo;s total and stops the run when it exceeds the agent&rsquo;s LLM cost limit.</span>          <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;orders&quot;</span>,
           <span class=key>&quot;functions&quot;</span>: [<span class=str>&quot;getOrder&quot;</span>],
           <span class="al" data-n="4"><span class=key>&quot;streamOutput&quot;</span>: <span class=kw>true</span></span>
 <span class="al-note" style="margin-left:10ch"><span class="an">4</span>The runtime also handles streaming, conversation state, pauses for a user&rsquo;s answer, and the run&rsquo;s time limit. The agent does not specify any of them.</span>        }
@@ -153,7 +160,7 @@
         <p>Every agent has two limits and is published and run with both.</p>
       </div>
       <div class="fw-text">
-        <p>The time limit is the number of seconds one agent run may take. A run that exceeds it ends with the result code <code>timedOut</code>. The LLM cost limit is the amount, in US dollars, that one run may spend on LLM calls. The agent server calculates the cost of every call using the LLM profile, stops the run when the total exceeds the limit, and tells the user why. An agent that looks up one record can be limited to a few seconds and a few cents; an agent that researches a question can receive more of both. A draft starts with default limits, and its validation run must stay within them. Publishing applies the same limits to the agent. A developer can change the limits on a published agent, and the <a href="docs/reports/index.html">reports</a> show how much time and money each agent&rsquo;s runs use. See <a href="docs/runtime/time-and-cost-bounds.html">Time and cost limits</a> in the docs.</p>
+        <p>The time limit is the number of seconds one agent run may take. A run that exceeds it ends with the result code <code>timedOut</code>. The LLM cost limit is the amount, in US dollars, that one run may spend on LLM calls. The agent server calculates the cost of every call using the LLM profile, stops the run when the total exceeds the limit, and tells the user why. An agent that looks up one record can be limited to a few seconds and a few cents; an agent that researches a question can receive more of both. A new draft starts with default limits, and its validation run must stay within them. Publishing applies the same limits to the agent. A developer can change the limits on a published agent, and the <a href="docs/reports/index.html">reports</a> show how much time and money each agent&rsquo;s runs use. See <a href="docs/runtime/time-and-cost-bounds.html">Time and cost limits</a> in the docs.</p>
       </div>
     </div>
   </section>

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Audit log — Tactet docs</title>
-<meta name="description" content="The audit log records what changed in the account and who changed it: agents published, indexed or retagged, configuration parts and profiles edited, failed …">
+<meta name="description" content="The audit log records what changed in the account and who changed it: agents published, described or retagged, configuration parts and profiles edited, faile…">
 <link rel="canonical" href="https://tactet.com/docs/system-management/audit-log.html">
 <meta property="og:title" content="Audit log — Tactet docs">
-<meta property="og:description" content="The audit log records what changed in the account and who changed it: agents published, indexed or retagged, configuration parts and profiles edited, failed …">
+<meta property="og:description" content="The audit log records what changed in the account and who changed it: agents published, described or retagged, configuration parts and profiles edited, faile…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/system-management/audit-log.html">
 <meta property="og:image" content="https://tactet.com/images/og13.png">
@@ -66,12 +66,12 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../system-management/index.html'>System management</a></div>
     <article class="docs-article">
       <h1>Audit log</h1>
-      <p class="lead">The audit log records what changed in the account and who changed it: agents published, indexed or retagged, configuration parts and profiles edited, failed sign-ins, and events from the agent servers. Administrators read it in the UI; developers can read it through the API.</p>
+      <p class="lead">The audit log records what changed in the account and who changed it: agents published, described or retagged, configuration parts and profiles edited, failed sign-ins, and events from the agent servers. Administrators read it in the UI; developers can read it through the API.</p>
 
 <h2 id="what-produces-an-entry">What produces an entry</h2>
 <ul>
-  <li><strong>Agents</strong>: a draft published, with the fields that changed; a description submitted for indexing; indexing completed; indexing failed, with the reason; a description removed from search; a title, tag or run limit changed, with the old and new values; prompts added, changed or removed, by name only. Each entry names the agent.</li>
-  <li><strong>Configuration</strong>: a configuration part created, updated or deleted: agent servers, encryption, secrets, authentication, compile rules, runtime limits, allowlist, search settings, connection pools, hooks. The entry lists the <em>names</em> of the fields that changed, never their values. An allowlist change lists the entries added and removed.</li>
+  <li><strong>Agents</strong>: a draft published, with the fields that changed; a description submitted for indexing; indexing completed; indexing failed, with the reason; a description removed from search; a title, a tag or the time and cost limits changed, with the old and new values; prompts added, changed or removed, by name only. Each entry names the agent.</li>
+  <li><strong>Configuration</strong>: a configuration part created, updated or deleted: agent servers, encryption, secrets, authentication, compile rules, runtime limits, allowlist, system variables, connection pools, hooks. The entry lists the <em>names</em> of the fields that changed, never their values. An allowlist change lists the entries added and removed.</li>
   <li><strong>Profiles</strong>: an LLM, API, database or MCP profile created, updated or deleted, with the profile name and the names of the fields that changed.</li>
   <li><strong>Sign-ins</strong>: repeated failed sign-ins for a user, one entry per three attempts, so that a continuing attack remains visible. A password reset requested for an email address the account does not know. The requester learns nothing either way; the entry is how an administrator sees the attempt.</li>
   <li><strong>Agent servers</strong>: an agent server started, picked up a runtime change, shut down, or reported an error, with the server's name and version.</li>
@@ -79,7 +79,7 @@
 <p>Every entry carries the time of the change and, where a user made it, the user's name and email. An entry is visible to the roles that could have made the change: an administrator-only setting produces an entry only administrators see.</p>
 
 <h2 id="reading-the-audit-log">Reading the audit log</h2>
-<p>The Audit log page opens from its icon in the UI's header, shown to administrators and the owner. Choose a time window, and narrow the list to one kind of entry or to the changes made by one user, identified by email. Entries are kept for 7 days. The paid service, expected in early 2027, will not have this limit.</p>
+<p>The Audit log page opens from its icon in the UI's header, shown to developers and above. Choose a time window, and narrow the list to one kind of entry or to the changes made by one user, identified by email. Entries are kept for 7 days. The paid service, expected in early 2027, will not have this limit.</p>
 <p>Through the <a href="../rest-api/overview.html">REST API</a>, <code>getAuditLog</code> returns the same entries to developers and above.</p>
 
 <h2 id="why-the-values-are-not-shown">Why the values are not shown</h2>

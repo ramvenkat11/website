@@ -80,30 +80,30 @@
 <h2 id="running-a-validation">Running a validation</h2>
 <ol>
   <li>Open the draft and select the <strong>Validate</strong> tab.</li>
-  <li>Enter a <strong>validation query</strong>: a typical question a user would ask this agent. The query is saved with the draft.</li>
+  <li>Enter a <strong>validation query</strong>: a typical request a user would make to this agent. The query is saved with the draft.</li>
   <li>Select <strong>Validate/Trace</strong>, or press Ctrl+Enter (&#8984;&#9166; on a Mac). Unsaved changes are saved first.</li>
 </ol>
 <p>While the run is under way, the Validate tab reads <strong>Validating</strong>, and <strong>Stop</strong> appears beside it in the output panel. Stopping ends the run, and nothing from the run is saved. The Draft with AI tab is locked until the run finishes, so its result is always in view.</p>
 
-<h3 id="follow-up-questions">Follow-up questions</h3>
-<p>A user rarely asks only one question. Validation lets you test the follow-ups too, in the conversation your validation run started. Every draft has its own validation conversation, separate from anyone's searches. It holds what the agent carried over between turns, such as its <code>agent.</code> and <code>conv.</code> variables, as a user's conversation would.</p>
+<h3 id="follow-up-requests">Follow-up requests</h3>
+<p>A user rarely makes only one request. Validation lets you test the follow-ups too, in the conversation your validation run started. Every draft has its own validation conversation, separate from anyone's searches. It holds what the agent carried over between turns, such as its <code>agent.</code> and <code>conv.</code> variables, as a user's conversation would.</p>
 <ol>
   <li><strong>Start the conversation.</strong> Validate with the saved validation query. Once the agent has run, the conversation exists, whether the run finished or paused on an <code>ask</code>.</li>
-  <li><strong>Ask a follow-up.</strong> The box's label changes from <em>Validation query</em> to <em>Follow-up question</em>. Type the next question a user might ask, and select <strong>Validate/Trace</strong> or press Ctrl+Enter.</li>
-  <li><strong>Continue.</strong> Each follow-up continues the same conversation, and the box empties after each run. The output console shows the latest run.</li>
+  <li><strong>Ask a follow-up.</strong> The box's label changes from <em>Validation query</em> to <em>Follow-up question</em>. Type the next request a user might make, and select <strong>Validate/Trace</strong> or press Ctrl+Enter.</li>
+  <li><strong>Continue.</strong> Each follow-up continues the same conversation, and the box empties after each run. The output panel shows the latest run.</li>
 </ol>
 <ul>
-  <li>Follow-up questions are not saved with the draft. The saved validation query stays as it was.</li>
+  <li>Follow-up requests are not saved with the draft. The saved validation query stays as it was.</li>
   <li>You can change the agent in the middle of a conversation. Every run checks the draft as it is now, so you can fix what the second turn exposed and ask the same follow-up again.</li>
   <li>A follow-up is a full validation. It goes through the same checks, and a follow-up that runs marks the draft as validated.</li>
-  <li>A failed run ends the conversation in the editor. After check errors or a runtime error, the box goes back to the validation query, and the next run starts the conversation again from the first question.</li>
+  <li>A failed run ends the conversation in the editor. After check errors or a runtime error, the box goes back to the validation query, and the next run starts the conversation again from the first request.</li>
   <li><strong>Start over with the validation query</strong> leaves the conversation; the next run asks the saved query in a fresh conversation. Reloading the page does the same.</li>
   <li>Publishing or deleting the draft deletes its validation conversation.</li>
 </ul>
 <p>Two messages can appear. <em>Type a follow-up question, or start a new conversation</em>: the follow-up box is empty. <em>Validation cannot be run on the follow-up query as the stored state could not be found</em>: the conversation the follow-up was meant to continue is no longer stored; start over with the validation query.</p>
 
 <h3 id="when-the-agent-asks-for-input">When the agent asks for input</h3>
-<p>If the agent reaches an <code>ask</code> command, the run pauses and the form the user would see appears in the panel, with one section for each <code>parallel</code> branch that asked. This is not a failure: fill in the form and submit it to continue the run.</p>
+<p>If the agent reaches an <code>ask</code> command, the run pauses and the form the user would see appears in the output panel, with one section for each <code>parallel</code> branch that asked. This is not a failure: fill in the form and submit it to continue the run.</p>
 
 <h2 id="reading-the-result">Reading the result</h2>
 <p>The Validate tab always shows where the draft stands, even while you are on Draft with AI.</p>
@@ -121,11 +121,11 @@
 <ul>
   <li><strong>at <code>main.commands.llm</code></strong>: select the location to jump to that command in the editor, with the whole command selected. A location that no longer exists, because you have edited the definition since, says so.</li>
   <li><strong>Allowlist item</strong>: the agent calls something that is not on the account's allowlist. Select <strong>Open Allowlist</strong> to add it, or change the expression.</li>
-  <li><strong>Secret</strong>: the agent reads a secret the account does not have. Set it up where your secrets are kept.</li>
+  <li><strong>Secret</strong>: the agent reads a secret the account does not have. Add it where your secrets are kept: the environment, the secret files, or the vault (see <a href="../security/secret-vault.html">Secret vault</a>).</li>
 </ul>
 
 <h3 id="runtime-errors">Runtime errors</h3>
-<p>If the definition passes the checks but the run fails, the error that ended it is shown as a <strong>Runtime error</strong>: an expression that could not be evaluated, an API call that failed. The output console shows everything that happened up to that point.</p>
+<p>If the definition passes the checks but the run fails, the error that ended it is shown as a <strong>Runtime error</strong>: an expression that could not be evaluated, an API call that failed. The output panel shows everything that happened up to that point.</p>
 
 <h2 id="the-validation-output">The validation output</h2>
 <p>Below the errors, the <strong>Validation output</strong> console lists the run step by step. Each line shows how long after the start it happened, what happened, and, when the line belongs to a command, where in the agent the command is. Select that location to jump to the command in the editor.</p>
@@ -144,7 +144,7 @@
 </tbody></table></div>
 <ul>
   <li>Each filter shows how many lines of its kind the run produced; hovering over a filter shows what it covers.</li>
-  <li>Every filter is on at the start, so a run is never shown partially without you choosing it. A kind the run did not produce is greyed out rather than hidden.</li>
+  <li>Every filter is on at the start, so a run is never shown partially without you choosing it. A kind the run did not produce is grayed out rather than hidden.</li>
   <li><strong>Show all</strong> and <strong>Hide all</strong> turn every filter on or off at once; each appears only when it would change something. The header counts the lines shown and the lines hidden.</li>
   <li>Filters change only what you see. They never re-run anything.</li>
 </ul>
@@ -163,7 +163,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../development/draft-with-ai.html'><small>Previous</small>Draft with AI</a><a class=next href='../development/publishing.html'><small>Next</small>Publishing</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-validation-checks'>What validation checks</a></li><li class=l2><a href='#running-a-validation'>Running a validation</a></li><li class=l3><a href='#follow-up-questions'>Follow-up questions</a></li><li class=l3><a href='#when-the-agent-asks-for-input'>When the agent asks for input</a></li><li class=l2><a href='#reading-the-result'>Reading the result</a></li><li class=l3><a href='#validation-errors'>Validation errors</a></li><li class=l3><a href='#runtime-errors'>Runtime errors</a></li><li class=l2><a href='#the-validation-output'>The validation output</a></li><li class=l2><a href='#why-validation-errors-are-not-fixed-by-ai'>Why validation errors are not fixed by AI</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-validation-checks'>What validation checks</a></li><li class=l2><a href='#running-a-validation'>Running a validation</a></li><li class=l3><a href='#follow-up-requests'>Follow-up requests</a></li><li class=l3><a href='#when-the-agent-asks-for-input'>When the agent asks for input</a></li><li class=l2><a href='#reading-the-result'>Reading the result</a></li><li class=l3><a href='#validation-errors'>Validation errors</a></li><li class=l3><a href='#runtime-errors'>Runtime errors</a></li><li class=l2><a href='#the-validation-output'>The validation output</a></li><li class=l2><a href='#why-validation-errors-are-not-fixed-by-ai'>Why validation errors are not fixed by AI</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

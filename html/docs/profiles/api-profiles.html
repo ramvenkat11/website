@@ -74,7 +74,7 @@
 
 <h2 id="what-a-command-may-add">What a command may add</h2>
 <p>The profile decides how far an <code>api</code> command may go beyond it. The <em>path add</em> setting says whether a command may add a path to the base URL, may not, or must. A path the command adds is relative: an absolute URL, or a path that steps outside the base URL with <code>..</code>, fails the call.</p>
-<p>A header or query parameter the profile sets is replaced by the command's value only when the profile marks it as one a command may override; otherwise the call fails. A header or query parameter the profile does not have is added only when the profile allows commands to add headers or query parameters; otherwise the call fails. A query parameter written into the profile's URL itself can never be changed by a command.</p>
+<p>Each header and query parameter in an API profile is an object with <code>value</code> and <code>override</code>. A header or query parameter the profile sets is replaced by the command's value only when its <code>override</code> is <code>true</code>; otherwise the call fails. A header or query parameter the profile does not have is added only when the profile allows commands to add headers or query parameters; otherwise the call fails. A query parameter written into the profile's URL itself can never be changed by a command.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../profiles/llm-profiles.html'><small>Previous</small>LLM profiles</a><a class=next href='../profiles/db-profiles.html'><small>Next</small>Database profiles</a></nav>

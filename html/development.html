@@ -114,7 +114,7 @@
         <h2>Every agent has the same structure</h2>
         <p>An agent is a set of functions. Each function contains an ordered list of named commands. The commands run in the order in which they are declared.</p>
       </div>
-      <figure class="fr-map fw-map" id="commands" aria-label="The structure of an agent and the 20 commands. The structure is shown as a JSON outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to numpy.mean([1, 2, 3]), a Python expression that uses the NumPy package and is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Observability."><span class="fr-map-t">Agent structure</span>
+      <figure class="fr-map fw-map" id="commands" aria-label="The structure of an agent and the 20 commands. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to numpy.mean([1, 2, 3]), a Python expression that uses the NumPy package and is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Observability."><span class="fr-map-t">Agent structure</span>
         <div class="fr-body">
           <div class="fr-out">
             <div class="fr-lines">
@@ -225,7 +225,7 @@
       <div class="pl-wrap">
         <figure class="pl-fig" aria-label="A complete agent beside the three things it names. The file my_tickets.jsonc has one function, main, with four commands: an api command that lists the user&rsquo;s open tickets through the helpdesk profile, a var command that keeps the result as tickets, an llm command that names the openai_mini profile and the ticket_status prompt, and an output command. Three cards show what the names stand for: the helpdesk API profile with its URL, its key read from the secret vault and its connection pool; the openai_mini LLM profile with its vendor, model, key and prices; and the ticket_status prompt with its system text, its user text, which is a Python expression that reads the tickets variable, and its scope.">
           <div class="codecard pl-code">
-            <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">my_tickets.jsonc</span><a class="pl-lang" href="docs/agent-definition/syntax.html">JSON with Python expressions</a></div>
+            <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">my_tickets.jsonc</span><a class="pl-lang" href="docs/agent-definition/syntax.html">JSONC with Python expressions</a></div>
             <pre><code>{
   <span class=key>"functions"</span>: {
     <span class=key>"main"</span>: {
@@ -306,7 +306,7 @@
         </div>
         <div class="step-sec">
           <h2>Validate</h2>
-          <p>Validation checks the definition against the schema and the security rules. It also confirms that everything the agent names exists in the account. The agent server then runs the draft against a sample question, the validation query, and shows the <a href="docs/development/trace-and-validation.html">trace</a>: every command that ran, the values it received, and what it returned. A draft cannot be published until it validates.</p>
+          <p>Validation checks the definition against the schema and the security rules. It also confirms that everything the agent names exists in the account. The agent server then runs the draft against a sample request, the validation query, and shows the <a href="docs/development/trace-and-validation.html">trace</a>: every command that ran, the values it received, and what it returned. A draft cannot be published until it validates.</p>
           <p>The <a href="demo-trace.html">Trace demo</a> shows a trace of a running agent.</p>
         </div>
         <div class="step-sec">

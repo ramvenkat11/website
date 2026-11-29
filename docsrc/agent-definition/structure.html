@@ -1,4 +1,4 @@
-<p class="lead">The top-level object of a definition holds a set of named <strong>functions</strong>. Each function is an ordered object of <strong>commands</strong>, the units of execution. The rest of an agent, including the <a href="prompts.html">prompts</a> its <code>llm</code> commands name, is the agent meta.</p>
+<p class="lead">The top-level object of a definition holds a set of named <strong>functions</strong>. Each function is an ordered list of named <strong>commands</strong>, the units of execution. The rest of an agent, including the <a href="prompts.html">prompts</a> its <code>llm</code> commands name, is the agent meta.</p>
 
 <x-code lang="jsonc" nocheck title="The shape of every agent">
 {
@@ -30,4 +30,4 @@
 <p>Every agent defines a function named <code>main</code>, and execution starts there. Other functions run when a function calls them with <code>func</code> or <code>parallel</code>, or when an LLM calls them as tools. <code>main</code> itself cannot be called.</p>
 
 <h2>Size</h2>
-<p>A definition may be at most 20,480 characters by default. The limit is an administrator setting in <a href="../runtime/runtime-limits.html">Runtime limits</a>. Prompts and the const are part of the agent meta, not of the definition, and have limits of their own; see <a href="prompts.html">Prompts</a> and <a href="const.html">Const</a>.</p>
+<p>A definition may be at most 20,480 characters by default. The limit is a <a href="../runtime/runtime-limits.html">runtime limit</a>, set under Guardrails &gt; Runtime. Prompts and the const are part of the agent meta, not of the definition, and have limits of their own; see <a href="prompts.html">Prompts</a> and <a href="const.html">Const</a>.</p>

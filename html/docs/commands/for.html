@@ -72,7 +72,9 @@
 <div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>iter</code><span class=req>required</span></td><td class=ty>dynamic string or list or object</td><td class=dflt></td><td>What to iterate over: a list, dict or any Python iterable.</td></tr><tr><td><code>loopVar</code></td><td class=ty>list of name or name</td><td class=dflt></td><td>Names bound on each iteration. For a tuple of N elements, give N names.</td></tr><tr><td><code>do</code></td><td class=ty>command block</td><td class=dflt></td><td>Commands executed for each element produced by the iterator.</td></tr><tr><td><code>maxIterations</code></td><td class=ty>dynamic string or integer</td><td class=dflt></td><td>Caps the number of iterations.</td></tr></tbody></table></div>
 
 <h2 id="example">Example</h2>
-<figure class=code data-lang=jsonc><pre><code><span class=key>&quot;for&quot;</span>: {
+<figure class=code data-lang=jsonc><pre><code><span class=key>&quot;api&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;weather&quot;</span>, <span class=key>&quot;path&quot;</span>: <span class=str>&quot;/gridpoints/BOX/71,90/forecast/hourly&quot;</span> },
+<span class=key>&quot;var&quot;</span>: { <span class=key>&quot;lines&quot;</span>: [] },
+<span class=key>&quot;for&quot;</span>: {
   <span class=key>&quot;iter&quot;</span>: <span class=str>&quot;{ result[&#x27;properties&#x27;][&#x27;periods&#x27;][:8] }&quot;</span>,
   <span class=key>&quot;loopVar&quot;</span>: <span class=str>&quot;period&quot;</span>,
   <span class=key>&quot;do&quot;</span>: {
@@ -81,8 +83,9 @@
     }
   }
 }</code></pre></figure>
-<p>Iterating a dict binds the dict's keys. To get key and value together, iterate <code>{ d.items() }</code> and give two loop variables:</p>
-<figure class=code data-lang=jsonc><pre><code><span class=key>&quot;for&quot;</span>: {
+<p>Iterating a dict binds the dict's keys. To get key and value together, iterate <code>{ prices.items() }</code> and give two loop variables:</p>
+<figure class=code data-lang=jsonc><pre><code><span class=key>&quot;var&quot;</span>: { <span class=key>&quot;prices&quot;</span>: { <span class=key>&quot;A100&quot;</span>: <span class=num>12.5</span>, <span class=key>&quot;B200&quot;</span>: <span class=num>8</span> } },
+<span class=key>&quot;for&quot;</span>: {
   <span class=key>&quot;iter&quot;</span>: <span class=str>&quot;{ prices.items() }&quot;</span>,
   <span class=key>&quot;loopVar&quot;</span>: [<span class=str>&quot;sku&quot;</span>, <span class=str>&quot;price&quot;</span>],
   <span class=key>&quot;do&quot;</span>: {
@@ -93,7 +96,7 @@
 <h2 id="rules">Rules</h2>
 <ul>
   <li><code>iter</code> may also be a literal JSON list or object. An expression inside such a literal is evaluated like any other.</li>
-  <li>When an element is a tuple and several loop variables are given, the tuple is unpacked into the variables in order. A single loop variable over pairs, such as <code>{ d.items() }</code>, gets the whole pair.</li>
+  <li>When an element is a tuple and several loop variables are given, the tuple is unpacked into the variables in order. A single loop variable over pairs, such as <code>{ prices.items() }</code>, gets the whole pair.</li>
   <li>The loop variables are locals of the function, removed when the loop ends. They follow the rules for variable names: no reserved name, no Python keyword.</li>
   <li>A <code>for</code> nested inside another <code>for</code> may not reuse the outer loop's variable names.</li>
   <li><code>maxIterations</code> stops the loop quietly when the count is reached, and <code>0</code> means zero iterations. Without it, a loop that reaches the <em>max loop iterations</em> setting in <a href="../runtime/runtime-limits.html">Runtime limits</a> fails the run with a message, as <code>while</code> does.</li>

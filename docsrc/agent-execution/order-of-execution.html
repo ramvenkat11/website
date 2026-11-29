@@ -21,4 +21,4 @@
 <p>Inside a <code>parallel</code> command, every branch runs until it finishes or pauses. The questions of all the paused branches are sent to the user together. When the answers arrive, each paused branch resumes at its own <code>ask</code>, and the branches that had finished keep their results.</p>
 
 <h2>Limits</h2>
-<p>A run is stopped when it exceeds the agent's time limit. The LLM cost limit is checked after each LLM call: the call that passes the limit completes, then the run stops with the result code <code>errorInAgent</code>. Long loops yield periodically so that these limits can be enforced while the loop runs.</p>
+<p>A run is stopped when it exceeds the agent's time limit. The LLM cost limit is checked after each LLM call: the call that crosses the limit completes, then the run stops with the result code <code>errorInAgent</code>. Long loops yield periodically so that these limits can be enforced while the loop runs.</p>

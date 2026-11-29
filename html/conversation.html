@@ -144,10 +144,10 @@
     <div class="container">
       <div class="section-head">
         <h2>A follow-up can go to a different agent</h2>
-        <p>A follow-up in a conversation is searched like a new request. If it belongs to another agent, that agent runs next with the conversation&rsquo;s state already in place. If no new agent matches, the agent that answered last answers again.</p>
+        <p>A follow-up in a conversation is searched like a new request. If it belongs to another agent, that agent runs next with the conversation&rsquo;s state already in place. If no new agent matches a follow-up, the agent that answered last answers again.</p>
       </div>
       <div class="fw-text">
-        <p>What a client does with the matches depends on its <a href="docs/search/search-settings.html">search behavior</a>. The default setting in the UI runs the best match immediately; it can be set to show the matches, including the last agent that ran.</p>
+        <p>What a client does with the matches depends on its <a href="docs/search/search-settings.html">search behavior</a>. By default the UI runs the best match immediately; it can be set to run only a single match, or always show the matches, including the last agent that ran.</p>
         <p>The client always decides which agent runs next. An agent cannot run another agent. A request with several parts is coordinated from outside: an agent harness with the Tactet skill splits the request, sends each part through search and <code>execAgent</code> in the same conversation, and combines the results into one answer. See <a href="docs/agent-execution/building-on-each-other.html">How agents build on each other</a>.</p>
       </div>
     </div>
@@ -167,7 +167,7 @@
     <div class="container">
       <div class="section-head">
         <h2>Where to read more</h2>
-        <p><a href="docs/agent-execution/conversation-state.html">Conversation state</a> covers what is saved and when. <a href="docs/agent-execution/building-on-each-other.html">Agents building on each other</a> covers who decides what runs next, and <a href="docs/agent-definition/prompts.html">Prompts</a> covers scope and the prompt name. In the REST API, <a href="docs/rest-api/running-agents.html">running agents</a> covers the call above and <a href="docs/rest-api/conversations.html">conversations</a> covers listing, renaming, pinning and deleting.</p>
+        <p><a href="docs/agent-execution/conversation-state.html">Conversation state</a> covers what is saved and when. <a href="docs/agent-execution/building-on-each-other.html">How agents build on each other</a> covers who decides what runs next, and <a href="docs/agent-definition/prompts.html">Prompts</a> covers scope and the prompt name. In the REST API, <a href="docs/rest-api/running-agents.html">running agents</a> covers the call above and <a href="docs/rest-api/conversations.html">conversations</a> covers listing, renaming, pinning and deleting.</p>
       </div>
     </div>
   </section>

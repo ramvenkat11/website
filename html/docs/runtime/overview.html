@@ -89,13 +89,14 @@
   <li>The agent server builds a new runtime from the changed parts and the unchanged pieces of the old one, then swaps it in. The agent runs against it.</li>
 </ol>
 <p>A change is live on the next run, on every agent server, and two agent servers starting the same agent at the same moment run with the same runtime. Only the changed pieces are rebuilt: the allowlist is resolved again when it changes, connection pools are reopened when the pools change, database engines when a database profile changes, and LLM connections when an LLM profile changes.</p>
-<p>Some changes work differently. A changed compile rule applies to an agent when it is next validated or published, and does not touch an agent that is already published. These changes need a restart of the agent servers:</p>
+<p>Some changes work differently. These changes need a restart of the agent servers:</p>
 <ul>
   <li><a href="../system-management/agent-servers.html">agent server settings</a>, including the UI's search behavior;</li>
   <li>hooks, including <a href="../llm/llm-adapters.html">LLM adapters</a>;</li>
   <li>a rotation of the <a href="../security/license-rotation.html">license key</a> or of the Tactet-managed <a href="../security/encryption.html">encryption key</a>;</li>
   <li>a secret held in an environment variable.</li>
 </ul>
+<p>A changed compile rule applies to an agent when it is next validated or published, and does not touch an agent that is already published.</p>
 
 <h2 id="running-agents-are-not-disturbed">Running agents are not disturbed</h2>
 <p>An agent keeps the runtime it started with for its whole run. When a runtime is replaced, the connection pools and database engines of the old one stay open until the last agent using them finishes, and are closed then. A configuration change never breaks an agent in the middle of a call.</p>

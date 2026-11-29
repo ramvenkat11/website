@@ -92,7 +92,7 @@
   <li>An LLM call takes several seconds.</li>
 </ul>
 <h3 id="semantic-search">Semantic search</h3>
-<p>Tactet's semantic search matches a request to an agent's description by meaning and intention, without calling an LLM. It costs no tokens and takes about 200 milliseconds on the cloud side, for a hundred agents or a thousand. We test it and publish the results below.</p>
+<p>Tactet's semantic search matches a request to an agent's description by meaning and intention, without calling an LLM. It costs no tokens. We test it and publish the results below.</p>
 <p>When a developer submits a description, Tactet builds a search index from it, and each request is matched against that index.</p>
 <div class="tablewrap"><table class="fields compare">
 <thead><tr><th></th><th>Keyword search (regex, BM25)</th><th>Selection by an LLM</th><th>Tactet semantic search</th></tr></thead>
@@ -157,10 +157,10 @@
 <p>A search that always answers is harmful, because the wrong agent will act. We test two kinds of question that should be turned away.</p>
 <p><strong>Questions about something else entirely.</strong> "How to replace brake pads on a 2012 Honda Civic", asked of a university's catalog. These are refused 100% of the time.</p>
 <p><strong>Questions about the customer's own world that no agent covers.</strong> Asking a university about appealing a parking ticket when nobody has built a parking agent. These are harder, because something in the catalog always looks close. They are refused 82% to 86% of the time, depending on the catalog.</p>
-<p>The second case is the one that matters in practice: people ask about the one thing nobody has built an agent for yet. <a href="how-matching-works.html">How matching works</a> covers what the user sees when search returns two agents, or none.</p>
+<p>The second case is the one that matters in practice: users ask about the one thing nobody has built an agent for yet. <a href="how-matching-works.html">How matching works</a> covers what the user sees when search returns two agents, or none.</p>
 
 <h2 id="speed-and-cost">Speed and cost</h2>
-<p>A search takes about 200 milliseconds in the cloud service, and a little over 200 milliseconds for a thousand agents. Search does not get slower as the catalog grows. End to end, a user can expect an answer in well under a second, depending on where they run the agent servers on the internet. The cloud service is served from the US East region today.</p>
+<p>A search takes about 200 milliseconds in the cloud service, a little more with a thousand agents. Search does not get slower as the catalog grows. End to end, a user can expect an answer in well under a second, depending on where they run the agent servers on the internet. The cloud service is served from the US East region today.</p>
 <p>Search calls no LLM, so it spends no tokens.</p>
 
 <h2 id="across-languages">Across languages</h2>
@@ -169,7 +169,7 @@
 <h2 id="limits-of-these-numbers">Limits of these numbers</h2>
 <p>Every number above comes from catalogs we built, and a real catalog will differ. Read the numbers as a range: a well-separated catalog scores at the top, and a catalog full of near-duplicate agents at the bottom.</p>
 <h3 id="the-numbers-are-likely-lower-than-real-use">The numbers are likely lower than real use</h3>
-<p>The test questions and their answer key were written by a language model and made hard on purpose. Many name something that belongs to one agent while asking for what another agent does. "What are the top drivers behind incident date by severity?" is marked for an insurance-claims agent, because "incident date" is one of its fields, though most people would want the incident-report agent.</p>
+<p>The test questions and their answer key were written by an LLM and made hard on purpose. Many name something that belongs to one agent while asking for what another agent does. "What are the top drivers behind incident date by severity?" is marked for an insurance-claims agent, because "incident date" is one of its fields, though most users would want the incident-report agent.</p>
 <p>So we had every question where search's first choice differed from the key, about 2,000 of them, judged blind by another frontier model: the reviewer saw the question and the two agents' descriptions in random order. In about three cases out of four the key stood. In the rest, search's choice was as good or better. Counting those:</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Catalog</th><th>Right agent first, as marked</th><th>As judged</th></tr></thead>
@@ -181,7 +181,7 @@
 <tr><td>A retailer's supply chain and merchandising</td><td>83.8%</td><td>87.0%</td></tr>
 <tr><td>A catalog spanning fifty business areas</td><td>85.5%</td><td>89.2%</td></tr>
 </tbody></table></div>
-<p>Real people ask what they mean, in their own words, and we expect search to do better on those. The fastest way to measure your own catalog is to add your own agents and ask your own questions.</p>
+<p>Real users ask what they mean, in their own words, and we expect search to do better on those. The fastest way to measure your own catalog is to add your own agents and ask your own questions.</p>
 
 <h2 id="sources">Sources</h2>
 <p>The statements about keyword search and about selection by an LLM rest on published research. We did not run those two methods on our catalogs.</p>

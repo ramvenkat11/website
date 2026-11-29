@@ -72,7 +72,14 @@
 <p>The <code>llmAdapters</code> box takes one import path per line, each naming a class that extends <code>LlmAdapter</code>. Each class is built once, with no arguments, when the agent server starts, and the adapters are then offered when an LLM profile is created. See <a href="../llm/llm-adapters.html">Connecting to other LLMs</a>.</p>
 
 <h2 id="profile-validators">Profile validators</h2>
-<p>One function for each kind of profile: LLM, API, MCP server and database. The function is called before a profile of that kind is saved, with one key, <code>profile</code>, holding the profile as JSON. If it raises, the save is refused and the developer sees the message. A validator enforces a company rule, such as every API profile's URL being inside the company's domains, or every LLM profile naming a connection pool of its own.</p>
+<p>One function for each kind of profile: LLM, API, MCP server and database. The <code>agentConfigValidators</code> box takes a map from the kind of profile (<code>llm</code>, <code>api</code>, <code>mcp</code> or <code>db</code>) to the import path of its function:</p>
+<figure class=code data-lang=json><pre><code>{
+  &quot;llm&quot;: &quot;mycompany.validators.check_llm_profile&quot;,
+  &quot;api&quot;: &quot;mycompany.validators.check_api_profile&quot;,
+  &quot;mcp&quot;: &quot;mycompany.validators.check_mcp_profile&quot;,
+  &quot;db&quot;: &quot;mycompany.validators.check_db_profile&quot;
+}</code></pre></figure>
+<p>The function is called before a profile of that kind is saved, with one key, <code>profile</code>, holding the profile as JSON. If it raises, the save is refused and the developer sees the message. A validator enforces a company rule, such as every API profile's URL being inside the company's domains, or every LLM profile naming a connection pool of its own.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../hooks/llm-and-api-calls.html'><small>Previous</small>LLM and API calls</a><a class=next href='../reports/index.html'><small>Next</small>Reports</a></nav>

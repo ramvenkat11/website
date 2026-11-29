@@ -12,13 +12,14 @@
 <p>The bot keeps its own record of which thread belongs to which conversation. It writes the record when a conversation is created and reads it on every later message in that thread. Tactet holds no link to the chat application.</p>
 
 <h2>How a run ends</h2>
-<p>The response carries a result code. A bot handles four cases.</p>
+<p>The response carries a result code. A bot handles five cases.</p>
 <div class="tablewrap"><table class="fields data">
 <thead><tr><th>Result</th><th>What the bot does</th></tr></thead>
 <tbody>
 <tr><td><code>success</code></td><td>The run finished. Show the output; see <a href="showing-the-answer.html">Showing the answer</a>.</td></tr>
 <tr><td><code>ask</code></td><td>The agent is asking for input. See below.</td></tr>
 <tr><td><code>unknownConversation</code></td><td>The conversation is no longer known. Forget the stored identifier, start a new conversation, and continue. This is not an error to report.</td></tr>
+<tr><td><code>mustLogin</code></td><td>The token no longer works. Forget it and <a href="connecting-a-person.html">connect the user</a> again.</td></tr>
 <tr><td>Anything else</td><td>The run failed. Tell the user, using <code>error.message</code> when there is one.</td></tr>
 </tbody></table></div>
 

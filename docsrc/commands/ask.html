@@ -7,7 +7,7 @@
 
 <h2>How a pause works</h2>
 <!--figure:ask-pause-->
-<p>The agent's position, every function, loop and tool call in progress, is saved with the conversation. The run then ends with a result that tells the UI, or the chatbot, what to ask. The user's next message on the conversation carries the answers. The agent resumes at the same position, and the <code>ask</code> command returns a dict of the answers keyed by input name. Execution then continues. Inputs the user did not answer are asked for again. Hidden inputs are sent back by the application without being shown. Variables set before the pause keep their values. When several branches of a <code>parallel</code> command ask, the run pauses once, with every branch's questions.</p>
+<p>The agent's position, every function, <code>while</code> loop and tool call in progress, is saved with the conversation. The run then ends with a result that tells the client what to ask. The user's next message on the conversation carries the answers. The agent resumes at the same position, and the <code>ask</code> command returns a dict of the answers keyed by input name. Execution then continues. Inputs the user did not answer are asked for again. Hidden inputs are sent back by the client without being shown. Variables set before the pause keep their values. When several branches of a <code>parallel</code> command ask, the run pauses once, with every branch's questions.</p>
 
 <h2>Example</h2>
 <x-code lang="jsonc">

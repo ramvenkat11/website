@@ -66,7 +66,7 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../skill-integration/index.html'>Skill integration</a></div>
     <article class="docs-article">
       <h1>Installing the skill</h1>
-      <p class="lead">You need a Tactet account with published agents, an agent server the user's machine can reach, and an integration token for each user who will use the skill. The skill is published at <a href="https://github.com/tactet-ai/tactet-skill">github.com/tactet-ai/tactet-skill</a>, and the same folder works in every client that implements the Agent Skills standard.</p>
+      <p class="lead">You need a Tactet account with published agents, an agent server the user's machine can reach, and an integration token for each user who will use the skill. The skill is published at <a href="https://github.com/tactet-ai/tactet-skill">github.com/tactet-ai/tactet-skill</a>, and the same folder works in every agent harness that implements the Agent Skills standard.</p>
 
 <h2 id="the-folder">The folder</h2>
 <figure class=code data-lang=text><pre><code>tactet/
@@ -76,16 +76,16 @@
 <p><code>SKILL.md</code> holds the steps described in <a href="finding-and-running-an-agent.html">What the skill does</a>. <code>reference.md</code> is what the harness reads for the details: the result codes and what to do with each, the output part types and the shape of a question. The script needs Python 3 and nothing else.</p>
 
 <h2 id="authorization">Authorization</h2>
-<p>The skill authenticates as the user, with an <a href="../chat-integrations/integration-tokens.html">integration token</a>: the same per-user, revocable token a chatbot uses, limited to searching, running agents and the user's own conversations, whatever the user's role. Runs made through the skill appear in the User usage report under the user's name.</p>
+<p>The skill authenticates as the user, with an <a href="../chat-integrations/integration-tokens.html">integration token</a>: the same per-user, revocable token a bot uses, limited to searching, running agents and the user's own conversations, whatever the user's role. Runs made through the skill appear in the User usage report under the user's name.</p>
 <p>Each user creates a token from their profile in the UI, as described in <a href="../chat-integrations/connecting-a-person.html">Connecting a user</a>. The token is never stored in the skill's files. Revoke a token when it is no longer needed, and revoke any token that has been pasted into a chat.</p>
 
 <h2 id="installing">Installing</h2>
-<p>Copy the <code>tactet</code> folder into the client's skills directory. For Claude Code:</p>
+<p>Copy the <code>tactet</code> folder into the harness's skills directory. For Claude Code:</p>
 <figure class=code data-lang=text><pre><code>cp -R tactet ~/.claude/skills/</code></pre></figure>
 <p>Then give the script the agent server's address and the token, either as environment variables:</p>
 <figure class=code data-lang=text><pre><code>export TACTET_SERVER=https://tactet.example.com
 export TACTET_TOKEN=&lt;the integration token&gt;</code></pre></figure>
-<p>or as files, for a client that does not keep environment variables between sessions:</p>
+<p>or as files, for a harness that does not keep environment variables between sessions:</p>
 <figure class=code data-lang=text><pre><code>mkdir -p ~/.tactet
 echo -n https://tactet.example.com &gt; ~/.tactet/server
 echo -n &lt;the integration token&gt; &gt; ~/.tactet/token
@@ -99,7 +99,7 @@ python3 tactet/scripts/tactet.py execAgent &#x27;{&quot;agentName&quot;: &quot;o
 <h2 id="supported-harnesses">Supported harnesses</h2>
 <p>Agent Skills is an open standard, published at agentskills.io, and the same folder works unmodified in every harness that implements it, Claude Code, Cursor and OpenAI Codex among them.</p>
 <p>The script calls your agent server over the network. In a harness that runs on your machine, such as Claude Code or Cursor, the script uses the machine's network and reaches the agent server directly. In a harness that runs scripts in a hosted environment, whether that environment can reach your agent server depends on the network settings of the harness's account.</p>
-<p>In Claude Code a skill can be distributed to a team through a plugin. Other clients have their own ways, and the folder is the same in each.</p>
+<p>In Claude Code a skill can be distributed to a team through a plugin. Other harnesses have their own ways, and the folder is the same in each.</p>
 
 <h2 id="adapting-the-skill-to-your-company">Adapting the skill to your company</h2>
 <h3 id="the-description">The description</h3>

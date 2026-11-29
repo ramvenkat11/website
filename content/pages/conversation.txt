@@ -48,9 +48,9 @@ A naming scheme can be short: one standard prompt name, such as chat, for every 
 
 ## A follow-up can go to a different agent
 
-A follow-up in a conversation is searched like a new request. If it belongs to another agent, that agent runs next with the conversation’s state already in place. If no new agent matches, the agent that answered last answers again.
+A follow-up in a conversation is searched like a new request. If it belongs to another agent, that agent runs next with the conversation’s state already in place. If no new agent matches a follow-up, the agent that answered last answers again.
 
-What a client does with the matches depends on its search behavior. The default setting in the UI runs the best match immediately; it can be set to show the matches, including the last agent that ran.
+What a client does with the matches depends on its search behavior. By default the UI runs the best match immediately; it can be set to run only a single match, or always show the matches, including the last agent that ran.
 
 The client always decides which agent runs next. An agent cannot run another agent. A request with several parts is coordinated from outside: an agent harness with the Tactet skill splits the request, sends each part through search and execAgent in the same conversation, and combines the results into one answer. See How agents build on each other.
 
@@ -64,4 +64,4 @@ The Chat with agents demo runs in a live Tactet account with 200 agents, from hu
 
 ## Where to read more
 
-Conversation state covers what is saved and when. Agents building on each other covers who decides what runs next, and Prompts covers scope and the prompt name. In the REST API, running agents covers the call above and conversations covers listing, renaming, pinning and deleting.
+Conversation state covers what is saved and when. How agents build on each other covers who decides what runs next, and Prompts covers scope and the prompt name. In the REST API, running agents covers the call above and conversations covers listing, renaming, pinning and deleting.

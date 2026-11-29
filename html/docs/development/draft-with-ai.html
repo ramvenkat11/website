@@ -70,7 +70,7 @@
 
 <h2 id="what-it-knows">What it knows</h2>
 <p>Every request carries four things, and the AI works within all of them.</p>
-<p><strong>How an agent is built.</strong> The AI works from the same command schema the editor and validation use: every command, the fields each command takes, how blocks run in order, and how to use a command twice (<code>var</code>, then <code>var.2</code>). It also knows the rules validation enforces, so it avoids writing what would be refused:</p>
+<p><strong>How an agent is built.</strong> The AI works from the same command schema the editor and validation use: every command, the fields each command takes, how blocks run in order, and how to use a command twice (<code>var</code>, then <code>var.1</code>). It also knows the rules validation enforces, so it avoids writing what would be refused:</p>
 <ul>
   <li><code>ask</code> cannot go inside a <code>for</code> loop or an <code>onError</code> block. The AI uses a <code>while</code> loop, or has the handler set a variable and asks afterwards.</li>
   <li>A function used as a tool cannot <code>end</code>. The AI uses <code>fail</code>, or returns a value for the model to explain.</li>

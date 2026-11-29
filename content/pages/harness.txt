@@ -5,7 +5,7 @@ Agent harness
 
 A business workflow reads or changes one or more company systems and takes an action that a user understands: check an order, open a ticket, approve an expense. In Tactet, each workflow is an agent that runs on your agent server.
 
-Conversations are one way for end users to use those agents. An agent harness, such as Claude Code, is another. The Tactet skill connects the harness to every published agent. It works in any harness that supports the Agent Skills standard.
+Conversations are one way for users to use those agents. An agent harness, such as Claude Code, is another. The Tactet skill connects the harness to every published agent. It works in any harness that supports the Agent Skills standard.
 
 
 ## Two ways to open a workflow to a harness
@@ -21,7 +21,7 @@ An agent for each workflow. A developer publishes the workflow once as a Tactet 
 
 A skill made of instructions is carried out by the model. The model writes each step, on every run, and each step and its result stay in the context.
 
-Anthropic recommends a script for work that must be the same every time, because a script is more reliable and costs fewer tokens than code the model writes during the task. But a script in a skill is copied to every machine, and it runs there with that person’s access.
+Anthropic recommends a script for work that must be the same every time, because a script is more reliable and costs fewer tokens than code the model writes during the task. But a script in a skill is copied to every machine, and it runs there with that user’s access.
 
 A Tactet agent is that script, kept in one place. It is validated before it is published, it is versioned, and it runs on the agent server.
 
@@ -39,9 +39,9 @@ A model for each step. In a harness, the steps run on the harness’s models. Cl
 
 ## Security and maintenance
 
-Access is managed on the server. Not every person can have access to every company system. With a skill for each workflow, each user’s machine needs a route and a credential for every system that the skills reach. Agent gateways were created to solve this: a gateway sits between the harnesses and the company systems, handles the credentials, decides which user may call which tool, and records every call. Tactet takes the same place and also runs the agents. A user’s machine holds one revocable token for the agent server, and credentials for company systems stay in a secret vault.
+Access is managed on the server. Not every user can have access to every company system. With a skill for each workflow, each user’s machine needs a route and a credential for every system that the skills reach. Agent gateways were created to solve this: a gateway sits between the harnesses and the company systems, handles the credentials, decides which user may call which tool, and records every call. Tactet takes the same place and also runs the agents. A user’s machine holds one revocable token for the agent server, and credentials for company systems stay in a secret vault.
 
-Which systems are called is decided when an agent is published. In a harness, the model decides at run time what to call, within that person’s access. A harness with the Tactet skill can only choose which published agent runs.
+Which systems are called is decided when an agent is published. In a harness, the model decides at run time what to call, within that user’s access. A harness with the Tactet skill can only choose which published agent runs.
 
 Every run is recorded. Tactet records who ran which agent, which version ran, how long it took, the result and the LLM cost. Session telemetry from a harness has to be collected separately.
 

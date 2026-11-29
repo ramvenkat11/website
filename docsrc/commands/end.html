@@ -16,6 +16,6 @@
 <h2>Rules</h2>
 <ul>
   <li><code>end</code> stops every function and loop that is running, however deeply nested the command is.</li>
-  <li>Set a value the user should read. An empty string ends the agent quietly.</li>
-  <li><code>end</code> is not allowed in a function offered to the LLM as a tool, nor in any function called from one. A tool must return to the model, not end the agent.</li>
+  <li>Set a value the user should read. With an empty string and no earlier output, the user sees <em>Agent executed successfully without an output.</em></li>
+  <li><code>end</code> is not allowed in a function with a description, offered to the LLM as a tool, nor in any function called from one. A tool must return to the model, not end the agent.</li>
 </ul>

@@ -5,12 +5,14 @@
 
 <h2>Example</h2>
 <x-code lang="jsonc">
+"db": { "profile": "tickets", "sql": "SELECT id, status FROM tickets" },
+"var": { "rows": "{ result }", "openRows": [] },
 "for": {
   "iter": "{ rows }",
   "loopVar": "row",
   "do": {
     "continue": "{ row['status'] != 'open' }",
-    "var": { "open": "{ open + [row] }" }
+    "var": { "openRows": "{ openRows + [row] }" }
   }
 }
 </x-code>

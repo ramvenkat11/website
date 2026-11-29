@@ -3,7 +3,7 @@ Search
 
 # Users do not choose agents. They say what they need.
 
-Search reads a request in plain language and returns the agent built to handle it. The exchange below is the same whether it comes from the UI, a chatbot, or your own client.
+Search reads a request in plain language and returns the agent built to handle it. The exchange below is the same whether it comes from the UI, a bot, or your own client.
 
 
 ## What search is not
@@ -17,11 +17,11 @@ Search works from meaning, not specific words. A request and a description do no
 
 ## The description is what search matches against
 
-A developer describes each agent in natural language (English and others) after publishing it. Search indexes that description and matches every request against it. The request above matched this one.
+A developer describes each agent in natural language (most major languages) after publishing it. Search indexes that description and matches every request against it. The request above matched this one.
 
 [figure: The description of the Travel desk agent]
 
-A description should be written with the end user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as “calls the travel API and summarizes the JSON”, matches poorly because users do not ask for a mechanism. The check that runs when a description is submitted returns it to the developer with an explanation of what to change. When two agents accidentally overlap, a request in their shared area returns both. More precise descriptions separate them. See describing an agent.
+A description should be written with the user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as “calls the travel API and summarizes the JSON”, matches poorly because users do not ask for a mechanism. The check that runs when a description is submitted returns it to the developer with an explanation of what to change. When two agents accidentally overlap, a request in their shared area returns both. More precise descriptions separate them. See describing an agent.
 
 Tags divide an account’s agents into pools, such as one for the help desk and another for finance. When no tag is given, every tag is searched.
 

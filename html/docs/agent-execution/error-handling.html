@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Error handling — Tactet docs</title>
-<meta name="description" content="An agent meets errors from three places: its own expressions, the systems it calls, and the limits the runtime enforces. A command that calls an external sys…">
+<meta name="description" content="An agent meets errors from four places: its own commands and expressions, the systems it calls, the account&#x27;s hooks, and the limits the runtime enforces. A c…">
 <link rel="canonical" href="https://tactet.com/docs/agent-execution/error-handling.html">
 <meta property="og:title" content="Error handling — Tactet docs">
-<meta property="og:description" content="An agent meets errors from three places: its own expressions, the systems it calls, and the limits the runtime enforces. A command that calls an external sys…">
+<meta property="og:description" content="An agent meets errors from four places: its own commands and expressions, the systems it calls, the account&#x27;s hooks, and the limits the runtime enforces. A c…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/agent-execution/error-handling.html">
 <meta property="og:image" content="https://tactet.com/images/og13.png">
@@ -66,7 +66,7 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../agent-execution/index.html'>Agent execution</a></div>
     <article class="docs-article">
       <h1>Error handling</h1>
-      <p class="lead">An agent meets errors from three places: its own expressions, the systems it calls, and the limits the runtime enforces. A command that calls an external system can handle its own errors in an <code>onError</code> block, a function can handle what its commands did not, and whatever is not handled ends the run with a result code, a message for the user and a record in the Agent errors report. Nothing from a failed run is saved.</p>
+      <p class="lead">An agent meets errors from four places: its own commands and expressions, the systems it calls, the account's hooks, and the limits the runtime enforces. A command that calls an external system can handle its own errors in an <code>onError</code> block, a function can handle what its commands did not, and whatever is not handled ends the run with a result code, a message for the user and a record in the Agent errors report. Nothing from a failed run is saved.</p>
 
 <h2 id="where-errors-come-from">Where errors come from</h2>
 <ul>
@@ -74,7 +74,7 @@
   <li><strong><code>api</code>.</strong> A path, header or query parameter the API profile does not allow, a timeout, or a connection failure. The command does not check the HTTP status code: a 404 or a 500 is a result for the next command to test.</li>
   <li><strong><code>db</code>.</strong> An unknown profile, a timeout, a connection or SQL error, or more rows than the account's row limit.</li>
   <li><strong><code>llm</code>.</strong> A vendor error that survives the retries, a request that cannot be built, more tools than the profile allows, or an answer of the wrong shape for structured output.</li>
-  <li><strong>Loops.</strong> A <code>for</code> or <code>while</code> that reaches the account's <em>max loop iterations</em> setting.</li>
+  <li><strong>Loops.</strong> A <code>for</code> or <code>while</code> that exceeds the account's <em>max loop iterations</em> setting.</li>
   <li><strong>Functions.</strong> A function called again while it is still running.</li>
   <li><strong>Hooks.</strong> A <a href="../hooks/overview.html">hook</a> that raises.</li>
 </ul>
@@ -122,19 +122,19 @@
 
 <h2 id="what-cannot-be-caught">What cannot be caught</h2>
 <ul>
-  <li>The agent's <a href="../runtime/time-and-cost-bounds.html">LLM cost limit</a>. Reaching it ends the run at once, inside an <code>onError</code>, a tool call or a <code>parallel</code> branch alike.</li>
+  <li>The agent's <a href="../runtime/time-and-cost-bounds.html">LLM cost limit</a>. Exceeding it ends the run after that LLM call, inside an <code>onError</code>, a tool call or a <code>parallel</code> branch alike.</li>
   <li>The agent's <a href="../runtime/time-and-cost-bounds.html">time limit</a>. The run is ended from outside with the result code <code>timedOut</code>.</li>
   <li><code>fail</code>, a stop by the user, and an error from the cloud service.</li>
   <li>A hook that refuses the run.</li>
 </ul>
 
 <h2 id="errors-in-tools">Errors in tools</h2>
-<p>A function the model calls as a tool handles errors like any other function: its commands' <code>onError</code> blocks and its own <code>onError</code> apply. An error that leaves the function is not given to the model. It ends the run, with the model's answer never produced. A tool that should let the model recover catches the error itself and returns a value that says what went wrong.</p>
-<p>A tool on an <a href="../profiles/mcp-servers.html">MCP server</a> is different. An error the server reports as a tool error, or a JSON-RPC error whose code the MCP profile lists as retryable, goes back to the model together with the profile's tool error message, and the model can correct its arguments or stop calling the tool. Any other MCP error ends the run.</p>
+<p>A function the model calls as a tool handles errors like any other function: its commands' <code>onError</code> blocks and its own <code>onError</code> apply. An error that leaves the function is not given to the model. It fails the <code>llm</code> command, like any error in a command, with the model's answer never produced. A tool that should let the model recover catches the error itself and returns a value that says what went wrong.</p>
+<p>A tool on an <a href="../profiles/mcp-servers.html">MCP server</a> is different. An error the server reports as a tool error, or a JSON-RPC error whose code the MCP profile lists as retryable, goes back to the model together with the LLM profile's tool error message, and the model can correct its arguments or stop calling the tool. Any other MCP error fails the <code>llm</code> command.</p>
 <p><code>fail</code> inside a tool ends the run with its message. <code>end</code> is not allowed in a tool. <code>ask</code> pauses the run, and the model's tool loop resumes when the user answers.</p>
 
 <h2 id="errors-in-parallel-branches">Errors in parallel branches</h2>
-<p>When a branch of a <a href="../commands/parallel.html"><code>parallel</code></a> command fails, the command fails with that error, and the function's <code>onError</code> can handle it. When several branches fail, their messages are combined into one. A stop, a LLM cost limit or an <code>ask</code> in any branch takes precedence over the failures of the others, which the trace still records.</p>
+<p>When a branch of a <a href="../commands/parallel.html"><code>parallel</code></a> command fails, the command fails with that error, and the function's <code>onError</code> can handle it. When several branches fail, their messages are combined into one. A stop, an LLM cost limit or an <code>ask</code> in any branch takes precedence over the failures of the others, which the trace still records.</p>
 
 <h2 id="what-the-user-sees">What the user sees</h2>
 <p>An error that nothing handled ends the run with the result code <code>errorInAgent</code>. The user reads <em>This agent could not complete your request. The problem has been reported to its developer.</em> When the cause was a timeout or a connection failure on an API, a database or an LLM, the user reads <em>The agent could not reach a service it needs. Please try again in a moment.</em> A <code>fail</code> shows its own message. A run past the time limit or the LLM cost limit says which limit it reached.</p>

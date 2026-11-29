@@ -68,7 +68,7 @@
       <h1>Executing code from an LLM</h1>
       <p class="lead">Tactet never runs arbitrary Python code, whoever wrote it.</p>
 
-<p>An agent is a set of commands. Its expressions run in the agent runtime, under the allowlist and the limits, and every run produces a trace. Arbitrary code would bypass all of that, which is why it is ruled out rather than restricted.</p>
+<p>An agent is a set of commands. Its expressions run in the agent runtime, under the allowlist and the limits, and a validation run shows every step in the trace. Arbitrary code would bypass all of that, which is why it is ruled out rather than restricted.</p>
 
 <p>Let the model decide what happens through tool calling: offer it functions that do the work, and it chooses which function to call and with which arguments. See the <a href="../commands/llm.html"><code>llm</code></a> command.</p>
 

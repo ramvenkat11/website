@@ -79,7 +79,7 @@
 </tbody></table></div>
 
 <p>The agent's <code>llm</code> command names it:</p>
-<figure class=code data-lang=jsonc><pre><code><span class=key>&quot;llm&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>, <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;orders&quot;</span>, <span class=key>&quot;streamOutput&quot;</span>: <span class=kw>true</span> }</code></pre></figure>
+<figure class=code data-lang=jsonc><pre><code><span class=key>&quot;llm&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>, <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;orders&quot;</span>, <span class=key>&quot;functions&quot;</span>: [<span class=str>&quot;getOrder&quot;</span>], <span class=key>&quot;streamOutput&quot;</span>: <span class=kw>true</span> }</code></pre></figure>
 
 <h2 id="fields">Fields</h2>
 <div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>system</code></td><td class=ty>PromptText</td><td class=dflt></td><td>The system text. It must evaluate to text.</td></tr><tr><td><code>user</code></td><td class=ty>PromptText</td><td class=dflt></td><td>The user text. Evaluated at each LLM call that uses this prompt. It must evaluate to text, a content part ({contentType: text|image}), or a list of them.</td></tr><tr><td><code>scope</code></td><td class=ty>&quot;conversation&quot; | &quot;agent&quot; | &quot;local&quot;</td><td class=dflt>&quot;conversation&quot;</td><td>How long the prompt&#x27;s history is kept.</td></tr><tr><td><code>doc</code></td><td class=ty>string</td><td class=dflt></td><td>What the prompt is for. Shown to Draft with AI in place of the prompt&#x27;s text.</td></tr></tbody></table></div>
@@ -101,7 +101,7 @@
 </ul>
 <figure class=code data-lang=jsonc><pre><code><span class=key>&quot;system&quot;</span>: <span class=str>&quot;{ &#x27;You answer questions about &#x27; + const.product + &#x27;. Reply in &#x27; + const.language + &#x27;.&#x27; }&quot;</span>,
 <span class=key>&quot;user&quot;</span>: <span class=str>&quot;{ f&#x27;{sys.query} (customer tier: {tier})&#x27; }&quot;</span></code></pre></figure>
-<p>The rules of every other expression apply: only allowlisted functions, no dunder or private names, and printable ASCII inside the braces. Text outside ASCII is allowed in values, including const values, but not directly inside <code>{ ... }</code>. Use an escape such as <code>\u00e9</code>, or keep the text in const.</p>
+<p>The rules of every other expression apply: only functions on the allowlist, no dunder or private names, and printable ASCII inside the braces. Text outside ASCII is allowed in values, including const values, but not directly inside <code>{ ... }</code>. Use an escape such as <code>\u00e9</code>, or keep the text in const.</p>
 <p>Prompt texts are stored in the cloud service in plain form. Text that is sensitive belongs in the <a href="const.html">const</a>, which is stored encrypted, and the prompt reads it as <code>{ const.name }</code>.</p>
 <p>The two texts are evaluated at different moments:</p>
 <ul>
@@ -162,8 +162,8 @@
 
 <h2 id="what-stays-in-the-history">What stays in the history</h2>
 <p>When an <code>llm</code> command finishes with an answer, the history keeps the user turn and the answer. The tool calls the model made along the way, and their results, are removed. A later call, or the next agent in the conversation, sees what was asked and what was answered, not the steps in between. To keep something a tool returned, store it in an <code>agent.</code> or <code>conv.</code> variable.</p>
-<p>If an <code>llm</code> command fails, its user turn is removed again, so a retry does not leave a duplicate question in the history.</p>
-<p>An <code>llm</code> command may run with an empty user text only when the prompt already has a history and the command offers tools. That lets the model continue working with tools without a new question. Otherwise an empty user text is an error.</p>
+<p>If an <code>llm</code> command fails, its user turn is removed again, so a retry does not leave a duplicate request in the history.</p>
+<p>An <code>llm</code> command may run with an empty user text only when the prompt already has a history and the command offers tools. That lets the model continue working with tools without a new request. Otherwise an empty user text is an error.</p>
 
 <h2 id="sharing-a-history-between-agents">Sharing a history between agents</h2>
 <p>A conversation can move from one agent to another, as it does when a follow-up search matches a different agent. Nothing links the two agents. What connects them is the prompt name: the second agent continues the first agent's exchange only when it has a prompt with the same name and the <code>conversation</code> scope. A prompt with another name starts a history of its own, and the model behind it knows nothing of what was said before.</p>
@@ -188,7 +188,7 @@
   <li>a variable that may not be set when the <code>llm</code> command runs: <code>'city' may not be set at the llm call at main.commands.if.then.llm</code>;</li>
   <li>an agent or conversation variable that nothing sets: <code>'agent.mood' is not set anywhere in the agent</code>;</li>
   <li>a prompt that reads <code>result</code>;</li>
-  <li>a function that is not in the allowlist, or a secret that does not exist;</li>
+  <li>a function that is not on the allowlist, or a secret that does not exist;</li>
   <li>an <code>llm</code> command that names a prompt the agent does not have;</li>
   <li>a <code>const</code> key the agent's const does not have;</li>
   <li>more prompts than the limit, or a text longer than the limit.</li>

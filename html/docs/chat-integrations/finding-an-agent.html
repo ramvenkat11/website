@@ -69,7 +69,7 @@
       <p class="lead">The bot calls <code>search</code> with the user's request. The call returns up to two matching agents, best first, and the bot decides what to do with them.</p>
 
 <figure class=code data-lang=json><div class=bar><span>The response</span></div><pre><code>{ &quot;success&quot;: true,
-  &quot;searchResults&quot;: [ { &quot;agentName&quot;: &quot;hr_policy&quot;, &quot;agentTitle&quot;: &quot;HR policy&quot; } ] }</code></pre></figure>
+  &quot;searchResults&quot;: [ { &quot;agentName&quot;: &quot;hr_policy&quot;, &quot;agentTitle&quot;: &quot;HR policies and entitlements&quot; } ] }</code></pre></figure>
 
 <h2 id="what-to-do-with-the-results">What to do with the results</h2>
 <p>Search returns only the matches. What the bot does with them is the bot's own <a href="../search/search-settings.html">search behavior</a>, not an account setting. Choose one approach and keep to it.</p>
@@ -88,12 +88,12 @@
 <p>Letting the user choose works only when the bot does three things.</p>
 <ul>
   <li><strong>Carry the request, not only the choice.</strong> Running an agent needs the request, and a click only says which agent. Put a short identifier in the button and keep the request in your own store. A chat application limits how much a button can carry, and a request can be longer than that.</li>
-  <li><strong>Replace the message once somebody has chosen.</strong> Otherwise the buttons stay live, and a second click starts a second conversation on the same request. Showing which agent was chosen is also clearer.</li>
-  <li><strong>Accept the click only from the user who asked.</strong> In a channel anybody can click. A click from somebody else would run that request under their account and put it in their history.</li>
+  <li><strong>Replace the message once the user has chosen.</strong> Otherwise the buttons stay live, and a second click starts a second conversation on the same request. Showing which agent was chosen is also clearer.</li>
+  <li><strong>Accept the click only from the user who asked.</strong> In a channel anybody can click. A click from another user would run that request under their account and put it in their history.</li>
 </ul>
 
 <h2 id="when-nothing-matches">When nothing matches</h2>
-<p>An empty result means no agent covers that request. Tell the user so. No directory of agents is needed: people ask, and the answer tells them whether an agent exists. See <a href="../search/how-matching-works.html">How matching works</a>.</p>
+<p>An empty result means no agent covers that request. Tell the user so. No directory of agents is needed: users ask, and the answer tells them whether an agent exists. See <a href="../search/how-matching-works.html">How matching works</a>.</p>
 
 <h2 id="short-requests">Short requests</h2>
 <p>A request must be at least eight characters. Treat a shorter one as a greeting rather than showing an error.</p>

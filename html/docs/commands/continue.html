@@ -72,12 +72,14 @@
 <div class=tablewrap><table class=fields><thead><tr><th>Value</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><em>the command's value</em></td><td class=ty>dynamic string</td><td class=dflt></td><td>Starts the next iteration of the innermost loop when the value is true. Only allowed inside &#x27;for&#x27; and &#x27;while&#x27;.</td></tr></tbody></table></div>
 
 <h2 id="example">Example</h2>
-<figure class=code data-lang=jsonc><pre><code><span class=key>&quot;for&quot;</span>: {
+<figure class=code data-lang=jsonc><pre><code><span class=key>&quot;db&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;tickets&quot;</span>, <span class=key>&quot;sql&quot;</span>: <span class=str>&quot;SELECT id, status FROM tickets&quot;</span> },
+<span class=key>&quot;var&quot;</span>: { <span class=key>&quot;rows&quot;</span>: <span class=str>&quot;{ result }&quot;</span>, <span class=key>&quot;openRows&quot;</span>: [] },
+<span class=key>&quot;for&quot;</span>: {
   <span class=key>&quot;iter&quot;</span>: <span class=str>&quot;{ rows }&quot;</span>,
   <span class=key>&quot;loopVar&quot;</span>: <span class=str>&quot;row&quot;</span>,
   <span class=key>&quot;do&quot;</span>: {
     <span class=key>&quot;continue&quot;</span>: <span class=str>&quot;{ row[&#x27;status&#x27;] != &#x27;open&#x27; }&quot;</span>,
-    <span class=key>&quot;var&quot;</span>: { <span class=key>&quot;open&quot;</span>: <span class=str>&quot;{ open + [row] }&quot;</span> }
+    <span class=key>&quot;var&quot;</span>: { <span class=key>&quot;openRows&quot;</span>: <span class=str>&quot;{ openRows + [row] }&quot;</span> }
   }
 }</code></pre></figure>
 

@@ -1,7 +1,7 @@
 <p class="lead">The allowlist is the complete set of names that an agent's Python expressions may use. Expressions do not get Python's builtins; the allowlist takes their place. A name that is not on the allowlist does not exist for an agent, and an expression that uses it is refused before the agent ever runs. The allowlist applies to every agent in the account, and developers edit it in the UI under Guardrails.</p>
 
 <h2>How expressions are contained</h2>
-<p>Expressions are contained at the application level, not by the operating system. Four things decide what an expression may do. The allowlist decides which names it can reach. The <a href="compile-rules.html">compile rules</a> decide which operators and which shapes of expression are accepted. The <a href="runtime-limits.html">runtime limits</a> cap loop iterations, database rows and the length of a definition. Each agent's <a href="time-and-cost-bounds.html">time and cost limits</a> cap its run time and LLM spend. The scope rules below decide which variables are visible. The runtime does not limit memory or CPU; rewriting an operator to a function of your own is the tool for operations that could load the agent server.</p>
+<p>Expressions are contained at the application level, not by the operating system. Five things decide what an expression may do. The allowlist decides which names it can reach. The <a href="compile-rules.html">compile rules</a> decide which operators and which shapes of expression are accepted. The <a href="runtime-limits.html">runtime limits</a> cap loop iterations, database rows and the length of a definition. Each agent's <a href="time-and-cost-bounds.html">time and cost limits</a> cap its run time and LLM cost. The scope rules below decide which variables are visible. The runtime does not limit memory or CPU; rewriting an operator to a function of your own is the tool for operations that could load the agent server.</p>
 <!--figure:expression-bounds-->
 
 <h2>One entry per line</h2>
@@ -45,7 +45,7 @@ datetime.datetime as datetime    # datetime(2026, 1, 2)
 <h2>What a name gives an agent</h2>
 <p>An entry allows the name itself and the public members of the object behind it.</p>
 <p>A class brings its methods with it. An entry of <code>str</code> allows <code>str.join</code> and <code>str.split</code> without an entry for either. The same is true of <code>dict</code>, <code>list</code> and the other builtin types.</p>
-<p>An allowlisted class can be used to construct an object, and the public members of that object can be used.</p>
+<p>A class on the allowlist can be used to construct an object, and the public members of that object can be used.</p>
 
 <h3>A module does not open the modules it uses</h3>
 <p>A module entry allows what is in that module, not the modules it imports.</p>
@@ -57,9 +57,9 @@ json                # json.dumps and json.loads are allowed
 <p>The same holds for a package. Allowing <code>urllib</code> does not allow <code>urllib.parse</code>. Name <code>urllib.parse</code> when that is what agents need.</p>
 
 <h3>What is always refused</h3>
-<p>Any name that starts with an underscore is refused: private names and dunder names, whether a variable, an attribute, a function or a keyword argument, and on an allowlisted object too.</p>
+<p>Any name that starts with an underscore is refused: private names and dunder names, whether a variable, an attribute, a function or a keyword argument, and on an object from the allowlist too.</p>
 <p><code>format</code> and <code>format_map</code> are refused on every object. A format string is read when the expression runs, so it can reach places that are checked nowhere else. Use an f-string instead.</p>
-<p><code>import</code> is not available in an expression. Everything an agent can reach is named in the allowlist.</p>
+<p><code>import</code> is not available in an expression. Everything an agent can reach is named on the allowlist.</p>
 <p>The rules for what an expression may contain, beyond names, are listed in <a href="compile-rules.html#what-validation-refuses">Compile rules</a>.</p>
 
 <h2>Scope of an expression</h2>

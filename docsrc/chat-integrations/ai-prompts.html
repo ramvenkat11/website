@@ -33,7 +33,8 @@ CONNECTING A PERSON  (run once per person, no password is ever handled by the bo
      Tell them to check that the code on the page matches this one.
   3. POST BASE/api/auth/getConnectToken every pollIntervalSeconds
        in : { "connectId": "...", "connectSecret": "..." }
-       out: { "status": "pending" | "approved" | "denied" | "expired",
+       out: { "success": true,
+              "status": "pending" | "approved" | "denied" | "expired",
               "token": "...", "tokenType": "Bearer", "expiresIn": 31536000,
               "userEmail": "...", "userName": "..." }
      token is set only when status is approved, and only once. Store it against the
@@ -125,7 +126,7 @@ Write a Slack bot in <your language> using the reference above.
     direct message, never in a channel.
   - Acknowledge the event within three seconds. Post a short "working on it" message, then
     edit it with chat.update when the answer arrives. An agent can take a minute, so never
-    hold the acknowledgement open waiting for it.
+    hold the acknowledgment open waiting for it.
   - An ask cannot open a modal directly. A modal needs a trigger_id, and a message event
     does not carry one. Post a message with an Answer button, and open the modal from the
     button click.

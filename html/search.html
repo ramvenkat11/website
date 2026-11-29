@@ -61,7 +61,7 @@
     <div class="container">
       <span class="kicker">Search</span>
       <h1>Users do not choose agents. They say what they need.</h1>
-      <p class="lead">Search reads a request in plain language and returns the agent built to handle it. The exchange below is the same whether it comes from the UI, a chatbot, or your own client.</p>
+      <p class="lead">Search reads a request in plain language and returns the agent built to handle it. The exchange below is the same whether it comes from the UI, a bot, or your own client.</p>
     </div>
   </section>
 
@@ -84,7 +84,7 @@
 {
   <span class=key>&quot;success&quot;</span>: <span class=kw>true</span>,
   <span class="al" data-n="2"><span class=key>&quot;searchResults&quot;</span>: [</span>
-<span class="al-note" style="margin-left:2ch"><span class="an">2</span>Zero, one, or two agents, with the best match first. Search returns one when the request clearly belongs to a single agent, two when the request is ambiguous or two descriptions overlap, and none when nothing fits. If nothing fits, no agent runs.</span>    {
+<span class="al-note" style="margin-left:2ch"><span class="an">2</span>Zero, one, or two agents, with the best match first. Search returns one when the request clearly belongs to a single agent, two when the request is ambiguous or two descriptions overlap, and none when nothing fits. If nothing fits a new request, no agent runs.</span>    {
       <span class="al" data-n="3"><span class=key>&quot;agentName&quot;</span>: <span class=str>&quot;travel_desk&quot;</span>,</span>
 <span class="al-note" style="margin-left:6ch"><span class="an">3</span>Search only finds matches. The client calls <code>execAgent</code> with the agent name and the same request, either immediately or after asking the user to choose.</span>      <span class=key>&quot;agentTitle&quot;</span>: <span class=str>&quot;Travel desk&quot;</span>
     }
@@ -92,7 +92,7 @@
 }</code></pre></div>
         <ol class="anno-notes">
           <li data-n="1"><span class="an">1</span>The user&rsquo;s words exactly as typed. No agent name, keyword, or menu.</li>
-          <li data-n="2"><span class="an">2</span>Zero, one, or two agents, with the best match first. Search returns one when the request clearly belongs to a single agent, two when the request is ambiguous or two descriptions overlap, and none when nothing fits. If nothing fits, no agent runs.</li>
+          <li data-n="2"><span class="an">2</span>Zero, one, or two agents, with the best match first. Search returns one when the request clearly belongs to a single agent, two when the request is ambiguous or two descriptions overlap, and none when nothing fits. If nothing fits a new request, no agent runs.</li>
           <li data-n="3"><span class="an">3</span>Search only finds matches. The client calls <code>execAgent</code> with the agent name and the same request, either immediately or after asking the user to choose.</li>
         </ol>
         <svg class="anno-svg" aria-hidden="true"></svg>
@@ -107,14 +107,14 @@
     <div class="container">
       <div class="section-head">
         <h2>The description is what search matches against</h2>
-        <p>A developer describes each agent in natural language (English and others) after publishing it. Search indexes that description and matches every request against it. The request above matched this one.</p>
+        <p>A developer describes each agent in natural language (most major languages) after publishing it. Search indexes that description and matches every request against it. The request above matched this one.</p>
       </div>
       <figure class="desc-example" aria-label="The description of the Travel desk agent">
         <div class="desc-head"><span class="st-label">travel_desk</span><span class="st-hint">Travel desk</span></div>
         <p>Arranges air travel and hotel stays for business travel. Books flights and hotel nights for the dates and the city the traveler names, holds a booking when the traveler is not ready to confirm, and answers questions about an existing booking. It does not file expenses and does not approve travel.</p>
       </figure>
       <div class="fw-text">
-        <p>A description should be written with the end user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as &ldquo;calls the travel API and summarizes the JSON&rdquo;, matches poorly because users do not ask for a mechanism. The check that runs when a description is submitted returns it to the developer with an explanation of what to change. When two agents accidentally overlap, a request in their shared area returns both. More precise descriptions separate them. See <a href="docs/search/describing-an-agent.html">describing an agent</a>.</p>
+        <p>A description should be written with the user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as &ldquo;calls the travel API and summarizes the JSON&rdquo;, matches poorly because users do not ask for a mechanism. The check that runs when a description is submitted returns it to the developer with an explanation of what to change. When two agents accidentally overlap, a request in their shared area returns both. More precise descriptions separate them. See <a href="docs/search/describing-an-agent.html">describing an agent</a>.</p>
         <p><a href="docs/search/tags.html">Tags</a> divide an account&rsquo;s agents into pools, such as one for the help desk and another for finance. When no tag is given, every tag is searched.</p>
       </div>
     </div>

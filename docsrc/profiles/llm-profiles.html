@@ -4,11 +4,11 @@
 <!--fields:model:LlmModel-->
 
 <h2>Model prices</h2>
-<p>Prices are per million tokens. The <a href="../reports/cost.html">LLM cost report</a> and each agent's <a href="../runtime/time-and-cost-bounds.html">LLM cost limit</a> are computed from them.</p>
+<p>Prices are per million tokens. The <a href="../reports/cost.html">LLM cost report</a> is computed from them, and a run's cost is checked against the agent's <a href="../runtime/time-and-cost-bounds.html">LLM cost limit</a>.</p>
 <!--fields:model:ModelDetails-->
 
 <h2>Dynamic values</h2>
-<p><code>url</code>, the values in <code>headers</code>, and the string values in <code>additionalParams</code> are dynamic strings, evaluated for every call with the same rules as an agent expression. A secret read at call time keeps the key out of the configuration: <code>{ f"Bearer {sys.secret['OPENAI_API_KEY']}" }</code>.</p>
+<p><code>url</code>, the values in <code>headers</code>, and the string values in <code>additionalParams</code> are dynamic strings, evaluated for every call with the same rules as an agent expression. A <code>sys.secret</code> reference keeps the key out of the configuration: <code>{ f"Bearer {sys.secret['OPENAI_API_KEY']}" }</code>.</p>
 
 <h2>Seeded profiles</h2>
 <p>A new account has eight profiles. Five reach a vendor and read the key from the agent server's environment: OpenAI (<code>openai_mini</code>, and <code>openai_image</code> for image generation), Anthropic (<code>anthropic_mini</code>) and Gemini (<code>gemini_mini</code>, and <code>gemini_image</code> for image generation). Three reach a model served on the agent server's own machine and do not need a key: <code>ollama_local</code>, <code>vllm_local</code> and <code>sglang_local</code>, for Ollama, vLLM and SGLang at their default ports. Each profile is named for its vendor and role, not its model, so the name stays the same when the model changes. Edit the model and the prices to match your contracts.</p>

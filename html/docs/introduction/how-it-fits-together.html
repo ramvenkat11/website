@@ -73,7 +73,7 @@
 <ol>
   <li>A developer creates a <a href="../development/drafts.html"><strong>draft</strong></a> in the UI and writes the agent definition in the <a href="../development/code-editor.html">agent editor</a> or with <a href="../development/draft-with-ai.html">Draft with AI</a>. A draft is private to the developer who created it.</li>
   <li>The developer <a href="../development/trace-and-validation.html"><strong>validates</strong></a> the draft. The cloud service checks the definition and every Python expression in it. The agent server then runs the draft against the developer's validation query with tracing on, so that every step is visible.</li>
-  <li>The developer <a href="../development/publishing.html"><strong>publishes</strong></a> the validated draft. Every developer can see the published agent, and users can run it. A publish that changes the definition creates a new version.</li>
+  <li>The developer <a href="../development/publishing.html"><strong>publishes</strong></a> the validated draft. Every developer can see the published agent. Once it is described, users can find it and run it. A publish that changes the definition creates a new version.</li>
   <li>The developer writes a plain-language <a href="../search/describing-an-agent.html"><strong>description</strong></a> of the agent. The cloud service indexes the description in 15 to 30 seconds, and search can then find the agent.</li>
 </ol>
 <p>A change to a published agent follows the same steps, starting from a new draft.</p>
@@ -85,7 +85,7 @@
   <li>The agent server sends the request to the cloud service. <a href="../search/how-matching-works.html">Search</a> <strong>matches</strong> the meaning of the request to the agent descriptions in about 200 milliseconds. It returns one agent, two when the request is ambiguous, or none when no agent fits.</li>
   <li>The agent server <strong>runs</strong> the matched agent in the <a href="../runtime/overview.html">agent runtime</a>. The agent calls LLMs and your systems, and can pause to ask the user for input.</li>
   <li>The agent server streams the <strong>output</strong> to the user as the agent runs.</li>
-  <li>When the agent ends or pauses, the agent server encrypts the <a href="../agent-execution/conversation-state.html">conversation state</a> and <strong>saves</strong> it in the cloud service. An account can keep the state in its own organization instead.</li>
+  <li>When the agent ends or pauses, the agent server encrypts the <a href="../agent-execution/conversation-state.html">conversation state</a> and <strong>saves</strong> it in the cloud service. An account can keep the conversation state in its own organization instead, through the <a href="../hooks/conversation-state.html">conversation state hooks</a>.</li>
 </ol>
 <p>A follow-up request repeats these steps in the same conversation. The state is restored, and the same agent or a different one runs with it. This is how agents <a href="../agent-execution/building-on-each-other.html">build on each other's work</a>.</p>
 

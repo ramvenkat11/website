@@ -302,7 +302,7 @@ def _config_sync():
 @figure("agent-structure")
 def _agent_structure():
     from toc import TOC
-    f = Fig("agent-structure", 392, "An agent is a set of functions, main is required, and a function is an ordered dict of commands")
+    f = Fig("agent-structure", 392, "An agent is a set of functions, main is required, and a function is an ordered list of named commands")
     parts = f.parts
     f.parts = []  # container drawn last, once its height is known
     y = 54
@@ -583,7 +583,7 @@ def _encryption():
 
 @figure("search-results")
 def _search_results():
-    f = Fig("search-results", 200, "What a search returns")
+    f = Fig("search-results", 200, "One agent, two, or none")
     f.box(20, 40, 200, 110, "one agent", "the query clearly belongs to it", kind="ok")
     f.text(120, 128, "runs at once (default)", size=11, anchor="middle")
     f.box(260, 40, 200, 110, "two", "overlap or an ambiguous query", kind="card")
@@ -620,7 +620,7 @@ RAIL2 = ["#OPERATIONS", "Agent servers", "Connection pools", "Secrets & encrypti
 
 def _report(name, title, header_cols, rows, widths, trend_labels):
     f = Fig(name, 320, title)
-    x, y, w, h = f.screen(20, 20, 680, 280, RAIL2, f"Acme Corp / {title.split(':')[0]}", active=title.split(":")[0].split(" ")[-1].capitalize() if False else None)
+    x, y, w, h = f.screen(20, 20, 680, 280, RAIL2, f"Acme Corp / {title.split(':')[0].removesuffix(' report')}", active=title.split(":")[0].split(" ")[-1].capitalize() if False else None)
     f.box(x, y - 4, 120, 22, "Last 7 days  ⌄", kind="soft", size=9.5, r=5)
     f.text(x + w, y + 7, "daily buckets", size=8.5, anchor="end")
     for i, lbl in enumerate(trend_labels):
@@ -633,7 +633,7 @@ def _report(name, title, header_cols, rows, widths, trend_labels):
 
 @figure("report-performance")
 def _report_performance():
-    return _report("report-performance", "Performance: executions, users, success rate and latency per agent",
+    return _report("report-performance", "Performance report",
                    ["Agent", "Executions", "Users", "Success", "Avg", "P95", "Last run"],
                    [["weather", "162", "24", "100%", "1.7 s", "2.9 s", "Aug 27"], ["hr_policy", "58", "19", "98%", "1.2 s", "2.1 s", "Aug 27"],
                     ["order_lookup", "53", "6", "94%", "3.4 s", "6.8 s", "Aug 26"], ["docs_rag", "35", "11", "100%", "2.6 s", "4.0 s", "Aug 26"]],

@@ -5,6 +5,8 @@
 
 <h2>Example</h2>
 <x-code lang="jsonc">
+"api": { "profile": "weather", "path": "/gridpoints/BOX/71,90/forecast/hourly" },
+"var": { "lines": [] },
 "for": {
   "iter": "{ result['properties']['periods'][:8] }",
   "loopVar": "period",
@@ -15,8 +17,9 @@
   }
 }
 </x-code>
-<p>Iterating a dict binds the dict's keys. To get key and value together, iterate <code>{ d.items() }</code> and give two loop variables:</p>
+<p>Iterating a dict binds the dict's keys. To get key and value together, iterate <code>{ prices.items() }</code> and give two loop variables:</p>
 <x-code lang="jsonc">
+"var": { "prices": { "A100": 12.5, "B200": 8 } },
 "for": {
   "iter": "{ prices.items() }",
   "loopVar": ["sku", "price"],
@@ -29,7 +32,7 @@
 <h2>Rules</h2>
 <ul>
   <li><code>iter</code> may also be a literal JSON list or object. An expression inside such a literal is evaluated like any other.</li>
-  <li>When an element is a tuple and several loop variables are given, the tuple is unpacked into the variables in order. A single loop variable over pairs, such as <code>{ d.items() }</code>, gets the whole pair.</li>
+  <li>When an element is a tuple and several loop variables are given, the tuple is unpacked into the variables in order. A single loop variable over pairs, such as <code>{ prices.items() }</code>, gets the whole pair.</li>
   <li>The loop variables are locals of the function, removed when the loop ends. They follow the rules for variable names: no reserved name, no Python keyword.</li>
   <li>A <code>for</code> nested inside another <code>for</code> may not reuse the outer loop's variable names.</li>
   <li><code>maxIterations</code> stops the loop quietly when the count is reached, and <code>0</code> means zero iterations. Without it, a loop that reaches the <em>max loop iterations</em> setting in <a href="../runtime/runtime-limits.html">Runtime limits</a> fails the run with a message, as <code>while</code> does.</li>

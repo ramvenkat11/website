@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>output — Tactet docs</title>
-<meta name="description" content="Appends to the agent&#x27;s output. Output is streamed to the user as the agent writes it. An agent that runs to answer a request must write output.">
+<meta name="description" content="Appends to the agent&#x27;s output. Output is streamed to the user as the agent writes it. An agent that runs to answer a request should write output; without it …">
 <link rel="canonical" href="https://tactet.com/docs/commands/output.html">
 <meta property="og:title" content="output — Tactet docs">
-<meta property="og:description" content="Appends to the agent&#x27;s output. Output is streamed to the user as the agent writes it. An agent that runs to answer a request must write output.">
+<meta property="og:description" content="Appends to the agent&#x27;s output. Output is streamed to the user as the agent writes it. An agent that runs to answer a request should write output; without it …">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/commands/output.html">
 <meta property="og:image" content="https://tactet.com/images/og13.png">
@@ -66,7 +66,7 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../commands/index.html'>Command reference</a></div>
     <article class="docs-article">
       <h1>output</h1>
-      <p class="lead">Appends to the agent's output. Output is streamed to the user as the agent writes it. An agent that runs to answer a request must write output.</p>
+      <p class="lead">Appends to the agent's output. Output is streamed to the user as the agent writes it. An agent that runs to answer a request should write output; without it the user sees <em>Agent executed successfully without an output.</em></p>
 
 <h2 id="value">Value</h2>
 <div class=tablewrap><table class=fields><thead><tr><th>Value</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><em>the command's value</em></td><td class=ty>dynamic string or list or dynamic dict</td><td class=dflt></td><td>Appends to the agent&#x27;s output. Strings are markdown text. Images can be added using {
