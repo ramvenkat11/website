@@ -3400,3 +3400,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - 2026-11-28: Home figure, External LLMs: "local models" (my earlier addition, wrong: the figure separates external from local LLMs) replaced by "Other" linking to docs/llm/llm-adapters.html, the same link as in the Local LLMs box. Rendered, sweep clean. "local models" appeared nowhere else.
 - 2026-11-28: Ram: figure label back to "shared or dedicated" (index, pricing, parts-of-the-system figures and their aria-labels). Prose "The cloud service is shared. A dedicated cloud service is planned." on about, parts-of-the-system and what-is-tactet left; reported.
 - 2026-11-28: Ram: only pricing.html says the dedicated cloud service is planned. about.html (+txt), parts-of-the-system.html and what-is-tactet.html prose back to "shared or dedicated". Docs rebuilt.
+
+## 2026-11-28 Second consistency/vagueness review
+- Read all 15 site pages and 147 built docs pages (six parallel readers over extracted text, plus a cross-page comparison of 2,110 extracted facts). Findings curated and every quote checked against the page text.
+- Report: content/review-2026-11-28-consistency.txt (A 38 contradictions, B 11 site vs docs, C 14 naming, D 27 vague, E 19 small, F s2oserver schema texts). Nothing changed on the site.
+- Next: Ram writes decisions; then apply.
