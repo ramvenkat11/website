@@ -3437,3 +3437,11 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - html/index.html: same sentence applied on Ram's yes; link kept on "starts with the latest" (docs/runtime/overview.html#how-a-change-reaches-every-agent-server). No home text file exists; meta text does not quote the line.
 - html/index.html: first paragraph of the stateless section now matches content/newhome.txt ("Run one agent server or several in a load-balanced cluster."); "any agent server can serve any request" dropped; links kept.
 - Home sentence final (Ram's pick): "Every agent run starts from a snapshot of the latest agent version, profiles and runtime settings. A change made while it runs takes effect on the next run." In content/newhome.txt and html/index.html; link on "takes effect on the next run".
+
+## 2026-11-29 search: 10,000-agent catalog and up to three results
+- Source: content/search_10000_and_three_results.md. Ram's decisions: third result only when close, but never say how search decides the count; floor quoted as "about 80% among those returned at 10,000 agents"; scale is "thousands of agents", not hundreds.
+- docsrc/search/search-quality.html (+ content/pages/docs/search-quality.txt): seventh catalog (10,000 agents, 29,959 questions, total 44,959), column "Right agent among those returned" from the 2026-11-29 run (96.6/97.2/96.3/94.2/93.8/93.2/80.4), "as of November 2026 ... we publish new results" line, 10,000-agent paragraph under accuracy-as-agents-grow, section renamed "One answer, two or three" (anchor changed; nothing linked to the old one), single-result upper bound 3.7%, speed 0.6 s at 10,000.
+- zero/one/two/three: how-matching-works (+ figure search-results), search-settings, chat finding-an-agent, ai-prompts, gui/search, rest-api/search, how-it-fits-together, skill pages, html/search.html notes and speed sentence, html/harness.html (thousands of workflows, 93.2% tile, 10,000 sentence, aria). Text files synced.
+- html/index.html: only "Hundreds of agents" -> "Thousands of agents" (label and aria).
+- Rendered home .as-agents, harness .hn-stats, docs figure at nine widths; fine. Not uploaded.
+- Left: "about 200 milliseconds" caption inside the docs figure on how-matching-works; old content/*.md.
