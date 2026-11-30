@@ -3449,3 +3449,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Ram: removed the end-to-end / internet latency and US East sentences from search-quality Speed and cost (+ txt). Lifecycle figure step label "about 200 ms" -> "under a second". license.html still says the cloud service runs from US East (lowest latency there); reported, not changed.
 - Ram: the speed claim is just "A search takes under a second." No "in the cloud service", no agent counts, no "on our side". Applied in docs, html/search.html, figure caption, text files; rebuilt.
 - Search quality table heading: "Right agent in the top 3" (Ram's pick). Prose elsewhere still says "among those returned"; reported.
+- Search quality, "One answer, two or three": Ram read the 1,000-agent row (64.6%) as the 10,000-agent catalog. Added a sentence saying the table covers the six business catalogs and the 10,000-agent catalog is not in it.
