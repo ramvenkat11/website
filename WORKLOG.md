@@ -3448,3 +3448,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Ram: "200 milliseconds" removed everywhere, replaced with "under a second" (not "well under"); the 0.6 s split dropped too. Docs (how-it-fits-together, how-matching-works, search-quality, what-tactet-provides), two figures in gen/figures.py, html/search.html, text files. Rebuilt.
 - Ram: removed the end-to-end / internet latency and US East sentences from search-quality Speed and cost (+ txt). Lifecycle figure step label "about 200 ms" -> "under a second". license.html still says the cloud service runs from US East (lowest latency there); reported, not changed.
 - Ram: the speed claim is just "A search takes under a second." No "in the cloud service", no agent counts, no "on our side". Applied in docs, html/search.html, figure caption, text files; rebuilt.
+- Search quality table heading: "Right agent in the top 3" (Ram's pick). Prose elsewhere still says "among those returned"; reported.
