@@ -3455,3 +3455,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Merged content/search_catalogs_and_testing.md and content/search_test_catalogs.md into content/search_testing_method.md. Deleting the two old files was denied by the permission prompt; they are still there.
 - content/search_testing_method.md: Ram wants only what we did and why. Removed judgments (answer key makes scores lower than real use, overlap makes a catalog hard, "a question counted as wrong is often...", the internet-assistant no-match note, the read-as-a-range closing). Reworded "what size alone costs", the single-result reason and the judge's reason as plain whys.
 - content/search_testing_method.md: removed the "more than one draw of the in-between sizes" limit (Ram).
+- content/search_testing_method.md: removed the "What the tests do not cover" section (Ram: LLM-written questions already stated).
