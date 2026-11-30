@@ -3450,3 +3450,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Ram: the speed claim is just "A search takes under a second." No "in the cloud service", no agent counts, no "on our side". Applied in docs, html/search.html, figure caption, text files; rebuilt.
 - Search quality table heading: "Right agent in the top 3" (Ram's pick). Prose elsewhere still says "among those returned"; reported.
 - Search quality, "One answer, two or three": Ram read the 1,000-agent row (64.6%) as the 10,000-agent catalog. Added a sentence saying the table covers the six business catalogs and the 10,000-agent catalog is not in it.
+- Search quality: added "Precision and recall" subsection (definitions as Ram gave them, seven-catalog table: agents returned per question, recall, precision) before "Accuracy as the number of agents grows"; txt synced. Precision figures are derived by me from the source file's rounded shares; server session should confirm exact values.
