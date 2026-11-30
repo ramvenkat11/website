@@ -3456,3 +3456,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - content/search_testing_method.md: Ram wants only what we did and why. Removed judgments (answer key makes scores lower than real use, overlap makes a catalog hard, "a question counted as wrong is often...", the internet-assistant no-match note, the read-as-a-range closing). Reworded "what size alone costs", the single-result reason and the judge's reason as plain whys.
 - content/search_testing_method.md: removed the "more than one draw of the in-between sizes" limit (Ram).
 - content/search_testing_method.md: removed the "What the tests do not cover" section (Ram: LLM-written questions already stated).
+- Wrote content/pages/docs/search-quality.md: Markdown version of search-quality.txt (same text; real tables; links to the studies, two docs pages and two in-page anchors; bold lead-ins on the two no-match kinds). The .txt stays, since the sync check uses it.
