@@ -59,22 +59,48 @@ What can be said:
   hobbies) to 46.0% (languages and translation). Areas about concrete things do best. Areas
   where many agents apply one method to different material do worst.
 
+### Right agent first, as marked and as judged
+
+This is the row for the table under "The numbers are likely lower than real use" in
+`search_testing.md`. Same method: every question where search's first choice differed from the
+answer key was judged blind (question plus the two agents in random order, no sign of which is
+the key; the judge picks one, a tie, or neither). Search's choice counts as right when the judge
+preferred it or called a tie.
+
+| catalog | right agent first, as marked | as judged |
+|---|---|---|
+| web10000, a general internet assistant (10,000 agents) | 64.7% | 73.0% |
+
+- **10,559 questions were judged** (2026-11-29): every one of the 29,959 where search's first
+  choice differed from the key. 29 more got no result and cannot be judged as a pair.
+- **Verdicts:** the key stood in 8,027 (76%); search's choice was better in 1,505; a tie in 990;
+  neither agent fit in 37. So about three in four times the key stood, the same proportion as on
+  the other catalogs.
+- **The gap to the 1,000-agent catalog stays.** As judged, the 1,000-agent catalog is 89.2% and
+  web10000 is 73.0%. Judging lifts both; it does not close the gap.
+- **Each case was judged once.**
+
 ### When search shows a single result, how often is it wrong
 
 A single result is the case that matters most, because nothing else is offered beside it.
 
-| catalog | agents | one result shown | one shown and wrong, of all questions | one shown and wrong, of the times one is shown |
-|---|---|---|---|---|
-| web10000, a general internet assistant | 10,000 | 39.9% | 3.7% | about 9.3% |
-| a catalog spanning fifty business areas | 1,000 | 65.7% | 1.3% | about 2.0% |
+| catalog | agents | one result shown | differs from the answer key, of all questions | truly wrong after a blind judge, of all questions | truly wrong, of the times one is shown |
+|---|---|---|---|---|---|
+| web10000, a general internet assistant | 10,000 | 39.9% | 3.7% | 2.3% | 5.9% |
+| a catalog spanning fifty business areas | 1,000 | 65.7% | 1.3% | 0.64% | about 1.0% |
 
-- **These are upper bounds, not like-for-like with `search_testing.md`.** Here a single result
-  counts as wrong whenever it differs from the answer key. The single-result figures in
-  `search_testing.md` (for example 0.64% for the 1,000-agent catalog) had a blind judge rule on
-  every disagreement, which removes the cases where search's answer was also a fair one. Do not
-  put the two kinds of figure in one table.
-- **web10000 has not been judged that way.** It should have more fair-but-different answers than
-  any other catalog, because each question was written without sight of the other 9,999 agents.
+- **How the judging works.** For every question where the single result differed from the answer
+  key, a blind judge was given the question and the two agents in random order, with no sign of
+  which one the key names, and chose one, a tie, or neither. The result is truly wrong when the
+  judge chose the key's agent or neither. This is the same method as the single-result figures
+  in `search_testing.md`, so the "truly wrong" columns can sit beside those.
+- **web10000 verdicts (2026-11-29).** 1,113 single results differed from the key. The judge
+  preferred the key's agent in 700, preferred search's agent in 292, and called 121 a tie. So 413
+  of the 1,113 (37%) were fair answers that the answer key counted as wrong.
+- **The 1,000-agent row's judged figure is from the October judging** (0.64% of all questions,
+  when 64.6% of questions showed one result). Its other two columns were measured on 2026-11-29.
+- **The honest reading.** At 10,000 agents a single result is truly wrong about 1 time in 17. At
+  1,000 agents it is about 1 time in 100. This is the clearest cost of the very large catalog.
 - **Search is more cautious at this size.** It shows a single result for 39.9% of questions at
   10,000 agents against 65.7% at 1,000.
 - **Showing up to three results does not change these figures.** A question that shows one
@@ -83,6 +109,50 @@ A single result is the case that matters most, because nothing else is offered b
 What must NOT be said: that accuracy is unchanged at 10,000 agents. The existing line "a catalog
 of a thousand agents scores within a point of a catalog of a hundred" still holds; it does not
 extend to 10,000 on this evidence.
+
+---
+
+## Saying "no match" at 10,000 agents
+
+**At 10,000 agents search almost never says "no match".** This is the weakest result in the
+test, and the website's refusal claims must not be extended to a catalog this large.
+
+| kind of question | written | kept after the check | refused |
+|---|---|---|---|
+| about something else entirely | 300 | 194 | 0.5% (1 of 194) |
+| in a covered domain, but no agent handles it | 600 | 33 | 9.1% (3 of 33) |
+
+For comparison, at today's setting the six company catalogs refuse 98% to 100% of questions
+about something else entirely, and 42% to 61% of same-world questions no agent covers. (The
+"82% to 86%" in `search_testing.md` is from an older, stricter setting and is out of date.)
+
+- **How the questions were made.** "Something else entirely" for a general internet assistant
+  means requests no public tool could handle: commands to one organisation's equipment ("Open the
+  bypass valve on reactor seven at our plant"), or one person's private things. "Covered domain,
+  no agent" questions were written per domain, with that domain's 20 agents in view.
+- **How they were checked.** Each candidate was searched live. A deliberately generous checker
+  then saw the agents search found nearest to it (and the domain's 20) and dropped the question
+  if any of them could reasonably take it. Only questions with no reasonable agent were kept.
+- **Why almost nothing is refused.** Search refuses when even the best agent is too far from the
+  question. That one distance limit was set on catalogs of 50 to 1,000 agents. With 10,000
+  agents there is nearly always some agent inside the limit: "Tap furnace two at our steel mill
+  now" lands on a mixing calculator.
+- **The second row is thin.** Only 33 of 600 "no agent handles it" questions survived the check,
+  because in a catalog this broad some agent almost always can take the question. Read 9.1% as
+  "low", not as a precise figure.
+- **A tighter limit trades real answers for refusals.** Replayed on the same saved answers:
+
+| distance limit | right first answers lost | "something else" refused | "no agent handles it" refused |
+|---|---|---|---|
+| 0.37 (today) | 0.1% | 0.5% | 9.1% |
+| 0.34 | 0.8% | 38.1% | 21.2% |
+| 0.33 | 1.5% | 57.2% | 33.3% |
+| 0.32 | 3.0% | 77.8% | 48.5% |
+| 0.31 | 5.7% | 87.6% | 57.6% |
+| 0.30 | 10.1% | 95.4% | 66.7% |
+
+  No setting gives both. The limit that suits 10,000 agents is not the one that suits 100, and
+  nothing in production changes it by catalog size today. No decision has been made.
 
 ---
 
@@ -104,8 +174,6 @@ row. A caller adds its own network time.
   agents by title and by description, then reads the detail for those only. Reading everything
   would take about 6.7 seconds; this step is what keeps it under a second, and it cost no
   measurable accuracy (63.9% without it on a 2,656-question sample, 64.7% with it).
-- Not measured: speed with many searches at once on a 10,000-agent catalog. Our run reached
-  about 8 searches a second and we have not found what limits it.
 
 ---
 
@@ -162,6 +230,108 @@ tables above, "today (one or two)" is the rule before this change.
 
 ---
 
+## From 2,000 to 10,000 agents: what size alone costs
+
+Measured 2026-11-30. The comparison with the 1,000-agent catalog above mixes size with catalog
+style. This section removes that: the same web10000 catalog was cut down to 2,000, 3,000 ...
+9,000 agents (whole domains at a time, each size inside the next), and each size was asked the
+questions of its own agents. Same kind of agents, same question writer, same settings; only the
+size changes. 132,000 live searches in all.
+
+### Accuracy by size
+
+| agents | questions | right agent first, as marked | as judged | right agent among those shown | one result shown | three results shown | right agent among the candidates |
+|---|---|---|---|---|---|---|---|
+| 2,000 | 5,994 | 76.7% | 81.0% | 89.7% | 53.5% | 33.4% | 98.2% |
+| 3,000 | 8,989 | 74.2% | 79.2% | 87.9% | 50.4% | 36.7% | 97.5% |
+| 4,000 | 11,984 | 71.9% | 77.6% | 86.3% | 47.9% | 39.0% | 96.9% |
+| 5,000 | 14,981 | 70.6% | 76.7% | 85.4% | 45.7% | 41.5% | 96.5% |
+| 6,000 | 17,979 | 69.7% | 76.1% | 84.6% | 44.5% | 42.9% | 96.1% |
+| 7,000 | 20,974 | 68.1% | 75.1% | 83.4% | 42.9% | 44.5% | 95.6% |
+| 8,000 | 23,970 | 66.9% | 74.2% | 82.3% | 41.7% | 46.1% | 95.0% |
+| 9,000 | 26,964 | 65.6% | 73.5% | 81.2% | 40.7% | 47.4% | 94.4% |
+| 10,000 | 29,959 | 64.7% | 73.0% | 80.4% | 39.9% | 48.4% | 93.9% |
+
+- **No cliff.** Accuracy falls smoothly. Going from 2,000 to 10,000 agents costs 12 points as
+  marked and 8 points as judged.
+- **Each extra 1,000 agents costs less than the one before**: about 2.5 points from 2,000 to
+  3,000, about 1 point from 9,000 to 10,000 (as marked).
+- **Finding the right agent holds up; choosing it is what slips.** The right agent is among the
+  candidates 98.2% of the time at 2,000 agents and still 93.9% at 10,000.
+- **Search shows more results as the catalog grows.** One result is shown for 53.5% of
+  questions at 2,000 agents and 39.9% at 10,000; three results go from 33.4% to 48.4%.
+- **Style matters as much as size.** At 2,000 agents this catalog scores 76.7%; the 1,000-agent
+  business catalog scores 85.5%. Most of that 9-point gap is the kind of catalog (many agents
+  doing the same job on different material), not the extra 1,000 agents.
+
+"As judged" uses the blind judge described earlier. "Among those shown" uses the rule shipped
+on 2026-11-29 (one, two or three results).
+
+### When one result is shown, by size
+
+| agents | one result shown | differs from the answer key, of all questions | truly wrong after the blind judge, of all questions | truly wrong, of the times one is shown |
+|---|---|---|---|---|
+| 2,000 | 53.5% | 2.6% | 1.9% | 3.6% |
+| 3,000 | 50.4% | 2.9% | 2.0% | 3.9% |
+| 4,000 | 47.9% | 3.2% | 2.2% | 4.5% |
+| 5,000 | 45.7% | 3.2% | 2.1% | 4.6% |
+| 6,000 | 44.5% | 3.2% | 2.1% | 4.7% |
+| 7,000 | 42.9% | 3.4% | 2.2% | 5.1% |
+| 8,000 | 41.7% | 3.5% | 2.2% | 5.2% |
+| 9,000 | 40.7% | 3.6% | 2.3% | 5.6% |
+| 10,000 | 39.9% | 3.7% | 2.3% | 5.9% |
+
+A single result is truly wrong for about 2% of all questions at every size from 2,000 to 10,000.
+It rises only slightly with size because search shows a single result less often as the catalog
+grows.
+
+### Saying "no match", by size
+
+| agents | "something else" kept | refused | "no agent handles it" kept | refused | real questions refused |
+|---|---|---|---|---|---|
+| 2,000 | 214 | 6.1% | 15 | 6.7% | 0.1% |
+| 3,000 | 208 | 4.3% | 20 | 10.0% | 0.1% |
+| 4,000 | 224 | 1.8% | 24 | 12.5% | 0.1% |
+| 5,000 | 226 | 0.9% | 21 | 14.3% | 0.1% |
+| 6,000 | 205 | 0.5% | 26 | 15.4% | 0.1% |
+| 7,000 | 206 | 0.5% | 27 | 11.1% | 0.1% |
+| 8,000 | 200 | 0.5% | 32 | 9.4% | 0.1% |
+| 9,000 | 194 | 0.5% | 26 | 7.7% | 0.1% |
+| 10,000 | 194 | 0.5% | 33 | 9.1% | 0.1% |
+
+- **Refusal is weak at every size of this catalog, not only at 10,000.** Even at 2,000 agents
+  only 6% of "something else entirely" questions are refused; from 5,000 agents up it is under
+  1%. The earlier section's explanation (too many agents inside one fixed distance limit) is
+  only part of it: this catalog's broad, general-purpose agents sit close to almost any request.
+- **Real questions are almost never refused** (0.1% at every size).
+- The "no agent handles it" columns rest on 15 to 33 questions per size. Read them as "low".
+
+### Speed by size
+
+Time for one search, measured inside the database, one question at a time, 100 questions per
+row, on a real copy of each size.
+
+| agents | 500 units (production's size): median | 90th percentile | 1,000 units: median | 90th percentile | 100 units: median | 90th percentile |
+|---|---|---|---|---|---|---|
+| 2,000 | 277 ms | 337 ms | 291 ms | 340 ms | 1,060 ms | 1,560 ms |
+| 3,000 | 301 ms | 330 ms | 319 ms | 385 ms | 1,170 ms | 1,850 ms |
+| 4,000 | 328 ms | 373 ms | 352 ms | 435 ms | 1,240 ms | 1,930 ms |
+| 5,000 | 371 ms | 407 ms | 444 ms | 514 ms | 1,430 ms | 2,120 ms |
+| 6,000 | 398 ms | 439 ms | 454 ms | 555 ms | 1,440 ms | 2,330 ms |
+| 7,000 | 435 ms | 474 ms | 470 ms | 600 ms | 1,530 ms | 2,390 ms |
+| 8,000 | 458 ms | 515 ms | 532 ms | 663 ms | 1,760 ms | 2,710 ms |
+| 9,000 | 488 ms | 527 ms | 552 ms | 718 ms | 1,810 ms | 2,960 ms |
+| 10,000 | 591 ms | 1,130 ms | 511 ms | 751 ms | 2,150 ms | 3,690 ms |
+
+- **At production's size, search time grows in a straight line with the catalog**: about 30 ms
+  for each extra 1,000 agents, from 277 ms at 2,000 agents to 488 ms at 9,000.
+- **Nine in ten searches finish within about 530 ms at 9,000 agents** at production's size.
+- The 10,000-agent row was measured a day earlier, which is why it does not sit exactly on the
+  line. The two larger-database columns are within run-to-run variation of each other.
+- At a fifth of production's size (100 units) every size takes over a second.
+
+---
+
 ## Notes for whoever edits the website
 
 - The "today (one or two)" column above was measured on 2026-11-29. `search_testing.md` gives
@@ -170,4 +340,7 @@ tables above, "today (one or two)" is the rule before this change.
 - The first catalog table in `search_testing.md` ("What we test against") would gain one row:
   a general internet assistant, 10,000 agents, 29,959 questions. The total becomes 44,959
   questions.
+- `search_testing.md` says same-world questions no agent covers are refused "82% to 86% of the
+  time". At today's setting the measured range on those catalogs is 42% to 61%. That line needs
+  correcting whether or not the 10,000-agent row is added.
 - The product is named Tactet in everything a visitor sees.

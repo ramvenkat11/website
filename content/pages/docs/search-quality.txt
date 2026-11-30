@@ -81,7 +81,7 @@ The catalog of 10,000 agents is a stress test. It imitates a general internet as
 Search returns one agent, two or three, or none. So two numbers matter: how often the right agent comes first, and how often it is among the agents returned.
 
 [table]
-Catalog | Right agent first | Right agent among those returned
+Catalog | Right agent first | Right agent in the top 3
 A university | 91.0% | 96.6%
 A clinic group | 90.6% | 97.2%
 A software company's internal agents | 89.0% | 96.3%
@@ -93,6 +93,27 @@ A general internet assistant | 64.7% | 80.4%
 These are the figures as of November 2026. The lowest is at 10,000 agents, where the right agent is still among those returned for about 80% of questions. We are improving search constantly, and we publish new results on this page as we have them.
 
 Among the six business catalogs, the spread between catalogs is larger than the spread between any settings we tried: the easiest and the hardest are about seven points apart. What separates them is how distinct their agent descriptions are. You control that when you write your agent descriptions. In other tests we ran, search quality reached more than 99% when agents (and queries) were distinct. Describing an agent covers what makes a description distinct.
+
+
+### Precision and recall
+
+Search returns up to three agents, so the same results can be read as recall and precision.
+
+- Recall is the number of questions where the right agent was returned, divided by the number of questions. It is the same figure as the top 3 column above.
+- Precision is the number of questions where the right agent was returned, divided by the number of agents returned across all questions.
+
+[table]
+Catalog | Agents | Agents returned per question | Recall | Precision
+A university | 50 | 1.31 | 96.6% | 73.9%
+A clinic group | 50 | 1.40 | 97.2% | 69.5%
+A software company's internal agents | 100 | 1.42 | 96.3% | 67.6%
+A large corporation's departments | 100 | 1.36 | 94.2% | 69.2%
+A retailer's supply chain and merchandising | 100 | 1.53 | 93.8% | 61.4%
+A catalog spanning fifty business areas | 1,000 | 1.58 | 93.2% | 59.0%
+A general internet assistant | 10,000 | 2.08 | 80.4% | 38.6%
+[end table]
+
+Each question has one correct agent. When search returns three agents, at most one of them counts, so precision falls as search returns more agents to keep recall high.
 
 
 ## Accuracy as the number of agents grows
@@ -117,7 +138,7 @@ A large corporation's departments | 75.0% | 1.7%
 A retailer's supply chain and merchandising | 65.0% | 1.1%
 A catalog spanning fifty business areas | 64.6% | 0.6%
 [end table]
-At 10,000 agents search is more cautious: it returns a single agent for 39.9% of questions. That single agent differed from the answer key for 3.7% of all questions. A reviewer has not judged those answers, so 3.7% is an upper bound and cannot be compared with the column above.
+The table covers the six business catalogs; the largest has 1,000 agents. The catalog of 10,000 agents is not in it. There search is more cautious: it returns a single agent for 39.9% of questions. That single agent differed from the answer key for 3.7% of all questions. A reviewer has not judged those answers, so 3.7% is an upper bound and cannot be compared with the column above.
 
 
 ## Returning no match when no agent fits
