@@ -3458,3 +3458,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - content/search_testing_method.md: removed the "What the tests do not cover" section (Ram: LLM-written questions already stated).
 - Wrote content/pages/docs/search-quality.md: Markdown version of search-quality.txt (same text; real tables; links to the studies, two docs pages and two in-page anchors; bold lead-ins on the two no-match kinds). The .txt stays, since the sync check uses it.
 - Search quality: removed the vocabulary-problem paragraph and the 1987 Furnas source (Ram: too old to quote), in docsrc page, .txt and .md. Sources intro now covers only selection by an LLM. search-quality-goals.txt (Ram's notes) still mentions it; not touched.
+- docsrc/search/describing-an-agent.html: new last section "The title" (Ram's pick): "The title is what a user reads when search returns more than one agent. Please write it so that a user can choose between agents by title alone." (second half bold). Rebuilt.
