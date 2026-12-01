@@ -3530,3 +3530,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Search quality, tags section with the 10,000-agent test
 - "Search within a tag" rewritten from the updated `content/search_tags_results.md` (17:52): test description for both catalogs, table for fifty business areas, table for the general internet assistant (tag per area, tag per domain), then h3 "How tags help" (four bullets) and h3 "Limitations of tags" (five bullets). md copy matches. Tables not rendered (existing `fields nums` style). Local only.
+- Later: Ram had "Limitations of tags" removed from the tags section (page and md). Do not re-add.
