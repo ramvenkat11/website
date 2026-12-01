@@ -3479,3 +3479,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Insights on the search test results and misses (11 points) saved to `content/search_results_insights.md` for Ram to come back to; not on the page.
 
 - `content/newhome.txt` hero draft: five grammar fixes applied at Ram's request (home page itself unchanged).
+- Home hero (`html/index.html`): three lead paragraphs replaced from `content/newhome.txt` at Ram's request; links: focused, development environment, accuracy and scalability (search-quality), guardrails (runtime.html), conversation, state (parts-of-the-system), reporting (docs/reports/index.html); Semantic search and plain English no longer links. Meta description and og:description updated. Rendered .hero-head at nine widths; looked at light 1280-700 and dark 412-320.
