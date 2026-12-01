@@ -3459,3 +3459,11 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Wrote content/pages/docs/search-quality.md: Markdown version of search-quality.txt (same text; real tables; links to the studies, two docs pages and two in-page anchors; bold lead-ins on the two no-match kinds). The .txt stays, since the sync check uses it.
 - Search quality: removed the vocabulary-problem paragraph and the 1987 Furnas source (Ram: too old to quote), in docsrc page, .txt and .md. Sources intro now covers only selection by an LLM. search-quality-goals.txt (Ram's notes) still mentions it; not touched.
 - docsrc/search/describing-an-agent.html: new last section "The title" (Ram's pick): "The title is what a user reads when search returns more than one agent. Please write it so that a user can choose between agents by title alone." (second half bold). Rebuilt.
+
+## 2026-11-30: Search quality page rewritten from the testing-method file
+- `docsrc/search/search-quality.html` rewritten to the sections in `content/pages/docs/search-quality-goals.txt`, figures from `content/search_testing_method.md` (as judged): keyword, LLM, semantic search, how we test, test results (one table), what the results show, when search does not return the right agent, across languages (table), future direction, sources. Dropped: comparison table, precision, single-result table, no-match figures, speed line, limits section.
+- Keyword section says Claude's tool search tool uses regex or BM25 (link to platform.claude.com tool-search-tool, checked 200).
+- New `table.fields.nums` rule in `html/docs/docs.css` so the two 8-column tables fit at 1280; below about 1000 they scroll inside the wrapper.
+- `content/pages/docs/search-quality.txt` and `.md` regenerated from the page (scratchpad sq2txt.py).
+- New figures on `html/harness.html` (+ aria, tile, `content/pages/harness.txt`) and `docsrc/skill-integration/what-tactet-provides.html`: 89.3% / 95.5% at 1,000; 87.2 to 93.6% and 95.1 to 97.8% on the five small catalogs; 87.6% at 10,000.
+- Open: `docsrc/skill-integration/overview.html` still quotes "100% of unrelated questions and 82 to 86% of in-domain questions" as published tests; the page no longer carries those figures. Nothing uploaded.
