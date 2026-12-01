@@ -46,7 +46,7 @@ A general internet assistant | 25 areas of everyday life, 500 domains, 20 agents
 
 - A first LLM writes the agents: name, title and description. It also writes a set number of typical requests for each agent, as an end user would ask them.
 - Every request is sent to the live search service, with the code and the settings we ship. Search returns zero, one, two or three agents for a request.
-- When search's answer differs from the first LLM's answer, we give both answers (request, agent names, titles and descriptions) to a second frontier LLM from a different vendor. The second LLM decides whether search was right.
+- When search's answer differs from the first LLM's answer, we let a second frontier LLM from a different vendor pick the right answer.
 - We report each catalog separately. The catalogs differ on purpose in how much their agents overlap, so we do not add them into one figure.
 
 
@@ -114,6 +114,46 @@ Spanish | French | 91.7% | 84.7% | 5.7% | 1.3% | 8.3% | 100%
 Mandarin | Japanese | 93.6% | 85.0% | 6.5% | 2.1% | 6.4% | 100%
 Japanese | Mandarin | 94.0% | 86.1% | 6.3% | 1.6% | 6.0% | 97.6%
 [end table]
+
+
+## What the results mean for your agents
+
+The figures above describe search. These are the lessons from them for anyone building a catalog of agents and deciding how users reach them.
+
+### The number of results tells you how sure search is
+
+A single result is right about 97 times in 100 or better on every business catalog, and about 95 times in 100 at 10,000 agents. When search returns two or three agents, the first one is right far less often: about 63% to 75% of the time on the business catalogs. The right agent is usually among them, but search could not tell which one it is.
+
+So the number of results is a signal a client can act on. The search behavior (see Search settings) decides what happens:
+
+- Run the best match (the default) runs the wrong agent whenever the first agent is wrong: 6% to 13% of requests on the business catalogs, and 27% at 10,000 agents.
+- Run only a lone match runs the wrong agent on under 3% of requests on every catalog, 10,000 agents included. The cost is that the user chooses from two or three agents on 19% to 35% of requests on the business catalogs, and on 60% at 10,000 agents. The right agent is in that choice 93% to 97% of the time on the business catalogs.
+
+If running the wrong agent is costly, because it takes an action or the user may not notice the mistake, run only a lone match.
+
+### Look-alike agents cost accuracy, the number of agents does not
+
+Ten times more agents cost nothing when the new agents do different work. The 1,000 agents of fifty unrelated businesses score 89.3% right agent first, inside the range of the 50- and 100-agent catalogs. When a catalog grows by repeating the same kinds of job on new subjects, as the general internet assistant does, each doubling costs about 3 points: 81.0% at 2,000 agents, 77.6% at 4,000 and 74.2% at 8,000.
+
+The reason is how people ask. A request names the job, not the department: "track promise-to-pay dates and write them back to account notes". In the fifty-business catalog, 88% of the wrong first agents belonged to another business and did the same kind of job there, such as a mobile operator's collections agent chosen for a dental group's request.
+
+Before publishing many agents that do one job on different subjects, one per product line, region or brand, consider a single agent that takes the subject from the request. Where separate agents are needed, name the subject in the title and in the first sentence of the description.
+
+### Tags keep businesses with similar jobs apart
+
+We replayed the fifty-business catalog with each request searching only its own business's agents, as a tag per business would. Right agent first rose from 85.5% to 94.7%, and search returned a single agent for 90% of requests instead of 66%. At 10,000 agents, a tag per area of about 400 agents raised right agent first from 64.7% to 71.8%, and a tag per domain of 20 agents raised it to 81.0%. These figures are before judging, and a replay of saved answers slightly understates the gain.
+
+When one account serves several businesses or business units whose agents do similar jobs, give each its own tag and have each unit's UI, skill or client search its own tag. The trade-off is that a user who searches one tag cannot find the agents of another.
+
+### Do not rely on search alone to turn away unrelated requests
+
+The business catalogs refuse 98% to 100% of requests about something else entirely. The general internet assistant refuses only 6% of them at 2,000 agents, and under 1% from 5,000 agents up, because its broad, general-purpose agents sit close to almost any request. A catalog in a language other than English refuses 68% to 90% of them, as the table above shows.
+
+If a catalog is large, holds broad agents, or is not in English, write each agent to recognize a request outside its job and say so, rather than count on search to screen it out.
+
+### Describe agents in English when users ask in several languages
+
+An English catalog asked in Spanish or German finds the right agent as often as a Spanish or German catalog asked in its own language: 94.6% recall, against 94.7% and 93.7%. A Spanish or German catalog asked in English drops to 87.8% and 88.2%. The English catalog also refused every unrelated request, in Spanish and German as in English. These are results for one catalog and two pairs of languages with English, but they point the same way: when users ask in several languages, describe the agents in English.
 
 
 ## Future direction

@@ -38,12 +38,12 @@ We built seven catalogs of agents. Each agent has a title and a description of t
 
 - A first LLM writes the agents: name, title and description. It also writes a set number of typical requests for each agent, as an end user would ask them.
 - Every request is sent to the live search service, with the code and the settings we ship. Search returns zero, one, two or three agents for a request.
-- When search's answer differs from the first LLM's answer, we give both answers (request, agent names, titles and descriptions) to a second frontier LLM from a different vendor. The second LLM decides whether search was right.
+- When search's answer differs from the first LLM's answer, we let a second frontier LLM from a different vendor pick the right answer.
 - We report each catalog separately. The catalogs differ on purpose in how much their agents overlap, so we do not add them into one figure.
 
 ## Test results
 
-These are the figures as of November 2026. Every percentage is a share of all the requests sent to that catalog.
+Search returns 0, 1, 2 or 3 agents per request. Every percentage is a share of all the requests sent to that catalog.
 
 | Catalog | Agents | How much the agents overlap | Right agent in the result | Right agent first | Right agent second | Right agent third | Right agent not returned |
 |---|---|---|---|---|---|---|---|
@@ -106,12 +106,12 @@ The figures above describe search. These are the lessons from them for anyone bu
 
 ### The number of results tells you how sure search is
 
-A single result is right about 97 times in 100 or better on every business catalog, and about 95 times in 100 at 10,000 agents. When search returns two or three agents, the first one is right far less often: about 63% to 75% of the time on the business catalogs. The right agent is usually among them, but search could not tell which one it is.
+A single result is right about 98 times in 100 or better on every business catalog, and about 96 times in 100 at 10,000 agents. When search returns two or three agents, the first one is right far less often: about 71% to 79% of the time on the business catalogs. The right agent is usually among them, but search could not tell which one it is.
 
 So the number of results is a signal a client can act on. The search behavior (see Search settings) decides what happens:
 
 - **Run the best match** (the default) runs the wrong agent whenever the first agent is wrong: 6% to 13% of requests on the business catalogs, and 27% at 10,000 agents.
-- **Run only a lone match** runs the wrong agent on under 3% of requests on every catalog, 10,000 agents included. The cost is that the user chooses from two or three agents on 19% to 35% of requests on the business catalogs, and on 60% at 10,000 agents. The right agent is in that choice 93% to 97% of the time on the business catalogs.
+- **Run only a lone match** runs the wrong agent on under 1.5% of requests on every catalog, 10,000 agents included. The cost is that the user chooses from two or three agents on 22% to 41% of requests on the business catalogs, and on 67% at 10,000 agents. The right agent is in that choice 90% to 97% of the time on the business catalogs.
 
 If running the wrong agent is costly, because it takes an action or the user may not notice the mistake, run only a lone match.
 

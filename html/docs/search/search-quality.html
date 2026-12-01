@@ -100,7 +100,7 @@
 <ul>
   <li>A first LLM writes the agents: name, title and description. It also writes a set number of typical requests for each agent, as an end user would ask them.</li>
   <li>Every request is sent to the live search service, with the code and the settings we ship. Search returns zero, one, two or three agents for a request.</li>
-  <li>When search's answer differs from the first LLM's answer, we give both answers (request, agent names, titles and descriptions) to a second frontier LLM from a different vendor. The second LLM decides whether search was right.</li>
+  <li>When search's answer differs from the first LLM's answer, we let a second frontier LLM from a different vendor pick the right answer.</li>
   <li>We report each catalog separately. The catalogs differ on purpose in how much their agents overlap, so we do not add them into one figure.</li>
 </ul>
 
@@ -170,7 +170,7 @@
 
 <h3 id="the-number-of-results-tells-you-how-sure-search-is">The number of results tells you how sure search is</h3>
 <p>A single result is right about 97 times in 100 or better on every business catalog, and about 95 times in 100 at 10,000 agents. When search returns two or three agents, the first one is right far less often: about 63% to 75% of the time on the business catalogs. The right agent is usually among them, but search could not tell which one it is.</p>
-<p>So the number of results is a signal a client can act on. The <a href="search-settings.html">search behavior</a> decides what happens:</p>
+<p>So the number of results is a signal a client can act on. The search behavior (see <a href="search-settings.html">Search settings</a>) decides what happens:</p>
 <ul>
   <li><strong>Run the best match</strong> (the default) runs the wrong agent whenever the first agent is wrong: 6% to 13% of requests on the business catalogs, and 27% at 10,000 agents.</li>
   <li><strong>Run only a lone match</strong> runs the wrong agent on under 3% of requests on every catalog, 10,000 agents included. The cost is that the user chooses from two or three agents on 19% to 35% of requests on the business catalogs, and on 60% at 10,000 agents. The right agent is in that choice 93% to 97% of the time on the business catalogs.</li>
