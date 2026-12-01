@@ -3507,3 +3507,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Fixed "74.2% at 8,000" to 74.3% in the look-alike subsection. `content/pages/docs/search-quality.md` carries the same text. Did not regenerate `search-quality.txt` (Ram staged its deletion).
 - Rendered the figure at all nine widths, light and dark. Local only.
 - Open: tags paragraph figures are not in the updated file; speed by size is available but not used.
+
+## 2026-12-01: Scaling chart without the 1,000 point
+- Ram: the 1,000-agent catalog is a different dataset and skews the chart. Removed it from the `search-scaling` figure (x axis now 2,000 to 10,000), the section text, the caption, the aria-label and `content/pages/docs/search-quality.md`. Rebuilt; rendered at all widths, light and dark. Local only.
