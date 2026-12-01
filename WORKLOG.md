@@ -3545,3 +3545,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Demo page file renamed to demo-build.html
 - `html/demo-draft.html` → `html/demo-build.html` and `content/pages/demo-draft.txt` → `demo-build.txt` (git mv). Updated every reference in `html/*.html`, `gen/build.py` (nav template and sitemap list), `content/home_links.md`, canonical and og:url; rebuilt. After deploy the old URL demo-draft.html stays in the bucket until Ram removes or redirects it.
+- Menu link text "Draft an agent with AI" → "Build with AI" on `html/demo-build.html` and the four `html/legal/*.html` pages; all site menus now agree.
