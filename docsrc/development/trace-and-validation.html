@@ -15,7 +15,7 @@
   <li>Enter a <strong>validation request</strong>: a typical request a user would make to this agent. The request is saved with the draft.</li>
   <li>Select <strong>Validate/Trace</strong>, or press Ctrl+Enter (&#8984;&#9166; on a Mac). Unsaved changes are saved first.</li>
 </ol>
-<p>While the run is under way, the Validate tab reads <strong>Validating</strong>, and <strong>Stop</strong> appears beside it in the output panel. Stopping ends the run, and nothing from the run is saved. The Draft with AI tab is locked until the run finishes, so its result is always in view.</p>
+<p>While the run is under way, the Validate tab reads <strong>Validating</strong>, and <strong>Stop</strong> appears beside it in the output panel. Stopping ends the run, and nothing from the run is saved. The Build with AI tab is locked until the run finishes, so its result is always in view.</p>
 
 <h3>Follow-up requests</h3>
 <p>A user rarely makes only one request. Validation lets you test the follow-ups too, in the conversation your validation run started. Every draft has its own validation conversation, separate from anyone's searches. It holds what the agent carried over between turns, such as its <code>agent.</code> and <code>conv.</code> variables, as a user's conversation would.</p>
@@ -38,7 +38,7 @@
 <p>If the agent reaches an <code>ask</code> command, the run pauses and the form the user would see appears in the output panel, with one section for each <code>parallel</code> branch that asked. This is not a failure: fill in the form and submit it to continue the run.</p>
 
 <h2>Reading the result</h2>
-<p>The Validate tab always shows where the draft stands, even while you are on Draft with AI.</p>
+<p>The Validate tab always shows where the draft stands, even while you are on Build with AI.</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
 <tbody>
@@ -83,11 +83,11 @@
 <p><strong>Clear</strong> empties the console and removes the errors shown for the last run. It does not change whether the draft is validated: if the last run failed, the Validate tab goes back to showing the stored status. Validation runs are your own testing and are not counted in the reports.</p>
 
 <h2>Why validation errors are not fixed by AI</h2>
-<p>The agent editor has Draft with AI, which can write and edit the agent. A button that sends a failed validation to the AI would be easy to add. We have deliberately left it out.</p>
+<p>The agent editor has Build with AI, which can write and edit the agent. A button that sends a failed validation to the AI would be easy to add. We have deliberately left it out.</p>
 <p>A validation run is a real run against your own systems. Its output, trace and runtime errors carry whatever those systems returned: rows from your databases and bodies from your APIs; what your LLMs said, and the text that was sent to them; the validation request, and values such as the user's email address or cookies when the agent reads them; error messages, which often quote the value that caused them.</p>
-<p>Tactet does not send your agent's output to an LLM. Draft with AI receives the draft's definition, your request, the profiles the draft uses with their notes, the names and docs of the prompts, and the account's allowlist, disallowed operators and available <code>sys</code> variables. Nothing produced by running the agent is included: no output, no trace, no runtime error, and no validation request. An automatic fix would have to break that, so it is not offered. Instead:</p>
+<p>Tactet does not send your agent's output to an LLM. Build with AI receives the draft's definition, your request, the profiles the draft uses with their notes, the names and docs of the prompts, and the account's allowlist, disallowed operators and available <code>sys</code> variables. Nothing produced by running the agent is included: no output, no trace, no runtime error, and no validation request. An automatic fix would have to break that, so it is not offered. Instead:</p>
 <ul>
   <li><strong>Fix it in the editor.</strong> Validation errors point at the command they are about.</li>
-  <li><strong>Describe the problem to Draft with AI yourself</strong>, for example "the <code>for</code> loop contains an <code>ask</code>, which is not allowed". Definition errors describe the definition, not your data, so repeating one in your request is safe. Anything you type into the request is sent, so keep output and trace lines out of it.</li>
-  <li><strong>Keep credentials out of the definition.</strong> The definition itself is sent to Draft with AI. Connection strings, API keys and URLs that carry credentials belong in profiles and secrets, not inline in the agent.</li>
+  <li><strong>Describe the problem to Build with AI yourself</strong>, for example "the <code>for</code> loop contains an <code>ask</code>, which is not allowed". Definition errors describe the definition, not your data, so repeating one in your request is safe. Anything you type into the request is sent, so keep output and trace lines out of it.</li>
+  <li><strong>Keep credentials out of the definition.</strong> The definition itself is sent to Build with AI. Connection strings, API keys and URLs that carry credentials belong in profiles and secrets, not inline in the agent.</li>
 </ul>

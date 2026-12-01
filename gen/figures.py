@@ -251,10 +251,10 @@ def _request_lifecycle():
 @figure("build-pipeline")
 def _build_pipeline():
     f = Fig("build-pipeline", 170, "From a draft to a searchable agent",
-            description="The four steps of building an agent: a draft is written in the code editor or with Draft with AI, the draft is validated by "
+            description="The four steps of building an agent: a draft is written in the code editor or with Build with AI, the draft is validated by "
             "checks and a traced run, it is published as a new version, and its description is indexed for search. "
             "A change to a published agent starts from a new draft.")
-    _step_flow(f, [("Draft", "editor or Draft with AI"), ("Validate", "checks, then a traced run"),
+    _step_flow(f, [("Draft", "editor or Build with AI"), ("Validate", "checks, then a traced run"),
                    ("Publish", "a new version"), ("Describe", "indexed for search")],
                "A change to a published agent starts from a new draft")
     return f.render()

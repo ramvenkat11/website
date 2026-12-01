@@ -73,7 +73,7 @@ TOC = [
     ("development", "Development process", [
         ("drafts", "Drafts"),
         ("code-editor", "Agent editor"),
-        ("draft-with-ai", "Draft with AI"),
+        ("draft-with-ai", "Build with AI"),
         ("trace-and-validation", "Trace and validation"),
         ("publishing", "Publishing"),
     ]),

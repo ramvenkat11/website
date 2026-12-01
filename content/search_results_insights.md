@@ -1,6 +1,8 @@
 # Search test results: insights to consider for the Search quality page
 
-Noted 2026-12-01. Not on the page yet. Ram will come back to this.
+Noted 2026-12-01. Five of these are now on the page, in a new section "What the results mean for
+your agents" (docsrc/search/search-quality.html, content/pages/docs/search-quality.md, and the
+built html/docs/search/search-quality.html). See "Status, 2026-12-01" at the end.
 
 Sources: the results and misses tables in `content/search_testing_method.md` (figures of
 2026-11-30), and the by-size tables in `content/search_10000_and_three_results.md`.
@@ -63,3 +65,41 @@ Sources: the results and misses tables in `content/search_testing_method.md` (fi
 
 - Ram is still thinking about "degrades only marginally" and "in the vast majority of cases" in
   "What the results show".
+
+## Status, 2026-12-01
+
+Checked against the saved live answers (s2oserver tests/searchruns), replayed through the
+production picker at the shipped settings (up to three results), with every judge verdict on file.
+
+On the page:
+- The number of results as a confidence signal, and what it means for "Run the best match" against
+  "Run only a lone match" (from 1, 7 and 8). New figures: with a lone match only, the wrong agent
+  runs on 0.8% to 2.6% of requests (2.3% at 10,000) against 6.4% to 12.8% (27.0%); the user
+  chooses on 19% to 35% (60%); the right agent is in that choice 93.1% to 96.8% on the business
+  catalogs (89.1% at 1,000, at least 80.5% at 10,000).
+- Look-alike agents, not the count (1). New: in the fifty-business catalog 88% of wrong first
+  agents (1,449 as marked; 12% same business against 1.9% by chance) are another business's agent
+  doing the same kind of job. At 10,000: 31% same domain, 28% same area, 41% elsewhere.
+- Tags (new). Replay limited to the request's own business: right agent first 85.5% to 94.7% as
+  marked, a single result 65.7% to 90.2%, single wrong 1.3% to 1.6%. 10,000 agents: area tag
+  64.7% to 71.8%, domain tag 81.0%. Refusals rose to 1.3% and 3.5% in the replay, most likely
+  because the capture holds fewer in-tag candidates than a real tag-filtered search would fetch.
+- Unrelated requests (from 9 and the 10,000 refusal tables).
+- English descriptions (11).
+
+Left off, with the reason:
+- 2 (the 16-point drop split into size and style): arithmetic across two runs, and no use to a
+  reader deciding anything.
+- 3 and 5 (overlap reorders the top; the third result matters only at scale): true, but they
+  describe search, not a choice a user makes.
+- 6 (confident mistakes do not grow): folded into the confidence-signal point.
+- 10 (most misses are ranking misses): about how search works inside.
+- Also tried and dropped: whether misses pile up on a few agents (only slightly more than chance:
+  half the misses fall on 14% to 22% of agents against 18% to 29% by chance), and request length
+  (every test request is 8 to 14 words, so the tests cannot say anything about short requests).
+
+For Ram: the single-result figures do not agree between runs. The page's "One agent returned,
+wrong" column (0.4% to 1.4%, 1.3% at 10,000) is lower than the replay with every verdict on file
+(1.0% to 2.6%, 2.3% at 10,000; the 2026-11-29 judging also gave 2.3% at 10,000). The new section
+uses ranges that hold under both ("under 3%", "about 97 in 100 or better", "about 95 in 100"), but
+the table should be re-derived by the test session.
