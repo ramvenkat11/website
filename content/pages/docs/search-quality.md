@@ -88,6 +88,25 @@ To see what size alone does, we cut the general internet assistant catalog down 
 - Each extra 1,000 agents costs less than the one before. Right agent first falls by 1.8 points from 2,000 to 3,000 agents, and by 0.5 points from 9,000 to 10,000.
 - Search returns a single wrong agent for 1.1% to 1.3% of requests at every size from 2,000 to 10,000 agents.
 
+## Search within a tag
+
+A tag groups agents, and a search can be limited to one tag. We tested what that does when several businesses share one catalog and their agents do similar jobs.
+
+The fifty business areas catalog holds 50 unrelated kinds of organization with 20 agents each. We gave each agent its business as its tag, so the catalog had 50 tags of 20 agents each. Each of the 10,000 requests was then sent to the live search service and searched only the tag of its own business, the way each business's own application would search. The comparison is the same 10,000 requests without tags.
+
+| | Without tags | One tag per business |
+|---|---|---|
+| Right agent in the result | 95.7% | 99.8% |
+| Right agent first | 89.3% | 98.1% |
+| One agent returned | 59.5% | 87.5% |
+| Two agents returned | 12.7% | 7.7% |
+| Three agents returned | 27.8% | 4.8% |
+| One agent returned, wrong | 0.4% | 0.1% |
+
+- A tag per business removes nearly all the errors. The right agent comes first for 98.1% of requests instead of 89.3%, and it is in the result for 99.8%.
+- Search returns a single agent far more often: for 87.5% of requests instead of 59.5%. That single agent is wrong for 1 request in 1,000.
+- Search returns three agents for 4.8% of requests instead of 27.8%, so users are asked to choose far less often.
+
 ## Across languages
 
 We ran the large corporation catalog in five languages: Spanish, German, French, Mandarin and Japanese. An LLM translated every agent's title and description and every request. We also tried a few pairs of languages that are spoken side by side in the same region, in different parts of the world.
@@ -135,21 +154,7 @@ Before publishing many agents that do one job on different subjects, one per pro
 
 ### Tags keep businesses with similar jobs apart
 
-We gave each agent in the fifty business areas catalog its business as its tag, so the catalog had 50 tags of 20 agents each. Each of the 10,000 requests was then sent to the live search service and searched only the tag of its own business, the way each business's own application would search.
-
-| | Without tags | One tag per business |
-|---|---|---|
-| Right agent in the result | 95.7% | 99.8% |
-| Right agent first | 89.3% | 98.1% |
-| One agent returned | 59.5% | 87.5% |
-| Two agents returned | 12.7% | 7.7% |
-| Three agents returned | 27.8% | 4.8% |
-| One agent returned, wrong | 0.4% | 0.1% |
-
-- A tag per business removes nearly all the errors. The right agent comes first for 98.1% of requests instead of 89.3%, and it is in the result for 99.8%.
-- Search returns a single agent far more often: for 87.5% of requests instead of 59.5%. That single agent is wrong for 1 request in 1,000.
-
-When one account serves several businesses or business units whose agents do similar jobs, give each its own tag and have each unit's UI, skill or client search its own tag. The trade-off is that a user who searches one tag cannot find the agents of another.
+A tag per business raised right agent first from 89.3% to 98.1%, as the tags test above shows. When one account serves several businesses or business units whose agents do similar jobs, give each its own tag and have each unit's UI, skill or client search its own tag. The trade-off is that a user who searches one tag cannot find the agents of another.
 
 ### Do not rely on search alone to turn away unrelated requests
 
