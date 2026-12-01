@@ -3492,3 +3492,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Hero rendered at nine widths; looked at dark 1280/1000/860, light 700, light 412/384/360/320 after the no-break fix.
 - Demo menu link now "Build with AI" on all pages and in the docs template (gen/build.py); demo-draft.html headline "Describe an agent and AI will build it" and "The agent cannot be run here." (+ txt). Home caption "Demo: Draft an agent with AI", development heading and getting-started step kept at Ram's request.
 - Home, Change control card: "Changes to agents, profiles... no server restart" replaced with the profiles and prompts sentences at Ram's request. Rendered card grid at 1280 light: card is now 7 lines against 4 in its row, headings in that row no longer line up; reported, shorter wording proposed.
+- Change control card: short version applied ("Profiles and prompts live outside the agent, so the same agent runs in dev and prod.").
