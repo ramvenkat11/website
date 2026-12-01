@@ -3527,3 +3527,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Home section 3, links on other companies' names removed
 - Removed the links from "Slack, Microsoft Teams and Google Chat" and "Claude Code" in the `#clients` card subtitles. Ram's rule: home page links explain Tactet's own concepts only, not other products. Reported the other links that name outside things (architecture figure: Browser, Slack · Teams, Claude Code, pip, GitHub, MCP servers, Local/External LLMs); not changed.
+
+## 2026-12-01: Search quality, tags section with the 10,000-agent test
+- "Search within a tag" rewritten from the updated `content/search_tags_results.md` (17:52): test description for both catalogs, table for fifty business areas, table for the general internet assistant (tag per area, tag per domain), then h3 "How tags help" (four bullets) and h3 "Limitations of tags" (five bullets). md copy matches. Tables not rendered (existing `fields nums` style). Local only.
