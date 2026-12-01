@@ -3477,3 +3477,5 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Search quality: "For larger catalogs, most misses..."; speed back to "under a second"; table headers Questions -> Requests (three headers). Prose still says "question" in places; reported.
 - Search quality: prose "question" -> "request" throughout.
 - Insights on the search test results and misses (11 points) saved to `content/search_results_insights.md` for Ram to come back to; not on the page.
+
+- `content/newhome.txt` hero draft: five grammar fixes applied at Ram's request (home page itself unchanged).
