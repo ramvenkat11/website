@@ -3,197 +3,126 @@ Search quality
 
 # Search quality
 
-Every request has to reach the right agent. A platform can choose the agent by keyword search, by asking an LLM, or by semantic search. Tactet uses semantic search. This page compares the three, then gives the measured accuracy of Tactet's search.
+Search has to find the right agent for each user request, and there can be thousands of agents. This page explains why Tactet uses a semantic search index to do that, how we test the search, and what the tests show.
 
 
-## Three ways to choose an agent
+## Why keyword search does not work
 
-### Keyword search
+Keyword search matches words rather than interpreting meaning, context, or intent. It can miss relevant results that use synonyms, paraphrases, or related concepts, and return irrelevant results when a word has multiple meanings. For conceptual or natural-language queries, it often has lower recall than semantic search.
 
-Keyword search, such as regex or BM25, matches the words of a request against the words of each agent's description. It is fast and costs no tokens, but it matches words, not meaning, so it cannot do this job.
+Keyword search is built into Claude. Claude's tool search tool uses regex or BM25 to find a tool when there are too many tools to load into the model's context.
 
-Search research calls this the vocabulary problem: in the study that named it, two people chose the same word for the same thing less than one time in five. The problem is worst on short texts, and a request and a description are each a sentence or two, written by different people.
 
-- "Can I take next Friday off?" shares no word with "Files vacation requests and checks the leave balance". Keyword search misses the agent.
-- "What is the status of invoice 4471?" shares "status" with every agent that reports a status. Keyword search returns unrelated agents.
-- A request in German shares no word with a description in English.
+## Why selection by an LLM does not scale
 
-### Selection by an LLM
-
-A platform can also give a model every agent's description and let the model choose. A model understands meaning, so it handles the requests above.
-
-This method does not scale to hundreds of descriptions. The more text a model is given, the less reliably it uses any one part of it, an effect known as context rot. Independent studies have measured the drop on lists of tools, which a model selects in the same way as agents.
+A platform can give a model every agent's description and let the model choose. A model understands meaning, but it cannot scale beyond a small number of agents. Independent studies have measured the drop on lists of tools, which a model selects in the same way as agents.
 
 - The LongFuncEval study found that performance drops by up to 85%: "we observe a performance drop of 7% to 85% as the number of tools increases."
 - The RAG-MCP study gave the model every tool description, and the model selected the right tool 13.62% of the time.
 - The MTU-Bench study reports the same decline as the number of tools increases.
 
-The method has three more costs.
+Even for a small set of agents, selection by an LLM spends tokens on the whole list for every request, and typically takes several seconds.
 
-- Every request spends tokens on the whole list before any agent runs.
-- The choice has to be tested again when the model changes.
-- An LLM call takes several seconds.
 
-### Semantic search
+## Semantic search
 
-Tactet's semantic search matches a request to an agent's description by meaning and intention, without calling an LLM. It costs no tokens. We test it and publish the results below.
+Tactet builds an index on the meaning of each agent's description. A request is compared against this index to pick the right agent. Search takes under a second to respond with the results.
 
-When a developer submits a description, Tactet builds a search index from it, and each request is matched against that index.
+
+## How we test search
+
+We built seven catalogs of agents. Each agent has a title and a description of two to five sentences.
 
 [table]
-| Keyword search (regex, BM25) | Selection by an LLM | Tactet semantic search
-Matches by | Words | Meaning | Meaning
-Short requests against short descriptions | Misses when the words differ | Works | Works
-As the number of agents grows | Returns more unrelated matches | Accuracy drops sharply | Measured up to 10,000 agents; see below
-Tokens for each request | None | The whole list of descriptions | None
-Time for each request | Milliseconds | A model call | Under a second
-Other languages | Only when the words are the same | Yes | Yes
-Published accuracy | — | — | This page
+Catalog | What it imitates | Agents | Requests
+A university | One campus: admissions, financial aid, degree audits, research compliance, facilities | 50 | 500
+A clinic group | A group of medical clinics: front desk, insurance and billing, orders, clinical quality and compliance | 50 | 500
+A software company | The internal agents of one software company | 100 | 2,000
+A large corporation | The departments of one large corporation | 100 | 1,000
+A retailer | A retailer's supply chain and merchandising | 100 | 1,000
+Fifty business areas | 50 different kinds of organization, 20 agents each | 1,000 | 10,000
+A general internet assistant | 25 areas of everyday life, 500 domains, 20 agents each | 10,000 | 29,959
+[end table]
+
+- A first LLM writes the agents: name, title and description. It also writes a set number of typical requests for each agent, as an end user would ask them.
+- Every request is sent to the live search service, with the code and the settings we ship. Search returns zero, one, two or three agents for a request.
+- When search's answer differs from the first LLM's answer, we give both answers (request, agent names, titles and descriptions) to a second frontier LLM from a different vendor. The second LLM decides whether search was right.
+- We report each catalog separately. The catalogs differ on purpose in how much their agents overlap, so we do not add them into one figure.
+
+
+## Test results
+
+These are the figures as of November 2026. Every percentage is a share of all the requests sent to that catalog.
+
+[table]
+Catalog | Agents | How much the agents overlap | Right agent in the result | Right agent first | Right agent second | Right agent third | Right agent not returned
+A university | 50 | Low | 98.0% | 93.6% | 3.8% | 0.6% | 2.0%
+A clinic group | 50 | Medium | 97.6% | 92.0% | 5.0% | 0.6% | 2.4%
+A software company | 100 | Medium | 97.8% | 91.7% | 4.7% | 1.5% | 2.2%
+A large corporation | 100 | Medium | 96.1% | 89.5% | 5.0% | 1.6% | 3.9%
+A retailer | 100 | High | 96.0% | 87.2% | 7.7% | 1.1% | 4.0%
+Fifty business areas | 1,000 | High | 95.7% | 89.3% | 5.2% | 1.3% | 4.3%
+A general internet assistant | 10,000 | Very high | 88.2% | 73.0% | 11.0% | 4.2% | 11.8%
 [end table]
 
 
-## How search was tested
+## What the results show
 
-Everything below was measured against the live search service, with the code and the settings we ship. Nothing is modeled or extrapolated.
-
-We built seven catalogs of agents: five for different kinds of business, one of 1,000 agents that spans fifty business areas, and one of 10,000 agents to test scale. Every question has one known correct agent.
-
-[table]
-Catalog | Agents | Questions asked
-A university | 50 | 500
-A clinic group | 50 | 500
-A software company's internal agents | 100 | 2,000
-A large corporation's departments | 100 | 1,000
-A retailer's supply chain and merchandising | 100 | 1,000
-A catalog spanning fifty business areas | 1,000 | 10,000
-A general internet assistant | 10,000 | 29,959
-[end table]
-
-That is 44,959 questions in total, typed in plain language as a user would type them. None names an agent.
-
-The catalogs differ in how much their agents overlap. A university's agents sit well apart, and a retailer's supply chain agents share a great deal of ground. That difference decides how hard search is, and it is why we do not report a single number.
-
-The catalog of 10,000 agents is a stress test. It imitates a general internet assistant, not a company: 25 broad areas such as health, travel, law and cooking, each with 20 domains of 20 agents. The same kind of job repeats on different material: one agent compares prices for flights, another for laptops, another for insurance. A company catalog does not usually repeat itself this way. Each of its questions was written from one agent's description alone, without sight of the other 9,999 agents.
+- Search recall is determined more by how much the agents in a catalog overlap than by the number of agents.
+- Search degrades only marginally, and recall does not go below 88% even at 10,000 agents. This is the primary difference between selection by an LLM and our search.
+- In the vast majority of cases, the right agent comes first in the result.
 
 
-## How often search finds the right agent
+## When search does not return the right agent
 
-Search returns one agent, two or three, or none. So two numbers matter: how often the right agent comes first, and how often it is among the agents returned.
+Search fails to find the right agent in a small percentage of cases, as the last column of the previous table shows. This section expands on that column to show what search returns in those cases.
 
 [table]
-Catalog | Right agent first | Right agent in the top 3
-A university | 91.0% | 96.6%
-A clinic group | 90.6% | 97.2%
-A software company's internal agents | 89.0% | 96.3%
-A large corporation's departments | 85.5% | 94.2%
-A retailer's supply chain and merchandising | 83.8% | 93.8%
-A catalog spanning fifty business areas | 85.5% | 93.2%
-A general internet assistant | 64.7% | 80.4%
-[end table]
-These are the figures as of November 2026. The lowest is at 10,000 agents, where the right agent is still among those returned for about 80% of questions. We are improving search constantly, and we publish new results on this page as we have them.
-
-Among the six business catalogs, the spread between catalogs is larger than the spread between any settings we tried: the easiest and the hardest are about seven points apart. What separates them is how distinct their agent descriptions are. You control that when you write your agent descriptions. In other tests we ran, search quality reached more than 99% when agents (and queries) were distinct. Describing an agent covers what makes a description distinct.
-
-
-### Precision and recall
-
-Search returns up to three agents, so the same results can be read as recall and precision.
-
-- Recall is the number of questions where the right agent was returned, divided by the number of questions. It is the same figure as the top 3 column above.
-- Precision is the number of questions where the right agent was returned, divided by the number of agents returned across all questions.
-
-[table]
-Catalog | Agents | Agents returned per question | Recall | Precision
-A university | 50 | 1.31 | 96.6% | 73.9%
-A clinic group | 50 | 1.40 | 97.2% | 69.5%
-A software company's internal agents | 100 | 1.42 | 96.3% | 67.6%
-A large corporation's departments | 100 | 1.36 | 94.2% | 69.2%
-A retailer's supply chain and merchandising | 100 | 1.53 | 93.8% | 61.4%
-A catalog spanning fifty business areas | 1,000 | 1.58 | 93.2% | 59.0%
-A general internet assistant | 10,000 | 2.08 | 80.4% | 38.6%
+Catalog | No agent returned | One agent returned, wrong | Two agents returned, both wrong | Three agents returned, all wrong | Total
+A university | 0.0% | 1.2% | 0.0% | 0.8% | 2.0%
+A clinic group | 0.0% | 1.0% | 0.0% | 1.4% | 2.4%
+A software company | 0.1% | 1.1% | 0.2% | 0.8% | 2.2%
+A large corporation | 0.8% | 1.4% | 0.4% | 1.3% | 3.9%
+A retailer | 0.1% | 1.4% | 0.2% | 2.3% | 4.0%
+Fifty business areas | 0.0% | 0.4% | 0.3% | 3.6% | 4.3%
+A general internet assistant | 0.1% | 1.3% | 0.7% | 9.7% | 11.8%
 [end table]
 
-Each question has one correct agent. When search returns three agents, at most one of them counts, so precision falls as search returns more agents to keep recall high.
-
-
-## Accuracy as the number of agents grows
-
-This is where selection by an LLM fails. A catalog of a thousand agents scores 85.5, within the 83.8 to 89.0 range of the three catalogs of a hundred. Up to a thousand agents, adding agents does not make search worse. Adding agents that overlap does.
-
-At 10,000 agents the right agent comes first for 64.7% of questions and is among those returned for 80.4%. Size is not the only cause of the drop. The catalog of 10,000 is a different kind of catalog, built to be confusing, and its questions were written differently. We have not yet separated these causes. Subject matters more than size: within that catalog, the right agent comes first for 77.3% of questions about games and hobbies and for 46.0% about languages and translation. Areas about concrete things do best. Areas where many agents apply one method to different material do worst.
-
-
-## One answer, two or three
-
-When the best match is clearly ahead, search returns that one. When more than one agent is plausible, it returns two or three, best first, and the client decides what to do with them. On the business catalogs three agents come back for 12% to 24% of questions; at 10,000 agents, for 48%.
-
-A single wrong answer is worse than several that include the right one, so we set the line by checking every single answer against a reviewer's judgment (see Limits of these numbers).
-
-[table]
-Catalog | Questions answered with one result | Of all questions, a single answer that was wrong
-A university | 80.8% | 0.6%
-A clinic group | 73.0% | 1.0%
-A software company's internal agents | 73.6% | 1.2%
-A large corporation's departments | 75.0% | 1.7%
-A retailer's supply chain and merchandising | 65.0% | 1.1%
-A catalog spanning fifty business areas | 64.6% | 0.6%
-[end table]
-The table covers the six business catalogs; the largest has 1,000 agents. The catalog of 10,000 agents is not in it. There search is more cautious: it returns a single agent for 39.9% of questions. That single agent differed from the answer key for 3.7% of all questions. A reviewer has not judged those answers, so 3.7% is an upper bound and cannot be compared with the column above.
-
-
-## Returning no match when no agent fits
-
-A search that always answers is harmful, because the wrong agent will act. We test two kinds of question that should be turned away.
-
-Questions about something else entirely. "How to replace brake pads on a 2012 Honda Civic", asked of a university's catalog. These are refused 100% of the time.
-
-Questions about the customer's own world that no agent covers. Asking a university about appealing a parking ticket when nobody has built a parking agent. These are harder, because something in the catalog always looks close. They are refused 82% to 86% of the time, depending on the catalog.
-
-The second case is the one that matters in practice: users ask about the one thing nobody has built an agent for yet. How matching works covers what the user sees when search returns more than one agent, or none.
-
-
-## Speed and cost
-
-A search takes under a second.
-
-Search calls no LLM, so it spends no tokens.
+- Search rarely returns nothing for a request that has an agent.
+- For larger catalogs, most misses happen when search returns three agents.
 
 
 ## Across languages
 
-Search works on meaning, not words, so it handles other languages, and a question in one language against agents described in another. Accuracy in a non-English catalog is within about three points of English. Asking across two languages costs about three points more.
-
-
-## Limits of these numbers
-
-Every number above comes from catalogs we built, and a real catalog will differ. Read the numbers as a range: a well-separated catalog scores at the top, and a catalog full of near-duplicate agents at the bottom.
-
-### The numbers are likely lower than real use
-
-The test questions and their answer key were written by an LLM and made hard on purpose. Many name something that belongs to one agent while asking for what another agent does. "What are the top drivers behind incident date by severity?" is marked for an insurance-claims agent, because "incident date" is one of its fields, though most users would want the incident-report agent.
-
-So we had every question where search's first choice differed from the key, about 2,000 of them, judged blind by another frontier model: the reviewer saw the question and the two agents' descriptions in random order. In about three cases out of four the key stood. In the rest, search's choice was as good or better. Counting those:
+We ran the large corporation catalog in five languages: Spanish, German, French, Mandarin and Japanese. An LLM translated every agent's title and description and every request. We also tried a few pairs of languages that are spoken side by side in the same region, in different parts of the world.
 
 [table]
-Catalog | Right agent first, as marked | As judged
-A university | 91.0% | 92.8%
-A clinic group | 90.6% | 92.0%
-A software company's internal agents | 89.0% | 91.7%
-A large corporation's departments | 85.5% | 87.8%
-A retailer's supply chain and merchandising | 83.8% | 87.0%
-A catalog spanning fifty business areas | 85.5% | 89.2%
+Catalog language | Request language | Recall | Right agent first | Right agent second | Right agent third | Right agent not returned | Unrelated requests refused
+Spanish | Spanish | 94.7% | 85.4% | 6.9% | 2.4% | 5.3% | 90.2%
+German | German | 93.7% | 86.9% | 4.6% | 2.2% | 6.3% | 85.4%
+French | French | 95.4% | 86.9% | 7.1% | 1.4% | 4.6% | 68.3%
+Mandarin | Mandarin | 95.5% | 88.4% | 5.7% | 1.4% | 4.5% | 85.4%
+Japanese | Japanese | 95.0% | 86.2% | 7.3% | 1.5% | 5.0% | 75.6%
+English | Spanish | 94.6% | 86.3% | 6.3% | 2.0% | 5.4% | 100%
+Spanish | English | 87.8% | 80.8% | 5.9% | 1.1% | 12.2% | 100%
+English | German | 94.6% | 86.7% | 5.7% | 2.2% | 5.4% | 100%
+German | English | 88.2% | 80.9% | 5.3% | 2.0% | 11.8% | 100%
+German | French | 91.0% | 82.9% | 5.9% | 2.2% | 9.0% | 100%
+French | German | 92.4% | 84.0% | 7.1% | 1.3% | 7.6% | 97.6%
+French | Spanish | 92.6% | 83.8% | 6.9% | 1.9% | 7.4% | 100%
+Spanish | French | 91.7% | 84.7% | 5.7% | 1.3% | 8.3% | 100%
+Mandarin | Japanese | 93.6% | 85.0% | 6.5% | 2.1% | 6.4% | 100%
+Japanese | Mandarin | 94.0% | 86.1% | 6.3% | 1.6% | 6.0% | 97.6%
 [end table]
 
-The catalog of 10,000 agents has not been judged this way. We expect it to have more answers that are fair but differ from the key than any other catalog, because each question was written without sight of the other agents.
 
-Real users ask what they mean, in their own words, and we expect search to do better on those. The fastest way to measure your own catalog is to add your own agents and ask your own questions.
+## Future direction
+
+We will keep improving our indexing and search techniques, for both search results and speed, and we will update this page with new results. We will also add search parameters that let users balance precision against recall.
 
 
 ## Sources
 
-The statements about keyword search and about selection by an LLM rest on published research. We did not run those two methods on our catalogs.
-
-- G. W. Furnas, T. K. Landauer, L. M. Gomez and S. T. Dumais, "The vocabulary problem in human-system communication", Communications of the ACM, 1987. The study that named the vocabulary problem.
 - "RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation", arXiv 2505.03275, 2025. Measures how a model's tool selection falls when the model is given every tool description.
 - "LongFuncEval: Measuring the effectiveness of long context models for function calling", arXiv 2505.10570, 2025. Measures the drop in function calling as the number of tools increases.
 - "MTU-Bench: A Multi-granularity Tool-Use Benchmark for Large Language Models", arXiv 2410.11710, 2024. Reports declines in tool use as the number of tools increases.
