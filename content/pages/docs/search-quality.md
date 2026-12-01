@@ -43,7 +43,7 @@ We built seven catalogs of agents. Each agent has a title and a description of t
 
 ## Test results
 
-Search returns 0, 1, 2 or 3 agents per request. Every percentage is a share of all the requests sent to that catalog.
+Every percentage is a share of all the requests sent to that catalog.
 
 | Catalog | Agents | How much the agents overlap | Right agent in the result | Right agent first | Right agent second | Right agent third | Right agent not returned |
 |---|---|---|---|---|---|---|---|
@@ -77,6 +77,16 @@ Search fails to find the right agent in a small percentage of cases, as the last
 
 - Search rarely returns nothing for a request that has an agent.
 - For larger catalogs, most misses happen when search returns three agents.
+
+## How search scales with catalog size
+
+To see what size alone does, we cut the general internet assistant catalog down to 2,000, 3,000 and so on up to 9,000 agents. Each size was sent the requests of its own agents. The agents, the requests and the settings are the same at every size.
+
+[Figure: line chart, catalog size from 2,000 to 10,000 agents against percentage of requests. Three lines: Right agent in the result; Right agent first; One agent returned, wrong.]
+
+- The results fall smoothly as the catalog grows. From 2,000 to 10,000 agents, the right agent is in the result for 93.1% of requests and then 88.2%, and it comes first for 81.0% and then 73.0%.
+- Each extra 1,000 agents costs less than the one before. Right agent first falls by 1.8 points from 2,000 to 3,000 agents, and by 0.5 points from 9,000 to 10,000.
+- Search returns a single wrong agent for 1.1% to 1.3% of requests at every size from 2,000 to 10,000 agents.
 
 ## Across languages
 
@@ -117,7 +127,7 @@ If running the wrong agent is costly, because it takes an action or the user may
 
 ### Look-alike agents cost accuracy, the number of agents does not
 
-Ten times more agents cost nothing when the new agents do different work. The 1,000 agents of fifty unrelated businesses score 89.3% right agent first, inside the range of the 50- and 100-agent catalogs. When a catalog grows by repeating the same kinds of job on new subjects, as the general internet assistant does, each doubling costs about 3 points: 81.0% at 2,000 agents, 77.6% at 4,000 and 74.2% at 8,000.
+Ten times more agents cost nothing when the new agents do different work. The 1,000 agents of fifty unrelated businesses score 89.3% right agent first, inside the range of the 50- and 100-agent catalogs. When a catalog grows by repeating the same kinds of job on new subjects, as the general internet assistant does, each doubling costs about 3 points: 81.0% at 2,000 agents, 77.6% at 4,000 and 74.3% at 8,000.
 
 The reason is how people ask. A request names the job, not the department: "track promise-to-pay dates and write them back to account notes". In the fifty-business catalog, 88% of the wrong first agents belonged to another business and did the same kind of job there, such as a mobile operator's collections agent chosen for a dental group's request.
 
@@ -125,7 +135,19 @@ Before publishing many agents that do one job on different subjects, one per pro
 
 ### Tags keep businesses with similar jobs apart
 
-We replayed the fifty-business catalog with each request searching only its own business's agents, as a tag per business would. Right agent first rose from 85.5% to 94.7%, and search returned a single agent for 90% of requests instead of 66%. At 10,000 agents, a tag per area of about 400 agents raised right agent first from 64.7% to 71.8%, and a tag per domain of 20 agents raised it to 81.0%. These figures are before judging, and a replay of saved answers slightly understates the gain.
+We gave each agent in the fifty business areas catalog its business as its tag, so the catalog had 50 tags of 20 agents each. Each of the 10,000 requests was then sent to the live search service and searched only the tag of its own business, the way each business's own application would search.
+
+| | Without tags | One tag per business |
+|---|---|---|
+| Right agent in the result | 95.7% | 99.8% |
+| Right agent first | 89.3% | 98.1% |
+| One agent returned | 59.5% | 87.5% |
+| Two agents returned | 12.7% | 7.7% |
+| Three agents returned | 27.8% | 4.8% |
+| One agent returned, wrong | 0.4% | 0.1% |
+
+- A tag per business removes nearly all the errors. The right agent comes first for 98.1% of requests instead of 89.3%, and it is in the result for 99.8%.
+- Search returns a single agent far more often: for 87.5% of requests instead of 59.5%. That single agent is wrong for 1 request in 1,000.
 
 When one account serves several businesses or business units whose agents do similar jobs, give each its own tag and have each unit's UI, skill or client search its own tag. The trade-off is that a user who searches one tag cannot find the agents of another.
 

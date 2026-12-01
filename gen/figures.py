@@ -594,6 +594,61 @@ def _search_results():
     return f.render()
 
 
+SCALE_SIZES = [2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000]
+SCALE_SERIES = [
+    ("Right agent in the result", "var(--blue)", [93.1, 92.2, 91.1, 90.5, 90.1, 89.6, 89.1, 88.5, 88.2]),
+    ("Right agent first", "var(--teal)", [81.0, 79.2, 77.6, 76.7, 76.2, 75.1, 74.3, 73.5, 73.0]),
+    ("One agent returned, wrong", "#d97706", [1.1, 1.2, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3]),
+]
+SCALE_PLOT_LEFT = 64
+SCALE_PLOT_RIGHT = 648
+SCALE_PLOT_TOP = 64
+SCALE_PLOT_BOTTOM = 344
+SCALE_Y_TICKS = [0, 20, 40, 60, 80, 100]
+SCALE_LEGEND_Y = 24
+SCALE_LEGEND_X = [64, 290, 470]
+SCALE_FIRST_LABEL_DY = [-14, 15, -13]
+SCALE_FIRST_POINT_INSET = 40
+
+
+@figure("search-scaling")
+def _search_scaling():
+    summary = "; ".join(f"{name}: " + ", ".join(f"{v}% at {n:,}" for n, v in zip(SCALE_SIZES, vals))
+                        for name, _, vals in SCALE_SERIES)
+    f = Fig("search-scaling", 392, "Search results by catalog size",
+            description="Line chart of search results by catalog size, from 2,000 to 10,000 agents. " + summary)
+    first_x = SCALE_PLOT_LEFT + SCALE_FIRST_POINT_INSET
+    span_x = SCALE_PLOT_RIGHT - first_x
+    span_y = SCALE_PLOT_BOTTOM - SCALE_PLOT_TOP
+
+    def px(n):
+        return first_x + (n - SCALE_SIZES[0]) / (SCALE_SIZES[-1] - SCALE_SIZES[0]) * span_x
+
+    def py(v):
+        return SCALE_PLOT_BOTTOM - v / 100 * span_y
+
+    for tick in SCALE_Y_TICKS:
+        y = py(tick)
+        f.parts.append(f'<path d="M{SCALE_PLOT_LEFT},{y:.1f} L{SCALE_PLOT_RIGHT},{y:.1f}" fill="none" stroke="var(--line)" stroke-width="1"/>')
+        f.text(SCALE_PLOT_LEFT - 12, y, f"{tick}%", size=12, anchor="end")
+    for n in SCALE_SIZES:
+        f.text(px(n), SCALE_PLOT_BOTTOM + 18, f"{n:,}", size=12, anchor="middle")
+    f.text((first_x + SCALE_PLOT_RIGHT) / 2, SCALE_PLOT_BOTTOM + 40, "Agents in the catalog", size=12.5, anchor="middle", weight=600)
+
+    for (name, color, vals), lx, first_dy in zip(SCALE_SERIES, SCALE_LEGEND_X, SCALE_FIRST_LABEL_DY):
+        f.parts.append(f'<path d="M{lx},{SCALE_LEGEND_Y} h22" fill="none" stroke="{color}" stroke-width="2.5" stroke-linecap="round"/>')
+        f.parts.append(f'<circle cx="{lx + 11}" cy="{SCALE_LEGEND_Y}" r="4" fill="{color}"/>')
+        f.text(lx + 30, SCALE_LEGEND_Y, name, size=12.5, fill="ink", weight=600)
+        pts = [(px(n), py(v)) for n, v in zip(SCALE_SIZES, vals)]
+        solid = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+        f.parts.append(f'<polyline points="{solid}" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
+        for x, y in pts:
+            f.parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{color}"/>')
+        f.text(pts[0][0], pts[0][1] + first_dy, f"{vals[0]}%", size=12, fill="ink", anchor="middle", weight=600)
+        f.text(pts[-1][0] + 12, pts[-1][1], f"{vals[-1]}%", size=12, fill="ink", weight=600)
+    return f.render()
+
+
 @figure("expression-bounds")
 def _expression_bounds():
     f = Fig("expression-bounds", 250, "What decides what an expression may do")
