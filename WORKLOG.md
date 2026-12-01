@@ -3484,3 +3484,9 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Home hero: "Semantic search" links to search.html again; bracketed in newhome.txt.
 - Home hero line 1: "with AI" -> "using AI" (hero, meta description, og:description, newhome.txt).
 - Home hero: "state" now links to conversation.html#state (Ram picked).
+
+## 2026-12-01: Hero from newhome.txt; "Draft with AI" renamed "Build with AI"
+- `html/index.html` hero: "Developers create focused agents using Build with AI, then validate and publish them..."; "matches" for "routes"; links kept (focused, development environment, Semantic search, accuracy and scalability, guardrails, conversation, state, reporting) plus new "Build with AI" -> development.html#environment (fully non-breaking). Meta description and og:description updated.
+- Rename: 47 occurrences of "Draft with AI" -> "Build with AI" in html/*.html, docsrc, gen/toc.py, gen/figures.py, content/pages/*.txt; docs rebuilt (147 pages), examples check 0 invalid.
+- Not changed: docs URL `docs/development/draft-with-ai.html` and page `demo-draft.html` keep their file names; UI screenshots and the ui1-built demo still show the old label; ui1 needs the same rename.
+- Hero rendered at nine widths; looked at dark 1280/1000/860, light 700, light 412/384/360/320 after the no-break fix.
