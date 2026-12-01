@@ -3483,3 +3483,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Home hero: "They also describe each agent in plain English." (from Ram's edit of newhome.txt).
 - Home hero: "Semantic search" links to search.html again; bracketed in newhome.txt.
 - Home hero line 1: "with AI" -> "using AI" (hero, meta description, og:description, newhome.txt).
+- Home hero: "state" now links to conversation.html#state (Ram picked).
