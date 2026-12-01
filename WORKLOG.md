@@ -3467,3 +3467,5 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - `content/pages/docs/search-quality.txt` and `.md` regenerated from the page (scratchpad sq2txt.py).
 - New figures on `html/harness.html` (+ aria, tile, `content/pages/harness.txt`) and `docsrc/skill-integration/what-tactet-provides.html`: 89.3% / 95.5% at 1,000; 87.2 to 93.6% and 95.1 to 97.8% on the five small catalogs; 87.6% at 10,000.
 - Open: `docsrc/skill-integration/overview.html` still quotes "100% of unrelated questions and 82 to 86% of in-domain questions" as published tests; the page no longer carries those figures. Nothing uploaded.
+
+- `docsrc/skill-integration/overview.html`: removed the "published tests ... 100% ... 82 to 86%" sentence at Ram's request; docs rebuilt.
