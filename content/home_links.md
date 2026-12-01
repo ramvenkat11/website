@@ -12,7 +12,7 @@ Every link in `html/index.html` as of 2026-12-01, in page order, by section.
 | Search | `search.html` |
 | Conversation | `conversation.html` |
 | Agent harness | `harness.html` |
-| Build with AI | `demo-draft.html` |
+| Build with AI | `demo-build.html` |
 | Chat with agents | `demo-search.html` |
 | Trace an agent run | `demo-trace.html` |
 | Why us | `why.html` |
@@ -69,7 +69,7 @@ Every link in `html/index.html` as of 2026-12-01, in page order, by section.
 | progress | `docs/commands/progress.html` |
 | trace | `docs/commands/trace.html` |
 | log | `docs/commands/log.html` |
-| Demo: Draft an agent with AI | `demo-draft.html` |
+| Demo: Draft an agent with AI | `demo-build.html` |
 
 ## Use agents where you already work (`#clients`)
 
