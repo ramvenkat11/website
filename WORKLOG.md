@@ -3513,3 +3513,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Search quality, tags section rewritten
 - Rewrote "Tags keep businesses with similar jobs apart" in `docsrc/search/search-quality.html` from `content/search_tags_results.md` (live rerun 2026-12-01, release 40, as judged): small table (without tags vs one tag per business), two bullets, the advice paragraph kept. Dropped the 10,000-agent tag figures (area/domain tags) because the rerun does not cover them. md copy matches. Table not rendered (reuses `fields nums`).
+
+## 2026-12-01: Search quality, tags test as its own section
+- New h2 "Search within a tag" before "Across languages": what a tag does, how the test ran, the table, three bullets. The h3 "Tags keep businesses with similar jobs apart" under "What the results mean for your agents" now holds only the advice and points to the test. md copy matches. Local only.
