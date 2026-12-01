@@ -3499,3 +3499,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Home #clients cards: links added inside the four subtitles (Tactet UI, UI of your own, chat apps, bot, Claude Code, tactet-skill on GitHub, agent frameworks or applications); card 3 now says "with tactet-skill". History check: these subtitles had no links in any committed version since the section was created on 2026-11-26.
 - Search quality: Ram's md edits applied (judge bullet shortened; "(see Search settings)" pointer); md copy now keeps bold as **.
 - Search quality page brought in line with the cloud session's `content/pages/docs/search-quality.md` (three paragraphs: 0-3 agents sentence, single-result reliability figures, lone-match figures); txt regenerated; md left as the cloud session wrote it. Tags section and its origin reported to Ram (not written in this session).
+- Search quality: "Search returns 0, 1, 2 or 3 agents per request." removed under Test results (Ram's md edit).
