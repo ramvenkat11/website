@@ -3500,3 +3500,10 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Search quality: Ram's md edits applied (judge bullet shortened; "(see Search settings)" pointer); md copy now keeps bold as **.
 - Search quality page brought in line with the cloud session's `content/pages/docs/search-quality.md` (three paragraphs: 0-3 agents sentence, single-result reliability figures, lone-match figures); txt regenerated; md left as the cloud session wrote it. Tags section and its origin reported to Ram (not written in this session).
 - Search quality: "Search returns 0, 1, 2 or 3 agents per request." removed under Test results (Ram's md edit).
+
+## 2026-12-01: Search quality, scaling section with chart
+- New section "How search scales with catalog size" in `docsrc/search/search-quality.html`, between "When search does not return the right agent" and "Across languages". Figures from `content/search_10000_and_three_results.md` (updated 2026-12-01 16:53, release 40 setting, as judged).
+- New figure `search-scaling` in `gen/figures.py`: three lines (right agent in the result, right agent first, one agent returned wrong), x 1,000 to 10,000, y 0 to 100%. The 1,000 point is the fifty business areas catalog; its step to 2,000 is dashed and the point is hollow.
+- Fixed "74.2% at 8,000" to 74.3% in the look-alike subsection. `content/pages/docs/search-quality.md` carries the same text. Did not regenerate `search-quality.txt` (Ram staged its deletion).
+- Rendered the figure at all nine widths, light and dark. Local only.
+- Open: tags paragraph figures are not in the updated file; speed by size is available but not used.
