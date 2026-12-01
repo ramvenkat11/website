@@ -3474,3 +3474,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Search quality page updated from Ram's edits
 - Ram edited `content/pages/docs/search-quality.md`; applied to `docsrc/search/search-quality.html` with grammar fixes only, docs rebuilt, txt and md regenerated from the page. Oddities reported to Ram (recall term undefined, "most misses with three" not true for three small catalogs, speed wording differs from "under a second" elsewhere, last language column unexplained).
+- Search quality: "For larger catalogs, most misses..."; speed back to "under a second"; table headers Questions -> Requests (three headers). Prose still says "question" in places; reported.
