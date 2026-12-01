@@ -90,11 +90,16 @@ To see what size alone does, we cut the general internet assistant catalog down 
 
 ## Search within a tag
 
-A tag groups agents, and a search can be limited to one tag. We tested what that does when several businesses share one catalog and their agents do similar jobs.
+A tag groups agents, and a search can be limited to one tag. We tested what that does to the results on the two largest catalogs.
 
-The fifty business areas catalog holds 50 unrelated kinds of organization with 20 agents each. We gave each agent its business as its tag, so the catalog had 50 tags of 20 agents each. Each of the 10,000 requests was then sent to the live search service and searched only the tag of its own business, the way each business's own application would search. The comparison is the same 10,000 requests without tags.
+We gave each agent in a catalog a tag. Every request was then sent to the live search service and searched only the tag of the agent it was written for, the way an application that serves one part of the catalog would search. The comparison is the same requests without tags.
 
-| | Without tags | One tag per business |
+- **Fifty business areas** (1,000 agents): one tag per business, so 50 tags of 20 agents each.
+- **A general internet assistant** (10,000 agents), tested twice: one tag per area, so 25 tags of about 400 agents each, and then one tag per domain, so 500 tags of 20 agents each.
+
+Fifty business areas, 1,000 agents:
+
+|  | Without tags | One tag per business |
 |---|---|---|
 | Right agent in the result | 95.7% | 99.8% |
 | Right agent first | 89.3% | 98.1% |
@@ -103,9 +108,23 @@ The fifty business areas catalog holds 50 unrelated kinds of organization with 2
 | Three agents returned | 27.8% | 4.8% |
 | One agent returned, wrong | 0.4% | 0.1% |
 
-- A tag per business removes nearly all the errors. The right agent comes first for 98.1% of requests instead of 89.3%, and it is in the result for 99.8%.
-- Search returns a single agent far more often: for 87.5% of requests instead of 59.5%. That single agent is wrong for 1 request in 1,000.
-- Search returns three agents for 4.8% of requests instead of 27.8%, so users are asked to choose far less often.
+A general internet assistant, 10,000 agents:
+
+|  | Without tags | One tag per area (about 400 agents) | One tag per domain (20 agents) |
+|---|---|---|---|
+| Right agent in the result | 88.2% | 92.8% | 96.5% |
+| Right agent first | 73.0% | 79.4% | 87.2% |
+| One agent returned | 32.7% | 41.1% | 58.9% |
+| Two agents returned | 13.2% | 14.8% | 15.3% |
+| Three agents returned | 54.1% | 43.9% | 25.5% |
+| One agent returned, wrong | 1.3% | 1.1% | 0.9% |
+
+### How tags help
+
+- A tag per business removes nearly all the errors. In the fifty business areas catalog, the right agent comes first for 98.1% of requests instead of 89.3%, and it is in the result for 99.8%.
+- Tags recover most of what a very large catalog loses. At 10,000 agents, a tag per domain raises right agent first from 73.0% to 87.2%, and right agent in the result from 88.2% to 96.5%.
+- Search returns a single agent far more often, so users are asked to choose less often. With a tag per business, search returns one agent for 87.5% of requests instead of 59.5%. With a tag per domain at 10,000 agents, it returns one agent for 58.9% of requests instead of 32.7%.
+- A single result is wrong less often: for 0.1% of requests instead of 0.4% with a tag per business, and for 0.9% instead of 1.3% with a tag per domain.
 
 ## Across languages
 

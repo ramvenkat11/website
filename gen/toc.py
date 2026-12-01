@@ -73,7 +73,7 @@ TOC = [
     ("development", "Development process", [
         ("drafts", "Drafts"),
         ("code-editor", "Agent editor"),
-        ("draft-with-ai", "Build with AI"),
+        ("build-with-ai", "Build with AI"),
         ("trace-and-validation", "Trace and validation"),
         ("publishing", "Publishing"),
     ]),
@@ -142,7 +142,6 @@ TOC = [
         ("streaming", "Streaming"),
         ("search", "Search"),
         ("conversations", "Conversations"),
-        ("workflows", "Workflows"),
         ("automating-with-an-llm", "Automating tasks with an LLM"),
         ("clients", "Creating your own client"),
     ]),
