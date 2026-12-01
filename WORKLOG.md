@@ -3524,3 +3524,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-01: Docs page REST API > Workflows removed from the menu
 - Ram said to delete the page. Removed its line from `gen/toc.py` and rebuilt (146 pages); no page links to it now. The two `rm` commands were denied by the permission prompt, so `docsrc/rest-api/workflows.html` and the built `html/docs/rest-api/workflows.html` are still on disk; Ram to remove them. The "approval by another person" pattern is then documented nowhere.
 - Ram ran the `rm` himself; both Workflows files are gone and nothing references them. The live bucket still has the old page until he removes it.
+
+## 2026-12-01: Home section 3, links on other companies' names removed
+- Removed the links from "Slack, Microsoft Teams and Google Chat" and "Claude Code" in the `#clients` card subtitles. Ram's rule: home page links explain Tactet's own concepts only, not other products. Reported the other links that name outside things (architecture figure: Browser, Slack · Teams, Claude Code, pip, GitHub, MCP servers, Local/External LLMs); not changed.
