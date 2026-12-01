@@ -3471,3 +3471,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - `docsrc/skill-integration/overview.html`: removed the "published tests ... 100% ... 82 to 86%" sentence at Ram's request; docs rebuilt.
 
 - Search quality page brought up to the 2026-11-30 figures in `content/search_testing_method.md` (results and languages tables changed there); new misses table and points under "When search does not return the right agent"; harness.html (+txt, aria, tile) and what-tactet-provides now 95.7% at 1,000, 96.0 to 98.0% small catalogs, 88.2% at 10,000. Text-only plus one 6-column table using the existing nums style; not rendered.
+
+## 2026-12-01: Search quality page updated from Ram's edits
+- Ram edited `content/pages/docs/search-quality.md`; applied to `docsrc/search/search-quality.html` with grammar fixes only, docs rebuilt, txt and md regenerated from the page. Oddities reported to Ram (recall term undefined, "most misses with three" not true for three small catalogs, speed wording differs from "under a second" elsewhere, last language column unexplained).
