@@ -3516,3 +3516,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Search quality, tags test as its own section
 - New h2 "Search within a tag" before "Across languages": what a tag does, how the test ran, the table, three bullets. The h3 "Tags keep businesses with similar jobs apart" under "What the results mean for your agents" now holds only the advice and points to the test. md copy matches. Local only.
+
+## 2026-12-01: Home clients card link
+- "From other agent frameworks or applications" on the home page now links to docs/rest-api/workflows.html#agents-inside-your-applications (Ram's choice; my earlier pick of clients.html was wrong). Rule from Ram: when unsure of a link target, ask; never pick one.
