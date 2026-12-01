@@ -3535,3 +3535,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-01: Runtime page title
 - `html/runtime.html` h1 is now "Controlled runtime" (was "The agent says what to do. The runtime decides what it may do."); `content/pages/runtime.txt` matches. Title tag and descriptions did not carry the old line.
 - Correction: the meta description and og:description did carry the old line; they now start "Tactet agents run in a controlled runtime." Title tag "Agent runtime — Tactet" unchanged.
+
+## 2026-12-01: Home page link list
+- Wrote `content/home_links.md`: all 114 links in `html/index.html` by section (top menu, five sections, footer) with their targets. A snapshot; regenerate after link changes.
