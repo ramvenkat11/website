@@ -3538,3 +3538,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Home page link list
 - Wrote `content/home_links.md`: all 114 links in `html/index.html` by section (top menu, five sections, footer) with their targets. A snapshot; regenerate after link changes.
+
+## 2026-12-01: Docs page file renamed to build-with-ai.html
+- `docsrc/development/draft-with-ai.html` → `build-with-ai.html` (git mv); built copy renamed too. Updated every reference in docsrc, `gen/toc.py`, `html/index.html`, `html/development.html`, `content/home_links.md`; rebuilt (sitemap regenerated). `html/demo-draft.html` not renamed. Old notes/review files keep the old name.
+- After deploy the old URL docs/development/draft-with-ai.html stays in the bucket as a stale page unless Ram removes or redirects it. s2oserver `maintenance/data/docs_summaries/*.json` still mention the old file name (not ours to edit).
