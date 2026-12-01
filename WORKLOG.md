@@ -3542,3 +3542,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-01: Docs page file renamed to build-with-ai.html
 - `docsrc/development/draft-with-ai.html` → `build-with-ai.html` (git mv); built copy renamed too. Updated every reference in docsrc, `gen/toc.py`, `html/index.html`, `html/development.html`, `content/home_links.md`; rebuilt (sitemap regenerated). `html/demo-draft.html` not renamed. Old notes/review files keep the old name.
 - After deploy the old URL docs/development/draft-with-ai.html stays in the bucket as a stale page unless Ram removes or redirects it. s2oserver `maintenance/data/docs_summaries/*.json` still mention the old file name (not ours to edit).
+
+## 2026-12-01: Demo page file renamed to demo-build.html
+- `html/demo-draft.html` → `html/demo-build.html` and `content/pages/demo-draft.txt` → `demo-build.txt` (git mv). Updated every reference in `html/*.html`, `gen/build.py` (nav template and sitemap list), `content/home_links.md`, canonical and og:url; rebuilt. After deploy the old URL demo-draft.html stays in the bucket until Ram removes or redirects it.
