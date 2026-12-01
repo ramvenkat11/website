@@ -59,9 +59,9 @@ TOC = [
         ("output", "output", "Agent output"),
         ("end", "end", "Agent termination"),
         ("fail", "fail", "Agent termination"),
-        ("progress", "progress", "Observability"),
-        ("trace", "trace", "Observability"),
-        ("log", "log", "Observability"),
+        ("progress", "progress", "Instrumentation"),
+        ("trace", "trace", "Instrumentation"),
+        ("log", "log", "Instrumentation"),
     ]),
     ("search", "Search", [
         ("describing-an-agent", "Describing an agent"),

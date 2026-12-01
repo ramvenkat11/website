@@ -17,7 +17,7 @@
 <tr><td>Human-in-the-loop</td><td><code>ask</code></td></tr>
 <tr><td>Agent output</td><td><code>output</code></td></tr>
 <tr><td>Agent termination</td><td><code>end</code>, <code>fail</code></td></tr>
-<tr><td>Observability</td><td><code>progress</code>, <code>trace</code>, <code>log</code></td></tr>
+<tr><td>Instrumentation</td><td><code>progress</code>, <code>trace</code>, <code>log</code></td></tr>
 </tbody></table></div>
 <p>Keep typing to filter the list. Up and Down move through it, and the box under the list describes the highlighted command. Enter, Tab or a click inserts the command; Escape closes the list. The list shows only the commands allowed where you are typing.</p>
 <p>Choosing a command inserts it with the fields you will almost always need: <code>if</code> arrives with <code>condition</code>, <code>then</code> and <code>else</code>; <code>for</code> with <code>iter</code>, <code>loopVar</code> and <code>do</code>; <code>api</code> with <code>profile</code>, <code>path</code>, <code>queryParams</code> and <code>body</code>. Each field is given a starter value to replace: <code>"{  }"</code> for a Python expression, <code>{}</code> for a block of commands, one empty object for a list of objects, the first value for a field with a fixed set of values, and the default for a field that has one. A block cannot hold the same key twice, so when it already has a <code>var</code>, the next one is inserted as <code>var.1</code>, then <code>var.2</code>. Any suffix works; the editor counts from 1. The command is indented to match its surroundings, a comma is added to the previous entry if it needs one, and the cursor is placed where you type next.</p>
