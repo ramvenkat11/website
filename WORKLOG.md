@@ -3482,3 +3482,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Home hero (`html/index.html`): three lead paragraphs replaced from `content/newhome.txt` at Ram's request; links: focused, development environment, accuracy and scalability (search-quality), guardrails (runtime.html), conversation, state (parts-of-the-system), reporting (docs/reports/index.html); Semantic search and plain English no longer links. Meta description and og:description updated. Rendered .hero-head at nine widths; looked at light 1280-700 and dark 412-320.
 - Home hero: "They also describe each agent in plain English." (from Ram's edit of newhome.txt).
 - Home hero: "Semantic search" links to search.html again; bracketed in newhome.txt.
+- Home hero line 1: "with AI" -> "using AI" (hero, meta description, og:description, newhome.txt).
