@@ -3519,3 +3519,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Home clients card link
 - "From other agent frameworks or applications" on the home page now links to docs/rest-api/workflows.html#agents-inside-your-applications (Ram's choice; my earlier pick of clients.html was wrong). Rule from Ram: when unsure of a link target, ask; never pick one.
+- Later the same day: Ram had the link removed; "From other agent frameworks or applications" is plain text again.
