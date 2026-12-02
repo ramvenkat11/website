@@ -3680,3 +3680,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Account limits uses "user" only
 - Dropped "member" (Ram). Individual allowances stay "per user"; account-wide ones that scale read "times the number of users" (published agents, paid monthly allowances), so the two meanings stay apart.
+
+## 2026-12-02: SSO on paid; What is Tactet fixed
+- Account limits: new "Single sign-on" section (available on the paid service; free uses password sign-in). Single sign-on docs page refers to it. Ram's decision.
+- What is Tactet: "Agent language." -> "Agent definition.", agent linked as focused, "hundreds of independent agents" -> "thousands of focused agents".
+- Not changed: home/Why/About lines that list single sign-on as built in (reported to Ram). Demo "two or three matches": Ram says it does not matter.
