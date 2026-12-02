@@ -3698,3 +3698,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-02: Runtime page, unsafe Python and operators
 - New section "Unsafe Python is refused" (ten rules, from the compiler summary Ram pasted in content/newhome.txt) between "Decided before" and "Enforced while"; operator turn-off/replacement moved there from the run-time list. html + runtime.md + runtime.txt. Rendered the section at 360 light (looked) and 1280.
 - Left off the page: source file names, ask/end placement rule, and the note that getattr/eval/exec/vars/open are stopped only by the allowlist.
+
+## 2026-12-02: Allowlist docs page, functions to keep off
+- New h3 "Functions to keep off the allowlist" (getattr, eval, exec, vars, open) after "What is always refused" on docsrc/runtime/allowlist.html; docs rebuilt. Runtime web page does not mention it (Ram agreed).
