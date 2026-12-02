@@ -3632,3 +3632,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Search quality, removed "user may not notice"
 - Closing advice now: "Run only a lone match where a wrong run is costly, such as when the agent takes an action." Ram: never write that a user may not notice a mistake; it reads as tricking the user.
+
+## 2026-12-02: md for the Focused agents docs page
+- Wrote `content/pages/docs/tactet-agents.md` = current text of `docsrc/introduction/tactet-agents.html` (links: conversation -> agent-execution/conversation-state, Tactet skill -> skill-integration/overview, REST API -> rest-api/index). Page unchanged. Gave Ram suggestions for making "focused" clearer; waiting.
