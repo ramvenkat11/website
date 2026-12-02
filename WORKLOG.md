@@ -3758,3 +3758,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Search page lead, awkward sentence removed
 - Removed "Users do not pick an agent from a list, however many agents there are." from the lead (html, md, txt). Ram found it badly written.
+
+## 2026-12-02: Search page renamed and "How it works" added
+- Page title, h1, og:title and the menu entry on every page (site, legal, 404, index2, docs template; docs rebuilt) are now "Search". Lead opens "Search in Tactet is semantic." New section "How it works" before the demo: semantic index built from each description, each request matched against it, link to Search quality. Meta + og description follow. md + txt synced. Text and menu-label change; not rendered.
