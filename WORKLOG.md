@@ -3831,3 +3831,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 2 subtitle
 - "It returns at most three matches, in less than a second, with the recall shown below." "recall" links to Search quality; the separate link under the figure is removed. md updated.
+
+## 2026-12-02: index2 section 2, "with high recall"
+- Subtitle ends "in less than a second, with high recall." ("high recall" links to Search quality). md updated.
