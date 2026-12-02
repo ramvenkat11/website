@@ -3745,3 +3745,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 tweaks
 - New section titles set to 24px to match the existing home sections; second paragraph of "Agents run safely" removed; Focused agents subtitle is now one sentence pair (definition + advantage). index2.md synced. Gave Ram ideas for a hero that does not repeat section 2 (no hero change made).
+
+## 2026-12-02: index2 hero tells the core idea
+- Hero text in index2 replaced with Ram's: "Have lots of agents, each focused on a single task that can be expressed in a few sentences. The platform finds and runs the right agent for any request." (links: focused, finds -> search.html, runs -> runtime.html). Heading and figure unchanged. Meta + og description of index2 follow. index2.md updated. Rendered hero at 1280 and 375; looked at 1280 light.
+- Noted to Ram: section 2 (Focused agents) now repeats the hero; hero links to demo, development, search quality, conversation, state, reporting are gone from the hero.
