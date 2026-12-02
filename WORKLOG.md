@@ -3810,3 +3810,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 3 heading
 - Heading "A built-in development environment"; "built-in" removed from the text below it. md updated.
+
+## 2026-12-02: index2 section 3 second sentence
+- "An agent is defined in JSON and Python, languages that you know, with 20 commands that are self-explanatory." (Ram's wording; dashes -> commas, "and 20 commands" -> "with 20 commands"). md updated.
