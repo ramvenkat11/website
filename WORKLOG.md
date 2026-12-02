@@ -3807,3 +3807,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 3 first sentence
 - Now "Build the agent interactively with AI, then validate and publish, all from the built-in development environment." (Ram's wording; same links). md updated.
+
+## 2026-12-02: index2 section 3 heading
+- Heading "A built-in development environment"; "built-in" removed from the text below it. md updated.
