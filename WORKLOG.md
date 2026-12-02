@@ -3742,3 +3742,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Ram's outline from content/newhome2.txt. `html/index2.html` = index.html with hero kept, plus: new "Focused agents, and lots of them" (search + agent-chip figure), framework unchanged, new "Agents run safely" (reuses .rt-fig5), clients section split into "Use agents from a conversation" (Browser chat, Chat apps) and "Use agents from an orchestrator" (Agent harness, REST API) as text-beside-cards rows; architecture and enterprise unchanged. New CSS is inline in index2.html only. noindex; not in sitemap or menus; NOT for upload (but html/ is what deploy.sh syncs).
 - New text is my draft; mirrored in `content/pages/index2.md` for Ram to rewrite.
 - Rendered the four new sections at nine widths light+dark, no horizontal overflow; looked at 1280 light (all four), orchestrator dark 1280 and light 1000, focused 375 light and dark, conversation 375 light, run-safely 375 dark.
+
+## 2026-12-02: index2 tweaks
+- New section titles set to 24px to match the existing home sections; second paragraph of "Agents run safely" removed; Focused agents subtitle is now one sentence pair (definition + advantage). index2.md synced. Gave Ram ideas for a hero that does not repeat section 2 (no hero change made).
