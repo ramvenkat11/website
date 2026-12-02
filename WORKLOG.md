@@ -3566,3 +3566,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - `html/development.html` on Ram's go-ahead ("everything"): h1 "A complete agent framework with nothing new to learn"; new lead (simple JSON structure with Python expressions, 20 built-in commands encapsulate everything, Build with AI writes, developers refine in the schema-aware code editor, validate and publish from the same place); the Development environment section (`#environment`) moved up to directly after the hero, heading "Build, edit, validate, publish, describe"; "agent language" removed everywhere (kicker now "Agent definition", h2 "An agent is a JSON structure with Python expressions", editor called "schema-aware code editor"); allowlist / unsafe Python sentence added to the expressions paragraph; meta description and og:description rewritten. Anchors `#environment` and `#first-agent` unchanged.
 - `content/pages/development.txt` synced; new `content/pages/development.md` is the copy Ram will edit (same text). Rendered hero and `#environment` at nine widths light+dark; looked at 1280 light and 384 dark.
 - Next: Ram edits the md; apply his edits to the html with grammar fixes.
+
+## 2026-12-01: Search page title
+- `html/search.html` h1 is now "Semantic search" (was "Users do not choose agents. They say what they need."); `content/pages/search.txt` matches.
