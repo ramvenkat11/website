@@ -3822,3 +3822,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 2 text
 - "not by keywords" removed; added "It returns at most three agents, with the best match first." so the percentages make sense (Ram). md updated.
+
+## 2026-12-02: index2 section 4 from Ram's notes (newhome2.txt)
+- Heading "A safe way to run agents"; text "An agent is static code. It is not generated dynamically, like a skill. It runs the same way in production, repeatably and predictably. The agent runtime runs it safely." Figure unchanged; "Controlled runtime" link under it. md updated. Briefs now arrive in content/newhome.txt AND content/newhome2.txt; read both.
