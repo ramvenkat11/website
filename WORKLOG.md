@@ -3677,3 +3677,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - New `docsrc/support-licensing/account-limits.html` (toc: after License) from `content/account_limits.md`, in docs terms (LLM profiles, agent runs, UI, time limit / LLM cost limit). 147 docs pages.
 - Every other page now refers to it instead of stating a value: prompts, conversation-state (2), memory, drafts, publishing, gui/reports, gui/search, hooks/conversation-state, reports/index, rest-api/conversations, rest-api/running-agents, time-and-cost-bounds, data-privacy (lead + 4 cells), encryption, what-tactet-provides, audit-log; pricing web page list replaced by a link (+pricing.txt).
 - Left out, waiting on Ram: the "Single sign-on: Not available. Requires enterprise level" row (contradicts home, Why, and the SSO docs page). Source file says values must be checked against seeded settings before publishing.
+
+## 2026-12-02: Account limits uses "user" only
+- Dropped "member" (Ram). Individual allowances stay "per user"; account-wide ones that scale read "times the number of users" (published agents, paid monthly allowances), so the two meanings stay apart.
