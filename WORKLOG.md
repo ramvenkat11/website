@@ -3837,3 +3837,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 from Ram's edit
 - Heading "Agents run safely, repeatably and predictably"; text "An agent is static code. It is not generated dynamically, like a skill. It runs the same way in production as in development." ("runs" -> runtime.html). Link under the figure removed. Figure (validation + run time cards) unchanged. md updated.
+
+## 2026-12-02: index2 section 4 picture, another miss
+- Drew `.safe2` (validation lanes: eval(formula) refused at Compile, price * quantity -> Compile -> Test run -> v3; run time: Run 1-3 with api/llm/output ticks, Run 4 stopped at its time limit). Ram: "As the creator, I myself don't understand your image." It is still on index2. Stopped drawing; asked him what the two pictures must show and whether he means product screenshots.
