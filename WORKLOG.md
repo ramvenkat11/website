@@ -3724,3 +3724,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Runtime figure ideas page
 - `content/runtime_figure_ideas.html` (not in html/, never deployed; uses ../html/styles/styles.css): five sketches for the runtime page figure: walled room, refused and allowed, two gauges, layers, four things that do not happen. Rendered at 1000 light/dark and 375; looked at 1000 light. Waiting for Ram to pick.
+
+## 2026-12-02: Runtime figure, fourth version: three steps
+- Ram picked idea 1 (walled room) but wanted three steps shown: compile, validation, run-time checks. `.rt-three`: 1 Compile (struck-out `import os`, `x.__class__`, `f()()`; `f'Order {orderId}'` passes) -> 2 Validate (Allowlist/Profiles/Secrets ticks + "A real run, traced": api, llm, output) -> 3 Run (SVG room: Agent, Time and LLM cost gauges with stop marks, doors Allowlist/Profiles/Secret vault, ghosted Python built-ins/Operating system/Other agents outside). Tokens --no added (light #dc2626, dark #f87171). Two-card CSS removed.
+- Lead + meta/og now "three steps: when an agent is compiled, when it is validated, and every time it runs". Sections are still "At compile time" / "At run time" (two); offered to split.
+- Rendered nine widths light+dark; looked at 1280 light, 1000 dark, 360 light, 320 dark.
