@@ -3602,3 +3602,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Search quality page from Ram's md edits
 - Applied five edits from `content/pages/docs/search-quality.md` to `docsrc/search/search-quality.html` (recall bullet, two tag bullets replacing one, single-result bullet, look-alike heading and paragraph); docs rebuilt. The md's `[Figure: ...]` note line stands for the existing chart.
+
+## 2026-12-02: Search quality insights rewritten
+- Rewrote every interpretive part of `docsrc/search/search-quality.html`: bullets under Test results, misses, scaling, tags, new bullets under languages, and "What the results mean for your agents" (now actions only). Added English/English baseline row to the language table, renamed its "Recall" column, defined recall once. Docs rebuilt.
+- `content/pages/docs/search-quality.md` = page text plus lines starting "> NOTE, NOT ON THE PAGE." (derivations, removals). Diff by ignoring those and the [Figure] line.
+- Removed as unsourced: promise-to-pay example, "name the subject in the title" advice. Flagged to Ram, unchanged: "typical requests", "typically takes several seconds", "frontier LLM from a different vendor".
