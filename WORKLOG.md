@@ -3764,3 +3764,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Search page, "What search returns" shortened
 - Removed the one/two-or-three/no-agent points. Section now: "Search returns up to three agents, with the best match first" + speed/language line, then "Search scales" with 95.7% at 1,000 agents and 88.2% at 10,000 and the link to Search quality. Meta/og: "returns up to three agents". html + md + txt.
+
+## 2026-12-02: index2 section 2 is now about search
+- Ram likes the short hero text. Section 2 renamed "Search finds the right agent" (id=search): "Users say what they need in plain language. Semantic search matches each request to the right agent, with higher accuracy and scalability than an LLM." Figure request changed to "File the expenses for my New York trip" -> Expense filing, so it no longer repeats the hero figure. index2.md synced. Rendered 1280/375/320; looked at 1280 and 320 light.
