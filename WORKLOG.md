@@ -3694,3 +3694,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - `html/runtime.html` rebuilt from `content/pages/runtime.md` (runtime.txt synced): new lead, boundary figure `.rt-fig` (agent box over four gates; CSS before `.fw-end` in styles.css), "Decided before an agent runs", "Enforced while an agent runs", "Who sets the controls", "What leaves the agent server", "Where to read more". Removed: annotated orders JSON, parts figure, sync steps, the anno script. Meta + og description rewritten, figure aria-label written.
 - Rendered: figure at all nine widths light+dark (looked at 1280 light, 700 dark, 412 light, 375 dark, 320 light); full page at 1280 light.
 - Open: Ram to confirm "Heavy computation" wording; home page selling of the runtime is the next task.
+
+## 2026-12-02: Runtime page, unsafe Python and operators
+- New section "Unsafe Python is refused" (ten rules, from the compiler summary Ram pasted in content/newhome.txt) between "Decided before" and "Enforced while"; operator turn-off/replacement moved there from the run-time list. html + runtime.md + runtime.txt. Rendered the section at 360 light (looked) and 1280.
+- Left off the page: source file names, ask/end placement rule, and the note that getattr/eval/exec/vars/open are stopped only by the allowlist.
