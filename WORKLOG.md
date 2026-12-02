@@ -3590,3 +3590,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Harness page wording
 - `html/harness.html`: figure heading "Choosing among thousands of workflows" (was hundreds); "10,000 questions" → "10,000 requests" in the paragraph, the figure caption and the aria-label. txt synced. Figures 89.3% / 95.7% / 88.2% checked against the latest source files: current. About page needed no change (its sentence names harnesses, not the page).
+
+## 2026-12-02: Site consistency review (file only)
+- Read visible text, titles and meta descriptions of the home page and all non-docs web pages. Wrote `content/site_consistency.md`: content differences (A), terms (B), structure and naming (C), voice (D), what is consistent (E), each with a proposed fix.
+- No page was changed. Next: Ram picks which items to apply.
