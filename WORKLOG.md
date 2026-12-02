@@ -3828,3 +3828,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 2 recall row
 - Sentence: "It returns at most three agents, in less than a second." Bottom row of the figure: recall with 100 (96.0%, lowest of the three 100-agent catalogs), 1,000 (95.7%) and 10,000 agents (88.2%). "Under a second" tile removed. md updated; asked Ram which 100-agent figure to show.
+
+## 2026-12-02: index2 section 2 subtitle
+- "It returns at most three matches, in less than a second, with the recall shown below." "recall" links to Search quality; the separate link under the figure is removed. md updated.
