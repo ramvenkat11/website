@@ -3607,3 +3607,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Rewrote every interpretive part of `docsrc/search/search-quality.html`: bullets under Test results, misses, scaling, tags, new bullets under languages, and "What the results mean for your agents" (now actions only). Added English/English baseline row to the language table, renamed its "Recall" column, defined recall once. Docs rebuilt.
 - `content/pages/docs/search-quality.md` = page text plus lines starting "> NOTE, NOT ON THE PAGE." (derivations, removals). Diff by ignoring those and the [Figure] line.
 - Removed as unsourced: promise-to-pay example, "name the subject in the title" advice. Flagged to Ram, unchanged: "typical requests", "typically takes several seconds", "frontier LLM from a different vendor".
+
+## 2026-12-02: Search quality, hard requests
+- "How we test search": dropped "typical", added that many requests are made hard on purpose (from search_testing_method.md). Ram: LLM latency line and "frontier LLM from a different vendor" stay; never name the judging model.
