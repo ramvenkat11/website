@@ -3557,3 +3557,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Hero draft, "you" version
 - Ram asked for a friendlier, developer-facing hero. Wrote version 1 (direct "you": "Create focused agents with Build with AI…", "…for you.") to `content/newhome.txt`. The home page hero is NOT changed yet; waiting for Ram to say apply.
+
+## 2026-12-01: Home hero from newhome.txt
+- Applied `content/newhome.txt` to the hero: line 1 "Developers create focused agents with AI in the built-in development environment. They also describe each agent in plain English."; line 2 "When users submit a request, semantic search matches it to the right agent, with higher accuracy and scalability than an LLM. The agent runs the request with built-in guardrails."; line 3 unchanged. Links kept; "with AI" carries the development.html#environment link that "Build with AI" had. Meta description and og:description updated. Text-only, not rendered.
