@@ -3804,3 +3804,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 redone with concrete content
 - "Agents run safely": new text (compiled and run for real before publishing; unsafe Python refused; LLM-written code never run; stops at time and cost limits; profiles only; never sees a credential) and new figure `.safe` (inline CSS in index2): At validation: eval(formula) Refused, x.__class__ Refused, price * quantity Passes. At run time: Time gauge to 60 s, LLM cost gauge to $1.00, APIs and databases: Profiles only, Credentials: Vault only. Link "Controlled runtime" under the figure. The small icon figure (.rt-fig5) is no longer on index2. md updated. Rendered nine widths light+dark, no overflow; looked at 1280 light and 320 dark.
+
+## 2026-12-02: index2 section 3 first sentence
+- Now "Build the agent interactively with AI, then validate and publish, all from the built-in development environment." (Ram's wording; same links). md updated.
