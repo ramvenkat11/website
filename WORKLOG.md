@@ -3554,3 +3554,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - `html/demo-build.html` demo panel title: "Live demo · Build an agent with AI assistance." (was "Draft an agent…"). Items 2 to 5 of the list left as they are, by Ram's decision.
 - Hero "Live demo": Ram said the pill inside the platform card did not look right and chose to put it back under the figure. It is again a `hero-caption` link under the hero figure, text "Live demo"; `.as-demo` CSS removed. The framework figure keeps its in-panel "Live demo" footer.
 - Framework "Live demo" also moved back under its figure as a `hero-caption` link; `.fr-demo` CSS removed. Both demo links are now where the captions were, with the text "Live demo"; the in-figure trial is fully undone.
+
+## 2026-12-01: Hero draft, "you" version
+- Ram asked for a friendlier, developer-facing hero. Wrote version 1 (direct "you": "Create focused agents with Build with AI…", "…for you.") to `content/newhome.txt`. The home page hero is NOT changed yet; waiting for Ram to say apply.
