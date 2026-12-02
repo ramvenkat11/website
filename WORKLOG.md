@@ -3610,3 +3610,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Search quality, hard requests
 - "How we test search": dropped "typical", added that many requests are made hard on purpose (from search_testing_method.md). Ram: LLM latency line and "frontier LLM from a different vendor" stay; never name the judging model.
+
+## 2026-12-02: Search quality opening qualifies "thousands"
+- Opening now: "Search has to find the right agent for each user request. There can be thousands of agents, because each Tactet agent is focused on a single task." Rule from Ram: wherever "thousands of agents" appears, the page must say why (agents are focused, single task). Other uses already do.
