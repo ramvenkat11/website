@@ -3785,3 +3785,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Hero figure requests no longer echo the agents' words
 - Both html/index.html and html/index2.html: "Is part 7731 in stock in Berlin?" -> "Do we have enough 7731s in Berlin?" (Inventory: "Reports inventory stock levels by part and site"); "Reorder the part." -> "Buy 18 more." (Purchasing: "Raises purchase orders ..."). Lane labels and figure aria-labels updated; index2.md figure line updated. Rendered index2 hero at 1280/700/375/320; looked at 1280 and 375 light. index.html hero uses the same markup; not rendered separately.
+
+## 2026-12-02: index2 section 3 shortened
+- Framework section text in index2 is one paragraph: "Build with AI writes an agent as a simple JSON structure with Python expressions and 20 built-in commands. Developers refine, validate and publish it in the built-in development environment." Heading, figure and Live demo link unchanged. md updated in place. Ram's aim: keep every section short.
