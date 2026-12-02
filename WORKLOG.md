@@ -3655,3 +3655,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Search page links to Search quality for the why
 - Ram: the Search page explains search from a client's perspective; the reasons for semantic search live on Search quality. Added "Search quality explains why." after the "neither keyword search nor an LLM" sentence (html + txt). No other text added.
+
+## 2026-12-02: Runtime page rewrite drafted in md
+- `content/pages/runtime.md`: rewritten draft of the Controlled runtime page (guardrails stated up front as nine one-line items, figure moved below, "Who controls what" by role, lower sections kept). html/runtime.html and runtime.txt unchanged until Ram applies.
+- Facts from Ram: today every user can run every published agent; user groups are planned (existed last year, removed).
