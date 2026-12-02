@@ -69,7 +69,7 @@ Every link in `html/index.html` as of 2026-12-01, in page order, by section.
 | progress | `docs/commands/progress.html` |
 | trace | `docs/commands/trace.html` |
 | log | `docs/commands/log.html` |
-| Demo: Draft an agent with AI | `demo-build.html` |
+| Demo: Build an agent with AI | `demo-build.html` |
 
 ## Use agents where you already work (`#clients`)
 
