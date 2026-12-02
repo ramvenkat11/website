@@ -3663,3 +3663,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-02: Development page, focused link
 - Lead: "focused" now links to docs/introduction/tactet-agents.html (same target as the home hero).
 - Fact from Ram: Build with AI is written by an LLM in the cloud service, not by the developer's LLM profile. My earlier suggestion was wrong; nothing added.
+
+## 2026-12-02: Conversation page, "without prewiring"
+- "Agree on names" now opens: "Agents build on each other without prewiring: no agent names another agent. What they share is names: the prompt name..." (html + txt). Ties the hero's wording to the naming section.
