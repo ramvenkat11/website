@@ -3635,3 +3635,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: md for the Focused agents docs page
 - Wrote `content/pages/docs/tactet-agents.md` = current text of `docsrc/introduction/tactet-agents.html` (links: conversation -> agent-execution/conversation-state, Tactet skill -> skill-integration/overview, REST API -> rest-api/index). Page unchanged. Gave Ram suggestions for making "focused" clearer; waiting.
+
+## 2026-12-02: Focused agents draft in md
+- `content/pages/docs/tactet-agents.md` now holds a fuller draft (general-purpose contrast, what counts as one task, too-broad example, what focus provides, requests with several parts), formal register, with NOTE lines. Docs page not changed; Ram will edit the md, then apply.
