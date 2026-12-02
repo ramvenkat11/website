@@ -3594,3 +3594,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-02: Site consistency review (file only)
 - Read visible text, titles and meta descriptions of the home page and all non-docs web pages. Wrote `content/site_consistency.md`: content differences (A), terms (B), structure and naming (C), voice (D), what is consistent (E), each with a proposed fix.
 - No page was changed. Next: Ram picks which items to apply.
+
+## 2026-12-02: Applied site consistency fixes
+- Applied `content/site_consistency.md` with Ram's edits: agent editor (home, development), "Why Tactet" title and menu (all pages, gen/build.py, docs rebuilt), About/Get started/demo H1s, page and section kickers removed (About, Why, Get started, Runtime, Development), Runtime paragraphs split, LLM for model on Development, third person on feature pages, search figures on Semantic search page, Why us "in minutes", Maintenance sentence, "Try it for free", metas for Conversation/Development/Get started/About. Text files synced.
+- Not changed, waiting on Ram: "you" on home, Why us, Pricing, Get started and demo pages; "limited to your allowlist" figure label (home + development); "Demo" label above demo page titles; Pricing "open beta"; home card "tactet-skill" and "Demo: Chat with agents".
+- Next: separate pass on cheesy claims/headings (Ram).
