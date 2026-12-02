@@ -3659,3 +3659,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-02: Runtime page rewrite drafted in md
 - `content/pages/runtime.md`: rewritten draft of the Controlled runtime page (guardrails stated up front as nine one-line items, figure moved below, "Who controls what" by role, lower sections kept). html/runtime.html and runtime.txt unchanged until Ram applies.
 - Facts from Ram: today every user can run every published agent; user groups are planned (existed last year, removed).
+
+## 2026-12-02: Development page, focused link
+- Lead: "focused" now links to docs/introduction/tactet-agents.html (same target as the home hero).
+- Fact from Ram: Build with AI is written by an LLM in the cloud service, not by the developer's LLM profile. My earlier suggestion was wrong; nothing added.
