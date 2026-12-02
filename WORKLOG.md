@@ -3767,3 +3767,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 2 is now about search
 - Ram likes the short hero text. Section 2 renamed "Search finds the right agent" (id=search): "Users say what they need in plain language. Semantic search matches each request to the right agent, with higher accuracy and scalability than an LLM." Figure request changed to "File the expenses for my New York trip" -> Expense filing, so it no longer repeats the hero figure. index2.md synced. Rendered 1280/375/320; looked at 1280 and 320 light.
+
+## 2026-12-02: index2 hero plumbing angle; full md
+- Hero figure centre in index2: "Thousands of agents" and the pill field replaced by four rows (Search, Runtime, State, Reports) = what the platform does behind the scenes; figure aria-label updated. "Live demo" link under the hero removed. Section 2 back to "Focused agents, and lots of them" with two paragraphs, the second giving search its weight (Ram's accuracy wording).
+- `content/pages/index2.md` now holds the whole page text for Ram to edit.
+- Rendered hero and section 2 at nine widths light+dark, no overflow; looked at hero 1280 light, 700 light, 375 dark.
