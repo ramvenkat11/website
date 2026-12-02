@@ -3749,3 +3749,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-02: index2 hero tells the core idea
 - Hero text in index2 replaced with Ram's: "Have lots of agents, each focused on a single task that can be expressed in a few sentences. The platform finds and runs the right agent for any request." (links: focused, finds -> search.html, runs -> runtime.html). Heading and figure unchanged. Meta + og description of index2 follow. index2.md updated. Rendered hero at 1280 and 375; looked at 1280 light.
 - Noted to Ram: section 2 (Focused agents) now repeats the hero; hero links to demo, development, search quality, conversation, state, reporting are gone from the hero.
+
+## 2026-12-02: Search page top rewritten in md (draft)
+- `content/pages/search.md` from Ram's notes in content/newhome.txt: no "What search is not", no annotated API picture, no accuracy-figures paragraph; new lead, "What search returns" (zero to three, pointer to Search quality), "What a client does with the results"; rest of page kept. html/search.html and search.txt unchanged until Ram applies.
