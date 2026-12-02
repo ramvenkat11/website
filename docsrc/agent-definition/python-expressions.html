@@ -54,6 +54,7 @@
 <tbody>
 <tr><td>A name or attribute that starts with an underscore</td><td><code>x.__class__</code>, <code>obj._cache</code></td><td>Private and special members lead out of the agent's data.</td></tr>
 <tr><td><code>str.format</code> and <code>str.format_map</code></td><td><code>'{0.x}'.format(v)</code></td><td>A format string reads attributes at run time. Use an f-string instead.</td></tr>
+<tr><td><code>import</code>, in any form</td><td><code>__import__('os')</code></td><td>Everything an agent can reach is named on the allowlist.</td></tr>
 <tr><td><code>lambda</code></td><td><code>lambda x: x + 1</code></td><td>An expression cannot define a function.</td></tr>
 <tr><td>The walrus operator</td><td><code>(n := len(items))</code></td><td>An expression cannot assign.</td></tr>
 <tr><td>Calling the result of an expression</td><td><code>handlers[0](x)</code>, <code>f()()</code></td><td>Only a function called by name, or a method, can be called.</td></tr>
@@ -65,7 +66,9 @@
 </table>
 </div>
 
-<p>The account's settings for comprehensions and operators are under <a href="../runtime/compile-rules.html">Compile rules</a>.</p>
+<p>Each refusal is reported with the path of the command that holds the expression.</p>
+<p>The check on <code>format</code> and <code>format_map</code> is on the attribute name alone and is made before anything runs, so a class of your own with a legitimate <code>format</code> method is refused too. To make such a method callable, bind it to a module-level name in your package, for example <code>render_report = Report.format</code>, add that name to the allowlist, and call <code>render_report(report, ...)</code>.</p>
+<p>The account's settings for comprehensions and operators are under <a href="../runtime/compile-rules.html">Compile rules</a>. The functions to keep off the allowlist are under <a href="../runtime/allowlist.html#functions-to-keep-off-the-allowlist">Allowlist</a>.</p>
 
 <h3>Rules for sys</h3>
 <p><code>sys</code> holds what the runtime provides, and can only be used as <code>sys.&lt;member&gt;</code>. An expression cannot pass <code>sys</code> to a function or store it in a variable.</p>

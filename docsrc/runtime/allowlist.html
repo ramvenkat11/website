@@ -57,10 +57,10 @@ json                # json.dumps and json.loads are allowed
 <p>The same holds for a package. Allowing <code>urllib</code> does not allow <code>urllib.parse</code>. Name <code>urllib.parse</code> when that is what agents need.</p>
 
 <h3>What is always refused</h3>
-<p>Any name that starts with an underscore is refused: private names and dunder names, whether a variable, an attribute, a function or a keyword argument, and on an object from the allowlist too.</p>
-<p><code>format</code> and <code>format_map</code> are refused on every object. A format string is read when the expression runs, so it can reach places that are checked nowhere else. Use an f-string instead.</p>
-<p><code>import</code> is not available in an expression. Everything an agent can reach is named on the allowlist.</p>
-<p>The rules for what an expression may contain, beyond names, are listed in <a href="compile-rules.html#what-validation-refuses">Compile rules</a>.</p>
+<p>Some constructs are refused in every expression, whatever the allowlist names. <a href="../agent-definition/python-expressions.html#what-the-cloud-service-refuses">Python expressions</a> lists them.</p>
+
+<h3>Functions to keep off the allowlist</h3>
+<p>Keep <code>getattr</code>, <code>eval</code>, <code>exec</code>, <code>vars</code> and <code>open</code> off the allowlist. Each of them reaches what the rules above refuse: <code>getattr</code> reads an attribute named in a string, <code>eval</code> and <code>exec</code> run Python held in a string, <code>vars</code> exposes the inside of an object, and <code>open</code> reads and writes files on the agent server. These functions are refused only because the allowlist does not name them, so the allowlist is the control.</p>
 
 <h2>Scope of an expression</h2>
 <p>An expression may reference only:</p>

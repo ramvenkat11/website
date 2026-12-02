@@ -1858,6 +1858,24 @@ a.arch-lbl { color: var(--blue-ink); }
 .st-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .st-cmd a { color: var(--body); }
 .st-cmd a:hover { color: var(--blue-ink); }
+.rt-fig5 { display: grid; grid-template-columns: auto 34px auto; justify-content: start; align-items: stretch; margin: 0 0 8px; }
+.r5-card { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--card-shadow); }
+.r5-run { border-color: var(--feat-border); background: var(--feat-bg); }
+.r5-card > b { color: var(--ink); font-size: 15.5px; }
+.r5-card ul { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.r5-card li { display: flex; flex-direction: column; align-items: center; gap: 7px; width: 84px; padding: 12px 4px 10px; border-radius: 10px; background: var(--bg-soft); color: var(--ink); font-size: 13px; font-weight: 600; }
+.r5-card li svg { width: 26px; height: 26px; color: var(--blue); }
+.r5-arrow { display: flex; align-items: center; justify-content: center; color: var(--slate); }
+.r5-arrow svg { width: 24px; height: 12px; }
+.rt-points h3 { margin: 22px 0 10px; font-size: 17px; color: var(--ink); }
+.rt-points h3:first-child { margin-top: 0; }
+@media (max-width: 600px) {
+  .rt-fig5 { grid-template-columns: minmax(0, 1fr); }
+  .r5-arrow { height: 28px; }
+  .r5-arrow svg { transform: rotate(90deg); }
+  .r5-card li { flex: 1 1 0; width: auto; }
+}
+.rt-points p b { color: var(--ink); }
 .fw-end { padding: 44px 0 96px; }
 .fw-end .section-head { max-width: var(--fw-w); margin-bottom: 0; }
 .fw-end .section-head h2 { font-size: 24px; }

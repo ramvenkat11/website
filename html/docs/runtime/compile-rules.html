@@ -86,18 +86,7 @@
 <div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>operators</code></td><td class=ty>OperatorMappingModel</td><td class=dflt></td><td>Which Python operators agent expressions may use, and how each is evaluated.</td></tr><tr><td><code>maxComprehensionDepth</code></td><td class=ty>integer</td><td class=dflt>4</td><td>How deeply comprehensions may be nested in an expression.</td></tr><tr><td><code>maxGeneratorsInComprehension</code></td><td class=ty>integer</td><td class=dflt>3</td><td>How many &#x27;for&#x27; clauses a single comprehension may have.</td></tr></tbody></table></div>
 
 <h2 id="what-validation-refuses">What validation refuses</h2>
-<p>Besides a denied operator, validation refuses these in any expression:</p>
-<ul>
-  <li>any character outside ASCII letters, digits, punctuation and the space;</li>
-  <li><code>import</code>, in any form;</li>
-  <li>any name that starts with an underscore, whether a variable, an attribute, a function or a keyword argument, so no private or dunder members;</li>
-  <li><code>.format</code> and <code>.format_map</code> on any value: the format-string mini-language reads attributes at run time, where the checks above cannot see them. An f-string does the same job and is checked like any expression. The check is on the attribute name alone and is made before anything runs, so a class of your own with a legitimate <code>format</code> method is refused too. To make such a method callable, bind it to a module-level name in your package, for example <code>render_report = Report.format</code>, add that name to the <a href="allowlist.html">allowlist</a>, and call <code>render_report(report, ...)</code>;</li>
-  <li><code>lambda</code>;</li>
-  <li>the assignment expression <code>:=</code>;</li>
-  <li>a call to anything other than a name or an attribute, such as <code>(f)()</code> or <code>fs[0]()</code>;</li>
-  <li>a comprehension deeper, or with more <code>for</code> clauses, than the settings allow.</li>
-</ul>
-<p>Each refusal is reported with the path of the command that holds the expression.</p>
+<p>Besides a denied operator, validation refuses a set of constructs in any expression. <a href="../agent-definition/python-expressions.html#what-the-cloud-service-refuses">Python expressions</a> lists them.</p>
 
 <h2 id="when-a-rule-changes">When a rule changes</h2>
 <p>The rules are applied to a draft, at validation and at publishing, and at no other time. A published agent keeps the rules it was published under. A changed rule reaches that agent only when a developer creates a draft from it and publishes the draft again.</p>

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Controlled runtime — Tactet</title>
-<meta name="description" content="Tactet agents run in a controlled runtime. Every agent server builds the same runtime from the account configuration and limits every agent run in time and cost.">
+<meta name="description" content="Tactet protects agents twice: when an agent is validated, and every time it runs. Developers and administrators set the controls once for the account, and the agent server enforces them on every run: allowlisted Python, named systems, credentials in a vault, and a time and cost limit on every agent.">
 <meta property="og:title" content="Controlled runtime — Tactet">
-<meta property="og:description" content="Tactet agents run in a controlled runtime. Every agent server builds the same runtime from the account configuration and limits every agent run in time and cost.">
+<meta property="og:description" content="Tactet protects agents twice: when an agent is validated, and every time it runs. Developers and administrators set the controls once for the account, and the agent server enforces them on every run: allowlisted Python, named systems, credentials in a vault, and a time and cost limit on every agent.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/runtime.html">
 <meta property="og:url" content="https://tactet.com/runtime.html">
@@ -60,138 +60,76 @@
   <section class="page-hero">
     <div class="container">
       <h1>Controlled runtime</h1>
-      <p class="lead">Every agent server builds a runtime from the account&rsquo;s configuration and runs each agent inside it. Below is the orders agent from the <a href="development.html#second-agent">Agent development</a> page, annotated to show what the runtime supplies.</p>
+      <p class="lead">Tactet protects agents twice: when an agent is validated, and every time it runs. Developers and administrators set the controls once, for the whole account, and the agent server enforces them on every run of every agent. The controls are part of the platform. In other frameworks, a team builds these controls itself.</p>
     </div>
   </section>
 
-  <section class="fw-sec fw-first" id="supplies">
+  <section class="fw-sec fw-first" id="boundary">
     <div class="container">
-      <figure class="anno" aria-label="The orders agent, annotated with what the runtime supplies">
-        <div class="codecard"><div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">orders.jsonc</span></div><pre><code>{
-  <span class=cm>// Answers questions about orders.</span>
-  <span class=cm>// The LLM calls getOrder when it needs one.</span>
-  <span class=key>&quot;functions&quot;</span>: {
-    <span class=key>&quot;getOrder&quot;</span>: {
-      <span class=key>&quot;description&quot;</span>: <span class=str>&quot;Looks up one order by its number.&quot;</span>,
-      <span class=key>&quot;args&quot;</span>: { <span class=key>&quot;orderId&quot;</span>: { <span class=key>&quot;type&quot;</span>: <span class=str>&quot;str&quot;</span> } },
-      <span class=key>&quot;commands&quot;</span>: {
-        <span class=key>&quot;progress&quot;</span>: <span class=str>&quot;Looking up the order&quot;</span>,
-        <span class=key>&quot;log&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;Order {orderId} requested by {sys.userEmail}&#x27; }</span>&quot;</span>,
-        <span class=key>&quot;api&quot;</span>: {
-          <span class="al" data-n="1"><span class=key>&quot;profile&quot;</span>: <span class=str>&quot;orders&quot;</span>,</span>
-<span class="al-note" style="margin-left:10ch"><span class="an">1</span>The profile holds the host, credentials, and headers. The agent never sees them. Profiles are shared across the account, so an agent can reach only the destinations named by those profiles.</span>          <span class="al" data-n="2"><span class=key>&quot;path&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;/orders/{orderId}&#x27; }</span>&quot;</span></span>
-<span class="al-note" style="margin-left:10ch"><span class="an">2</span>A Python expression runs with the account&rsquo;s allowlist instead of Python&rsquo;s built-ins. Any name not on the allowlist is unavailable to the agent. Validation rejects unsafe Python. See <a href="docs/runtime/compile-rules.html">Compile rules</a>.</span>        },
-        <span class=key>&quot;trace&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;Status: {result[&#x27;status&#x27;]}&#x27; }</span>&quot;</span>,
-        <span class=key>&quot;progress.done&quot;</span>: <span class=str>&quot;Found the order&quot;</span>,
-        <span class=key>&quot;return&quot;</span>: <span class=str>&quot;<span class=ex>{ result }</span>&quot;</span>   <span class=cm>// the order goes back to the LLM</span>
-      }
-    },
-    <span class=key>&quot;main&quot;</span>: {
-      <span class=key>&quot;commands&quot;</span>: {
-        <span class=key>&quot;llm&quot;</span>: {
-          <span class="al" data-n="3"><span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>,</span>
-<span class="al-note" style="margin-left:10ch"><span class="an">3</span>The LLM profile holds the model, key, and prices. After every call, the agent server adds the cost to the run&rsquo;s total and stops the run when it exceeds the agent&rsquo;s LLM cost limit.</span>          <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;orders&quot;</span>,
-          <span class=key>&quot;functions&quot;</span>: [<span class=str>&quot;getOrder&quot;</span>],
-          <span class="al" data-n="4"><span class=key>&quot;streamOutput&quot;</span>: <span class=kw>true</span></span>
-<span class="al-note" style="margin-left:10ch"><span class="an">4</span>The runtime also handles streaming, conversation state, pauses for a user&rsquo;s answer, and the run&rsquo;s time limit. The agent does not specify any of them.</span>        }
-      }
-    }
-  }
-}</code></pre></div>
-        <ol class="anno-notes">
-          <li data-n="1"><span class="an">1</span>The profile holds the host, credentials, and headers. The agent never sees them. Profiles are shared across the account, so an agent can reach only the destinations named by those profiles.</li>
-          <li data-n="2"><span class="an">2</span>A Python expression runs with the account&rsquo;s allowlist instead of Python&rsquo;s built-ins. Any name not on the allowlist is unavailable to the agent. Validation rejects unsafe Python. See <a href="docs/runtime/compile-rules.html">Compile rules</a>.</li>
-          <li data-n="3"><span class="an">3</span>The LLM profile holds the model, key, and prices. After every call, the agent server adds the cost to the run&rsquo;s total and stops the run when it exceeds the agent&rsquo;s LLM cost limit.</li>
-          <li data-n="4"><span class="an">4</span>The runtime also handles streaming, conversation state, pauses for a user&rsquo;s answer, and the run&rsquo;s time limit. The agent does not specify any of them.</li>
-        </ol>
-        <svg class="anno-svg" aria-hidden="true"></svg>
-      </figure>
-      <div class="fw-text">
-        <p>An agent is a definition written by a developer, validated with a real run before publication, versioned, and kept unchanged while it runs. Credentials stay out of the definition using a secret vault. An agent does not talk to other agents. By design, the conversation is the only channel between agents.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="fw-sec" id="holds">
-    <div class="container">
-      <div class="section-head">
-        <h2>What the runtime holds</h2>
-        <p>An agent server stores no state of its own, but it holds a runtime in memory. The runtime contains everything an agent needs and is built from the account&rsquo;s configuration. The runtime is edited from the UI. Every agent that starts after a change, on any agent server, uses the new value. Hooks are the exception: a changed hook needs a restart of the agent servers.</p>
-      </div>
-      <figure class="fw-struct" aria-label="The parts of the runtime: guardrails, profiles and operations">
-        <div class="st-box st-agent">
-          <div class="st-head"><span class="st-label">Runtime</span><span class="st-hint">one per agent server, in memory</span></div>
-          <div class="st-row st-row3">
-            <div class="st-box st-fn">
-              <div class="st-head"><span class="st-label">Guardrails</span><span class="st-hint">developers</span></div>
-              <div class="st-cmd"><a href="docs/runtime/allowlist.html">Allowlist</a></div>
-              <div class="st-cmd"><a href="docs/runtime/system-variables.html">System variables</a></div>
-              <div class="st-cmd"><a href="docs/runtime/compile-rules.html">Compile rules</a></div>
-              <div class="st-cmd"><a href="docs/runtime/runtime-limits.html">Runtime limits</a></div>
-            </div>
-            <div class="st-box st-fn">
-              <div class="st-head"><span class="st-label">Profiles</span><span class="st-hint">developers</span></div>
-              <div class="st-cmd"><a href="docs/profiles/llm-profiles.html">LLM</a></div>
-              <div class="st-cmd"><a href="docs/profiles/api-profiles.html">API</a></div>
-              <div class="st-cmd"><a href="docs/profiles/db-profiles.html">Database</a></div>
-              <div class="st-cmd"><a href="docs/profiles/mcp-servers.html">MCP server</a></div>
-            </div>
-            <div class="st-box st-fn">
-              <div class="st-head"><span class="st-label">Operations</span><span class="st-hint">administrators</span></div>
-              <div class="st-cmd"><a href="docs/runtime/connection-pools.html">Connection pools</a></div>
-              <div class="st-cmd"><a href="docs/security/secret-vault.html">Secrets</a></div>
-              <div class="st-cmd"><a href="docs/security/encryption.html">Encryption</a></div>
-              <div class="st-cmd"><a href="docs/hooks/index.html">Hooks</a></div>
-            </div>
-          </div>
+      <figure class="rt-fig5" aria-label="An agent is protected at validation and at run time. Validation has two parts: the agent is compiled, and then it is run once with a validation request. At run time, every run is held to its time limit, its LLM cost limit, and its access controls.">
+        <div class="r5-card">
+          <b>Validation</b>
+          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5"/><path d="M13.2 5.5l-2.4 13"/></svg>Compile</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.6v6.8l5.4-3.4z"/></svg>Test run</li></ul>
+        </div>
+        <span class="r5-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h24M20 1.500L25.500 6 20 10.500"/></svg></span>
+        <div class="r5-card r5-run">
+          <b>Run time</b>
+          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Time</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.3c-.5-.9-1.5-1.3-2.6-1.3-1.5 0-2.6.8-2.6 2s1 1.700 2.600 2 2.600.8 2.600 2-1.100 2-2.600 2c-1.200 0-2.200-.5-2.700-1.400M12 6.300v1.700M12 16v1.700"/></svg>Cost</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.500" y="11" width="13" height="8.500" rx="2"/><path d="M8.500 11V8.500a3.500 3.500 0 0 1 7 0V11"/></svg>Access</li></ul>
         </div>
       </figure>
-      <div class="fw-text">
-        <p><b>Guardrails</b> limit what an expression can do. The allowlist defines what it can access, the compile rules define which operators and expression forms are accepted, and the runtime limits cap loop iterations, database rows, and definition length.</p>
-        <p><b>Profiles</b> are the only way to reach models, APIs, databases, and MCP servers.</p>
-        <p><b>Connection pools.</b> Every HTTP call goes through a connection pool sized by administrators.</p>
-        <p><b>Hooks</b> are the organization&rsquo;s own code. They run around agent runs and publishing, before LLM and API calls, and when handling conversation state, secrets, and encryption keys.</p>
-        <p><b>Versions.</b> Every part has a version, so two people cannot silently overwrite each other, and every change is recorded in the <a href="docs/system-management/audit-log.html">audit log</a>.</p>
+    </div>
+  </section>
+
+  <section class="fw-sec" id="validation">
+    <div class="container">
+      <div class="section-head">
+        <h2>At validation</h2>
+        <p>An agent must be validated before it can be published. Validation has two parts: the agent is compiled, and then it is run with a validation request.</p>
+      </div>
+      <div class="fw-text rt-points">
+        <h3>Compilation</h3>
+        <p><b>The definition must match the schema.</b> Every command and field in an agent must be one that the agent schema allows.</p>
+        <p><b>Unsafe Python is refused.</b> Each Python expression is compiled and checked for errors. An expression that breaks a rule is refused. See <a href="docs/agent-definition/python-expressions.html">Python expressions</a>.</p>
+        <p><b>Operators can be turned off or replaced.</b> Each arithmetic operator can be allowed, refused, or replaced with a function that the organization names. This is how the load that one expression can put on memory and the processor is controlled. See <a href="docs/runtime/compile-rules.html">Compile rules</a>.</p>
+        <p><b>Code written by an LLM is never run.</b> An LLM acts only through tool calls. It chooses among the functions that the agent provides and supplies their arguments. See <a href="docs/llm/code-from-llm.html">Executing code from an LLM</a>.</p>
+        <p><b>Python is limited to an allowlist.</b> The <a href="docs/runtime/allowlist.html">allowlist</a> takes the place of Python&rsquo;s built-ins. A function, class or module is available to an agent only when the allowlist names it. An agent that uses any other name is refused.</p>
+        <p><b>Systems are named in profiles.</b> An agent reaches an API, a database, an MCP server or an LLM only through a <a href="docs/profiles/overview.html">profile</a>. Every profile that an agent names must exist. The hosts an agent can reach are the ones set in the profiles.</p>
+        <p><b>Credentials stay in the vault.</b> A definition shows which secrets an agent uses, never their values. Every secret that an agent names must exist. The agent server reads each secret from the <a href="docs/security/secret-vault.html">secret vault</a> at run time.</p>
+        <h3>Run with a validation request</h3>
+        <p><b>The agent is run for real.</b> The agent server runs the draft once against a validation request and shows the <a href="docs/development/trace-and-validation.html">trace</a>: every command that ran, the values it received, and what it returned. The run is held to the agent&rsquo;s <a href="docs/runtime/time-and-cost-bounds.html">time limit and LLM cost limit</a>.</p>
+        <p><b>Only a validated agent is published.</b> A draft cannot be published until it validates. Publishing gives the agent a version, and the agent is kept unchanged while it runs. A user, a bot or an agent harness chooses which agent runs. The definition decides what runs.</p>
       </div>
     </div>
   </section>
 
-  <section class="fw-sec" id="limits">
+  <section class="fw-sec" id="during">
     <div class="container">
       <div class="section-head">
-        <h2>Two limits on every agent: time and cost</h2>
-        <p>Every agent has two limits and is published and run with both.</p>
+        <h2>At run time</h2>
       </div>
-      <div class="fw-text">
-        <p>The <b>time limit</b> is the number of seconds one agent run may take. A run that exceeds it ends with the result code <code>timedOut</code>.</p>
-        <p>The <b>LLM cost limit</b> is the amount, in US dollars, that one run may spend on LLM calls. The agent server calculates the cost of every call using the LLM profile, stops the run when the total exceeds the limit, and tells the user why. An agent that looks up one record can be limited to a few seconds and a few cents. An agent that researches a question can receive more of both.</p>
-        <p><b>Defaults.</b> A new draft starts with default limits, and its validation run must stay within them. Publishing applies the same limits to the agent. A developer can change the limits on a published agent, and the <a href="docs/reports/index.html">reports</a> show how much time and money each agent&rsquo;s runs use. See <a href="docs/runtime/time-and-cost-bounds.html">Time and cost limits</a> in the documentation.</p>
+      <div class="fw-text rt-points">
+        <p><b>Time.</b> A run that passes its time limit is stopped, and a call in progress is canceled. The user reads: &ldquo;This request took longer than this agent&rsquo;s time limit allows.&rdquo;</p>
+        <p><b>LLM cost.</b> After every LLM call, the agent server adds the cost of the call to the run&rsquo;s total. When the total passes the limit, the run stops and the user is told why.</p>
+        <p><b>Loops and database rows.</b> Account-wide <a href="docs/runtime/runtime-limits.html">runtime limits</a> cap how many times a loop may iterate and how many rows a database call may return. A run that passes either one fails.</p>
+        <p><b>Connections.</b> Every HTTP call goes through a <a href="docs/runtime/connection-pools.html">connection pool</a> that administrators size.</p>
+        <p><b>Separation between agents.</b> An agent does not call another agent, and its variables belong to it. The conversation is the only channel between agents.</p>
+        <p><b>Approval by the user.</b> Where a developer requires it, an agent pauses, <a href="docs/commands/ask.html">asks the user</a>, and continues only after the answer.</p>
+        <p>Neither limit can be caught or bypassed by the agent&rsquo;s own error handling.</p>
       </div>
     </div>
   </section>
 
-  <section class="fw-sec" id="everywhere">
+  <section class="fw-sec" id="who">
     <div class="container">
       <div class="section-head">
-        <h2>A change is live on the next agent run, on every server</h2>
-        <p>Agent servers are stateless and do not talk to each other, but every agent runs with the latest configuration.</p>
+        <h2>Who sets the controls</h2>
       </div>
-      <div class="numbered">
-        <div class="step-sec">
-          <h2>A part changes</h2>
-          <p>A developer or administrator saves a part or profile in the UI. The cloud service stores it with a timestamp.</p>
-        </div>
-        <div class="step-sec">
-          <h2>The next agent run asks</h2>
-          <p>When an agent run starts, the agent server contacts the cloud service. The reply includes the time of the latest change. If that change is newer than the server&rsquo;s runtime, the server requests everything that has changed since its last check and receives only those parts.</p>
-        </div>
-        <div class="step-sec">
-          <h2>The runtime is swapped</h2>
-          <p>The server builds a new runtime from the changed parts and the unchanged parts of the old runtime. The agent run then starts with the new runtime. Two servers that start the same agent at the same time use the same runtime.</p>
-        </div>
-      </div>
-      <div class="fw-text fw-after-steps">
-        <p>An agent keeps the runtime it started with for the entire run. The old runtime&rsquo;s connections stay open until the last agent using them finishes, so a change never interrupts an agent in the middle of a call. The agent server is a stateless process. The agent servers run in the organization&rsquo;s own environment, as a load-balanced <a href="docs/system-management/agent-servers.html">cluster</a>.</p>
+      <div class="fw-text rt-points">
+        <p><b>Developers</b> edit the guardrails (allowlist, system variables, compile rules, runtime limits) and the profiles, and set each agent&rsquo;s time and cost limits.</p>
+        <p><b>Administrators</b> size the connection pools and manage secrets, encryption and hooks.</p>
+        <p><b>Hooks</b> are the organization&rsquo;s own code. They <a href="docs/hooks/overview.html">run</a> around agent runs and publishing, before LLM and API calls, and when handling conversation state, secrets and encryption keys.</p>
+        <p><b>Users</b> run agents. Every user in the account can run every published agent. User groups, which limit who can run an agent, are planned. See <a href="docs/system-management/users-and-roles.html">Users and roles</a>.</p>
+        <p>Every control has a version, so two people cannot silently overwrite each other. Every change is recorded in the <a href="docs/system-management/audit-log.html">audit log</a> and applies to every agent run that starts after it, on every agent server. Every run is <a href="docs/reports/index.html">recorded</a> with the user who made the request.</p>
       </div>
     </div>
   </section>
@@ -200,7 +138,7 @@
     <div class="container">
       <div class="section-head">
         <h2>What leaves the agent server</h2>
-        <p>The cloud service receives the search request in plain form, and search neither saves nor logs it. The conversation state is <a href="docs/security/encryption.html">encrypted</a> before it leaves the agent server. API, database, MCP, and LLM traffic goes to the destinations specified by the profiles. What an agent handles during a run (API responses, database rows, credentials, variables) stays on the agent server. <a href="docs/security/data-privacy.html">Data privacy</a> lists what the cloud service stores.</p>
+        <p>The cloud service receives the search request in plain form, and search neither saves nor logs it. The conversation state is <a href="docs/security/encryption.html">encrypted</a> before it leaves the agent server. API, database, MCP and LLM traffic goes to the destinations specified by the profiles. What an agent handles during a run (API responses, database rows, credentials, variables) is not sent to the cloud service. <a href="docs/security/data-privacy.html">Data privacy</a> lists what the cloud service stores.</p>
       </div>
     </div>
   </section>
@@ -209,7 +147,7 @@
     <div class="container">
       <div class="section-head">
         <h2>Where to read more</h2>
-        <p>The <a href="docs/runtime/controlled-execution.html">controlled execution</a> page is the summary of every control. The <a href="docs/runtime/index.html">agent runtime</a> section describes each part, and <a href="docs/profiles/index.html">profiles</a>, <a href="docs/hooks/index.html">hooks</a> and <a href="docs/security/index.html">security and privacy</a> have sections of their own.</p>
+        <p>The <a href="docs/runtime/controlled-execution.html">controlled execution</a> page is the summary of every control. The <a href="docs/runtime/index.html">agent runtime</a> section describes each control, and <a href="docs/profiles/index.html">profiles</a>, <a href="docs/hooks/index.html">hooks</a> and <a href="docs/security/index.html">security and privacy</a> have sections of their own.</p>
       </div>
     </div>
   </section>
@@ -238,33 +176,5 @@
 
 <script src="js/config.js"></script>
 <script src="js/site.js"></script>
-<script>
-(function () {
-  function draw(fig) {
-    var svg = fig.querySelector(".anno-svg");
-    var box = fig.getBoundingClientRect();
-    if (!svg || !box.width || getComputedStyle(svg).display === "none") return;
-    var id = "ah" + Array.prototype.indexOf.call(document.querySelectorAll(".anno"), fig);
-    svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
-    var edge = fig.querySelector(".codecard").getBoundingClientRect().right - box.left + 24;
-    var paths = "";
-    fig.querySelectorAll(".anno-notes li").forEach(function (li) {
-      var line = fig.querySelector('.al[data-n="' + li.dataset.n + '"]');
-      if (!line) return;
-      var a = line.getBoundingClientRect(), b = li.getBoundingClientRect();
-      var x1 = b.left - box.left - 10, y1 = b.top - box.top + 12;
-      var x2 = a.right - box.left + 8, y2 = a.top - box.top + a.height / 2;
-      var mx = (x1 + edge) / 2;
-      paths += '<path marker-end="url(#' + id + ')" d="M' + x1 + " " + y1 + " C" + mx + " " + y1 + " " + mx + " " + y2 + " " + edge + " " + y2 + " L" + x2 + " " + y2 + '"/>';
-    });
-    svg.innerHTML = '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>' + paths;
-  }
-  function drawAll() { document.querySelectorAll(".anno").forEach(draw); }
-  drawAll();
-  window.addEventListener("resize", drawAll);
-  window.addEventListener("load", drawAll);
-  if (document.fonts) document.fonts.ready.then(drawAll);
-})();
-</script>
 </body>
 </html>
