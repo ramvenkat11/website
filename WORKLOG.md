@@ -3718,3 +3718,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Ram: pipeline had too much text; the point is two protections, compile time and run time. `.rt-two`: card "At compile time / Before an agent is published" (Schema, Unsafe Python, Allowlist, Validation run) -> card "At run time / On every run" (Allowlist, Profiles, Secret vault, Time and cost limits). Stacks at 560. Pipeline CSS and the --warn token removed.
 - Section headings renamed to match: "At compile time", "At run time". Lead and meta/og description now open "Tactet protects agents in two ways: at compile time and at run time." md + txt synced.
 - Rendered all nine widths light+dark; looked at 1280 light, 700 dark, 320 light.
+
+## 2026-12-02: Runtime page, "not sent to the cloud service"
+- "What an agent handles during a run (...) is not sent to the cloud service." (was "stays on the agent server"), html + md + txt. Ram's wording; "are" -> "is", "the cloud" -> "the cloud service".
