@@ -3672,3 +3672,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Reports index, paid retention is 3 months
 - "The paid service, expected in early 2027, will have a 3-month limit." on docsrc/reports/index.html (Ram). Other pages still say "will not have this limit"; listed for Ram, not changed.
+
+## 2026-12-02: Account limits docs page
+- New `docsrc/support-licensing/account-limits.html` (toc: after License) from `content/account_limits.md`, in docs terms (LLM profiles, agent runs, UI, time limit / LLM cost limit). 147 docs pages.
+- Every other page now refers to it instead of stating a value: prompts, conversation-state (2), memory, drafts, publishing, gui/reports, gui/search, hooks/conversation-state, reports/index, rest-api/conversations, rest-api/running-agents, time-and-cost-bounds, data-privacy (lead + 4 cells), encryption, what-tactet-provides, audit-log; pricing web page list replaced by a link (+pricing.txt).
+- Left out, waiting on Ram: the "Single sign-on: Not available. Requires enterprise level" row (contradicts home, Why, and the SSO docs page). Source file says values must be checked against seeded settings before publishing.
