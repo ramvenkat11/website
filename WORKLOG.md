@@ -3813,3 +3813,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 3 second sentence
 - "An agent is defined in JSON and Python, languages that you know, with 20 commands that are self-explanatory." (Ram's wording; dashes -> commas, "and 20 commands" -> "with 20 commands"). md updated.
+
+## 2026-12-02: index2 section 3, second sentence removed
+- Section 3 text is one sentence: "Build the agent interactively with AI, then validate and publish, all from the development environment." md updated.
