@@ -3617,3 +3617,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-02: No all-caps titles
 - Removed every `text-transform: uppercase` (and its wide letter-spacing): docs.css table headers, "required" label, Previous/Next, "On this page"; styles.css `.pl-kind` (development profile cards), `.demo-tag`, `.ctx-marker` (last two unused). Rule from Ram: no all-caps titles anywhere on web pages or docs.
 - Left: capitals in html/legal/terms.html (legal convention), one uppercase rule in html/demo/demo.css (built by ui1).
+
+## 2026-12-02: Search quality, single wrong agent bullet
+- Dropped "the miss that a user cannot see": what the user sees is a client choice, not a property of search (Ram). Bullet now states only the figure.
