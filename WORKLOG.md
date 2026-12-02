@@ -3819,3 +3819,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 2 is about search (proof, not the idea)
 - Heading "Semantic search, tested with 10,000 agents"; one sentence ("Search matches a request to an agent by meaning, not by keywords, and without calling an LLM."); the agent-names figure now ends with three figures (95.7% with 1,000 agents, 88.2% with 10,000 agents, under a second) and a "Search quality" link under it. The focused/predictable sentence left the page (hero carries focus). md updated. Rendered nine widths light+dark, no overflow; looked at 1280 light and 375 dark.
+
+## 2026-12-02: index2 section 2 text
+- "not by keywords" removed; added "It returns at most three agents, with the best match first." so the percentages make sense (Ram). md updated.
