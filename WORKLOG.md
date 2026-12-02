@@ -3733,3 +3733,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-02: Runtime page split into three sections
 - Sections now "At compile time" (schema, unsafe Python, operators, no LLM-written code), "At validation" (allowlist, profiles, secrets, a real traced run, only a validated agent is published), "At run time" (unchanged). html + md + txt. Text-only change, not rendered.
 - Figure: Ram found the three-step drawing too complex ("pictures should not make the reader read more text"); asked which minimal version he wants (three icons / room only / both / none). The complex figure is still on the page until he answers.
+
+## 2026-12-02: Runtime page: validation (two parts) and run time
+- Ram: compile runs inside validation in the UI. Page now has "At validation" (intro sentence; h3 "Compilation": schema, unsafe Python, operators, no LLM-written code, allowlist, profiles, secrets; h3 "Run with a validation request": real traced run, only a validated agent is published) and "At run time". Lead + meta/og: "Tactet protects agents twice: when an agent is validated, and every time it runs." "sample request" -> "validation request". html + md + txt.
+- Figure, fifth version `.rt-fig5`: two small cards of icon tiles, one word each. Validation: Compile, Test run. Run time: Time, Cost, Access. Three-step CSS and --no token removed. Rendered nine widths; looked at 1280 light, 360 dark, and the validation section at 1280 light.
