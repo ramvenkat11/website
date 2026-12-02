@@ -58,7 +58,7 @@ Every percentage is a share of all the requests sent to that catalog.
 ## What the results show
 
 - Search recall is determined more by how much the agents in a catalog overlap than by the number of agents.
-- Search degrades only marginally, and recall does not go below 88% even at 10,000 agents. This is the primary difference between selection by an LLM and our search.
+- Recall degrades only marginally: it does not go below 88% even at 10,000 agents. This is the primary difference between selection by an LLM and our search. Right agent first falls further, to 73% at 10,000 agents.
 - In the vast majority of cases, the right agent comes first in the result.
 
 ## When search does not return the right agent
@@ -122,9 +122,10 @@ A general internet assistant, 10,000 agents:
 ### How tags help
 
 - A tag per business removes nearly all the errors. In the fifty business areas catalog, the right agent comes first for 98.1% of requests instead of 89.3%, and it is in the result for 99.8%.
-- Tags recover most of what a very large catalog loses. At 10,000 agents, a tag per domain raises right agent first from 73.0% to 87.2%, and right agent in the result from 88.2% to 96.5%.
+- An application that serves one part of a very large catalog gets most of the accuracy back. At 10,000 agents, an application limited to one domain of 20 agents gets the right agent first for 87.2% of requests instead of 73.0%, and the right agent in the result for 96.5% instead of 88.2%. Its users cannot reach the agents of other domains.
+- The size of a tag is not the whole story. Both tests ended with tags of 20 agents, but a tag per business scores 98.1% right agent first and a tag per domain 87.2%. The agents of one internet domain do the same kind of job on nearly identical material, so choosing between them stays hard.
 - Search returns a single agent far more often, so users are asked to choose less often. With a tag per business, search returns one agent for 87.5% of requests instead of 59.5%. With a tag per domain at 10,000 agents, it returns one agent for 58.9% of requests instead of 32.7%.
-- A single result is wrong less often: for 0.1% of requests instead of 0.4% with a tag per business, and for 0.9% instead of 1.3% with a tag per domain.
+- A single result is wrong less often. When search returns one agent, that agent is wrong 0.1% of the time instead of 0.7% with a tag per business, and 1.6% of the time instead of 4.0% with a tag per domain.
 
 ## Across languages
 
@@ -163,9 +164,9 @@ So the number of results is a signal a client can act on. The search behavior (s
 
 If running the wrong agent is costly, because it takes an action or the user may not notice the mistake, run only a lone match.
 
-### Look-alike agents cost accuracy, the number of agents does not
+### Look-alike agents cost more accuracy than the number of agents does
 
-Ten times more agents cost nothing when the new agents do different work. The 1,000 agents of fifty unrelated businesses score 89.3% right agent first, inside the range of the 50- and 100-agent catalogs. When a catalog grows by repeating the same kinds of job on new subjects, as the general internet assistant does, each doubling costs about 3 points: 81.0% at 2,000 agents, 77.6% at 4,000 and 74.3% at 8,000.
+Ten times more agents cost little when the new agents do different work. The 1,000 agents of fifty unrelated businesses score 89.3% right agent first, inside the range of the 50- and 100-agent catalogs. They still cost something: each business searched on its own, within its own tag, scores 98.1%, so putting the fifty businesses into one catalog costs about 9 points. When a catalog grows by repeating the same kinds of job on new subjects, as the general internet assistant does, each doubling costs about 3 points: 81.0% at 2,000 agents, 77.6% at 4,000 and 74.3% at 8,000.
 
 The reason is how people ask. A request names the job, not the department: "track promise-to-pay dates and write them back to account notes". In the fifty-business catalog, 88% of the wrong first agents belonged to another business and did the same kind of job there, such as a mobile operator's collections agent chosen for a dental group's request.
 
