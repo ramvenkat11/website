@@ -3685,3 +3685,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Account limits: new "Single sign-on" section (available on the paid service; free uses password sign-in). Single sign-on docs page refers to it. Ram's decision.
 - What is Tactet: "Agent language." -> "Agent definition.", agent linked as focused, "hundreds of independent agents" -> "thousands of focused agents".
 - Not changed: home/Why/About lines that list single sign-on as built in (reported to Ram). Demo "two or three matches": Ram says it does not matter.
+
+## 2026-12-02: Runtime page, second draft in md
+- `content/pages/runtime.md` rewritten to Ram's brief: sell and explain how agents run controlled. No JSON, no comparison (one differentiating sentence), nothing about the in-memory runtime object or sync. Sections: lead, decided before a run, enforced during a run, who sets the controls (incl. everyone can run every agent, user groups planned), what leaves the agent server. Memory/CPU = operator rewriting.
+- Two figures described, not drawn. Page and runtime.txt unchanged. Home page selling of the runtime: separate task afterwards (Ram).
