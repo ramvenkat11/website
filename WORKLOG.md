@@ -3755,3 +3755,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Search page top applied
 - `html/search.html` rebuilt at the top from `content/pages/search.md`: new lead, "What search returns", "What a client does with the results"; removed "What search is not", the annotated API figure, the accuracy paragraph, and the anno script. search.txt regenerated from the md. Meta + og description rewritten. Added `.fw-text ul` style. Rendered main at 1280 and 375; looked at 1280 light.
+
+## 2026-12-02: Search page lead, awkward sentence removed
+- Removed "Users do not pick an agent from a list, however many agents there are." from the lead (html, md, txt). Ram found it badly written.
