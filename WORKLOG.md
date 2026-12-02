@@ -3713,3 +3713,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-02: Runtime page figure redrawn as a pipeline
 - `.rt-pipe` replaces the four-gate figure: Draft -> 1 Validate (five checks, "Any failure is refused, with the reason") -> 2 Publish (Version 3, unchanged while it runs) -> 3 Run (agent server boundary with five controls, "Every run is recorded"). Row on desktop, stacked with down arrows at 860 and below. New token --warn (light #b45309, dark #fbbf24 in both dark blocks). Old .rt-fig/.rt-gates CSS removed. aria-label rewritten; md and txt figure placeholders updated.
 - Rendered at all nine widths light+dark; looked at 1280 light, 1000 light and dark, 700 light, 375 light, 320 dark.
+
+## 2026-12-02: Runtime figure, third version: two cards
+- Ram: pipeline had too much text; the point is two protections, compile time and run time. `.rt-two`: card "At compile time / Before an agent is published" (Schema, Unsafe Python, Allowlist, Validation run) -> card "At run time / On every run" (Allowlist, Profiles, Secret vault, Time and cost limits). Stacks at 560. Pipeline CSS and the --warn token removed.
+- Section headings renamed to match: "At compile time", "At run time". Lead and meta/og description now open "Tactet protects agents in two ways: at compile time and at run time." md + txt synced.
+- Rendered all nine widths light+dark; looked at 1280 light, 700 dark, 320 light.
