@@ -3775,3 +3775,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 hero box reverted
 - Ram: revert the Search/Runtime/State/Reports rows. The hero box in index2 is the original pill field again, labelled "Agents" (index.html still says "Thousands of agents"). aria-label: "holds the agents". Demo link under the hero stays removed. index2.md figure line and note updated in place.
+
+## 2026-12-02: index2 section 2, Ram's message
+- Heading "Lots of agents work as a single application"; text "Agents are focused, which makes them predictable, like a program. It also lets search find the right agent with high accuracy, in milliseconds." (Ram's wording from content/newhome.txt, grammar only). Links: focused, search, high accuracy -> Search quality. Figure unchanged. index2.md updated in place.
+- Flagged: "in milliseconds" vs the site's settled "under a second" (measured medians 224 ms at 1,000 agents, 511 ms at 10,000).
