@@ -3649,3 +3649,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Review of pages linked from the home hero (no edits)
 - Checked demo-build, development, search, runtime, conversation, docs reports index against the hero claims; reported missing points to Ram (why not an LLM on search page; guardrails stated up top + no LLM-written code + who can run agents on runtime; which LLM Build with AI uses; focused link on development; "without prewiring" on conversation; reports intro leads with the 7-day limit). Waiting for his picks.
+
+## 2026-12-02: Focused agents page, harness line
+- Applied Ram's added sentence "An agent harness itself is a general-purpose agent." to docsrc/introduction/tactet-agents.html; docs rebuilt.
