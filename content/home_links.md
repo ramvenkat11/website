@@ -81,7 +81,7 @@ Every link in `html/index.html` as of 2026-12-01, in page order, by section.
 | bot | `docs/chat-integrations/index.html` |
 | Chat integrations | `docs/chat-integrations/index.html` |
 | tactet-skill | `https://github.com/tactet-ai/tactet-skill` |
-| Agent harness | `harness.html` |
+| Focused agents vs skills | `harness.html` |
 | REST API | `docs/rest-api/overview.html` |
 
 ## Stateless agent servers scale horizontally and stay in sync (`#user-interfaces`)
