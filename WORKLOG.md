@@ -3721,3 +3721,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Runtime page, "not sent to the cloud service"
 - "What an agent handles during a run (...) is not sent to the cloud service." (was "stays on the agent server"), html + md + txt. Ram's wording; "are" -> "is", "the cloud" -> "the cloud service".
+
+## 2026-12-02: Runtime figure ideas page
+- `content/runtime_figure_ideas.html` (not in html/, never deployed; uses ../html/styles/styles.css): five sketches for the runtime page figure: walled room, refused and allowed, two gauges, layers, four things that do not happen. Rendered at 1000 light/dark and 375; looked at 1000 light. Waiting for Ram to pick.
