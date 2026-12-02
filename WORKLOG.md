@@ -3623,3 +3623,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Search quality, English language row removed
 - Ram chose to drop the English/English row, its explaining sentence and the "close to English" bullet from the language table section. The row is a separate run (catalog indexed again) and differed slightly from the first table.
+
+## 2026-12-02: Search quality, English language row restored
+- Ram switched to option 2: English/English row and "close to English" bullet are back; the sentence now reads "The English row is a separate run of the same catalog, so it differs slightly from the table of test results."
