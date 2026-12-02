@@ -3772,3 +3772,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Hero figure centre in index2: "Thousands of agents" and the pill field replaced by four rows (Search, Runtime, State, Reports) = what the platform does behind the scenes; figure aria-label updated. "Live demo" link under the hero removed. Section 2 back to "Focused agents, and lots of them" with two paragraphs, the second giving search its weight (Ram's accuracy wording).
 - `content/pages/index2.md` now holds the whole page text for Ram to edit.
 - Rendered hero and section 2 at nine widths light+dark, no overflow; looked at hero 1280 light, 700 light, 375 dark.
+
+## 2026-12-02: index2 hero box reverted
+- Ram: revert the Search/Runtime/State/Reports rows. The hero box in index2 is the original pill field again, labelled "Agents" (index.html still says "Thousands of agents"). aria-label: "holds the agents". Demo link under the hero stays removed. index2.md figure line and note updated in place.
