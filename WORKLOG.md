@@ -3581,3 +3581,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Menu entries match page titles
 - Product menu on every site page, the legal pages and the docs template (`gen/build.py`): "Agent runtime" → "Controlled runtime", "Search" → "Semantic search". Docs rebuilt. Title tags and og:title of runtime.html and search.html changed to match. Harness title still open: Ram wants a title about the advantage of Tactet agents over skills; options offered.
+- Harness page: h1, menu entry (all pages, legal, docs template), title tag and og:title are now "Focused agents vs skills" (Ram's wording). `content/pages/harness.txt` and `content/home_links.md` updated; docs rebuilt.
