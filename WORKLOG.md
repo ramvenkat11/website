@@ -3587,3 +3587,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - `html/why.html`: link text "Agent harness" → "Focused agents vs skills" (txt synced).
 - `html/harness.html` lead rewritten as two connected paragraphs: workflow → a harness can carry it out → the usual way is a skill per workflow; then "Tactet uses focused agents instead…", one skill connects the harness to every published agent, Agent Skills standard, "This page compares the two ways." The sentence about conversations (and its link to conversation.html) is gone. `content/pages/harness.txt` synced. Text-only, not rendered.
 - Home section 3, Agent harness card: the link at the bottom now reads "Focused agents vs skills" (was "Agent harness"); `content/home_links.md` updated. Card heading unchanged.
+
+## 2026-12-01: Harness page wording
+- `html/harness.html`: figure heading "Choosing among thousands of workflows" (was hundreds); "10,000 questions" → "10,000 requests" in the paragraph, the figure caption and the aria-label. txt synced. Figures 89.3% / 95.7% / 88.2% checked against the latest source files: current. About page needed no change (its sentence names harnesses, not the page).
