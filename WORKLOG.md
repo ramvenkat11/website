@@ -3782,3 +3782,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 search figure, request no longer repeats the agent's words
 - Rule (old, Ram): an example request must not repeat words of the agent it matches, or it looks like keyword search. Request is now "Get me paid back for my New York trip" -> Expense filing; the "Reimbursements" chip became "Shift roster" so no other chip echoes the request. md updated.
+
+## 2026-12-02: Hero figure requests no longer echo the agents' words
+- Both html/index.html and html/index2.html: "Is part 7731 in stock in Berlin?" -> "Do we have enough 7731s in Berlin?" (Inventory: "Reports inventory stock levels by part and site"); "Reorder the part." -> "Buy 18 more." (Purchasing: "Raises purchase orders ..."). Lane labels and figure aria-labels updated; index2.md figure line updated. Rendered index2 hero at 1280/700/375/320; looked at 1280 and 375 light. index.html hero uses the same markup; not rendered separately.
