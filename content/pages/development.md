@@ -1,0 +1,84 @@
+# Agent development
+
+An agent is a simple JSON structure with Python expressions. The 20 built‑in commands encapsulate everything an agent needs. Build with AI writes the agent. Developers refine it in the schema‑aware code editor, then validate and publish it from the same place. Every command and setting is defined by a schema. Build with AI, the code editor and validation all work from that schema, in the development environment that is part of the UI.
+
+Development environment
+
+
+## Build, edit, validate, publish, describe
+
+The UI includes a complete development environment for agents. An agent goes through five steps before users can run it.
+
+
+## Build with AI
+
+Build with AI writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use, and it knows the profiles and prompts of your account. It never sees your APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.
+
+Try the Build with AI demo with your own description or one of the examples.
+
+
+## Edit
+
+A draft is private to the developer who created it. The schema‑aware code editor is built on Monaco, the editor inside Visual Studio Code. It suggests the commands and fields allowed where you are typing, and it points out mistakes as you type.
+
+
+## Validate
+
+Validation checks the definition against the schema and the security rules. It also confirms that everything the agent names exists in the account. The agent server then runs the draft against a sample request, the validation request, and shows the trace: every command that ran, the values it received, and what it returned. A draft cannot be published until it validates.
+
+The Trace demo shows a trace of a running agent.
+
+
+## Publish
+
+Publishing gives the agent a version and makes it ready to execute. When several developers edit the same agent, each works on a separate draft and merges the others’ changes before publishing.
+
+
+## Describe
+
+A published agent cannot be matched by search until it is described in plain language. Search indexes that description and makes the agent available to users.
+
+
+Agent definition
+
+
+## An agent is a JSON structure with Python expressions
+
+Below is a complete agent, written in JSONC (JSON with comments). It searches a knowledge base for the user’s request and has a model write the answer from the best passages.
+
+[figure: A complete agent with five notes]
+
+Every value keeps its JSON meaning, with one extension: a string enclosed in braces is a Python expression, evaluated when the agent runs. Any other string is plain text. Most strings are allowed to be a Python expression. The exceptions are names that validation checks, such as function, prompt, profile, variable and MCP tool names, and a few fixed texts such as an ask input's label and options. An expression can read variables, the result of the last command, and what the runtime provides, such as the user’s request. Each expression is compiled and validated. It can use only the objects and functions on an allowlist that you create, and it cannot use unsafe Python. It runs in a controlled runtime.
+
+
+## Every agent has the same structure
+
+An agent is a set of functions. Each function contains an ordered list of named commands. The commands run in the order in which they are declared.
+
+[figure: The structure of an agent and the 20 commands]
+
+A command is a key, and its value contains the command’s fields: an object for most commands, and a single value for simple ones such as progress and trace. To use a command a second time in the same function, add a suffix after a dot: api, then api.2. The syntax and structure pages explain all the rules.
+
+Every run starts in main. Another function runs when a function calls it with func or parallel, or when a model calls it as a tool.
+
+
+## A function can be a tool for the model
+
+This agent answers questions about orders. Its function getOrder looks up one order through an API, and the model decides when to call it.
+
+[figure: An agent with a tool, with six notes]
+
+
+## Systems and prompts are defined outside the agent
+
+An agent names the systems it calls and the prompts it sends. The connection details are in platform-wide profiles, and the text of each prompt is in the agent’s meta. In Tactet, a prompt also keeps the message history of its exchange with the model. This agent lists a user’s open IT tickets and has a model say where each one stands.
+
+[figure: A complete agent beside the three things it names]
+
+A profile is shared by every agent that names it. A secret is read from the vault by name, so its value appears in neither the profile nor the agent. A prompt’s system and user text are written like any other string: plain text, or a Python expression that reads the agent’s variables.
+
+The agent runtime handles everything the agent does not specify: credentials, connections to company systems, streaming, conversation state, pauses for a user’s answer, and the time and cost limits for every run.
+
+## Where to read more
+
+The agent definition section explains the structure of an agent, its variables, and its Python expressions in detail. The command reference describes every command. The getting started guide explains how to write and run your first agent.

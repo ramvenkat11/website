@@ -8,10 +8,10 @@ Every link in `html/index.html` as of 2026-12-01, in page order, by section.
 |---|---|
 | Tactet home | `index.html` |
 | Agent development | `development.html` |
-| Agent runtime | `runtime.html` |
-| Search | `search.html` |
+| Controlled runtime | `runtime.html` |
+| Semantic search | `search.html` |
 | Conversation | `conversation.html` |
-| Agent harness | `harness.html` |
+| Focused agents vs skills | `harness.html` |
 | Build with AI | `demo-build.html` |
 | Chat with agents | `demo-search.html` |
 | Trace an agent run | `demo-trace.html` |
@@ -26,7 +26,7 @@ Every link in `html/index.html` as of 2026-12-01, in page order, by section.
 | Linked words | Points to |
 |---|---|
 | focused | `docs/introduction/tactet-agents.html` |
-| Build with AI | `development.html#environment` |
+| with AI | `demo-build.html` |
 | development environment | `development.html` |
 | Semantic search | `search.html` |
 | accuracy and scalability | `docs/search/search-quality.html` |

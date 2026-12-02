@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Agent development — Tactet</title>
-<meta name="description" content="Tactet has its own agent language, built for AI-assisted development. An agent is JSONC (JSON with comments), with 20 commands and Python expressions. The development environment in the UI includes Build with AI, a agent editor that knows the agent language, validation with a full trace, and publishing.">
+<meta name="description" content="Tactet is a complete agent framework with nothing new to learn. An agent is a simple JSON structure with Python expressions and 20 built-in commands. Build with AI writes the agent, and developers refine, validate and publish it in the development environment that is part of the UI.">
 <meta property="og:title" content="Agent development — Tactet">
-<meta property="og:description" content="Tactet has its own agent language, built for AI-assisted development. An agent is JSONC (JSON with comments), with 20 commands and Python expressions. The development environment in the UI includes Build with AI, a agent editor that knows the agent language, validation with a full trace, and publishing.">
+<meta property="og:description" content="Tactet is a complete agent framework with nothing new to learn. An agent is a simple JSON structure with Python expressions and 20 built-in commands. Build with AI writes the agent, and developers refine, validate and publish it in the development environment that is part of the UI.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/development.html">
 <meta property="og:url" content="https://tactet.com/development.html">
@@ -33,10 +33,10 @@
         <summary class="navlink">Product<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="nav-menu-list">
           <a class="navlink" href="development.html" aria-current="page">Agent development</a>
-          <a class="navlink" href="runtime.html">Agent runtime</a>
-          <a class="navlink" href="search.html">Search</a>
+          <a class="navlink" href="runtime.html">Controlled runtime</a>
+          <a class="navlink" href="search.html">Semantic search</a>
           <a class="navlink" href="conversation.html">Conversation</a>
-          <a class="navlink" href="harness.html">Agent harness</a>
+          <a class="navlink" href="harness.html">Focused agents vs skills</a>
         </div>
       </details>
       <details class="nav-menu">
@@ -59,18 +59,51 @@
 <main>
   <section class="page-hero">
     <div class="container">
-      <span class="kicker">Agent development</span>
-      <h1>An agent language built for AI&#8209;assisted&nbsp;development</h1>
-      <p class="lead">Tactet has its own agent language and a corresponding agent runtime. An agent is expressed in JSONC (JSON with comments), with Python expressions. There are 20 commands that cover all the aspects of agent programming. Every command and setting is defined by a schema. Build with AI, the agent editor and validation work from that schema, in the development environment that is part of the&nbsp;UI.</p>
+      <h1>Agent development</h1>
+      <p class="lead">An agent is a simple JSON structure with Python expressions. The 20 built&#8209;in commands encapsulate everything an agent needs. Build with AI writes the agent. Developers refine it in the schema&#8209;aware code editor, then validate and publish it from the same place. Every command and setting is defined by a schema. Build with AI, the code editor and validation all work from that schema, in the development environment that is part of the&nbsp;UI.</p>
     </div>
   </section>
 
-  <section class="fw-sec fw-first" id="first-agent">
+  <section class="fw-sec fw-first" id="environment">
     <div class="container">
       <div class="section-head">
-        <span class="kicker">Agent language</span>
-        <h2>An agent is JSONC with Python expressions</h2>
-        <p>Below is a complete agent. It searches a knowledge base for the user&rsquo;s request and has a model write the answer from the best passages.</p>
+        <span class="kicker">Development environment</span>
+        <h2>Build, edit, validate, publish, describe</h2>
+        <p>The UI includes a complete development environment for agents. An agent goes through five steps before users can run it.</p>
+      </div>
+      <div class="numbered">
+        <div class="step-sec">
+          <h2>Build with AI</h2>
+          <p><a href="docs/development/build-with-ai.html">Build with AI</a> writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use, and it knows the profiles and prompts of your account. It never sees your APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.</p>
+          <p>Try the <a href="demo-build.html">Build with AI demo</a> with your own description or one of the examples.</p>
+        </div>
+        <div class="step-sec">
+          <h2>Edit</h2>
+          <p>A <a href="docs/development/drafts.html">draft</a> is private to the developer who created it. The <a href="docs/development/code-editor.html">schema&#8209;aware code editor</a> is built on Monaco, the editor inside Visual Studio Code. It suggests the commands and fields allowed where you are typing, and it points out mistakes as you type.</p>
+        </div>
+        <div class="step-sec">
+          <h2>Validate</h2>
+          <p>Validation checks the definition against the schema and the security rules. It also confirms that everything the agent names exists in the account. The agent server then runs the draft against a sample request, the validation request, and shows the <a href="docs/development/trace-and-validation.html">trace</a>: every command that ran, the values it received, and what it returned. A draft cannot be published until it validates.</p>
+          <p>The <a href="demo-trace.html">Trace demo</a> shows a trace of a running agent.</p>
+        </div>
+        <div class="step-sec">
+          <h2>Publish</h2>
+          <p><a href="docs/development/publishing.html">Publishing</a> gives the agent a version and makes it ready to execute. When several developers edit the same agent, each works on a separate draft and merges the others&rsquo; changes before publishing.</p>
+        </div>
+        <div class="step-sec">
+          <h2>Describe</h2>
+          <p>A published agent cannot be matched by search until it is <a href="docs/search/describing-an-agent.html">described</a> in plain language. <a href="docs/search/index.html">Search</a> indexes that description and makes the agent available to users.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fw-sec" id="first-agent">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Agent definition</span>
+        <h2>An agent is a JSON structure with Python expressions</h2>
+        <p>Below is a complete agent, written in JSONC (JSON with comments). It searches a knowledge base for the user&rsquo;s request and has a model write the answer from the best passages.</p>
       </div>
       <figure class="anno" aria-label="A complete agent with five notes. The agent has one function, main, with three commands. The api command searches a knowledge base with the user&rsquo;s request, through the knowledgeBase profile. The var command keeps the text of the first five hits in a variable named passages, with a Python list comprehension. The llm command names the openai_mini profile and the prompt named answer, and streams the answer to the user.">
         <div class="codecard"><div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">kb_answer.jsonc</span></div><pre><code>{
@@ -103,7 +136,7 @@
         <svg class="anno-svg" aria-hidden="true"></svg>
       </figure>
       <div class="fw-text">
-        <p>Every value keeps its JSON meaning, with one extension: a string enclosed in braces is a <a href="docs/agent-definition/python-expressions.html">Python expression</a>, evaluated when the agent runs. Any other string is plain text. Most strings are allowed to be a Python expression. The exceptions are names that validation checks, such as function, prompt, profile, variable and MCP tool names, and a few fixed texts such as an ask input's label and options. An expression can read variables, the result of the last command, and what the runtime provides, such as the user&rsquo;s request. Each expression is checked when the agent is validated and runs in a <a href="docs/runtime/controlled-execution.html">controlled runtime</a>.</p>
+        <p>Every value keeps its JSON meaning, with one extension: a string enclosed in braces is a <a href="docs/agent-definition/python-expressions.html">Python expression</a>, evaluated when the agent runs. Any other string is plain text. Most strings are allowed to be a Python expression. The exceptions are names that validation checks, such as function, prompt, profile, variable and MCP tool names, and a few fixed texts such as an ask input's label and options. An expression can read variables, the result of the last command, and what the runtime provides, such as the user&rsquo;s request. Each expression is compiled and validated. It can use only the objects and functions on an <a href="docs/runtime/allowlist.html">allowlist</a> that you create, and it cannot use <a href="docs/runtime/allowlist.html#how-expressions-are-contained">unsafe Python</a>. It runs in a <a href="docs/runtime/controlled-execution.html">controlled runtime</a>.</p>
       </div>
     </div>
   </section>
@@ -283,40 +316,6 @@
       <div class="fw-text">
         <p>A profile is shared by every agent that names it. A secret is read from the vault by name, so its value appears in neither the profile nor the agent. A prompt&rsquo;s system and user text are written like any other string: plain text, or a Python expression that reads the agent&rsquo;s variables.</p>
         <p>The <a href="docs/runtime/controlled-execution.html">agent runtime</a> handles everything the agent does not specify: credentials, connections to company systems, streaming, conversation state, pauses for a user&rsquo;s answer, and the time and cost <a href="docs/runtime/time-and-cost-bounds.html">limits</a> for every run.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="fw-sec" id="environment">
-    <div class="container">
-      <div class="section-head">
-        <span class="kicker">Development environment</span>
-        <h2>Draft, edit, validate, publish, describe</h2>
-        <p>The UI includes a complete development environment for agents. An agent goes through five steps before users can run it.</p>
-      </div>
-      <div class="numbered">
-        <div class="step-sec">
-          <h2>Build with AI</h2>
-          <p><a href="docs/development/build-with-ai.html">Build with AI</a> writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use, and it knows the profiles and prompts of your account. It never sees your APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.</p>
-          <p>Try the <a href="demo-build.html">Build with AI demo</a> with your own description or one of the examples.</p>
-        </div>
-        <div class="step-sec">
-          <h2>Edit</h2>
-          <p>A <a href="docs/development/drafts.html">draft</a> is private to the developer who created it. The <a href="docs/development/code-editor.html">agent editor</a> is built on Monaco, the editor inside Visual Studio Code, and it understands the agent language. It suggests the commands and fields allowed where you are typing, and it points out mistakes as you type.</p>
-        </div>
-        <div class="step-sec">
-          <h2>Validate</h2>
-          <p>Validation checks the definition against the schema and the security rules. It also confirms that everything the agent names exists in the account. The agent server then runs the draft against a sample request, the validation request, and shows the <a href="docs/development/trace-and-validation.html">trace</a>: every command that ran, the values it received, and what it returned. A draft cannot be published until it validates.</p>
-          <p>The <a href="demo-trace.html">Trace demo</a> shows a trace of a running agent.</p>
-        </div>
-        <div class="step-sec">
-          <h2>Publish</h2>
-          <p><a href="docs/development/publishing.html">Publishing</a> gives the agent a version and makes it ready to execute. When several developers edit the same agent, each works on a separate draft and merges the others&rsquo; changes before publishing.</p>
-        </div>
-        <div class="step-sec">
-          <h2>Describe</h2>
-          <p>A published agent cannot be matched by search until it is <a href="docs/search/describing-an-agent.html">described</a> in plain language. <a href="docs/search/index.html">Search</a> indexes that description and makes the agent available to users.</p>
-        </div>
       </div>
     </div>
   </section>
