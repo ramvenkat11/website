@@ -3840,3 +3840,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 picture, another miss
 - Drew `.safe2` (validation lanes: eval(formula) refused at Compile, price * quantity -> Compile -> Test run -> v3; run time: Run 1-3 with api/llm/output ticks, Run 4 stopped at its time limit). Ram: "As the creator, I myself don't understand your image." It is still on index2. Stopped drawing; asked him what the two pictures must show and whether he means product screenshots.
+
+## 2026-12-02: index2 section 4 pictures redrawn from Ram's answers
+- Ram: never screenshots; validation must show unsafe code and code not on the allowlist is not run; run-time content was fine but the form was not. `.safe3`: Validation = three rows (x.__class__ / Unsafe Python / Not run; eval(formula) / Not on the allowlist / Not run; price * quantity / Passes). Run time = small bar chart: Run 1-3 identical bars of api+llm+output ending well before a red "Time limit" line; Run 4 reaches the line, "Stopped"; colour key. Rule noted: never use product screenshots on the site. md updated. Rendered nine widths light+dark, no overflow; looked at 1280 light, 375 dark, 320 light.
