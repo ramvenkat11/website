@@ -3795,3 +3795,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 3, Ram's wording
 - Three-point row removed. Section text: "Build the agent interactively with AI. Validate and publish from the development environment that understands the agent language." (AI -> demo-build.html, development environment -> development.html). Figure title in index2: "Agent example: JSON with Python expressions". No separate Live demo line. md updated. Rendered 1280/700/375/320 light+dark; looked at 1280 and 320 light.
+
+## 2026-12-02: index2 section 3 figure notes and title
+- Notes beside the agent outline are full sentences at desktop widths ("An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main."); at 860 and below the existing short forms show. Figure title: "An agent is defined in JSON with Python expressions". Section text second sentence: "Validate and publish from the development environment." index2 only; md updated. Rendered nine widths light+dark, no overflow; looked at 1280 light, 860 light, 375 dark.
