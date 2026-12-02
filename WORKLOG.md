@@ -3729,3 +3729,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Ram picked idea 1 (walled room) but wanted three steps shown: compile, validation, run-time checks. `.rt-three`: 1 Compile (struck-out `import os`, `x.__class__`, `f()()`; `f'Order {orderId}'` passes) -> 2 Validate (Allowlist/Profiles/Secrets ticks + "A real run, traced": api, llm, output) -> 3 Run (SVG room: Agent, Time and LLM cost gauges with stop marks, doors Allowlist/Profiles/Secret vault, ghosted Python built-ins/Operating system/Other agents outside). Tokens --no added (light #dc2626, dark #f87171). Two-card CSS removed.
 - Lead + meta/og now "three steps: when an agent is compiled, when it is validated, and every time it runs". Sections are still "At compile time" / "At run time" (two); offered to split.
 - Rendered nine widths light+dark; looked at 1280 light, 1000 dark, 360 light, 320 dark.
+
+## 2026-12-02: Runtime page split into three sections
+- Sections now "At compile time" (schema, unsafe Python, operators, no LLM-written code), "At validation" (allowlist, profiles, secrets, a real traced run, only a validated agent is published), "At run time" (unchanged). html + md + txt. Text-only change, not rendered.
+- Figure: Ram found the three-step drawing too complex ("pictures should not make the reader read more text"); asked which minimal version he wants (three icons / room only / both / none). The complex figure is still on the page until he answers.
