@@ -3779,3 +3779,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-02: index2 section 2, Ram's message
 - Heading "Lots of agents work as a single application"; text "Agents are focused, which makes them predictable, like a program. It also lets search find the right agent with high accuracy, in milliseconds." (Ram's wording from content/newhome.txt, grammar only). Links: focused, search, high accuracy -> Search quality. Figure unchanged. index2.md updated in place.
 - Flagged: "in milliseconds" vs the site's settled "under a second" (measured medians 224 ms at 1,000 agents, 511 ms at 10,000).
+
+## 2026-12-02: index2 search figure, request no longer repeats the agent's words
+- Rule (old, Ram): an example request must not repeat words of the agent it matches, or it looks like keyword search. Request is now "Get me paid back for my New York trip" -> Expense filing; the "Reimbursements" chip became "Shift roster" so no other chip echoes the request. md updated.
