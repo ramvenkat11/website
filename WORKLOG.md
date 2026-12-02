@@ -3701,3 +3701,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Allowlist docs page, functions to keep off
 - New h3 "Functions to keep off the allowlist" (getattr, eval, exec, vars, open) after "What is always refused" on docsrc/runtime/allowlist.html; docs rebuilt. Runtime web page does not mention it (Ram agreed).
+
+## 2026-12-02: Runtime page, ASCII rule clarified
+- "Plain ASCII only" now says the rule is about the text of an expression and that variable values can contain any characters (html, md, txt). Started discussing how to sell the runtime on the home page; no home edits.
