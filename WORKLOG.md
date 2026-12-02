@@ -3689,3 +3689,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-02: Runtime page, second draft in md
 - `content/pages/runtime.md` rewritten to Ram's brief: sell and explain how agents run controlled. No JSON, no comparison (one differentiating sentence), nothing about the in-memory runtime object or sync. Sections: lead, decided before a run, enforced during a run, who sets the controls (incl. everyone can run every agent, user groups planned), what leaves the agent server. Memory/CPU = operator rewriting.
 - Two figures described, not drawn. Page and runtime.txt unchanged. Home page selling of the runtime: separate task afterwards (Ram).
+
+## 2026-12-02: Controlled runtime page rewritten
+- `html/runtime.html` rebuilt from `content/pages/runtime.md` (runtime.txt synced): new lead, boundary figure `.rt-fig` (agent box over four gates; CSS before `.fw-end` in styles.css), "Decided before an agent runs", "Enforced while an agent runs", "Who sets the controls", "What leaves the agent server", "Where to read more". Removed: annotated orders JSON, parts figure, sync steps, the anno script. Meta + og description rewritten, figure aria-label written.
+- Rendered: figure at all nine widths light+dark (looked at 1280 light, 700 dark, 412 light, 375 dark, 320 light); full page at 1280 light.
+- Open: Ram to confirm "Heavy computation" wording; home page selling of the runtime is the next task.
