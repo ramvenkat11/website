@@ -3704,3 +3704,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Runtime page, ASCII rule clarified
 - "Plain ASCII only" now says the rule is about the text of an expression and that variable values can contain any characters (html, md, txt). Started discussing how to sell the runtime on the home page; no home edits.
+
+## 2026-12-02: Refused Python constructs live on one docs page
+- Home for the list: docs Python expressions ("What the cloud service refuses"); added the import row, the format-method workaround and the "reported with the path" sentence that only Compile rules had.
+- Pointers instead of lists: Compile rules ("What validation refuses"), Allowlist ("What is always refused"; "Functions to keep off the allowlist" stays), Controlled execution, Trace and validation. Docs rebuilt.
+- Runtime web page: section "Unsafe Python is refused" removed; it is now one point under "Decided before an agent runs" linking to Python expressions, plus a short point on operators linking to Compile rules. md and txt synced.
