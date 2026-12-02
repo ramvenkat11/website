@@ -3825,3 +3825,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 from Ram's notes (newhome2.txt)
 - Heading "A safe way to run agents"; text "An agent is static code. It is not generated dynamically, like a skill. It runs the same way in production, repeatably and predictably. The agent runtime runs it safely." Figure unchanged; "Controlled runtime" link under it. md updated. Briefs now arrive in content/newhome.txt AND content/newhome2.txt; read both.
+
+## 2026-12-02: index2 section 2 recall row
+- Sentence: "It returns at most three agents, in less than a second." Bottom row of the figure: recall with 100 (96.0%, lowest of the three 100-agent catalogs), 1,000 (95.7%) and 10,000 agents (88.2%). "Under a second" tile removed. md updated; asked Ram which 100-agent figure to show.
