@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runtime figure ideas</title>
+<link rel="stylesheet" href="../html/styles/styles.css">
+<style>
+body { background: var(--bg); color: var(--body); font-family: var(--font); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 100px; }
+.wrap > h1 { font-size: 26px; color: var(--ink); margin: 0 0 6px; }
+.wrap > p { margin: 0 0 8px; font-size: 15px; }
+.idea { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+.idea h2 { font-size: 20px; color: var(--ink); margin: 0 0 4px; }
+.idea > p { margin: 0 0 22px; font-size: 14.5px; color: var(--muted); }
+svg text { font-family: var(--font); }
+.t-ink { fill: var(--ink); } .t-muted { fill: var(--muted); } .t-faint { fill: var(--faint); } .t-blue { fill: var(--blue-ink); }
+.s-line { stroke: var(--line); } .s-slate { stroke: var(--slate); } .s-org { stroke: var(--org-border); } .s-blue { stroke: var(--blue); } .s-ok { stroke: var(--ok); } .s-faint { stroke: var(--faint); }
+.f-card { fill: var(--card); } .f-soft { fill: var(--bg-soft); } .f-blue { fill: var(--blue); } .f-ok { fill: var(--ok); } .f-none { fill: none; }
+.mono { font-family: var(--mono); }
+
+/* idea 2 */
+.i2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 680px; }
+.i2 > div { padding: 16px 18px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--card-shadow); }
+.i2 b { display: block; margin-bottom: 12px; color: var(--ink); font-size: 15.5px; }
+.i2 code { display: block; margin-top: 8px; padding: 7px 10px; border-radius: 8px; background: var(--bg-soft); font-family: var(--mono); font-size: 13px; color: var(--ink); }
+.i2 .no code { color: var(--faint); text-decoration: line-through; text-decoration-color: #dc2626; text-decoration-thickness: 1.5px; }
+.i2 .yes { border-color: var(--feat-border); background: var(--feat-bg); }
+.i2 .yes code { border-left: 3px solid var(--ok); }
+
+/* idea 3 */
+.i3 { max-width: 560px; padding: 20px 22px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--card-shadow); }
+.i3 .row { display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 14px; margin-top: 16px; }
+.i3 .row:first-of-type { margin-top: 0; }
+.i3 .row b { color: var(--ink); font-size: 14.5px; }
+.i3 .bar { position: relative; height: 12px; border-radius: 999px; background: var(--bg-soft); border: 1px solid var(--line); }
+.i3 .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; background: var(--blue); }
+.i3 .bar::after { content: ""; position: absolute; right: -1px; top: -6px; bottom: -6px; width: 3px; border-radius: 2px; background: #dc2626; }
+.i3 .row span { font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.i3 .stop { margin-top: 18px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+
+/* idea 5 */
+.i5 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.i5 > div { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--card-shadow); text-align: center; }
+.i5 .try { font-size: 13.5px; color: var(--ink); font-weight: 600; min-height: 38px; display: flex; align-items: center; }
+.i5 code { font-family: var(--mono); font-size: 12.5px; }
+.i5 .x { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(220, 38, 38, .1); color: #dc2626; }
+.i5 .x svg { width: 15px; height: 15px; }
+.i5 .out { font-size: 13px; color: var(--muted); }
+.i5 .when { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+@media (max-width: 640px) { .i2 { grid-template-columns: 1fr; } .i5 { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Controlled runtime: figure ideas</h1>
+  <p>Five ways to draw the top figure of the Controlled runtime page. Not part of the site. Each follows the browser's light or dark setting.</p>
+
+  <section class="idea">
+    <h2>1. The walled room</h2>
+    <p>Shows both halves in one picture: one checked way in, three doors out, two gauges, and everything else with no door.</p>
+    <svg viewBox="0 0 780 300" role="img" aria-label="Idea 1">
+      <g font-size="12.5" text-anchor="middle">
+        <rect class="f-soft s-line" x="262" y="14" width="118" height="28" rx="14" stroke-dasharray="4 4"/><text class="t-faint" x="321" y="33">Python built-ins</text>
+        <rect class="f-soft s-line" x="392" y="14" width="124" height="28" rx="14" stroke-dasharray="4 4"/><text class="t-faint" x="454" y="33">Operating system</text>
+        <rect class="f-soft s-line" x="528" y="14" width="104" height="28" rx="14" stroke-dasharray="4 4"/><text class="t-faint" x="580" y="33">Other agents</text>
+        <text class="t-faint" x="700" y="33" text-anchor="middle">No way in</text>
+      </g>
+      <rect class="f-card s-line" x="8" y="128" width="84" height="46" rx="10"/><text class="t-ink" x="50" y="156" font-size="14" font-weight="600" text-anchor="middle">Draft</text>
+      <path class="s-slate f-none" d="M96 151h34M124 146l6 5-6 5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="f-card s-ok" cx="158" cy="151" r="21" stroke-width="2"/><path class="s-ok f-none" d="M149 151.5l6 6 12-13" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="t-ink" x="158" y="194" font-size="13" font-weight="600" text-anchor="middle">Compile</text>
+      <path class="s-slate f-none" d="M184 151h44M222 146l6 5-6 5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect class="f-none s-org" x="232" y="66" width="300" height="172" rx="18" stroke-width="1.8" stroke-dasharray="7 6"/>
+      <text class="t-faint mono" x="250" y="90" font-size="11.5">Run time</text>
+      <rect class="f-card s-line" x="256" y="118" width="120" height="66" rx="12"/><text class="t-ink" x="316" y="157" font-size="15.5" font-weight="650" text-anchor="middle">Agent</text>
+      <text class="t-muted" x="400" y="136" font-size="12">Time</text>
+      <rect class="f-soft s-line" x="400" y="143" width="104" height="9" rx="4.5"/><rect class="f-blue" x="400" y="143" width="34" height="9" rx="4.5"/>
+      <text class="t-muted" x="400" y="174" font-size="12">LLM cost</text>
+      <rect class="f-soft s-line" x="400" y="181" width="104" height="9" rx="4.5"/><rect class="f-blue" x="400" y="181" width="16" height="9" rx="4.5"/>
+      <g font-size="13">
+        <rect class="f-blue" x="526" y="88" width="12" height="24" rx="3"/><path class="s-blue f-none" d="M540 100h70" stroke-width="1.6"/>
+        <text class="t-blue" x="548" y="93" font-weight="600">Allowlist</text><text class="t-ink" x="618" y="105" font-weight="600">Functions</text>
+        <rect class="f-blue" x="526" y="140" width="12" height="24" rx="3"/><path class="s-blue f-none" d="M540 152h70" stroke-width="1.6"/>
+        <text class="t-blue" x="548" y="145" font-weight="600">Profiles</text><text class="t-ink" x="618" y="157" font-weight="600">Systems and LLMs</text>
+        <rect class="f-blue" x="526" y="192" width="12" height="24" rx="3"/><path class="s-blue f-none" d="M540 204h70" stroke-width="1.6"/>
+        <text class="t-blue" x="548" y="197" font-weight="600">Vault</text><text class="t-ink" x="618" y="209" font-weight="600">Credentials</text>
+      </g>
+    </svg>
+  </section>
+
+  <section class="idea">
+    <h2>2. Refused and allowed</h2>
+    <p>Shows the compile-time half with real fragments of Python. No whole agent, no JSON.</p>
+    <div class="i2">
+      <div class="no"><b>Refused when an agent is validated</b>
+        <code>import os</code><code>x.__class__</code><code>eval(code)</code><code>handlers[0](x)</code><code>'{0.key}'.format(obj)</code>
+      </div>
+      <div class="yes"><b>Allowed, when the allowlist names it</b>
+        <code>len(items)</code><code>json.loads(text)</code><code>f'Order {orderId}'</code><code>sys.secret['ORDERS_KEY']</code>
+      </div>
+    </div>
+  </section>
+
+  <section class="idea">
+    <h2>3. Two gauges</h2>
+    <p>Shows the run-time half: one run filling up toward the two limits that stop it.</p>
+    <div class="i3">
+      <div class="row"><b>Time</b><div class="bar"><i style="width:22%"></i></div><span>13 s of 60 s</span></div>
+      <div class="row"><b>LLM cost</b><div class="bar"><i style="width:8%"></i></div><span>$0.08 of $1.00</span></div>
+      <div class="stop">A run stops at either limit.</div>
+    </div>
+  </section>
+
+  <section class="idea">
+    <h2>4. Layers</h2>
+    <p>Shows the controls as rings around the agent. Anything that reaches the agent, or leaves it, crosses every ring.</p>
+    <svg viewBox="0 0 680 330" role="img" aria-label="Idea 4" style="max-width:680px">
+      <rect class="f-soft s-line" x="20" y="10" width="640" height="310" rx="28"/>
+      <text class="t-muted" x="340" y="34" font-size="13" font-weight="600" text-anchor="middle">Compile-time checks</text>
+      <rect class="f-card s-line" x="70" y="48" width="540" height="252" rx="24"/>
+      <text class="t-muted" x="340" y="72" font-size="13" font-weight="600" text-anchor="middle">Allowlist</text>
+      <rect class="f-soft s-line" x="120" y="86" width="440" height="194" rx="20"/>
+      <text class="t-muted" x="340" y="110" font-size="13" font-weight="600" text-anchor="middle">Profiles and secret vault</text>
+      <rect class="f-card s-blue" x="170" y="124" width="340" height="136" rx="16" stroke-width="1.6"/>
+      <text class="t-blue" x="340" y="148" font-size="13" font-weight="600" text-anchor="middle">Time and cost limits</text>
+      <rect class="f-blue" x="260" y="166" width="160" height="70" rx="12"/>
+      <text x="340" y="207" font-size="17" font-weight="650" text-anchor="middle" fill="#fff">Agent</text>
+    </svg>
+  </section>
+
+  <section class="idea">
+    <h2>5. Four things that do not happen</h2>
+    <p>Shows the controls working: four attempts and how each one ends.</p>
+    <div class="i5">
+      <div><div class="try"><code>open('/etc/passwd')</code></div><div class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div class="out">Not on the allowlist</div><div class="when">compile time</div></div>
+      <div><div class="try">Code written by an LLM</div><div class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div class="out">Never run</div><div class="when">compile time</div></div>
+      <div><div class="try">A host no profile names</div><div class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div class="out">Cannot be reached</div><div class="when">run time</div></div>
+      <div><div class="try">A run past 60 seconds</div><div class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div><div class="out">Stopped</div><div class="when">run time</div></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
