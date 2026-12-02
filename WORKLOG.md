@@ -3666,3 +3666,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Conversation page, "without prewiring"
 - "Agree on names" now opens: "Agents build on each other without prewiring: no agent names another agent. What they share is names: the prompt name..." (html + txt). Ties the hero's wording to the naming section.
+
+## 2026-12-02: Reports docs index, retention out of the intro
+- Lead no longer carries the 7-day limit. Retention sentences moved under "What is recorded", with a link to Data privacy (which has the retention table). Docs rebuilt. `docsrc/gui/reports.html` lead still opens with the 7-day limit (not changed, reported).
