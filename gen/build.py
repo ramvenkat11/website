@@ -447,7 +447,7 @@ def header(depth) -> str:
         <div class="nav-menu-list">
           <a class="navlink" href="{r}development.html">Agent development</a>
           <a class="navlink" href="{r}runtime.html">Controlled runtime</a>
-          <a class="navlink" href="{r}search.html">Semantic search</a>
+          <a class="navlink" href="{r}search.html">Search</a>
           <a class="navlink" href="{r}conversation.html">Conversation</a>
           <a class="navlink" href="{r}harness.html">Focused agents vs skills</a>
         </div>

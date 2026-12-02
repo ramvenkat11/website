@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>Semantic search — Tactet</title>
-<meta name="description" content="Semantic search reads a request written in plain language and returns the agent built to handle it, based on meaning rather than keywords.">
-<meta property="og:title" content="Semantic search — Tactet">
-<meta property="og:description" content="Semantic search reads a request written in plain language and returns the agent built to handle it, based on meaning rather than keywords.">
+<title>Search — Tactet</title>
+<meta name="description" content="Search in Tactet is semantic. Users say what they need in plain language, and search matches each request to the agent built to handle it, by meaning and not by keywords. It returns up to three agents, best first.">
+<meta property="og:title" content="Search — Tactet">
+<meta property="og:description" content="Search in Tactet is semantic. Users say what they need in plain language, and search matches each request to the agent built to handle it, by meaning and not by keywords. It returns up to three agents, best first.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/search.html">
 <meta property="og:url" content="https://tactet.com/search.html">
@@ -34,7 +34,7 @@
         <div class="nav-menu-list">
           <a class="navlink" href="development.html">Agent development</a>
           <a class="navlink" href="runtime.html">Controlled runtime</a>
-          <a class="navlink" href="search.html" aria-current="page">Semantic search</a>
+          <a class="navlink" href="search.html" aria-current="page">Search</a>
           <a class="navlink" href="conversation.html">Conversation</a>
           <a class="navlink" href="harness.html">Focused agents vs skills</a>
         </div>
@@ -59,46 +59,36 @@
 <main>
   <section class="page-hero">
     <div class="container">
-      <h1>Semantic search</h1>
-      <p class="lead">Search reads a request in plain language and returns the agent built to handle it. The exchange below is the same whether it comes from the UI, a bot, or a custom client.</p>
+      <h1>Search</h1>
+      <p class="lead">Search in Tactet is semantic. Users say what they need in plain language, and search matches each request to the agent built to handle it, by meaning and not by keywords.</p>
     </div>
   </section>
 
-  <section class="fw-sec fw-first" id="what-search-is-not">
+  <section class="fw-sec fw-first" id="returns">
     <div class="container">
       <div class="section-head">
-        <h2>What search is not</h2>
-        <p>Search in Tactet is neither keyword search (BM25) nor asking an LLM to pick an agent. It is semantic search: search that matches based on meaning and intention. <a href="docs/search/search-quality.html">Search quality</a> explains why.</p>
+        <h2>What search returns</h2>
+        <p>Search returns up to three agents, with the best match first. A search takes under a&nbsp;second. A request and a description do not need to share any words, or even a language.</p>
+      </div>
+      <div class="fw-text">
+        <p>Search scales. It is tested with up to 10,000 agents. With 1,000 agents, the right agent is among those returned for 95.7% of requests. With 10,000 agents, it is among those returned for 88.2%. <a href="docs/search/search-quality.html">Search quality</a> has the full results and explains why Tactet uses semantic search.</p>
       </div>
     </div>
   </section>
 
-  <section class="fw-sec" id="the-call">
+  <section class="fw-sec" id="client">
     <div class="container">
-      <figure class="anno" aria-label="A search call and its response, annotated">
-        <div class="codecard"><div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">POST /api/exec/search</span></div><pre><code><span class=cm>// the request</span>
-{ <span class="al" data-n="1"><span class=key>&quot;request&quot;</span>: <span class=str>&quot;Book a trip to New York&quot;</span></span> }
-<span class="al-note" style="margin-left:2ch"><span class="an">1</span>The user&rsquo;s words exactly as typed. No agent name, keyword, or menu.</span>
-<span class=cm>// the response</span>
-{
-  <span class=key>&quot;success&quot;</span>: <span class=kw>true</span>,
-  <span class="al" data-n="2"><span class=key>&quot;searchResults&quot;</span>: [</span>
-<span class="al-note" style="margin-left:2ch"><span class="an">2</span>Zero, one, two or three agents, with the best match first. Search returns one when the request clearly belongs to a single agent, two or three when the request is ambiguous or descriptions overlap, and none when nothing fits. If nothing fits a new request, no agent runs.</span>    {
-      <span class="al" data-n="3"><span class=key>&quot;agentName&quot;</span>: <span class=str>&quot;travel_desk&quot;</span>,</span>
-<span class="al-note" style="margin-left:6ch"><span class="an">3</span>Search only finds matches. The client calls <code>execAgent</code> with the agent name and the same request, either immediately or after asking the user to choose.</span>      <span class=key>&quot;agentTitle&quot;</span>: <span class=str>&quot;Travel desk&quot;</span>
-    }
-  ]
-}</code></pre></div>
-        <ol class="anno-notes">
-          <li data-n="1"><span class="an">1</span>The user&rsquo;s words exactly as typed. No agent name, keyword, or menu.</li>
-          <li data-n="2"><span class="an">2</span>Zero, one, two or three agents, with the best match first. Search returns one when the request clearly belongs to a single agent, two or three when the request is ambiguous or descriptions overlap, and none when nothing fits. If nothing fits a new request, no agent runs.</li>
-          <li data-n="3"><span class="an">3</span>Search only finds matches. The client calls <code>execAgent</code> with the agent name and the same request, either immediately or after asking the user to choose.</li>
-        </ol>
-        <svg class="anno-svg" aria-hidden="true"></svg>
-      </figure>
+      <div class="section-head">
+        <h2>What a client does with the results</h2>
+        <p>Search only finds the matching agents. The client decides what happens next:</p>
+      </div>
       <div class="fw-text">
-        <p>Search works from meaning, not specific words. A request and a description do not need to share any words or even a language. A search takes under a&nbsp;second.</p>
-        <p>Tactet tests the search and publishes the results. With 1,000 agents, the right agent came first for 89.3% of 10,000 requests and was among the agents returned for 95.7%. Even with 10,000 agents, it was among the agents returned for 88.2%. See <a href="docs/search/search-quality.html">Search quality</a>.</p>
+        <ul>
+          <li>run the best match at once,</li>
+          <li>run a single match at once and offer a choice when there are two or three,</li>
+          <li>or always show the matches and let the user choose.</li>
+        </ul>
+        <p>The search call is the same from the Tactet&nbsp;UI, a chat bot, an agent harness or a custom client. See <a href="docs/search/search-settings.html">Search settings</a>.</p>
       </div>
     </div>
   </section>
@@ -107,7 +97,7 @@
     <div class="container">
       <div class="section-head">
         <h2>The description is what search matches against</h2>
-        <p>A developer describes each agent in plain language (most major languages) after publishing it. Search indexes that description and matches every request against it. The request above matched this one.</p>
+        <p>A developer describes each agent in plain language (most major languages) after publishing it. Search indexes that description and matches every request against it. A request such as &ldquo;Book a trip to New York&rdquo; matches this one.</p>
       </div>
       <figure class="desc-example" aria-label="The description of the Travel desk agent">
         <div class="desc-head"><span class="st-label">travel_desk</span><span class="st-hint">Travel desk</span></div>
@@ -116,6 +106,15 @@
       <div class="fw-text">
         <p>A description should be written with the user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as &ldquo;calls the travel API and summarizes the JSON&rdquo;, matches poorly because users do not ask for a mechanism. The check that runs when a description is submitted returns it to the developer with an explanation of what to change. When two agents accidentally overlap, a request in their shared area returns both. More precise descriptions separate them. See <a href="docs/search/describing-an-agent.html">Describing an agent</a>.</p>
         <p><a href="docs/search/tags.html">Tags</a> divide an account&rsquo;s agents into pools, such as one for the help desk and another for finance. When no tag is given, every tag is searched.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fw-sec" id="how">
+    <div class="container">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>Search builds a semantic index from the description of each agent. Each request is matched against that index. <a href="docs/search/search-quality.html">Search quality</a> explains why Tactet uses a semantic index.</p>
       </div>
     </div>
   </section>
@@ -163,33 +162,5 @@
 
 <script src="js/config.js"></script>
 <script src="js/site.js"></script>
-<script>
-(function () {
-  function draw(fig) {
-    var svg = fig.querySelector(".anno-svg");
-    var box = fig.getBoundingClientRect();
-    if (!svg || !box.width || getComputedStyle(svg).display === "none") return;
-    var id = "ah" + Array.prototype.indexOf.call(document.querySelectorAll(".anno"), fig);
-    svg.setAttribute("viewBox", "0 0 " + box.width + " " + box.height);
-    var edge = fig.querySelector(".codecard").getBoundingClientRect().right - box.left + 24;
-    var paths = "";
-    fig.querySelectorAll(".anno-notes li").forEach(function (li) {
-      var line = fig.querySelector('.al[data-n="' + li.dataset.n + '"]');
-      if (!line) return;
-      var a = line.getBoundingClientRect(), b = li.getBoundingClientRect();
-      var x1 = b.left - box.left - 10, y1 = b.top - box.top + 12;
-      var x2 = a.right - box.left + 8, y2 = a.top - box.top + a.height / 2;
-      var mx = (x1 + edge) / 2;
-      paths += '<path marker-end="url(#' + id + ')" d="M' + x1 + " " + y1 + " C" + mx + " " + y1 + " " + mx + " " + y2 + " " + edge + " " + y2 + " L" + x2 + " " + y2 + '"/>';
-    });
-    svg.innerHTML = '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>' + paths;
-  }
-  function drawAll() { document.querySelectorAll(".anno").forEach(draw); }
-  drawAll();
-  window.addEventListener("resize", drawAll);
-  window.addEventListener("load", drawAll);
-  if (document.fonts) document.fonts.ready.then(drawAll);
-})();
-</script>
 </body>
 </html>

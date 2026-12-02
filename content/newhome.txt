@@ -1,42 +1,7 @@
-You did not talk about unsafe Python:
+Search page top part needs to be rewritten. Write a md file.
 
-⏺ The agent compiler checks every Python expression in an agent before the agent can be saved. An expression that breaks a rule is refused with a message saying why. The checks are in compiler/validateexpr.py, unless noted otherwise.
+What search is not - is not needed.
 
-  What the compiler refuses
+The top picture is completely made up and means nothing.
 
-  1. Anything but plain ASCII. Letters, digits, punctuation and whitespace only (compiler/compilehelpers.py:17). This blocks Unicode look-alikes, such as a full-width underscore that Python would quietly turn into a real one to build
-     a dunder.
-  2. More than one expression. An expression must be one Python expression, so statements and code blocks can't be written at all.
-  3. Dunder and private names. Any name starting with _ is refused (compilehelpers.py:22), wherever it appears:
-     - as a variable name: __builtins__;
-     - after a dot: x.__class__;
-     - as a function called by name: __import__();
-     - as a keyword argument name: f(_x=1).
-
-     F-strings are allowed, because the expressions inside them are checked like any other.
-  4. .format() and .format_map(). Their format strings can reach attributes while running ('{0.__class__}'), out of sight of the compiler. This is the one dunder route the check above can't see. F-strings are the allowed replacement
-     (validateexpr.py:51).
-  5. Imports and lambdas.
-  6. Calling something that isn't a named function. For example, f()() or x[0](). When dot access is turned off, only plain name() calls are allowed.
-  7. Assignment inside an expression (:=).
-  8. Deep nesting. Comprehensions nested more than 4 deep, or with more than 3 for clauses, are refused. Both limits are per-account settings.
-  9. Operators the account has turned off. Each arithmetic operator can be refused or replaced with a function the account names (compiler/oprewriter.py). The point is to catch things like 10**10**10 or a huge <<.
-  10. Loose use of sys. sys can only appear as sys.<member>, and the member must be one that's always there or one the account has enabled (compiler/usednames.py). It can't be passed around whole.
-  11. Secrets reached indirectly. A secret can only be read as sys.secret['NAME'], with the name written out. Computed keys, or passing sys.secret on, are refused, so every secret an agent uses is visible in its definition. The
-      secrets it uses are also listed for review.
-  12. Commands in places they can't work (compiler/agentcompiler.py:43):
-      - ask inside a for loop or an onError block;
-      - end in a function the AI model calls as a tool.
-
-  What the agent server checks instead
-
-  Which functions an expression may call is decided by the account's expression allowlist, on the agent server. The compiler collects every name an expression uses and passes the list on. It also checks that every variable read is
-  set somewhere in the agent.
-
-  One gap worth knowing about
-
-  The compiler doesn't block any function by name. There is a commented-out blocklist (eval, getattr, open, and so on) at compiler/compilehelpers.py:49. So getattr(x, '__class__') gets past the dunder check, because there '__class__'
-  is a string, not a name. Only the allowlist stops it: it is safe as long as no account's allowlist includes getattr, eval, exec, vars or open.
-
-You did not talk about operator overloading.
-
+We have to say search return 0 to 3 results and refer to search quality for more.

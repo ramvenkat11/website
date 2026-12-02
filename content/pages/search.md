@@ -1,0 +1,53 @@
+# Search
+
+Search in Tactet is semantic. Users say what they need in plain language, and search matches each request to the agent built to handle it, by meaning and not by keywords.
+
+## What search returns
+
+Search returns up to three agents, with the best match first. A search takes under a second. A request and a description do not need to share any words, or even a language.
+
+Search scales. It is tested with up to 10,000 agents. With 1,000 agents, the right agent is among those returned for 95.7% of requests. With 10,000 agents, it is among those returned for 88.2%. Search quality has the full results and explains why Tactet uses semantic search.
+
+## What a client does with the results
+
+Search only finds the matching agents. The client decides what happens next:
+
+- run the best match at once,
+- run a single match at once and offer a choice when there are two or three,
+- or always show the matches and let the user choose.
+
+The search call is the same from the Tactet UI, a chat bot, an agent harness or a custom client. See Search settings.
+
+## The description is what search matches against
+
+A developer describes each agent in plain language (most major languages) after publishing it. Search indexes that description and matches every request against it. A request such as "Book a trip to New York" matches this one.
+
+[figure: The description of the Travel desk agent. Unchanged.]
+
+A description should be written with the user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as "calls the travel API and summarizes the JSON", matches poorly because users do not ask for a mechanism. The check that runs when a description is submitted returns it to the developer with an explanation of what to change. When two agents accidentally overlap, a request in their shared area returns both. More precise descriptions separate them. See Describing an agent.
+
+Tags divide an account's agents into pools, such as one for the help desk and another for finance. When no tag is given, every tag is searched.
+
+## How it works
+
+Search builds a semantic index from the description of each agent. Each request is matched against that index. Search quality explains why Tactet uses a semantic index.
+
+## Ask for something, in your own words
+
+The Chat with agents demo runs in a live Tactet account with 200 agents, from human resources and finance to engineering and sales. Ask for something, and the matched agent runs and answers with mock data.
+
+## Where to read more
+
+The search section of the documentation covers how matching works, describing an agent, tags, search settings, and search quality. The REST API's search call does over the API what the search box does in the UI.
+
+> NOTE, NOT ON THE PAGE. Written 2026-12-02 from Ram's notes in content/newhome.txt and applied the same day to html/search.html and content/pages/search.txt. The page keeps its small "Live demo" label above the demo heading.
+>
+> NOTE, NOT ON THE PAGE. Removed from the top of the page: the section "What search is not", the annotated search call and response (the top picture), and the paragraph of accuracy figures (89.3%, 95.7%, 88.2%). The page now says that search returns zero to three agents and points to Search quality for the rest.
+>
+> NOTE, NOT ON THE PAGE. New at the top: the lead, "What search returns" and "What a client does with the results". Sources: docs pages How matching works (when one, two or three, or no agents come back; "under a second") and Search settings (the three client behaviors).
+>
+> NOTE, NOT ON THE PAGE. Unchanged from "The description is what search matches against" down, except one sentence: "The request above matched this one" referred to the removed picture, so it now names the request ("Book a trip to New York").
+>
+> NOTE, NOT ON THE PAGE. The top of the page now has no picture. The Travel desk description card is the first figure.
+>
+> NOTE, NOT ON THE PAGE. Links intended: Search quality (docs/search/search-quality.html), Search settings (docs/search/search-settings.html); existing links on the kept text stay.
