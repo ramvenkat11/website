@@ -3573,3 +3573,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Conversation and harness page titles
 - `html/conversation.html` h1 "Conversation" (was "Conversations let agents build on each other."); `html/harness.html` h1 "Using Tactet from an agent harness" (was "Open your business workflows to Claude Code with one skill"). Text copies match. Conversation meta description still opens with the old sentence (reported to Ram, left); harness descriptions did not carry the old line.
+
+## 2026-12-01: Feature pages, label above the heading removed
+- Ram: with plain-name headings the small label (kicker) above the h1 only repeats it. Removed the page-hero kicker on conversation, harness, search, runtime and development pages. Development h1 is now "Agent development" (Ram: "A complete agent framework with nothing new to learn" is already on the home page). Text copies (`content/pages/*.txt`, `development.md`) no longer carry the label line. Section-level kickers inside the pages are unchanged.
+- Rendered the heroes of conversation, harness and development at nine widths light+dark; looked at conversation 1280 light and harness 384 dark.
+- Development meta description still opens "Tactet is a complete agent framework with nothing new to learn." (reported, left).
