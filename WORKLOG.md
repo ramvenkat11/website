@@ -3569,3 +3569,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Search page title
 - `html/search.html` h1 is now "Semantic search" (was "Users do not choose agents. They say what they need."); `content/pages/search.txt` matches.
+- Meta description and og:description on search.html no longer carry the old line; they now start "Semantic search reads a request written in plain language…". Title tag "Search — Tactet" unchanged.
