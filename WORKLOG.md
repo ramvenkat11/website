@@ -3709,3 +3709,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Home for the list: docs Python expressions ("What the cloud service refuses"); added the import row, the format-method workaround and the "reported with the path" sentence that only Compile rules had.
 - Pointers instead of lists: Compile rules ("What validation refuses"), Allowlist ("What is always refused"; "Functions to keep off the allowlist" stays), Controlled execution, Trace and validation. Docs rebuilt.
 - Runtime web page: section "Unsafe Python is refused" removed; it is now one point under "Decided before an agent runs" linking to Python expressions, plus a short point on operators linking to Compile rules. md and txt synced.
+
+## 2026-12-02: Runtime page figure redrawn as a pipeline
+- `.rt-pipe` replaces the four-gate figure: Draft -> 1 Validate (five checks, "Any failure is refused, with the reason") -> 2 Publish (Version 3, unchanged while it runs) -> 3 Run (agent server boundary with five controls, "Every run is recorded"). Row on desktop, stacked with down arrows at 860 and below. New token --warn (light #b45309, dark #fbbf24 in both dark blocks). Old .rt-fig/.rt-gates CSS removed. aria-label rewritten; md and txt figure placeholders updated.
+- Rendered at all nine widths light+dark; looked at 1280 light, 1000 light and dark, 700 light, 375 light, 320 dark.
