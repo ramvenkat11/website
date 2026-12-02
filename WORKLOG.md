@@ -3638,3 +3638,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Focused agents draft in md
 - `content/pages/docs/tactet-agents.md` now holds a fuller draft (general-purpose contrast, what counts as one task, too-broad example, what focus provides, requests with several parts), formal register, with NOTE lines. Docs page not changed; Ram will edit the md, then apply.
+
+## 2026-12-02: Focused agents docs page applied
+- `docsrc/introduction/tactet-agents.html` now matches `content/pages/docs/tactet-agents.md` (six new parts, links added); docs rebuilt. Meta description comes from the unchanged first paragraph.
+- Stale neighbour, not changed: `docsrc/introduction/what-is-tactet.html` says "Agent language" and "hundreds of independent agents".
