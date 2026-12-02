@@ -4,7 +4,7 @@ Every agent server builds a runtime from the account’s configuration and runs 
 
 [figure: The orders agent, annotated with what the runtime supplies]
 
-An agent is a definition written by a developer, validated with a real run before publication, versioned, and kept unchanged while it runs. Credentials stay out of the definition using a secret vault. An agent does not talk to other agents; by design, the conversation is the only channel between agents.
+An agent is a definition written by a developer, validated with a real run before publication, versioned, and kept unchanged while it runs. Credentials stay out of the definition using a secret vault. An agent does not talk to other agents. By design, the conversation is the only channel between agents.
 
 
 ## What the runtime holds
@@ -13,16 +13,27 @@ An agent server stores no state of its own, but it holds a runtime in memory. Th
 
 [figure: The parts of the runtime: guardrails, profiles and operations]
 
-Guardrails limit what an expression can do. The allowlist defines what it can access, the compile rules define which operators and expression forms are accepted, and the runtime limits cap loop iterations, database rows, and definition length. Profiles are the only way to reach models, APIs, databases, and MCP servers. Every HTTP call goes through a connection pool sized by administrators. Hooks are your own code. They run around agent runs and publishing, before LLM and API calls, and when handling conversation state, secrets, and encryption keys. Every part has a version, so two people cannot silently overwrite each other, and every change is recorded in the audit log.
+Guardrails limit what an expression can do. The allowlist defines what it can access, the compile rules define which operators and expression forms are accepted, and the runtime limits cap loop iterations, database rows, and definition length.
+
+Profiles are the only way to reach models, APIs, databases, and MCP servers.
+
+Connection pools. Every HTTP call goes through a connection pool sized by administrators.
+
+Hooks are the organization’s own code. They run around agent runs and publishing, before LLM and API calls, and when handling conversation state, secrets, and encryption keys.
+
+Versions. Every part has a version, so two people cannot silently overwrite each other, and every change is recorded in the audit log.
 
 
 ## Two limits on every agent: time and cost
 
 Every agent has two limits and is published and run with both.
 
-The time limit is the number of seconds one agent run may take. A run that exceeds it ends with the result code timedOut. The LLM cost limit is the amount, in US dollars, that one run may spend on LLM calls. The agent server calculates the cost of every call using the LLM profile, stops the run when the total exceeds the limit, and tells the user why. An agent that looks up one record can be limited to a few seconds and a few cents; an agent that researches a question can receive more of both. A new draft starts with default limits, and its validation run must stay within them. Publishing applies the same limits to the agent. A developer can change the limits on a published agent, and the reports show how much time and money each agent’s runs use. See Time and cost limits in the docs.
+The time limit is the number of seconds one agent run may take. A run that exceeds it ends with the result code timedOut.
 
-Every agent server
+The LLM cost limit is the amount, in US dollars, that one run may spend on LLM calls. The agent server calculates the cost of every call using the LLM profile, stops the run when the total exceeds the limit, and tells the user why. An agent that looks up one record can be limited to a few seconds and a few cents. An agent that researches a question can receive more of both.
+
+Defaults. A new draft starts with default limits, and its validation run must stay within them. Publishing applies the same limits to the agent. A developer can change the limits on a published agent, and the reports show how much time and money each agent’s runs use. See Time and cost limits in the documentation.
+
 
 
 ## A change is live on the next agent run, on every server
@@ -44,7 +55,7 @@ When an agent run starts, the agent server contacts the cloud service. The reply
 
 The server builds a new runtime from the changed parts and the unchanged parts of the old runtime. The agent run then starts with the new runtime. Two servers that start the same agent at the same time use the same runtime.
 
-An agent keeps the runtime it started with for the entire run. The old runtime’s connections stay open until the last agent using them finishes, so a change never interrupts an agent in the middle of a call. The agent server is a stateless process. The agent servers run in your own environment, as a load-balanced cluster.
+An agent keeps the runtime it started with for the entire run. The old runtime’s connections stay open until the last agent using them finishes, so a change never interrupts an agent in the middle of a call. The agent server is a stateless process. The agent servers run in the organization’s own environment, as a load-balanced cluster.
 
 
 ## What leaves the agent server

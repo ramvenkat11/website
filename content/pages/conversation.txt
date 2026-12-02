@@ -9,7 +9,7 @@ A conversation is unique and belongs to one user. A conversation is encrypted an
 
 Users hold conversations from the UI, or from Slack, Microsoft Teams and Google Chat with a bot. In this example, a user books a trip and then files its expenses. Two independent agents do the work in a single conversation.
 
-[figure: one conversation across two agents, with four notes. Discovery: search matches the first request to the Travel desk agent. Human in the loop: the agent asks before booking. Conversation state: the platform saves the state when the agent ends. Building on each other: the follow-up is matched to the Reimbursements agent, which continues the same message history.]
+[figure: one conversation across two agents, with four notes. Discovery: search matches the first request to the Travel desk agent. Human-in-the-loop: the agent asks before booking. Conversation state: the platform saves the state when the agent ends. Building on each other: the follow-up is matched to the Reimbursements agent, which continues the same message history.]
 
 
 ## What a conversation keeps
@@ -40,16 +40,16 @@ Each prompt has a name, and that name connects agents. A second agent continues 
 
 Agents build on each other through names: the prompt name that continues the exchange, and the conversation variables that pass one agent’s findings to the next. The system does not enforce these names, so an enterprise must agree on them before its agents can work together.
 
-A naming scheme can be short: one standard prompt name, such as chat, for every agent’s exchange with the user, and one name for each item agents pass to each other, such as conv.trip, conv.customer, or conv.order, along with what it holds. An agent that follows the scheme fits into any conversation in the account. An agent that invents its own names starts with nothing and leaves nothing the next agent can find. See Agreeing on names in the documentation.
+A naming scheme can be short: one standard prompt name, such as chat, for every agent’s exchange with the user, and one name for each item agents pass to each other, such as conv.trip, conv.customer, or conv.order, along with what it holds. An agent that follows the scheme fits into any conversation in the account. An agent that invents its own names starts with nothing and leaves nothing the next agent can find. See Agree on names in the documentation.
 
 
 ## A follow-up can go to a different agent
 
 A follow-up in a conversation is searched like a new request. If it belongs to another agent, that agent runs next with the conversation’s state already in place. If no new agent matches a follow-up, the agent that answered last answers again.
 
-What a client does with the matches depends on its search behavior. By default the UI runs the best match immediately; it can be set to run only a single match, or always show the matches, including the last agent that ran.
+What a client does with the matches depends on its search behavior. By default the UI runs the best match immediately. It can be set to run only a single match, or always show the matches, including the last agent that ran.
 
-The client always decides which agent runs next. An agent cannot run another agent. A request with several parts is coordinated from outside: an agent harness with the Tactet skill splits the request, sends each part through search and execAgent in the same conversation, and combines the results into one answer. See How agents build on each other.
+The client always decides which agent runs next. An agent cannot run another agent. A request with several parts is coordinated from outside: an agent harness with the Tactet skill splits the request, sends each part through search and execAgent in the same conversation, and combines the results into one answer. See Agents building on each other.
 
 Live demo
 
@@ -61,4 +61,4 @@ The Chat with agents demo runs in a live Tactet account with 200 agents, from hu
 
 ## Where to read more
 
-Conversation state covers what is saved and when. How agents build on each other covers who decides what runs next, and Prompts covers scope and the prompt name. In the REST API, running agents covers the call above and conversations covers listing, renaming, pinning and deleting.
+Conversation state covers what is saved and when. Agents building on each other covers who decides what runs next, and Prompts covers scope and the prompt name. In the REST API, running agents covers the call above and conversations covers listing, renaming, pinning and deleting.

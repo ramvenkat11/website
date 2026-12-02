@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Conversation — Tactet</title>
-<meta name="description" content="Conversations let agents build on each other. In Tactet, an agent does not call another agent directly. Instead, conversations carry the work from one agent to the next.">
+<meta name="description" content="In Tactet, an agent does not call another agent directly. Instead, conversations carry the work from one agent to the next.">
 <meta property="og:title" content="Conversation — Tactet">
-<meta property="og:description" content="Conversations let agents build on each other. In Tactet, an agent does not call another agent directly. Instead, conversations carry the work from one agent to the next.">
+<meta property="og:description" content="In Tactet, an agent does not call another agent directly. Instead, conversations carry the work from one agent to the next.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/conversation.html">
 <meta property="og:url" content="https://tactet.com/conversation.html">
@@ -47,7 +47,7 @@
           <a class="navlink" href="demo-trace.html">Trace an agent run</a>
         </div>
       </details>
-      <a class="navlink" href="why.html">Why us</a>
+      <a class="navlink" href="why.html">Why Tactet</a>
       <a class="navlink" href="docs/index.html">Docs</a>
       <a class="navlink" href="pricing.html">Pricing</a>
       <a class="navlink" href="about.html">About</a>
@@ -83,7 +83,7 @@
               <span class="submit">Submit</span>
             </div>
           </div>
-          <aside class="cv-note r3"><b><a href="docs/commands/ask.html">Human in the loop</a></b>The agent&rsquo;s state is stored, and when the user answers, the agent continues from where it paused.</aside>
+          <aside class="cv-note r3"><b><a href="docs/commands/ask.html">Human-in-the-loop</a></b>The agent&rsquo;s state is stored, and when the user answers, the agent continues from where it paused.</aside>
           <div class="turn-agent r4">
             <div class="msg"><span class="by"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Travel desk</span>Booked UA1191 and the hotel night. The confirmation is in your inbox.</div>
           </div>
@@ -134,7 +134,7 @@
         <p>Agents build on each other through names: the prompt name that continues the exchange, and the conversation variables that pass one agent&rsquo;s findings to the next. The system does not enforce these names, so an enterprise must agree on them before its agents can work together.</p>
       </div>
       <div class="fw-text">
-        <p>A naming scheme can be short: one standard prompt name, such as <code>chat</code>, for every agent&rsquo;s exchange with the user, and one name for each item agents pass to each other, such as <code>conv.trip</code>, <code>conv.customer</code>, or <code>conv.order</code>, along with what it holds. An agent that follows the scheme fits into any conversation in the account. An agent that invents its own names starts with nothing and leaves nothing the next agent can find. See <a href="docs/agent-execution/building-on-each-other.html#agree-on-names">Agreeing on names</a> in the documentation.</p>
+        <p>A naming scheme can be short: one standard prompt name, such as <code>chat</code>, for every agent&rsquo;s exchange with the user, and one name for each item agents pass to each other, such as <code>conv.trip</code>, <code>conv.customer</code>, or <code>conv.order</code>, along with what it holds. An agent that follows the scheme fits into any conversation in the account. An agent that invents its own names starts with nothing and leaves nothing the next agent can find. See <a href="docs/agent-execution/building-on-each-other.html#agree-on-names">Agree on names</a> in the documentation.</p>
       </div>
     </div>
   </section>
@@ -146,8 +146,8 @@
         <p>A follow-up in a conversation is searched like a new request. If it belongs to another agent, that agent runs next with the conversation&rsquo;s state already in place. If no new agent matches a follow-up, the agent that answered last answers again.</p>
       </div>
       <div class="fw-text">
-        <p>What a client does with the matches depends on its <a href="docs/search/search-settings.html">search behavior</a>. By default the UI runs the best match immediately; it can be set to run only a single match, or always show the matches, including the last agent that ran.</p>
-        <p>The client always decides which agent runs next. An agent cannot run another agent. A request with several parts is coordinated from outside: an agent harness with the Tactet skill splits the request, sends each part through search and <code>execAgent</code> in the same conversation, and combines the results into one answer. See <a href="docs/agent-execution/building-on-each-other.html">How agents build on each other</a>.</p>
+        <p>What a client does with the matches depends on its <a href="docs/search/search-settings.html">search behavior</a>. By default the UI runs the best match immediately. It can be set to run only a single match, or always show the matches, including the last agent that ran.</p>
+        <p>The client always decides which agent runs next. An agent cannot run another agent. A request with several parts is coordinated from outside: an agent harness with the Tactet skill splits the request, sends each part through search and <code>execAgent</code> in the same conversation, and combines the results into one answer. See <a href="docs/agent-execution/building-on-each-other.html">Agents building on each other</a>.</p>
       </div>
     </div>
   </section>
@@ -166,7 +166,7 @@
     <div class="container">
       <div class="section-head">
         <h2>Where to read more</h2>
-        <p><a href="docs/agent-execution/conversation-state.html">Conversation state</a> covers what is saved and when. <a href="docs/agent-execution/building-on-each-other.html">How agents build on each other</a> covers who decides what runs next, and <a href="docs/agent-definition/prompts.html">Prompts</a> covers scope and the prompt name. In the REST API, <a href="docs/rest-api/running-agents.html">running agents</a> covers the call above and <a href="docs/rest-api/conversations.html">conversations</a> covers listing, renaming, pinning and deleting.</p>
+        <p><a href="docs/agent-execution/conversation-state.html">Conversation state</a> covers what is saved and when. <a href="docs/agent-execution/building-on-each-other.html">Agents building on each other</a> covers who decides what runs next, and <a href="docs/agent-definition/prompts.html">Prompts</a> covers scope and the prompt name. In the REST API, <a href="docs/rest-api/running-agents.html">running agents</a> covers the call above and <a href="docs/rest-api/conversations.html">conversations</a> covers listing, renaming, pinning and deleting.</p>
       </div>
     </div>
   </section>

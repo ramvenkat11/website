@@ -1,6 +1,6 @@
 # Semantic search
 
-Search reads a request in plain language and returns the agent built to handle it. The exchange below is the same whether it comes from the UI, a bot, or your own client.
+Search reads a request in plain language and returns the agent built to handle it. The exchange below is the same whether it comes from the UI, a bot, or a custom client.
 
 
 ## What search is not
@@ -11,14 +11,16 @@ Search in Tactet is neither keyword search (BM25) nor asking an LLM to pick an a
 
 Search works from meaning, not specific words. A request and a description do not need to share any words or even a language. A search takes under a second.
 
+Tactet tests the search and publishes the results. With 1,000 agents, the right agent came first for 89.3% of 10,000 requests and was among the agents returned for 95.7%. Even with 10,000 agents, it was among the agents returned for 88.2%. See Search quality.
+
 
 ## The description is what search matches against
 
-A developer describes each agent in natural language (most major languages) after publishing it. Search indexes that description and matches every request against it. The request above matched this one.
+A developer describes each agent in plain language (most major languages) after publishing it. Search indexes that description and matches every request against it. The request above matched this one.
 
 [figure: The description of the Travel desk agent]
 
-A description should be written with the user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as “calls the travel API and summarizes the JSON”, matches poorly because users do not ask for a mechanism. The check that runs when a description is submitted returns it to the developer with an explanation of what to change. When two agents accidentally overlap, a request in their shared area returns both. More precise descriptions separate them. See describing an agent.
+A description should be written with the user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as “calls the travel API and summarizes the JSON”, matches poorly because users do not ask for a mechanism. The check that runs when a description is submitted returns it to the developer with an explanation of what to change. When two agents accidentally overlap, a request in their shared area returns both. More precise descriptions separate them. See Describing an agent.
 
 Tags divide an account’s agents into pools, such as one for the help desk and another for finance. When no tag is given, every tag is searched.
 

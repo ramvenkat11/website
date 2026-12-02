@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Agent development — Tactet</title>
-<meta name="description" content="Tactet is a complete agent framework with nothing new to learn. An agent is a simple JSON structure with Python expressions and 20 built-in commands. Build with AI writes the agent, and developers refine, validate and publish it in the development environment that is part of the UI.">
+<meta name="description" content="An agent is a simple JSON structure with Python expressions and 20 built-in commands. Build with AI writes the agent, and developers refine, validate and publish it in the development environment that is part of the UI.">
 <meta property="og:title" content="Agent development — Tactet">
-<meta property="og:description" content="Tactet is a complete agent framework with nothing new to learn. An agent is a simple JSON structure with Python expressions and 20 built-in commands. Build with AI writes the agent, and developers refine, validate and publish it in the development environment that is part of the UI.">
+<meta property="og:description" content="An agent is a simple JSON structure with Python expressions and 20 built-in commands. Build with AI writes the agent, and developers refine, validate and publish it in the development environment that is part of the UI.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/development.html">
 <meta property="og:url" content="https://tactet.com/development.html">
@@ -47,7 +47,7 @@
           <a class="navlink" href="demo-trace.html">Trace an agent run</a>
         </div>
       </details>
-      <a class="navlink" href="why.html">Why us</a>
+      <a class="navlink" href="why.html">Why Tactet</a>
       <a class="navlink" href="docs/index.html">Docs</a>
       <a class="navlink" href="pricing.html">Pricing</a>
       <a class="navlink" href="about.html">About</a>
@@ -60,35 +60,34 @@
   <section class="page-hero">
     <div class="container">
       <h1>Agent development</h1>
-      <p class="lead">An agent is a simple JSON structure with Python expressions. The 20 built&#8209;in commands encapsulate everything an agent needs. Build with AI writes the agent. Developers refine it in the schema&#8209;aware code editor, then validate and publish it from the same place. Every command and setting is defined by a schema. Build with AI, the code editor and validation all work from that schema, in the development environment that is part of the&nbsp;UI.</p>
+      <p class="lead">A focused agent is a simple JSON structure with Python expressions. The 20 built&#8209;in commands encapsulate everything an agent needs. Build with AI writes the agent. Developers refine it in the schema&#8209;aware agent editor, then validate and publish it from the same place. Every command and setting is defined by a schema. Build with AI, the agent editor and validation all work from that schema, in the development environment that is part of the&nbsp;UI.</p>
     </div>
   </section>
 
   <section class="fw-sec fw-first" id="environment">
     <div class="container">
       <div class="section-head">
-        <span class="kicker">Development environment</span>
         <h2>Build, edit, validate, publish, describe</h2>
         <p>The UI includes a complete development environment for agents. An agent goes through five steps before users can run it.</p>
       </div>
       <div class="numbered">
         <div class="step-sec">
           <h2>Build with AI</h2>
-          <p><a href="docs/development/build-with-ai.html">Build with AI</a> writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use, and it knows the profiles and prompts of your account. It never sees your APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.</p>
-          <p>Try the <a href="demo-build.html">Build with AI demo</a> with your own description or one of the examples.</p>
+          <p><a href="docs/development/build-with-ai.html">Build with AI</a> writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use, and it knows the profiles and prompts of the account. It never sees the company&rsquo;s APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.</p>
+          <p>Try the <a href="demo-build.html">Build with AI demo</a> with a description of an agent or one of the examples.</p>
         </div>
         <div class="step-sec">
           <h2>Edit</h2>
-          <p>A <a href="docs/development/drafts.html">draft</a> is private to the developer who created it. The <a href="docs/development/code-editor.html">schema&#8209;aware code editor</a> is built on Monaco, the editor inside Visual Studio Code. It suggests the commands and fields allowed where you are typing, and it points out mistakes as you type.</p>
+          <p>A <a href="docs/development/drafts.html">draft</a> is private to the developer who created it. The <a href="docs/development/code-editor.html">schema&#8209;aware agent editor</a> is built on Monaco, the editor inside Visual Studio Code. It suggests the commands and fields allowed at the cursor, and it points out mistakes as the developer types.</p>
         </div>
         <div class="step-sec">
           <h2>Validate</h2>
           <p>Validation checks the definition against the schema and the security rules. It also confirms that everything the agent names exists in the account. The agent server then runs the draft against a sample request, the validation request, and shows the <a href="docs/development/trace-and-validation.html">trace</a>: every command that ran, the values it received, and what it returned. A draft cannot be published until it validates.</p>
-          <p>The <a href="demo-trace.html">Trace demo</a> shows a trace of a running agent.</p>
+          <p>The <a href="demo-trace.html">Trace an agent run demo</a> shows a trace of a running agent.</p>
         </div>
         <div class="step-sec">
           <h2>Publish</h2>
-          <p><a href="docs/development/publishing.html">Publishing</a> gives the agent a version and makes it ready to execute. When several developers edit the same agent, each works on a separate draft and merges the others&rsquo; changes before publishing.</p>
+          <p><a href="docs/development/publishing.html">Publishing</a> gives the agent a version and makes it ready to run. When several developers edit the same agent, each works on a separate draft and merges the others&rsquo; changes before publishing.</p>
         </div>
         <div class="step-sec">
           <h2>Describe</h2>
@@ -101,9 +100,8 @@
   <section class="fw-sec" id="first-agent">
     <div class="container">
       <div class="section-head">
-        <span class="kicker">Agent definition</span>
         <h2>An agent is a JSON structure with Python expressions</h2>
-        <p>Below is a complete agent, written in JSONC (JSON with comments). It searches a knowledge base for the user&rsquo;s request and has a model write the answer from the best passages.</p>
+        <p>Below is a complete agent, written in JSONC (JSON with comments). It searches a knowledge base for the user&rsquo;s request and has an LLM write the answer from the best passages.</p>
       </div>
       <figure class="anno" aria-label="A complete agent with five notes. The agent has one function, main, with three commands. The api command searches a knowledge base with the user&rsquo;s request, through the knowledgeBase profile. The var command keeps the text of the first five hits in a variable named passages, with a Python list comprehension. The llm command names the openai_mini profile and the prompt named answer, and streams the answer to the user.">
         <div class="codecard"><div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">kb_answer.jsonc</span></div><pre><code>{
@@ -136,7 +134,7 @@
         <svg class="anno-svg" aria-hidden="true"></svg>
       </figure>
       <div class="fw-text">
-        <p>Every value keeps its JSON meaning, with one extension: a string enclosed in braces is a <a href="docs/agent-definition/python-expressions.html">Python expression</a>, evaluated when the agent runs. Any other string is plain text. Most strings are allowed to be a Python expression. The exceptions are names that validation checks, such as function, prompt, profile, variable and MCP tool names, and a few fixed texts such as an ask input's label and options. An expression can read variables, the result of the last command, and what the runtime provides, such as the user&rsquo;s request. Each expression is compiled and validated. It can use only the objects and functions on an <a href="docs/runtime/allowlist.html">allowlist</a> that you create, and it cannot use <a href="docs/runtime/allowlist.html#how-expressions-are-contained">unsafe Python</a>. It runs in a <a href="docs/runtime/controlled-execution.html">controlled runtime</a>.</p>
+        <p>Every value keeps its JSON meaning, with one extension: a string enclosed in braces is a <a href="docs/agent-definition/python-expressions.html">Python expression</a>, evaluated when the agent runs. Any other string is plain text. Most strings are allowed to be a Python expression. The exceptions are names that validation checks, such as function, prompt, profile, variable and MCP tool names, and a few fixed texts such as an ask input's label and options. An expression can read variables, the result of the last command, and what the runtime provides, such as the user&rsquo;s request. Each expression is compiled and validated. It can use only the objects and functions on an <a href="docs/runtime/allowlist.html">allowlist</a> that developers create, and it cannot use <a href="docs/runtime/allowlist.html#how-expressions-are-contained">unsafe Python</a>. It runs in a <a href="docs/runtime/controlled-execution.html">controlled runtime</a>.</p>
       </div>
     </div>
   </section>
@@ -193,7 +191,7 @@
       </figure>
       <div class="fw-text">
         <p>A command is a key, and its value contains the command&rsquo;s fields: an object for most commands, and a single value for simple ones such as <code>progress</code> and <code>trace</code>. To use a command a second time in the same function, add a suffix after a dot: <code>api</code>, then <code>api.2</code>. The <a href="docs/agent-definition/syntax.html">syntax</a> and <a href="docs/agent-definition/structure.html">structure</a> pages explain all the rules.</p>
-        <p>Every run starts in <code>main</code>. Another function runs when a function calls it with <code>func</code> or <code>parallel</code>, or when a model calls it as a tool.</p>
+        <p>Every run starts in <code>main</code>. Another function runs when a function calls it with <code>func</code> or <code>parallel</code>, or when an LLM calls it as a tool.</p>
       </div>
     </div>
   </section>
@@ -201,27 +199,27 @@
   <section class="fw-sec" id="second-agent">
     <div class="container">
       <div class="section-head">
-        <h2>A function can be a tool for the model</h2>
-        <p>This agent answers questions about orders. Its function <code>getOrder</code> looks up one order through an API, and the model decides when to call it.</p>
+        <h2>A function can be a tool for the LLM</h2>
+        <p>This agent answers questions about orders. Its function <code>getOrder</code> looks up one order through an API, and the LLM decides when to call it.</p>
       </div>
-      <figure class="anno" aria-label="An agent with a tool, with six notes. The function getOrder has a description and one typed argument, orderId. Its commands show a progress message, write a log line, call the orders API with the order number in the path, write a trace line, show a second progress message and return the order. The function main has one llm command that lists getOrder in its functions field, so the model can call it.">
+      <figure class="anno" aria-label="An agent with a tool, with six notes. The function getOrder has a description and one typed argument, orderId. Its commands show a progress message, write a log line, call the orders API with the order number in the path, write a trace line, show a second progress message and return the order. The function main has one llm command that lists getOrder in its functions field, so the LLM can call it.">
         <div class="codecard"><div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">orders.jsonc</span></div><pre><code>{
   <span class=cm>// Answers questions about orders.</span>
-  <span class=cm>// The model calls getOrder when it needs one.</span>
+  <span class=cm>// The LLM calls getOrder when it needs one.</span>
   <span class=key>&quot;functions&quot;</span>: {
     <span class=key>&quot;getOrder&quot;</span>: {
       <span class=key>&quot;description&quot;</span>: <span class=str>&quot;Looks up one order by its number.&quot;</span>,
       <span class="al" data-n="1"><span class=key>&quot;args&quot;</span>: { <span class=key>&quot;orderId&quot;</span>: { <span class=key>&quot;type&quot;</span>: <span class=str>&quot;str&quot;</span> } },</span>
-<span class="al-note" style="margin-left:6ch"><span class="an">1</span>A function with a description and typed arguments can be given to a model as a tool. The model reads both, decides when it needs the function, and supplies the arguments.</span>      <span class=key>&quot;commands&quot;</span>: {
+<span class="al-note" style="margin-left:6ch"><span class="an">1</span>A function with a description and typed arguments can be given to an LLM as a tool. The LLM reads both, decides when it needs the function, and supplies the arguments.</span>      <span class=key>&quot;commands&quot;</span>: {
         <span class="al" data-n="2"><span class=key>&quot;progress&quot;</span>: <span class=str>&quot;Looking up the order&quot;</span>,</span>
-<span class="al-note" style="margin-left:8ch"><span class="an">2</span>Each of these two commands is a single line. The <code>progress</code> command shows the user a short message while the agent works. The <code>log</code> command writes a line to the agent server&rsquo;s log, which stays in your environment.</span>        <span class=key>&quot;log&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;Order {orderId} requested by {sys.userEmail}&#x27; }</span>&quot;</span>,
+<span class="al-note" style="margin-left:8ch"><span class="an">2</span>Each of these two commands is a single line. The <code>progress</code> command shows the user a short message while the agent works. The <code>log</code> command writes a line to the agent server&rsquo;s log, which stays in the organization&rsquo;s environment.</span>        <span class=key>&quot;log&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;Order {orderId} requested by {sys.userEmail}&#x27; }</span>&quot;</span>,
         <span class="al" data-n="3"><span class=key>&quot;api&quot;</span>: {</span>
-<span class="al-note" style="margin-left:8ch"><span class="an">3</span>The <code>api</code> command calls the API named by the profile. The host, credentials, and headers come from the profile; only the path comes from the agent. The parsed response is placed in <code>result</code>.</span>          <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;orders&quot;</span>,
+<span class="al-note" style="margin-left:8ch"><span class="an">3</span>The <code>api</code> command calls the API named by the profile. The host, credentials, and headers come from the profile. Only the path comes from the agent. The parsed response is placed in <code>result</code>.</span>          <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;orders&quot;</span>,
           <span class=key>&quot;path&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;/orders/{orderId}&#x27; }</span>&quot;</span>
         },
         <span class="al" data-n="4"><span class=key>&quot;trace&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;Status: {result[&#x27;status&#x27;]}&#x27; }</span>&quot;</span>,</span>
-<span class="al-note" style="margin-left:8ch"><span class="an">4</span>The <code>trace</code> command writes to the execution trace that you read while validating a draft. In production it does nothing.</span>        <span class="al" data-n="5"><span class=key>&quot;progress.done&quot;</span>: <span class=str>&quot;Found the order&quot;</span>,</span>
-<span class="al-note" style="margin-left:8ch"><span class="an">5</span>To use a command a second time in the same function, add a dot and a suffix to its name. The suffix can be any word or number; it only keeps the two keys distinct.</span>        <span class=key>&quot;return&quot;</span>: <span class=str>&quot;<span class=ex>{ result }</span>&quot;</span>   <span class=cm>// the order goes back to the model</span>
+<span class="al-note" style="margin-left:8ch"><span class="an">4</span>The <code>trace</code> command writes to the trace that a developer reads while validating a draft. In production it does nothing.</span>        <span class="al" data-n="5"><span class=key>&quot;progress.done&quot;</span>: <span class=str>&quot;Found the order&quot;</span>,</span>
+<span class="al-note" style="margin-left:8ch"><span class="an">5</span>To use a command a second time in the same function, add a dot and a suffix to its name. The suffix can be any word or number. It only keeps the two keys distinct.</span>        <span class=key>&quot;return&quot;</span>: <span class=str>&quot;<span class=ex>{ result }</span>&quot;</span>   <span class=cm>// the order goes back to the LLM</span>
       }
     },
     <span class=key>&quot;main&quot;</span>: {
@@ -230,19 +228,19 @@
           <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>,
           <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;orders&quot;</span>,
           <span class="al" data-n="6"><span class=key>&quot;functions&quot;</span>: [<span class=str>&quot;getOrder&quot;</span>],</span>
-<span class="al-note" style="margin-left:10ch"><span class="an">6</span>Listing <code>getOrder</code> here gives the model that function as a tool. The model calls it whenever a question needs an order looked up.</span>          <span class=key>&quot;streamOutput&quot;</span>: <span class=kw>true</span>
+<span class="al-note" style="margin-left:10ch"><span class="an">6</span>Listing <code>getOrder</code> here gives the LLM that function as a tool. The LLM calls it whenever a question needs an order looked up.</span>          <span class=key>&quot;streamOutput&quot;</span>: <span class=kw>true</span>
         }
       }
     }
   }
 }</code></pre></div>
         <ol class="anno-notes">
-          <li data-n="1"><span class="an">1</span>A function with a description and typed arguments can be given to a model as a tool. The model reads both, decides when it needs the function, and supplies the arguments.</li>
-          <li data-n="2"><span class="an">2</span>Each of these two commands is a single line. The <code>progress</code> command shows the user a short message while the agent works. The <code>log</code> command writes a line to the agent server&rsquo;s log, which stays in your environment.</li>
-          <li data-n="3"><span class="an">3</span>The <code>api</code> command calls the API named by the profile. The host, credentials, and headers come from the profile; only the path comes from the agent. The parsed response is placed in <code>result</code>.</li>
-          <li data-n="4"><span class="an">4</span>The <code>trace</code> command writes to the execution trace that you read while validating a draft. In production it does nothing.</li>
-          <li data-n="5"><span class="an">5</span>To use a command a second time in the same function, add a dot and a suffix to its name. The suffix can be any word or number; it only keeps the two keys distinct.</li>
-          <li data-n="6"><span class="an">6</span>Listing <code>getOrder</code> here gives the model that function as a tool. The model calls it whenever a question needs an order looked up.</li>
+          <li data-n="1"><span class="an">1</span>A function with a description and typed arguments can be given to an LLM as a tool. The LLM reads both, decides when it needs the function, and supplies the arguments.</li>
+          <li data-n="2"><span class="an">2</span>Each of these two commands is a single line. The <code>progress</code> command shows the user a short message while the agent works. The <code>log</code> command writes a line to the agent server&rsquo;s log, which stays in the organization&rsquo;s environment.</li>
+          <li data-n="3"><span class="an">3</span>The <code>api</code> command calls the API named by the profile. The host, credentials, and headers come from the profile. Only the path comes from the agent. The parsed response is placed in <code>result</code>.</li>
+          <li data-n="4"><span class="an">4</span>The <code>trace</code> command writes to the trace that a developer reads while validating a draft. In production it does nothing.</li>
+          <li data-n="5"><span class="an">5</span>To use a command a second time in the same function, add a dot and a suffix to its name. The suffix can be any word or number. It only keeps the two keys distinct.</li>
+          <li data-n="6"><span class="an">6</span>Listing <code>getOrder</code> here gives the LLM that function as a tool. The LLM calls it whenever a question needs an order looked up.</li>
         </ol>
         <svg class="anno-svg" aria-hidden="true"></svg>
       </figure>
@@ -253,7 +251,7 @@
     <div class="container">
       <div class="section-head">
         <h2>Systems and prompts are defined outside the agent</h2>
-        <p>An agent names the systems it calls and the prompts it sends. The connection details are in platform-wide <a href="docs/profiles/overview.html">profiles</a>, and the text of each <a href="docs/agent-definition/prompts.html">prompt</a> is in the agent&rsquo;s meta. In Tactet, a prompt also keeps the message history of its exchange with the model. This agent lists a user&rsquo;s open IT tickets and has a model say where each one stands.</p>
+        <p>An agent names the systems it calls and the prompts it sends. The connection details are in platform-wide <a href="docs/profiles/overview.html">profiles</a>, and the text of each <a href="docs/agent-definition/prompts.html">prompt</a> is kept with the agent, outside its definition. In Tactet, a prompt also keeps the message history of its exchange with the LLM. This agent lists a user&rsquo;s open IT tickets and has an LLM say where each one stands.</p>
       </div>
       <div class="pl-wrap">
         <figure class="pl-fig" aria-label="A complete agent beside the three things it names. The file my_tickets.jsonc has one function, main, with four commands: an api command that lists the user&rsquo;s open tickets through the helpdesk profile, a var command that keeps the result as tickets, an llm command that names the openai_mini profile and the ticket_status prompt, and an output command. Three cards show what the names stand for: the helpdesk API profile with its URL, its key read from the secret vault and its connection pool; the openai_mini LLM profile with its vendor, model, key and prices; and the ticket_status prompt with its system text, its user text, which is a Python expression that reads the tickets variable, and its scope.">
@@ -291,7 +289,7 @@
               <span class="pl-row"><span>URL</span><span><code>https://helpdesk.example.com/api</code></span></span>
               <span class="pl-row"><span>Header</span><span>Authorization: <code>{ f"Bearer {sys.secret['HELPDESK_KEY']}" }</code></span></span>
               <span class="pl-row"><span>Pool</span><span>8 connections, 10&nbsp;s timeout, 3&nbsp;retries</span></span>
-              <span class="pl-foot">One profile for every agent that calls the helpdesk.</span>
+              <span class="pl-foot">One profile for every agent that calls the help desk.</span>
             </div>
             <div class="pl-card" data-ref="openai_mini">
               <span class="pl-kind"><a href="docs/profiles/llm-profiles.html">LLM profile</a></span>
@@ -304,7 +302,7 @@
             <div class="pl-card" data-ref="ticket_status">
               <span class="pl-kind"><a href="docs/agent-definition/prompts.html">Prompt</a></span>
               <span class="pl-name">ticket_status</span>
-              <span class="pl-row"><span>System</span><span>You are the IT helpdesk. Say where each open ticket stands, in under 80 words.</span></span>
+              <span class="pl-row"><span>System</span><span>You are the IT help desk. Say where each open ticket stands, in under 80 words.</span></span>
               <span class="pl-row"><span>User</span><span><code>{ f'{sys.request} Open tickets: {tickets}' }</code></span></span>
               <span class="pl-row"><span>Scope</span><span>conversation</span></span>
               <span class="pl-foot">Edited with the draft, on its Prompts tab.</span>
@@ -324,7 +322,7 @@
     <div class="container">
       <div class="section-head">
         <h2>Where to read more</h2>
-        <p>The <a href="docs/agent-definition/index.html">agent definition</a> section explains the structure of an agent, its variables, and its Python expressions in detail. The <a href="docs/commands/index.html">command reference</a> describes every command. The <a href="docs/getting-started/your-first-agent.html">getting started guide</a> explains how to write and run your first agent.</p>
+        <p>The <a href="docs/agent-definition/index.html">agent definition</a> section explains the structure of an agent, its variables, and its Python expressions in detail. The <a href="docs/commands/index.html">command reference</a> describes every command. The <a href="docs/getting-started/your-first-agent.html">getting started guide</a> explains how to write and run a first agent.</p>
       </div>
     </div>
   </section>
