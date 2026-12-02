@@ -3761,3 +3761,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Search page renamed and "How it works" added
 - Page title, h1, og:title and the menu entry on every page (site, legal, 404, index2, docs template; docs rebuilt) are now "Search". Lead opens "Search in Tactet is semantic." New section "How it works" before the demo: semantic index built from each description, each request matched against it, link to Search quality. Meta + og description follow. md + txt synced. Text and menu-label change; not rendered.
+
+## 2026-12-02: Search page, "What search returns" shortened
+- Removed the one/two-or-three/no-agent points. Section now: "Search returns up to three agents, with the best match first" + speed/language line, then "Search scales" with 95.7% at 1,000 agents and 88.2% at 10,000 and the link to Search quality. Meta/og: "returns up to three agents". html + md + txt.
