@@ -3547,3 +3547,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - `html/demo-draft.html` → `html/demo-build.html` and `content/pages/demo-draft.txt` → `demo-build.txt` (git mv). Updated every reference in `html/*.html`, `gen/build.py` (nav template and sitemap list), `content/home_links.md`, canonical and og:url; rebuilt. After deploy the old URL demo-draft.html stays in the bucket until Ram removes or redirects it.
 - Menu link text "Draft an agent with AI" → "Build with AI" on `html/demo-build.html` and the four `html/legal/*.html` pages; all site menus now agree.
 - Home demo caption is now "Demo: Build an agent with AI" (`html/index.html`; `content/home_links.md` updated).
+
+## 2026-12-01: Home demo links inside the figures (trial)
+- Ram wanted to see it: the two captions under the hero and framework figures are gone; each figure now carries a "Live demo" link at its bottom. Hero: pill `.as-demo` at the bottom of the platform card (→ demo-search.html). Framework: footer row `.fr-demo` in the dark panel under a divider (→ demo-build.html). CSS added in `html/styles/styles.css` next to `.as-agents-lbl` and `.fr-gc`. Rendered both at all nine widths, light and dark. The third "Demo: Chat with agents" link in the Browser chat card is unchanged. Awaiting Ram's verdict.
+- Listed for Ram the remaining places where "draft" is used as a verb for what the AI does (demo-build panel title, development.html h2, gettingstarted step, terms x2); no changes.
