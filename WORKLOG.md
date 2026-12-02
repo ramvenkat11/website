@@ -3560,3 +3560,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-01: Home hero from newhome.txt
 - Applied `content/newhome.txt` to the hero: line 1 "Developers create focused agents with AI in the built-in development environment. They also describe each agent in plain English."; line 2 "When users submit a request, semantic search matches it to the right agent, with higher accuracy and scalability than an LLM. The agent runs the request with built-in guardrails."; line 3 unchanged. Links kept; "with AI" carries the development.html#environment link that "Build with AI" had. Meta description and og:description updated. Text-only, not rendered.
+- Hero "with AI" now links to demo-build.html (Ram: development.html#environment was a bad choice; I should have asked, per the link rule). `content/home_links.md` updated for that row.
