@@ -3570,3 +3570,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-01: Search page title
 - `html/search.html` h1 is now "Semantic search" (was "Users do not choose agents. They say what they need."); `content/pages/search.txt` matches.
 - Meta description and og:description on search.html no longer carry the old line; they now start "Semantic search reads a request written in plain language…". Title tag "Search — Tactet" unchanged.
+
+## 2026-12-01: Conversation and harness page titles
+- `html/conversation.html` h1 "Conversation" (was "Conversations let agents build on each other."); `html/harness.html` h1 "Using Tactet from an agent harness" (was "Open your business workflows to Claude Code with one skill"). Text copies match. Conversation meta description still opens with the old sentence (reported to Ram, left); harness descriptions did not carry the old line.
