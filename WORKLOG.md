@@ -3652,3 +3652,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Focused agents page, harness line
 - Applied Ram's added sentence "An agent harness itself is a general-purpose agent." to docsrc/introduction/tactet-agents.html; docs rebuilt.
+
+## 2026-12-02: Search page links to Search quality for the why
+- Ram: the Search page explains search from a client's perspective; the reasons for semantic search live on Search quality. Added "Search quality explains why." after the "neither keyword search nor an LLM" sentence (html + txt). No other text added.
