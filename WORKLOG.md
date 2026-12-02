@@ -3553,3 +3553,4 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Listed for Ram the remaining places where "draft" is used as a verb for what the AI does (demo-build panel title, development.html h2, gettingstarted step, terms x2); no changes.
 - `html/demo-build.html` demo panel title: "Live demo · Build an agent with AI assistance." (was "Draft an agent…"). Items 2 to 5 of the list left as they are, by Ram's decision.
 - Hero "Live demo": Ram said the pill inside the platform card did not look right and chose to put it back under the figure. It is again a `hero-caption` link under the hero figure, text "Live demo"; `.as-demo` CSS removed. The framework figure keeps its in-panel "Live demo" footer.
+- Framework "Live demo" also moved back under its figure as a `hero-caption` link; `.fr-demo` CSS removed. Both demo links are now where the captions were, with the text "Live demo"; the in-figure trial is fully undone.
