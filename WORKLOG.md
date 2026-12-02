@@ -3629,3 +3629,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Search quality, English baseline reuses first-table row
 - Ram: English row in the language table now reuses the large corporation figures from the first table (96.1/89.5/5.0/1.6/3.9), refused 100% (from the separate English run, 41 requests). Explaining sentence removed; bullet now "within about two and a half points". Do not reintroduce the 95.7/88.6 rerun figures.
+
+## 2026-12-02: Search quality, removed "user may not notice"
+- Closing advice now: "Run only a lone match where a wrong run is costly, such as when the agent takes an action." Ram: never write that a user may not notice a mistake; it reads as tricking the user.
