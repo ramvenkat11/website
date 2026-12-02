@@ -3834,3 +3834,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 2, "with high recall"
 - Subtitle ends "in less than a second, with high recall." ("high recall" links to Search quality). md updated.
+
+## 2026-12-02: index2 section 4 from Ram's edit
+- Heading "Agents run safely, repeatably and predictably"; text "An agent is static code. It is not generated dynamically, like a skill. It runs the same way in production as in development." ("runs" -> runtime.html). Link under the figure removed. Figure (validation + run time cards) unchanged. md updated.
