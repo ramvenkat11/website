@@ -3752,3 +3752,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Search page top rewritten in md (draft)
 - `content/pages/search.md` from Ram's notes in content/newhome.txt: no "What search is not", no annotated API picture, no accuracy-figures paragraph; new lead, "What search returns" (zero to three, pointer to Search quality), "What a client does with the results"; rest of page kept. html/search.html and search.txt unchanged until Ram applies.
+
+## 2026-12-02: Search page top applied
+- `html/search.html` rebuilt at the top from `content/pages/search.md`: new lead, "What search returns", "What a client does with the results"; removed "What search is not", the annotated API figure, the accuracy paragraph, and the anno script. search.txt regenerated from the md. Meta + og description rewritten. Added `.fw-text ul` style. Rendered main at 1280 and 375; looked at 1280 light.
