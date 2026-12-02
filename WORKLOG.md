@@ -3669,3 +3669,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Reports docs index, retention out of the intro
 - Lead no longer carries the 7-day limit. Retention sentences moved under "What is recorded", with a link to Data privacy (which has the retention table). Docs rebuilt. `docsrc/gui/reports.html` lead still opens with the 7-day limit (not changed, reported).
+
+## 2026-12-02: Reports index, paid retention is 3 months
+- "The paid service, expected in early 2027, will have a 3-month limit." on docsrc/reports/index.html (Ram). Other pages still say "will not have this limit"; listed for Ram, not changed.
