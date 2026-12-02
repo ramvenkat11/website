@@ -3846,3 +3846,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 run-time card, earlier content in a new form
 - Ram meant the run-time content from the version before last (time 60 s, LLM cost $1.00, APIs and databases: profiles only, credentials: vault only). The bar chart is gone. Run time card is now four rows in the same form as the Validation card: "Time / A run stops at / 60 s", "LLM cost / A run stops at / $1.00", "APIs and databases / Profiles only", "Credentials / Vault only". At 420 and below the "A run stops at" words are hidden and labels may wrap (fixed an overlap at 320). md updated. Rendered nine widths light+dark, no overflow; looked at 1280 light and 320 dark.
+
+## 2026-12-02: index2 section 4 cards refined
+- Validation card shows only rejected code (four rows: import os, x.__class__ = Unsafe Python; eval(formula), open(path) = Not on the allowlist; all "Not run"). Run time card: "Time limit" and "LLM cost limit" are drawn as input controls (60 seconds, 1.00 US dollars, with a stepper) so they read as configurable; profiles and vault rows unchanged. aria-label and md updated. Rendered nine widths light+dark, no overflow; looked at 1280 light and 320 dark.
