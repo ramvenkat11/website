@@ -168,6 +168,7 @@ TOC = [
         ("asking-the-docs", "Asking the docs"),
         ("support", "Support"),
         ("license", "License"),
+        ("account-limits", "Account limits"),
         ("billing", "Billing"),
     ]),
 ]

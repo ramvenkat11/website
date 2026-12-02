@@ -4,7 +4,7 @@ A Tactet agent is focused: it is built for one well-defined task. Developers des
 
 ## Focused agents and general-purpose agents
 
-A general-purpose agent accepts any request. An LLM plans the steps at run time, chooses among many tools, and repeats until it judges the work complete.
+A general-purpose agent accepts any request. An LLM plans the steps at run time, chooses among many tools, and repeats until it judges the work complete. An agent harness itself is a general-purpose agent.
 
 A focused agent performs one task. A developer defines its steps, and the agent is validated before it is published. Where the agent uses an LLM, the LLM works within those steps: it can call only the functions that the agent provides to it, which are determined at compile time.
 

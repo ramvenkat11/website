@@ -1,0 +1,79 @@
+<p class="lead">An account has limits on what it can hold, how long its data is kept, and how many calls it can make each month. This page lists every limit and its value for the free account and for the paid service. Other pages of the documentation refer here for the values.</p>
+
+<p>The paid service is expected in early 2027. A user is anyone in the account, including a service account. "Per user" means that each user has an allowance of their own. "Times the number of users" means that the account has one shared allowance, which grows with every user added.</p>
+
+<h2>What an account can hold</h2>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Limit</th><th>Free</th><th>Paid</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Users</td><td>10</td><td>No&nbsp;limit</td><td>The users and service accounts in the account. Adding one more is refused.</td></tr>
+<tr><td>Published agents</td><td>20</td><td>20 times the number of users</td><td>The agents that the account can publish. Publishing one more is refused.</td></tr>
+<tr><td>Drafts</td><td>10&nbsp;per&nbsp;user</td><td>100&nbsp;per&nbsp;user</td><td>The <a href="../development/drafts.html">drafts</a> that each developer can keep. Creating one more is refused.</td></tr>
+<tr><td>Agents indexed in 92 days</td><td>100</td><td>No&nbsp;limit</td><td>How many times a free account can have an agent indexed for search, counted over the last 92 days. This limit is separate from the monthly allowance for indexing.</td></tr>
+<tr><td>Integration tokens</td><td>10&nbsp;per&nbsp;user</td><td>10&nbsp;per&nbsp;user</td><td>The <a href="../chat-integrations/integration-tokens.html">integration tokens</a> that each user can create. These tokens do not expire, so their number is limited.</td></tr>
+<tr><td>Pinned conversations</td><td>25&nbsp;per&nbsp;user</td><td>25&nbsp;per&nbsp;user</td><td>The conversations that each user can pin.</td></tr>
+<tr><td>Memories</td><td>100&nbsp;per&nbsp;user</td><td>500&nbsp;per&nbsp;user</td><td>The long-term <a href="../commands/memory.html">memories</a> that agents keep for each user. At the limit, a new memory replaces the quarter of the memories that were used least recently. A memory used within the last 30 days counts as recently used.</td></tr>
+</tbody></table></div>
+
+<h2>Configuration</h2>
+<p>These limits are the same for the free account and the paid service.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Limit</th><th>Value</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>LLM profiles</td><td>25</td><td>The <a href="../profiles/llm-profiles.html">LLM profiles</a> that the account can save.</td></tr>
+<tr><td>MCP servers</td><td>25</td><td>The <a href="../profiles/mcp-servers.html">MCP server</a> profiles that the account can save.</td></tr>
+<tr><td>API profiles</td><td>100</td><td>The <a href="../profiles/api-profiles.html">API profiles</a> that the account can save.</td></tr>
+<tr><td>Database profiles</td><td>100</td><td>The <a href="../profiles/db-profiles.html">database profiles</a> that the account can save.</td></tr>
+<tr><td>Prompts per agent</td><td>10</td><td>The <a href="../agent-definition/prompts.html">prompts</a> that one agent can have.</td></tr>
+<tr><td>Prompt length</td><td>20,000&nbsp;characters</td><td>The longest that a prompt's system text, user text or doc can be. Each of the three is counted separately.</td></tr>
+</tbody></table></div>
+
+<h2>How long data is kept</h2>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Data</th><th>Free</th><th>Paid</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Conversations</td><td>7&nbsp;days</td><td>90&nbsp;days</td><td>How long a conversation is kept after its last use. A pinned conversation is kept indefinitely. See <a href="../agent-execution/conversation-state.html#retention">Conversation state</a>.</td></tr>
+<tr><td>Reports</td><td>7&nbsp;days</td><td>90&nbsp;days</td><td>How far back the records of agent runs, and so the <a href="../reports/index.html">reports</a>, go. A request for a longer period returns the period that is kept.</td></tr>
+<tr><td>Past versions of an agent</td><td>7&nbsp;days</td><td>90&nbsp;days</td><td>How long a past <a href="../development/publishing.html">version</a> of an agent is kept.</td></tr>
+<tr><td>Audit log</td><td>7&nbsp;days</td><td>90&nbsp;days</td><td>How long the <a href="../system-management/audit-log.html">audit log</a> keeps the record of a change.</td></tr>
+</tbody></table></div>
+<p>Data older than its period is deleted. <a href="../security/data-privacy.html">Data privacy</a> says who can read each kind of data.</p>
+
+<h2>Monthly allowances</h2>
+<p>Calls are counted for each calendar month, in UTC. The allowance of a free account is for the whole account. The allowance of a paid account is the value below times the number of users. It is shared: what one user does not use, another user can.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Allowance</th><th>Free, per account</th><th>Paid, times the number of users</th><th>What it counts</th></tr></thead>
+<tbody>
+<tr><td>Agent runs</td><td>300</td><td>300</td><td>Runs of an agent.</td></tr>
+<tr><td>Agent indexing</td><td>30</td><td>30</td><td>Agents indexed so that search can find them.</td></tr>
+<tr><td>Searches</td><td>300</td><td>300</td><td>Searches for an agent.</td></tr>
+<tr><td>AI assistance</td><td>100</td><td>100</td><td>Requests to <a href="../development/build-with-ai.html">Build with AI</a> and questions <a href="asking-the-docs.html">asked of the docs</a>.</td></tr>
+<tr><td>Conversation state</td><td>600</td><td>600</td><td>Saving and restoring a conversation. A run usually does both, so this allowance is twice the allowance for agent runs.</td></tr>
+<tr><td>Memory lookups</td><td>300</td><td>300</td><td>Lookups of long-term memory, at most one for each run.</td></tr>
+<tr><td>Reports</td><td>200</td><td>1,000</td><td>Requests for a report.</td></tr>
+<tr><td>Everything else</td><td>10,000</td><td>10,000</td><td>All other calls, including every call that the UI makes.</td></tr>
+</tbody></table></div>
+<p>The last four allowances exist to stop a runaway script. They follow from the first four, so normal use does not reach them.</p>
+<p>At the limit:</p>
+<ul>
+  <li><strong>Free.</strong> The account is stopped at its allowance until the next month.</li>
+  <li><strong>Paid.</strong> Use beyond the allowance is charged as overage. The account is stopped at twice its allowance, so a runaway script cannot run up an unlimited bill.</li>
+</ul>
+
+<h2>Agent run limits</h2>
+<p>A new draft starts with these defaults, and a developer can change them for each agent. See <a href="../runtime/time-and-cost-bounds.html">Time and cost limits</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Limit</th><th>Default</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Time limit</td><td>60&nbsp;seconds</td><td>How long one run of an agent may take.</td></tr>
+<tr><td>LLM cost limit</td><td>$1.00</td><td>How much one run of an agent may spend on LLM calls.</td></tr>
+</tbody></table></div>
+
+<h2>Search requests</h2>
+<p>A search request can be up to 1,000 characters, and all of it is kept. Search uses the first 200 characters to find the agent.</p>
+
+<h2>When a change takes effect</h2>
+<ul>
+  <li>A change to a limit reaches every agent server within 15 minutes.</li>
+  <li>A change of plan takes effect within 5 minutes. So does a suspension, when it is applied or lifted.</li>
+</ul>

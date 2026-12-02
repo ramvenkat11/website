@@ -73,7 +73,7 @@
 <p>From the UI or a bot, search chooses the agent with no model call. A run whose <code>llm</code> steps use a model you host then has no per-token charge at all.</p>
 
 <h3>12. State outlives the session</h3>
-<p>Agents in one conversation share state that Tactet saves: the message history and conversation variables, <a href="../security/data-privacy.html">stored encrypted and kept</a> for 7 days after the last use. The paid service, expected in early 2027, will not have this limit. Two agents written by different developers build on each other's work without knowing about each other.</p>
+<p>Agents in one conversation share state that Tactet saves: the message history and conversation variables, <a href="../security/data-privacy.html">stored encrypted and kept</a> for the <a href="../support-licensing/account-limits.html">retention period</a> after the last use. Two agents written by different developers build on each other's work without knowing about each other.</p>
 <p>An agent can pause to ask the user a question and continue when the answer arrives. A password is <a href="finding-and-running-an-agent.html">never typed into the chat</a>; the harness gives the user a link to the conversation in the UI instead.</p>
 <p>That state does not depend on Claude's context. If the session is compacted or closed, the conversation is still there, under the user's account.</p>
 
