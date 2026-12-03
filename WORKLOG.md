@@ -3967,3 +3967,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 5 sub-headings
 - Removed the "In a conversation" sub-heading. The two lower cards are now "Agent harness" and "REST API" (were "From an agent harness", "Through the REST API", which continued the old title). md updated. Rendered #use at 1280 and 375.
+
+## 2026-12-02: index2 section 5, title moved
+- "Agents work together in a conversation" is now the sub-heading of the conversation part (where "In a conversation" was). The section has no top title until Ram picks one; offered three.
