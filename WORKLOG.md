@@ -4019,3 +4019,12 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: Search quality, second bullet of the new section
 - Now: "On every catalog, search returns two agents for 9% to 19% of requests. What changes is how often it returns three: 13% on the easiest catalog, 54% on the hardest." (Ram picked option 2). html + md; docs rebuilt.
+
+## 2026-12-03: docs for the compile config part and the new loop limit
+- From a pasted brief (config rename operators -> compile, agentMaxLength moved to compile, maxIterationLoops default 1,000,000).
+- docsrc/runtime/compile-rules.html: lead mentions agent length; new sections "Agent length" and "Settings" (generated CompileOptions table now lists operators and agentMaxLength); "When a rule changes" says a changed limit reaches each agent server at its next agent run.
+- docsrc/runtime/runtime-limits.html: agent length removed; limits as a list; 1,000,000 default, maxIterations behaviour, the two error messages, time limit is the main guard.
+- docsrc/agent-definition/structure.html and docsrc/runtime/controlled-execution.html: agent length is a compile rule (Guardrails > Compile rules).
+- Docs never named the config part or showed getSystemConfigPart/updateSystemConfigPart examples, so nothing to rename. The brief named trace-masking changes but held no points on them.
+- Tables are generated from ../s2oserver models; the yieldLoopsAfter description there differs from the brief's wording (prose uses the brief's).
+- Built: 147 pages; link check 0 problems. Local only.
