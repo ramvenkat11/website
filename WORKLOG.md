@@ -4063,3 +4063,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home search figure label
 - "Search time" -> "Latency" (Ram) in the speed block, aria-label and index2.md. Shorter text, no render. Local only.
+
+## 2026-12-03: home search figure label
+- "Right agent first" -> "Top-1 accuracy" (Ram's pick) in the table, aria-label and index2.md. Shorter text, no render. Local only.
