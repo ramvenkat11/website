@@ -4092,3 +4092,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home search subtitle, no LLM
 - First sentence now "Search returns at most three matches, without calling an LLM." (html/index.html + index2.md). Text only. Local only.
+
+## 2026-12-03: home search subtitle shortened
+- Removed the Top-1 accuracy sentence (Ram). Subtitle: "Search returns at most three matches, without calling an LLM. Recall shows how often the right agent is among them. See Search quality." html/index.html + index2.md. Local only.
