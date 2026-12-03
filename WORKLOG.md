@@ -4028,3 +4028,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Docs never named the config part or showed getSystemConfigPart/updateSystemConfigPart examples, so nothing to rename. The brief named trace-masking changes but held no points on them.
 - Tables are generated from ../s2oserver models; the yieldLoopsAfter description there differs from the brief's wording (prose uses the brief's).
 - Built: 147 pages; link check 0 problems. Local only.
+
+## 2026-12-03: trace masking docs
+- docsrc/development/trace-and-validation.html, section "Sensitive values are masked", rewritten from the pasted brief: credentials only; four kinds (run's secrets, credential names, token formats, passwords in URLs); `[masked: reason]` form; limitation and sys.secret advice. Old `s***9` form removed. Built, links clean. Local only.
