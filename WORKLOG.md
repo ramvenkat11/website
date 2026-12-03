@@ -4016,3 +4016,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-03: Search quality new section; Get started wording
 - Search quality docs page: new section "How many agents search returns" (after "What the results show") with Ram's table (rows checked to sum to 100%) and two observations in place of the two restating bullets from the md: single-agent share follows overlap, not size; the growth with overlap goes to three results while two stays 9-19%. md synced with a note. Docs rebuilt.
 - Get started: "Install the agent server and the UI:" -> "Install the agent server, which also serves the UI:" to match Pricing.
+
+## 2026-12-03: Search quality, second bullet of the new section
+- Now: "On every catalog, search returns two agents for 9% to 19% of requests. What changes is how often it returns three: 13% on the easiest catalog, 54% on the hardest." (Ram picked option 2). html + md; docs rebuilt.
