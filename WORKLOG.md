@@ -4089,3 +4089,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home search subtitle
 - "is within these three" -> "is among them" (html/index.html + index2.md). Ram: this section's subtitle stays a plain explanation; results speak. Open: a simple way to bring back "no LLM call" (options offered). Local only.
+
+## 2026-12-03: home search subtitle, no LLM
+- First sentence now "Search returns at most three matches, without calling an LLM." (html/index.html + index2.md). Text only. Local only.
