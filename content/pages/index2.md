@@ -8,6 +8,8 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 Have lots of agents, each focused on a single task that can be expressed in a few sentences. The platform finds and runs the right agent for any request.
 
+[two buttons under the hero text: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
+
 [figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Agents".
 Left arrows: "Build, validate, publish agents" and "Describe agents in English" (Inventory: Reports inventory stock levels by part and site. Purchasing: Raises purchase orders with approved suppliers.)
 Right arrows: "Do we have enough 7731s in Berlin?" (Inventory: Berlin has 42 units of part 7731, below its reorder point of 60.) and "Buy 18 more." (Purchasing: Done. PO-5519 orders 18 units of part 7731 for Berlin.)]
