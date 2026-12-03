@@ -3986,3 +3986,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Verified: rendered index.html whole and by section at nine widths light+dark, no horizontal overflow; section images compared byte-for-byte with index2.html at 1280 light and 375 dark: 13 of 14 identical, the 14th (architecture, dark 375) visually identical on inspection.
 - Left for Ram: delete html/index2.html (still there, noindex); content/home_links.md is a stale snapshot of the old home; content/pages/index2.md is the text mirror of the new home. Not uploaded, not committed.
 - Pending: Ram's proposed hero opener "Create lots of agents with AI" (asked for comments only).
+
+## 2026-12-03: Home hero opener
+- "Have lots of agents" -> "Create lots of agents with AI" ("with AI" links to demo-build.html), in html/index.html and index2.html; meta + og description updated to match; md updated.
