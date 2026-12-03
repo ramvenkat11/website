@@ -4105,3 +4105,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home development-environment subtitle tightened
 - "ask saves the agent's state and resumes after the user answers, memory indexes and searches a vector database, and llm provides model neutrality." (Ram picked option 1). html/index.html + index2.md. Local only.
+
+## 2026-12-03: home conversation line
+- "Nothing is prewired between them." -> "Nothing is prewired." (html/index.html + index2.md); now matches About. Local only.
