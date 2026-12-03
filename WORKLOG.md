@@ -4012,3 +4012,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Pass: config.js apiUrl/demoUrl are production; no HTML comments in served pages or built docs; 168 pages link-checked, 0 broken links or anchors; sitemap has 165 URLs incl. account-limits, not index2; 22 pages swept at 1280/860/375/320 with 0 horizontal overflow; looked at pricing 1280, demo-build 1280, gettingstarted 375 dark. Docs build 147 pages, 35 examples valid.
 - Told Ram before deploying: delete html/index2.html (noindex duplicate would be uploaded); deploy --delete will remove old URLs (docs/rest-api/workflows.html, docs/development/draft-with-ai.html, demo-draft.html) with no redirects; Account limits values need checking against seeded settings (his own note) and it makes monthly allowances and SSO-paid public; ui1 demo still says "Draft with AI".
 - Nothing uploaded by me.
+
+## 2026-12-03: Search quality new section; Get started wording
+- Search quality docs page: new section "How many agents search returns" (after "What the results show") with Ram's table (rows checked to sum to 100%) and two observations in place of the two restating bullets from the md: single-agent share follows overlap, not size; the growth with overlap goes to three results while two stays 9-19%. md synced with a note. Docs rebuilt.
+- Get started: "Install the agent server and the UI:" -> "Install the agent server, which also serves the UI:" to match Pricing.
