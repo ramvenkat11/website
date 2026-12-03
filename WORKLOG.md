@@ -3941,3 +3941,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 6 from newhome2.txt
 - Applied Ram's edited text: "...The agent server runs the agents and serves the UI. It is self-contained: it needs no database or other services in your organization. Run one server, or scale out in a load-balanced cluster. Agents always run with the latest settings." Link on "latest settings" kept. md updated.
+
+## 2026-12-02: index2 polish pass
+- Subtitles of sections 2, 3, 4, 6 and the "In a conversation" paragraph use the hero text style (var(--body), 16px, weight 500, links ink 650) per Ram. Hero figure's second request is now independent ("We need 18 more 7731s in Berlin.") so only section 5 pictures agents building on each other. Section 4 cards take the larger radius/shadow of the other figures. Meta + og description of index2 rewritten to cover the whole page.
+- Full-page check: rendered whole page and each of the seven sections at nine widths, light and dark; no horizontal overflow at any width (page height 5,657 px at 1280, 8,882 px at 375). Looked at: full page 1280 light, #use 1280 light, hero 375 light, #user-interfaces 375 dark.
+- Not done: heading styles (Ram: does not matter).
