@@ -26,13 +26,13 @@ Build the agent interactively with AI, then validate and publish, all from the d
 
 ## Agents run safely, repeatably and predictably
 
-An agent is static code. It must be validated with a sample request before it is published. It runs the same way in production as in development.
+An agent is static code. It runs the same way in production as in development. It must be validated with a sample request before it can be published.
 
-[figure: two pictures. "Validation run", four rows: "Static correctness" (tick); "Reject incorrect or unsafe Python, x.__class__" (red cross); "Trace every command" (tick); "Must complete successfully" (tick). "Run time", four rows: "Time limit" with an input box showing 60 seconds; "LLM cost limit" with an input box showing 1.00 US dollars; "Enterprise systems, Approved ones only"; "Secrets, Stay in your vault".]
+[figure: two pictures. "Validation checks", four rows: "Static correctness" (tick); "Reject incorrect or unsafe Python, x.__class__" (red cross); "Trace every command" (tick); "Must complete successfully" (tick). "Run time controls", four rows: "Time limit" with an input box showing 60 seconds; "LLM cost limit" with an input box showing 1.00 US dollars; "Enterprise systems, Approved ones only"; "Secrets, Stay in your vault".]
 
-## Use agents where you already work
+## Use agents from a chat, an agent harness or your own code
 
-### In a conversation
+### Agents work together in a conversation
 
 Users chat with multiple agents in a conversation. Each request finds its own agent, and the agents build on each other using shared message history and variables. Nothing is prewired between them.
 
@@ -40,13 +40,13 @@ Users chat with multiple agents in a conversation. Each request finds its own ag
 
 [figure: one conversation, two agents. User: "Book my trip for Tuesday's meeting in New York". Travel desk: "Booked UA1191 and one hotel night. $1,240." User: "Now get it paid back." Reimbursements: "Filed $1,240 for the New York trip. Sent to your manager." The amount and the city are highlighted in the answers. Line under the conversation: "Reimbursements was never told the amount or the city."]
 
-### From an agent harness
+### Agent harness
 
 One skill connects all the agents to a harness such as Claude Code. It scales, is more cost-effective, is more secure, and is more stable.
 
 Link: Focused agents vs skills
 
-### Through the REST API
+### REST API
 
 An external orchestrator, another agent framework or an application of your own uses just two calls: search to find the agent, and execAgent to run it.
 
@@ -125,3 +125,5 @@ Integrate at three levels: from Python expressions inside an agent, through the 
 > NOTE, NOT ON THE PAGE. 2026-12-02: the "two parts" text (version 2) was reverted at Ram's request; section 6 is back to the three-parts text while he drafts a new version in content/newhome2.txt. The note above about version 2 is history.
 >
 > NOTE, NOT ON THE PAGE. Section 6 text is now version C (Ram, 2026-12-02), cut from his seven-sentence draft. One link (the encryption sentence was removed; the Security & privacy card in the next section covers it): latest settings -> docs/runtime/overview.html#how-a-change-reaches-every-agent-server. The figure's aria-label says two parts again.
+>
+> NOTE, NOT ON THE PAGE. Polish pass, 2026-12-02. (1) Section subtitles use the hero text style: brighter, 16px, medium weight, links in ink. (2) Claude changed the hero figure's second request without asking; Ram objected and it was reverted the same day. The hero follow-up is "Buy 18 more." again. (3) Meta description and og:description now cover the whole page: "Tactet is a model-neutral agent platform for the enterprise. Have lots of agents, each focused on a single task. Semantic search finds the right agent for any request, and the platform runs it safely, with a built-in development environment and enterprise controls."
