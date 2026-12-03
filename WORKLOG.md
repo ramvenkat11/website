@@ -3989,3 +3989,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: Home hero opener
 - "Have lots of agents" -> "Create lots of agents with AI" ("with AI" links to demo-build.html), in html/index.html and index2.html; meta + og description updated to match; md updated.
+
+## 2026-12-03: Home hero buttons moved below the figure
+- "Get started free" / "Try the live demo" now sit under the hero figure (index.html and index2.html); margin 30px. Rendered hero at nine widths light+dark, no overflow; looked at 1280 light and 375 dark. On a phone the buttons are below a tall figure (hero is ~975px at 375).
