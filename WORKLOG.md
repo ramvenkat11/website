@@ -4095,3 +4095,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home search subtitle shortened
 - Removed the Top-1 accuracy sentence (Ram). Subtitle: "Search returns at most three matches, without calling an LLM. Recall shows how often the right agent is among them. See Search quality." html/index.html + index2.md. Local only.
+
+## 2026-12-03: home development-environment subtitle
+- Added Ram's sentence (grammar fixed): "Many commands are platform features: ask stores the agent's state and restores it after the user answers, memory indexes long-term memories in a vector database, and llm provides model neutrality." ask/memory/llm link to their command docs pages. index2.md updated. Rendered 1280/860/375/320, no overflow.
+- Flagged to Ram: "vector database" appears nowhere else on the site or docs (memory docs say "Matching is semantic"). Local only.
