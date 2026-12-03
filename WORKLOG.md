@@ -3995,3 +3995,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: "Two parts" everywhere
 - about.html (+about.txt), docs Parts of the system (lead and figure aria-label), What is Tactet (Deployment), How it fits together (lead) now say two parts: an agent server and a cloud service; the agent server serves the UI. Docs rebuilt. Pricing's "Both run in your organization" left as is (reported).
+
+## 2026-12-03: Pricing, UI no longer "runs"
+- "Both run in your organization" -> "The agent server runs in your organization and serves the UI" in the card, the section paragraph and the figure aria-label (html/pricing.html + pricing.txt). The figure drawing (UI box and Agent server box) is unchanged.
