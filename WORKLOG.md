@@ -4151,3 +4151,11 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Right agent first: "How many 7731s does Berlin have on the shelf?" (inventory, 3 shown); "Where is my blender?" (order_status) then "I do not want it anymore." (returns_refunds); "Eight of us need somewhere to sit down together Thursday at 2, with video." (room_booking, single match, ran) then "Two guests from Acme are coming Thursday." (visitor_badges); "Can I take next week off?" (leave_balance); "Why did I get less money in March?" (payslips, single match); "Will finance accept my New York trip spending?" (expense_reports).
 - Failed: today's hero request "Do we have enough 7731s in Berlin?" (warehouse_capacity first, inventory absent); "Buy 18 more." after inventory (office_supplies first, purchase_orders third); "My screen is cracked." (warranty first); "Did the bolts from Acme leave yet?" (order_status first); "Find us a spot for eight on Thursday at 2." (desk_booking first); "Will my New York trip claim go through?" (insurance_policies).
 - Next: Ram picks; then apply to html/index.html and content/pages/index.md with aria-labels.
+
+## 2026-12-03: single-match wordings for the home examples (no page change yet)
+- Ram wants single matches (the demo runs a single match at once). Tested about 30 wordings on the live demo.
+- Single match, inventory: "How many 7731s are in stock at each warehouse?" (twice), "What is our inventory of 7731s?" (twice), "Check inventory levels for part 7731." (once). Any wording naming Berlin gave 2 or 3 matches (warehouse_capacity, backorders compete).
+- Single match, purchase_orders: "Raise a PO with Acme for 18 more." as a follow-up after inventory ran (3 of 3); "Raise a PO for 18 more." gave 3 matches; "Buy 18 more." puts purchase_orders third.
+- Single match, payslips: "Why did I get less money in March?" (3 of 3).
+- All single-match inventory wordings share a word with the agent (inventory, stock, warehouse); told Ram, since his rule is that requests do not echo agent words.
+- Next: Ram picks; then apply to html/index.html and content/pages/index.md with aria-labels.
