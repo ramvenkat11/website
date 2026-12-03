@@ -4001,3 +4001,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: Pricing, "agent server has no license fee"
 - "The Tactet agent server and UI have no license fee." -> "The Tactet agent server has no license fee." in the paragraph, the meta description and og:description (3 places in pricing.html) and pricing.txt. Other mentions of "agent server and UI" on the page listed for Ram, unchanged.
+
+## 2026-12-03: Pricing section from Ram's edit
+- Heading "The agent server is always free"; "Install the agent server with pip install tactet."; "The source of the agent server and of the UI is available separately on GitHub, and both can also be installed from the source." (Ram's wording from newhome2.txt, grammar only; links kept). pricing.txt synced. Card title "Agent server and UI" and the figure's "Source-available" labels unchanged (reported).
