@@ -4086,3 +4086,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home search section title and subtitle
 - html/index.html #search: h2 "Search matches a user request to the agent built to handle it"; subtitle (Ram's, from content/newhome2.txt, grammar fixed): "Search returns at most three matches. Recall shows how often the right agent is within these three. Top-1 accuracy shows how often the right agent is on top. See Search quality." Links: Search -> search.html, Search quality -> docs page. His "Top-1%" written as "Top-1 accuracy" to match the figure row. index2.md updated. Heading rendered at 9 widths, no overflow. Meta description not affected. Local only.
+
+## 2026-12-03: home search subtitle
+- "is within these three" -> "is among them" (html/index.html + index2.md). Ram: this section's subtitle stays a plain explanation; results speak. Open: a simple way to bring back "no LLM call" (options offered). Local only.
