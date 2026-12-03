@@ -3892,3 +3892,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 chat apps card
 - "Slack, Microsoft Teams and Google Chat, through a bot" -> "Slack or Microsoft Teams, through a bot" (index2 only; md updated).
+
+## 2026-12-02: index2 browser chat card
+- "Built into the Tactet UI, or a UI of your own" -> "Tactet UI, or your own" (both links kept; index2 only; md updated).
