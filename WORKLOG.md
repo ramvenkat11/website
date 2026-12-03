@@ -3901,3 +3901,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 harness line, four links
 - Each of the four advantages links to its part of harness.html: #accuracy, #cost, #security, #maintenance. Added ids `cost` (the "A small context" row) and `maintenance` (the four-point block) to html/harness.html; no visible change. Lesson from Ram: when a sentence lists claims that a page backs up, link each claim without being asked.
+
+## 2026-12-02: index2 section 5, small icons on the two lower cards
+- "From an agent harness" and "Through the REST API" now use the `.pcard` form of the enterprise section: a small icon before the title (terminal; braces with arrow), text, link. Large drawings removed. Rendered nine widths light+dark, no overflow; looked at 1280 light and 375 dark.
