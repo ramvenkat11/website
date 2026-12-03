@@ -83,7 +83,7 @@
 <p>APIs, databases, MCP servers and LLMs are reached through <a href="../profiles/index.html">profiles</a>, which developers define and share across the account. An <code>api</code> command calls an API profile, so the hosts an agent can reach are the ones set in the profiles. Every HTTP call goes through a <a href="../runtime/connection-pools.html">connection pool</a> that administrators size.</p>
 
 <h2 id="the-limits-every-agent-shares">The limits every agent shares</h2>
-<p>An agent runs under the account's <a href="../runtime/runtime-limits.html">runtime limits</a>, the same for every agent: how many times a loop may iterate, how many rows a database call may return, and how long a definition may be. A loop past its limit fails the run.</p>
+<p>An agent runs under the account's <a href="../runtime/runtime-limits.html">runtime limits</a>, the same for every agent: how many times a loop may iterate and how many rows a database call may return. A loop past its limit fails the run.</p>
 <p>The runtime limits what an expression may do, not how much work one line of Python does. An expression runs on the agent server alongside every other run, so a very long computation delays the other runs. Two controls cover this:</p>
 <ul>
   <li><strong>Operator rewriting.</strong> The account can map an operator to a function of its own, so that <code>a ** b</code> runs as <code>bounded_pow(a, b)</code> and a very large power is refused before it is computed. See <a href="../runtime/compile-rules.html">Compile rules</a>.</li>

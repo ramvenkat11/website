@@ -149,9 +149,15 @@
   <li>Filters change only what you see. They never re-run anything.</li>
 </ul>
 <h3 id="sensitive-values-are-masked">Sensitive values are masked</h3>
-<p>The validation output masks a value that looks like a credential before it shows it. This applies to what a command was called with: the URL, headers, query parameters and body of an API call, the connection string of a database call, and the request sent to an LLM.</p>
-<p>A value is masked when its name suggests a credential, such as a password, a token, an API key, a cookie or a session, or when the value itself has the form of one, such as a JWT or a vendor's API key. A masked value keeps its first and last character, as in <code>s***9</code>. A password inside a URL or a connection string is masked in place, and the rest of the URL or connection string is shown.</p>
-<p>Masking recognizes a name or a form, so a credential with an unusual name and an unusual form can still appear in the output. Keep credentials in <a href="../security/secret-vault.html">secrets</a> and profiles, not in the agent.</p>
+<p>A trace masks credentials and nothing else. Ordinary values stay visible: counts, statuses, page tokens, IDs and prose. Four kinds of value are masked.</p>
+<ul>
+  <li><strong>The run's own secrets.</strong> Any value the agent read with <code>sys.secret[...]</code> is replaced wherever it appears in the trace. That covers API, LLM, database and MCP calls, function arguments and results, <code>var</code>, <code>return</code>, <code>end</code>, <code>fail</code>, <code>ask</code> answers, <code>parallel</code> results, and the agent's own <code>trace</code> command.</li>
+  <li><strong>Values under a credential name.</strong> Examples are <code>password</code>, <code>api_key</code>, <code>client_secret</code>, <code>Authorization</code>, <code>x-api-key</code>, <code>session_id</code>, <code>refresh_token</code>, <code>cookie</code>, <code>signature</code>, and recovery and MFA codes. An ordinary name that only contains one of those words stays visible: <code>token_count</code>, <code>page_token</code>, <code>progressToken</code>, <code>idempotency_key</code>, <code>thoughtSignature</code>, <code>password_last_changed</code>. A value under the bare name <code>key</code> is masked only when the value looks like a credential.</li>
+  <li><strong>Recognizable token formats.</strong> Keys and tokens from OpenAI, Anthropic, GitHub, AWS, Stripe, Slack, Google and about 30 other vendors, and Telegram, Slack and Discord webhook URLs.</li>
+  <li><strong>Passwords in URLs and connection strings.</strong> The password is masked in place, and the rest is shown. A plain username is not masked.</li>
+</ul>
+<p>A masked value is shown as <code>[masked: reason]</code>, so a developer can see why it was hidden: <code>[masked: secret OPENAI_API_KEY]</code>, <code>[masked: password]</code> or <code>[masked: GitHub token]</code>.</p>
+<p>A key with no recognizable format, or a plain password, is masked only under a credential name or when it is one of the run's secrets. Read credentials through <a href="../security/secret-vault.html"><code>sys.secret</code></a>, so that they are always masked.</p>
 
 <p><strong>Clear</strong> empties the console and removes the errors shown for the last run. It does not change whether the draft is validated: if the last run failed, the Validate tab goes back to showing the stored status. Validation runs are your own testing and are not counted in the reports.</p>
 

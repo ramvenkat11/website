@@ -66,7 +66,7 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../runtime/index.html'>Agent runtime</a></div>
     <article class="docs-article">
       <h1>Compile rules</h1>
-      <p class="lead">The compile rules decide what an expression may contain: for each of the ten binary operators, whether an expression may use it as Python does, may not use it at all, or has it replaced by a function of your own; how deep a comprehension may go; and the shapes of expression that are never allowed. The cloud service applies the rules when a draft is validated or published. A changed rule does not touch an agent that is already published. Developers edit the rules in the UI under Guardrails.</p>
+      <p class="lead">The compile rules decide what an expression may contain: for each of the ten binary operators, whether an expression may use it as Python does, may not use it at all, or has it replaced by a function of your own; how deep a comprehension may go; the shapes of expression that are never allowed; and how long an agent definition may be. The cloud service applies the rules when a draft is validated or published. A changed rule does not touch an agent that is already published. Developers edit the rules in the UI under Guardrails.</p>
 
 <h2 id="python-operators">Python operators</h2>
 <p>The operators are <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>, <code>**</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code> and <code>@</code>. Each is set to one of three options.</p>
@@ -83,6 +83,11 @@
 
 <h2 id="comprehensions">Comprehensions</h2>
 <p>A comprehension may be nested only so deep, and a single comprehension may have only so many <code>for</code> clauses. Both limits are settings below.</p>
+
+<h2 id="agent-length">Agent length</h2>
+<p>A definition may hold only so many characters, 20,480 by default. The limit applies to the JSONC text of a draft, comments included, and it is checked when the draft is validated.</p>
+
+<h2 id="settings">Settings</h2>
 <div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>operators</code></td><td class=ty>OperatorMappingModel</td><td class=dflt></td><td>Which Python operators agent expressions may use, and how each is evaluated.</td></tr><tr><td><code>maxComprehensionDepth</code></td><td class=ty>integer</td><td class=dflt>4</td><td>How deeply comprehensions may be nested in an expression.</td></tr><tr><td><code>maxGeneratorsInComprehension</code></td><td class=ty>integer</td><td class=dflt>3</td><td>How many &#x27;for&#x27; clauses a single comprehension may have.</td></tr><tr><td><code>agentMaxLength</code></td><td class=ty>integer</td><td class=dflt>20480</td><td>The most characters an agent definition may contain.</td></tr></tbody></table></div>
 
 <h2 id="what-validation-refuses">What validation refuses</h2>
@@ -90,11 +95,12 @@
 
 <h2 id="when-a-rule-changes">When a rule changes</h2>
 <p>The rules are applied to a draft, at validation and at publishing, and at no other time. A published agent keeps the rules it was published under. A changed rule reaches that agent only when a developer creates a draft from it and publishes the draft again.</p>
+<p>A changed limit does not apply instantly. Each agent server picks it up at its next agent run; see <a href="overview.html#how-a-change-reaches-every-agent-server">How a change reaches every agent server</a>.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../runtime/system-variables.html'><small>Previous</small>System variables</a><a class=next href='../runtime/runtime-limits.html'><small>Next</small>Runtime limits</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#python-operators'>Python operators</a></li><li class=l2><a href='#rewriting-an-operator'>Rewriting an operator</a></li><li class=l2><a href='#comprehensions'>Comprehensions</a></li><li class=l2><a href='#what-validation-refuses'>What validation refuses</a></li><li class=l2><a href='#when-a-rule-changes'>When a rule changes</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#python-operators'>Python operators</a></li><li class=l2><a href='#rewriting-an-operator'>Rewriting an operator</a></li><li class=l2><a href='#comprehensions'>Comprehensions</a></li><li class=l2><a href='#agent-length'>Agent length</a></li><li class=l2><a href='#settings'>Settings</a></li><li class=l2><a href='#what-validation-refuses'>What validation refuses</a></li><li class=l2><a href='#when-a-rule-changes'>When a rule changes</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

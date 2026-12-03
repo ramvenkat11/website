@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Runtime limits — Tactet docs</title>
-<meta name="description" content="The runtime limits are account-wide: how many times a loop may iterate, how many rows a database call may return, and how long an agent definition may be. De…">
+<meta name="description" content="The runtime limits are account-wide: how many times a loop may iterate and how many rows a database call may return. Developers edit them in the UI under Gua…">
 <link rel="canonical" href="https://tactet.com/docs/runtime/runtime-limits.html">
 <meta property="og:title" content="Runtime limits — Tactet docs">
-<meta property="og:description" content="The runtime limits are account-wide: how many times a loop may iterate, how many rows a database call may return, and how long an agent definition may be. De…">
+<meta property="og:description" content="The runtime limits are account-wide: how many times a loop may iterate and how many rows a database call may return. Developers edit them in the UI under Gua…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/runtime/runtime-limits.html">
 <meta property="og:image" content="https://tactet.com/images/og13.png">
@@ -66,10 +66,22 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../runtime/index.html'>Agent runtime</a></div>
     <article class="docs-article">
       <h1>Runtime limits</h1>
-      <p class="lead">The runtime limits are account-wide: how many times a loop may iterate, how many rows a database call may return, and how long an agent definition may be. Developers edit them in the UI under Guardrails, and they apply to every agent in the account. How long a run may take and how much it may spend on LLM calls are set for each agent; see <a href="time-and-cost-bounds.html">Time and cost limits</a>.</p>
+      <p class="lead">The runtime limits are account-wide: how many times a loop may iterate and how many rows a database call may return. Developers edit them in the UI under Guardrails, and they apply to every agent in the account. How long a run may take and how much it may spend on LLM calls are set for each agent; see <a href="time-and-cost-bounds.html">Time and cost limits</a>.</p>
 
 <h2 id="how-the-limits-are-checked">How the limits are checked</h2>
-<p>Most limits are checked while the agent runs; the agent length is checked when the draft is validated. The table also holds two runtime settings: <em>yield loops after</em> and the stream heartbeat. A long loop yields at the interval that the <em>yield loops after</em> setting gives, so that the agent's <a href="time-and-cost-bounds.html">time limit</a> applies inside the loop. A loop that exceeds the iteration limit fails the run. A <code>db</code> command that returns more rows than the row limit fails. The definition length applies to the JSONC text of a draft, comments included. The stream heartbeat sets how often a streamed response sends a keep-alive line.</p>
+<p>The limits are checked while the agent runs. The table also holds two runtime settings: <em>yield loops after</em> and the stream heartbeat.</p>
+<ul>
+  <li><strong>Loop iterations.</strong> <em>Max loop iterations</em> is the most iterations a <code>for</code> or <code>while</code> loop may run when the loop does not set its own <code>maxIterations</code>. The default is 1,000,000. A loop that goes over the limit stops the agent with an error. A <code>for</code> loop with its own <code>maxIterations</code> processes only the first that many items.</li>
+  <li><strong>Yield loops after.</strong> A loop pauses after this many iterations to check whether the agent has exceeded its maximum runtime. The agent's <a href="time-and-cost-bounds.html">time limit</a> is the main guard against a long loop, and the iteration limit is a backstop.</li>
+  <li><strong>Database rows.</strong> A <code>db</code> command that returns more rows than the row limit fails.</li>
+  <li><strong>Stream heartbeat.</strong> How often a streamed response sends a keep-alive line.</li>
+</ul>
+<p>A loop that goes over the iteration limit fails with one of these messages, where N is the limit:</p>
+<ul>
+  <li><code>For loop iterations greater than the max configured: N. Set maxIterations to process only the first items.</code></li>
+  <li><code>While loop iterations greater than the max configured: N</code></li>
+</ul>
+<p>How long an agent definition may be is a <a href="compile-rules.html#agent-length">compile rule</a>.</p>
 
 <div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>maxIterationLoops</code></td><td class=ty>integer</td><td class=dflt>1000000</td><td>The most iterations a &#x27;while&#x27; or &#x27;for&#x27; may run. A loop inside a loop is counted separately.</td></tr><tr><td><code>yieldLoopsAfter</code></td><td class=ty>integer</td><td class=dflt>1000</td><td>How many iterations a loop runs before yielding, so the agent&#x27;s time limit can be checked.</td></tr><tr><td><code>dbMaxRows</code></td><td class=ty>integer</td><td class=dflt>10000</td><td>The most rows a single db command may return.</td></tr><tr><td><code>streamHeartbeat</code></td><td class=ty>integer</td><td class=dflt>15</td><td>How often a noop is sent on an idle output stream, in seconds, so browsers and proxies do not close it while the agent works.</td></tr></tbody></table></div>
 
