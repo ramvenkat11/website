@@ -4075,3 +4075,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: harness page heading
 - "Accuracy" -> "Accuracy at scale" (html/harness.html + harness.txt); id stays #accuracy. Home links to the four harness sections checked, unchanged. Local only.
+
+## 2026-12-03: company -> organization sweep
+- Ram: the site should say "organization", not "company". Replaced 43 uses across web pages (development, gettingstarted, harness incl. meta/og description), 19 docs pages and the content/pages txt mirrors; 6 touch-ups for grammar ("adapting it to your organization", "the organization's network", "one of the organization's agents", "a rule of the organization"). Docs heading "Adapting the skill to your company" is now "...to your organization" (anchor changed; nothing linked to it). Docs rebuilt, links clean.
+- Left alone: Tactet's own "Company" section on About, the you@company.com placeholder, `mycompany.` code paths, "A software company" test catalog.
+- NOT done, awaiting Ram: the phrase "company systems" (about 24 uses: home page x2 incl. the "Company systems" figure label, harness x8 incl. figure label, development, why, 3 docs pages) - needs his choice of replacement. Local only.
