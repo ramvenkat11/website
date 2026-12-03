@@ -3855,3 +3855,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 left card lists what is rejected
 - "Rejected at validation" rows now lead with the category in bold, example code and a red cross on the right: Unsafe Python (x.__class__), Not on the allowlist (eval(formula)), Imports (import os), Operators you turn off (10 ** 10 ** 10). Same row form as the right card. aria-label + md updated. Rendered nine widths light+dark, no overflow; looked at 1280 light and 320 dark.
+
+## 2026-12-02: index2 section 4 left card is "Compile time"
+- Rows: "Reject unsafe Python" (x.__class__), "Reject what is not on the allowlist" (eval(formula)), "Operator rewriting" (** -> bounded_pow, blue swap icon), and my fourth "Reject unknown commands" ("sql": { ... }). Right card title back to "Run time". aria-label + md updated. Gave Ram other candidates for the fourth row. Rendered nine widths light+dark, no overflow; looked at 1280 and 320 light.
