@@ -3867,3 +3867,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4, validation run has three rows
 - Removed "Enforce the time and cost limits" from the Validation run card. Suggested (not added) a row on masking sensitive values in the trace; the demo page says so but the Trace and validation docs page does not, so asked Ram. Trace filtering judged minor by Ram.
+
+## 2026-12-02: Trace and validation docs page, masking
+- New h3 "Sensitive values are masked" under "The validation output" (docsrc/development/trace-and-validation.html): what is masked (API URL/headers/query/body, database connection string, LLM request), when (name or form looks like a credential), how (first and last character kept), and the limit (recognition by name or form). Facts read from agent-server tactet/common/sensitivestring.py and its uses in commands/api.py, db.py, llm.py. Docs rebuilt. Not added to the home page (too small, Ram agreed) or the runtime web page.
