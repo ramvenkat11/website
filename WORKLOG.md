@@ -4037,3 +4037,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: Search web page, description vs Build with AI request
 - html/search.html (+ content/pages/search.txt, search.md): one paragraph added to "The description is what search matches against", after the Describing an agent link; "Build with AI" links to demo-build.html. Text only, no render. Local only.
+
+## 2026-12-03: home figure row
+- html/index.html "Validation checks" card: "Must complete successfully" -> "Cannot raise errors" (Ram's wording); figure aria-label and content/pages/index2.md updated. Shorter text, no render. Local only.
