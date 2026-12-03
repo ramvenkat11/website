@@ -3961,3 +3961,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 left box title
 - "Validation run" -> "Validation checks" (box title, aria-label, md). Pair now reads "Validation checks" / "Run time controls".
+
+## 2026-12-02: index2 section 5 heading
+- "Use agents where you already work" -> "Agents work together in a conversation" (Ram picked option 2 of three). md updated. Noted that the first part's sub-heading "In a conversation" now repeats the title.
