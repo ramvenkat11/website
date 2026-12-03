@@ -4066,3 +4066,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home search figure label
 - "Right agent first" -> "Top-1 accuracy" (Ram's pick) in the table, aria-label and index2.md. Shorter text, no render. Local only.
+
+## 2026-12-03: harness page, four sections instead of two
+- html/harness.html (+ content/pages/harness.txt): "Accuracy and cost" split into "Accuracy" (#accuracy: search row) and "Cost" (#cost: small context, tokens, model for each step). "Security and stability" split into "Security" (#security: access paragraph, figure, "which systems are called", "every run is recorded") and "Stability" (#stability: one skill to retest, publish once). Ids unchanged, so the four home links still land right. No text changed. Rendered 1280/860/375/320, no overflow; looked at 1280. Local only.
