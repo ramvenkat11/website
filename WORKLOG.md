@@ -3949,3 +3949,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 hero figure restored
 - I had changed the hero figure's second request ("Buy 18 more." -> "We need 18 more 7731s in Berlin.") under Ram's "Do the rest"; he had not approved it. Reverted in index2.html and the md. The duplicate-conversation question is his to decide.
+
+## 2026-12-02: index2 section 4 subtitle, sentences 2 and 3 swapped
+- Now: "An agent is static code. It runs the same way in production as in development. It must be validated with a sample request before it is published." md updated.
