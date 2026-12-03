@@ -4120,3 +4120,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home run-safely subtitle
 - Removed "It runs the same way in production as in development." (Ram); the runtime.html link went with it. Replacement sentence pending his pick. html/index.html + index2.md. Local only.
+
+## 2026-12-03: home run-safely subtitle link
+- Added "See Controlled runtime." (link to runtime.html) at the end of the subtitle, like "See Search quality." in the search section. html/index.html + index2.md. Local only.
