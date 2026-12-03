@@ -3882,3 +3882,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 validation run card, last row
 - "Required before publishing" -> "Must complete successfully" (Ram wrote "Must succesfully complete"; spelling and word order fixed). aria-label + md updated.
+
+## 2026-12-02: index2 section 4 text, skill sentence removed
+- Text is now: "An agent is static code. It must be validated with a sample request before it is published. It runs the same way in production as in development." md updated.
