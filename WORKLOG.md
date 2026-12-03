@@ -4123,3 +4123,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home run-safely subtitle link
 - Added "See Controlled runtime." (link to runtime.html) at the end of the subtitle, like "See Search quality." in the search section. html/index.html + index2.md. Local only.
+
+## 2026-12-03: home "How the platform works" subtitle
+- "The agent server runs the agents and serves the UI. It is self-contained: it needs no database or other services in your organization." -> "The self-contained agent server runs the agents and serves the UI, with no dependencies to set up." (Ram). html/index.html + index2.md. Local only.
