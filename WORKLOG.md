@@ -3955,3 +3955,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 subtitle wording
 - "...before it is published." -> "...before it can be published." md updated.
+
+## 2026-12-02: index2 section 4 box title
+- Right box title "Run time" -> "Run time controls" (box title, aria-label, md).
