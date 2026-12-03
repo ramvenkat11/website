@@ -4050,3 +4050,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home search figure stats as a table
 - After two alignment complaints, `.fa-stats` in html/index.html is now a 4-column grid: labels "Recall" / "Right agent first" once on the left, numbers centred under "100 / 1,000 / 10,000 agents". CSS in html/styles/styles.css (breakpoints 560, 400, 340). Rendered 1280-320 plus 340/400/560/561; no overflow. index2.md updated; aria-label unchanged (same content). Local only.
+
+## 2026-12-03: home search figure, search time row
+- `.fa-stats` table in html/index.html: third row "Search time", one value "< 1 second" spanning the three agent-count columns. aria-label and content/pages/index2.md updated. Rendered 1280-320 (plus 400, 340); no overflow.
+- Section title and subtitle still open. Ram's notes in content/newhome2.txt now read: title "Search matches a request to an agent by meaning"; subtitle "Users say what they need, and search matches each request to the agent built to handle that request." Not applied. Local only.
