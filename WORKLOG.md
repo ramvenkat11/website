@@ -3998,3 +3998,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: Pricing, UI no longer "runs"
 - "Both run in your organization" -> "The agent server runs in your organization and serves the UI" in the card, the section paragraph and the figure aria-label (html/pricing.html + pricing.txt). The figure drawing (UI box and Agent server box) is unchanged.
+
+## 2026-12-03: Pricing, "agent server has no license fee"
+- "The Tactet agent server and UI have no license fee." -> "The Tactet agent server has no license fee." in the paragraph, the meta description and og:description (3 places in pricing.html) and pricing.txt. Other mentions of "agent server and UI" on the page listed for Ram, unchanged.
