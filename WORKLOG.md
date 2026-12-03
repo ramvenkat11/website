@@ -3970,3 +3970,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 5, title moved
 - "Agents work together in a conversation" is now the sub-heading of the conversation part (where "In a conversation" was). The section has no top title until Ram picks one; offered three.
+
+## 2026-12-02: index2 section 5 title
+- Section title: "Use agents from a chat, an agent harness or your own code" (Ram picked option 3 with "agent harness"). Sub-heading of the first part stays "Agents work together in a conversation". md updated. Rendered #use at 1280/375/320.
