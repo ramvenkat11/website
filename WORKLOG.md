@@ -3946,3 +3946,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Subtitles of sections 2, 3, 4, 6 and the "In a conversation" paragraph use the hero text style (var(--body), 16px, weight 500, links ink 650) per Ram. Hero figure's second request is now independent ("We need 18 more 7731s in Berlin.") so only section 5 pictures agents building on each other. Section 4 cards take the larger radius/shadow of the other figures. Meta + og description of index2 rewritten to cover the whole page.
 - Full-page check: rendered whole page and each of the seven sections at nine widths, light and dark; no horizontal overflow at any width (page height 5,657 px at 1280, 8,882 px at 375). Looked at: full page 1280 light, #use 1280 light, hero 375 light, #user-interfaces 375 dark.
 - Not done: heading styles (Ram: does not matter).
+
+## 2026-12-02: index2 hero figure restored
+- I had changed the hero figure's second request ("Buy 18 more." -> "We need 18 more 7731s in Berlin.") under Ram's "Do the rest"; he had not approved it. Reverted in index2.html and the md. The duplicate-conversation question is his to decide.
