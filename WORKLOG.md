@@ -3958,3 +3958,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 box title
 - Right box title "Run time" -> "Run time controls" (box title, aria-label, md).
+
+## 2026-12-02: index2 section 4 left box title
+- "Validation run" -> "Validation checks" (box title, aria-label, md). Pair now reads "Validation checks" / "Run time controls".
