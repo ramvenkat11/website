@@ -4129,3 +4129,11 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home section subtitles share one width
 - Removed `#framework-runtime .section-head { max-width: 860px; }` from html/styles/styles.css; all section intros now use the common 720px cap, all four subtitles balanced. Rendered the five section heads at 9 widths, no overflow; looked at 1280, 860, 700, 375, 320. Local only.
+
+## 2026-12-03: home page review fixes (Ram's answers to 12 findings)
+- "Run time controls" -> "Runtime controls" (card + aria). Roles chip in the "How the platform works" figure now "User · Developer · Admin · Owner"; chip font scales with width (styles.css, 580-700 and <=400 rules) so it fits its box; measured at 15 widths, insets 5-26px.
+- Validation checks card rows now all verbs: "Check static correctness" (tick), "Reject incorrect or unsafe Python x.__class__", "Reject Python objects not in your allowlist", "Reject runs that raise errors" (crosses). "Trace every command" removed. aria-label updated.
+- Development subtitle: inline link on "development environment" removed, "See Agent development." added at the end; memory clause now "indexes long-term memories in a vector database and searches them".
+- Harness card: "...and is more stable than using a large number of skills." Chat apps card: link on "bot" removed.
+- index2.md updated. Rendered .safe3 and .pcard at 9 widths, no overflow.
+- Pending Ram: "dev and prod" instances listed for him (home uses "dev and prod"; docs/web spell out development/production in 4 places); no change made. Local only.
