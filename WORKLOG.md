@@ -4031,3 +4031,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: trace masking docs
 - docsrc/development/trace-and-validation.html, section "Sensitive values are masked", rewritten from the pasted brief: credentials only; four kinds (run's secrets, credential names, token formats, passwords in URLs); `[masked: reason]` form; limitation and sys.secret advice. Old `s***9` form removed. Built, links clean. Local only.
+
+## 2026-12-03: description vs Build with AI request
+- docsrc/search/describing-an-agent.html, "Writing a good description": added a paragraph and two bullets separating a search description (what the agent does for the user) from a Build with AI request (how the agent works). Built. Local only. Build with AI page not changed.
