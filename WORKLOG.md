@@ -4072,3 +4072,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: harness page Accuracy lead
 - "High-quality search, at no token cost." -> "High-quality search." (html/harness.html + harness.txt). Local only.
+
+## 2026-12-03: harness page heading
+- "Accuracy" -> "Accuracy at scale" (html/harness.html + harness.txt); id stays #accuracy. Home links to the four harness sections checked, unchanged. Local only.
