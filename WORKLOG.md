@@ -3929,3 +3929,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 6, encryption link
 - "encrypts" links to docs/security/encryption.html (Ram: that link is a must). md note updated.
+
+## 2026-12-02: index2 section 6 trimmed
+- Removed "and is the only part that reaches your systems and LLMs" (the figure shows it). Sentence is now "The agent server runs the agents and serves the UI." md updated.
