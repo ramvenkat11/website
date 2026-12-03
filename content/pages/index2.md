@@ -6,9 +6,9 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 # Model-neutral agent platform for the enterprise
 
-Have lots of agents, each focused on a single task that can be expressed in a few sentences. The platform finds and runs the right agent for any request.
+Create lots of agents with AI, each focused on a single task that can be expressed in a few sentences. The platform finds and runs the right agent for any request.
 
-[two buttons under the hero text: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
+[two buttons under the hero figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
 [figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Agents".
 Left arrows: "Build, validate, publish agents" and "Describe agents in English" (Inventory: Reports inventory stock levels by part and site. Purchasing: Raises purchase orders with approved suppliers.)
@@ -129,3 +129,5 @@ Integrate at three levels: from Python expressions inside an agent, through the 
 > NOTE, NOT ON THE PAGE. Section 6 text is now version C (Ram, 2026-12-02), cut from his seven-sentence draft. One link (the encryption sentence was removed; the Security & privacy card in the next section covers it): latest settings -> docs/runtime/overview.html#how-a-change-reaches-every-agent-server. The figure's aria-label says two parts again.
 >
 > NOTE, NOT ON THE PAGE. Polish pass, 2026-12-02. (1) Section subtitles use the hero text style: brighter, 16px, medium weight, links in ink. (2) Claude changed the hero figure's second request without asking; Ram objected and it was reverted the same day. The hero follow-up is "Buy 18 more." again. (3) Meta description and og:description now cover the whole page: "Tactet is a model-neutral agent platform for the enterprise. Have lots of agents, each focused on a single task. Semantic search finds the right agent for any request, and the platform runs it safely, with a built-in development environment and enterprise controls."
+>
+> NOTE, NOT ON THE PAGE. 2026-12-03: this file is now the text of the home page, html/index.html (index2.html was promoted on 2026-12-02; the old home is backed up at content/home_before_2026-12-02.html). Hero opener changed by Ram to "Create lots of agents with AI"; "with AI" links to demo-build.html. The meta description follows.
