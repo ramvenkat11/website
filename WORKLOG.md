@@ -4126,3 +4126,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home "How the platform works" subtitle
 - "The agent server runs the agents and serves the UI. It is self-contained: it needs no database or other services in your organization." -> "The self-contained agent server runs the agents and serves the UI, with no dependencies to set up." (Ram). html/index.html + index2.md. Local only.
+
+## 2026-12-03: home section subtitles share one width
+- Removed `#framework-runtime .section-head { max-width: 860px; }` from html/styles/styles.css; all section intros now use the common 720px cap, all four subtitles balanced. Rendered the five section heads at 9 widths, no overflow; looked at 1280, 860, 700, 375, 320. Local only.
