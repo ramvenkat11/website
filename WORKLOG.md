@@ -4004,3 +4004,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: Pricing section from Ram's edit
 - Heading "The agent server is always free"; "Install the agent server with pip install tactet."; "The source of the agent server and of the UI is available separately on GitHub, and both can also be installed from the source." (Ram's wording from newhome2.txt, grammar only; links kept). pricing.txt synced. Card title "Agent server and UI" and the figure's "Source-available" labels unchanged (reported).
+
+## 2026-12-03: Pricing card title
+- Card title "Agent server and UI" -> "Agent server" (html + txt).
