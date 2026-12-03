@@ -313,12 +313,11 @@
   <section class="section soft" id="user-interfaces">
     <div class="container">
       <div class="section-head center">
-        <h2>Stateless agent servers scale horizontally and stay in&nbsp;sync</h2>
-        <p>An agent server is <a href="docs/introduction/parts-of-the-system.html">stateless</a>: the cloud service provides state, search and&nbsp;reporting. Run one agent server or several in a <a href="docs/system-management/agent-servers.html">load-balanced&nbsp;cluster</a>.</p>
-        <p>Every agent run starts from a snapshot of the latest agent version, profiles and runtime settings. A change made while it runs <a href="docs/runtime/overview.html#how-a-change-reaches-every-agent-server">takes effect on the next&nbsp;run</a>.</p>
+        <h2>How the platform&nbsp;works</h2>
+        <p>The platform has two parts: an agent server in your organization, and a cloud service behind&nbsp;it. The agent server runs the agents and serves the&nbsp;UI. It is self&#8209;contained: it needs no database or other services in your organization. Run one server, or scale out in a load-balanced cluster. Agents always run with the <a href="docs/runtime/overview.html#how-a-change-reaches-every-agent-server">latest&nbsp;settings</a>.</p>
       </div>
       <div class="ui-fig">
-      <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has three parts: an agent server and a UI in your organization, and a cloud service, which is shared or dedicated. The three are drawn in the same dark colour. A browser running the UI, used by users, developers and admins, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls company systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server keeps no state: an encrypted link connects it to the cloud service, which provides state, search and reports.">
+      <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has two parts: an agent server in your organization, which also serves the UI, and a cloud service, which is shared or dedicated. The parts are drawn in the same dark colour. A browser running the UI, used by users, developers and admins, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls company systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server keeps no state: an encrypted link connects it to the cloud service, which provides state, search and reports.">
           <div class="arch-flow">
             <div class="arch-org">
             <span class="arch-org-lbl">Your organization</span>

@@ -52,11 +52,9 @@ An external orchestrator, another agent framework or an application of your own 
 
 Link: REST API
 
-## Stateless agent servers scale horizontally and stay in sync
+## How the platform works
 
-An agent server is stateless: the cloud service provides state, search and reporting. Run one agent server or several in a load-balanced cluster.
-
-Every agent run starts from a snapshot of the latest agent version, profiles and runtime settings. A change made while it runs takes effect on the next run.
+The platform has two parts: an agent server in your organization, and a cloud service behind it. The agent server runs the agents and serves the UI. It is self-contained: it needs no database or other services in your organization. Run one server, or scale out in a load-balanced cluster. Agents always run with the latest settings.
 
 [figure: the architecture diagram. Your organization (Browser, Slack · Teams, Claude Code, REST client; agent server cluster; company systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Unchanged.]
 
@@ -119,3 +117,11 @@ Integrate at three levels: from Python expressions inside an agent, through the 
 > NOTE, NOT ON THE PAGE. The harness and REST API cards carry a small icon before the title, like the cards in "Built for enterprise operations" (Ram, 2026-12-02). The large drawings are gone.
 >
 > NOTE, NOT ON THE PAGE. Harness line is now Ram's "It scales, is more cost-effective, is more secure, and is more stable." Links: scales -> harness.html#accuracy; more cost-effective -> #cost; more secure -> #security; more stable -> #stability (the heading on that page is now "Security and stability").
+>
+> NOTE, NOT ON THE PAGE. Section 6 heading and text are Ram's wording from content/newhome2.txt (2026-12-02), grammar only. Links: three parts -> docs/introduction/parts-of-the-system.html (the link the old text had on "stateless"); stays in sync -> docs/runtime/overview.html#how-a-change-reaches-every-agent-server, the Runtime sync docs page (Ram's choice; the same link the old text had). The old second paragraph (a run starts from a snapshot; a change takes effect on the next run) and its link to the Runtime sync docs page are gone. The figure is unchanged.
+>
+> NOTE, NOT ON THE PAGE. Section 6 text is version 2 of three that Claude offered from Ram's draft (2026-12-02): two parts, not three, because the UI is static files that the agent server serves and the browser runs. Only "stays in sync" is linked (Runtime sync docs page). "two parts" is not linked: the docs page "Parts of the system" still says three, and Ram will fix the docs later. Still saying three parts: About, the docs page, and the aria-label of the same figure on index.html.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-02: the "two parts" text (version 2) was reverted at Ram's request; section 6 is back to the three-parts text while he drafts a new version in content/newhome2.txt. The note above about version 2 is history.
+>
+> NOTE, NOT ON THE PAGE. Section 6 text is now version C (Ram, 2026-12-02), cut from his seven-sentence draft. One link (the encryption sentence was removed; the Security & privacy card in the next section covers it): latest settings -> docs/runtime/overview.html#how-a-change-reaches-every-agent-server. The figure's aria-label says two parts again.

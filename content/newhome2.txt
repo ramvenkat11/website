@@ -1,8 +1,3 @@
-Users chat with multiple agents in a conversation. Each request finds its own agent, and the agents build on each other using shared message history and variables. Nothing is prewired between them.
-
-One skill connects all the agents to a harness such as Claude Code - it scales with agents, is more cost-effective, more secure and less maintenance.
-
-An external orchestrator, another agent framework or an application of your own uses just two calls: search to find the agent, and execAgent to run it.
-
-
+How the platform works
+The platform has two parts: an agent server in your organization, and a cloud service behind it. The agent server runs the agents and serves the UI. It is self-contained: it needs no database or other services in your organization. Run one server, or scale out in a load-balanced cluster. Agents always run with the latest settings.
 
