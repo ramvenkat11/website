@@ -4137,3 +4137,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Harness card: "...and is more stable than using a large number of skills." Chat apps card: link on "bot" removed.
 - index2.md updated. Rendered .safe3 and .pcard at 9 widths, no overflow.
 - Pending Ram: "dev and prod" instances listed for him (home uses "dev and prod"; docs/web spell out development/production in 4 places); no change made. Local only.
+
+## 2026-12-03: home follow-ups
+- Roles chip is now "User · Developer" (Ram: no width trouble there); my chip-scaling CSS reverted to the original rules. Harness card ends "...than using a large number of skills or tools." Validation row 4 back to Ram's "Cannot raise errors" with a tick; aria-label and index2.md match. No overflow at 15 widths.
+- "dev and prod" on the home page vs spelled-out elsewhere: Ram says the discrepancy is fine; nothing to change. Local only.
