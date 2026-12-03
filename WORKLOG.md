@@ -3876,3 +3876,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 back to two cards
 - Ram merged compilation and validation: one card "Validation run" with four rows: Static correctness (tick), Reject incorrect or unsafe Python (x.__class__, red cross), Trace every command (tick), Required before publishing (tick). "Run time" card unchanged. Two columns again (max 900, stacked at 760). Dropped rows: allowlist, operator rewriting, interactive. aria-label + md updated. Rendered nine widths light+dark, no overflow; looked at 1280 light and 320 dark.
+
+## 2026-12-02: index2 section 4 text
+- Added Ram's sentence: "It must be validated with a sample request before it is published." ("before published" -> "before it is published"). md updated.
