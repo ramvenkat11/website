@@ -4159,3 +4159,9 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Single match, payslips: "Why did I get less money in March?" (3 of 3).
 - All single-match inventory wordings share a word with the agent (inventory, stock, warehouse); told Ram, since his rule is that requests do not echo agent words.
 - Next: Ram picks; then apply to html/index.html and content/pages/index.md with aria-labels.
+
+## 2026-12-03: home hero and search examples now use demo agents
+- Ram picked: hero "How many 7731s are in stock at each warehouse?" then "Buy 18 more."; search "Why did I get less money in March?".
+- html/index.html hero: agents Inventory ("Shows how much of a product is in stock at each warehouse.") and Purchase orders ("Creates a purchase order from an approved vendor."), answers "Berlin has 42 units. Lyon has 6, below its reorder point of 20." and "Done. PO-5519 orders 18 units of part 7731 for Lyon." (names, descriptions, answers are my drafts; told Ram). Search figure: picked chip Payslips; "Payroll query" chip became "Expense filing", "Purchasing" chip became "Purchase orders". Both aria-labels and content/pages/index.md updated. No nbsp in the new hero lines (they overflowed the lane at 320-340).
+- Rendered .appsrv and .fa at 1280-320 light and dark; lane overflow measured 0 at 12 widths.
+- Told Ram that "Buy 18 more." is not a single match in the demo (purchase_orders third). Local only.
