@@ -3910,3 +3910,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: Harness page heading, "Security and stability"
 - html/harness.html: h2 "Security and maintenance" -> "Security and stability"; the four-point block's anchor is now #stability. harness.txt synced. index2's "more stable" link points to #stability.
+
+## 2026-12-02: index2 section 6 from Ram's edits
+- Heading "How the platform works". Text: "The platform has three parts: a cloud service, an agent server and a UI. The cloud service provides state, search and reporting. The agent server and the UI run in your organization. The agent server is stateless and can run standalone or scale out in a load-balanced cluster. The cluster stays in sync." Links: three parts -> parts-of-the-system; stays in sync -> agent-servers (Ram's choice). Old snapshot paragraph and its Runtime sync link removed. Figure unchanged. md updated. Text change, not rendered.
