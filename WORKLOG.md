@@ -3861,3 +3861,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 compile-time rows final for now
 - Left card "Compile time": "Check syntax, functions, profiles, secrets" (green tick), "Reject unsafe Python" (x.__class__), "Reject what is not on the allowlist" (eval(formula)), "Operator rewriting" (** -> bounded_pow). "Reject unknown commands" removed. Labels may wrap; fixed an overflow at 860. aria-label + md updated. Rendered nine widths light+dark, no overflow; looked at 1280, 1000, 860, 700 light and 320 dark.
+
+## 2026-12-02: index2 section 4 has three cards
+- "Agent compilation" (first row now "Check static references"), new "Validation run" (Run the agent with a validation request; Trace every command; Enforce the time and cost limits; Required before publishing; green ticks), "Run time" unchanged. Three columns at desktop (max 1120), stacked at 1020 and below. aria-label + md updated. Rendered nine widths light+dark, no overflow; looked at 1280 light, 1000 light, 320 dark.
