@@ -3916,3 +3916,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 6, "stays in sync" link
 - Now links to the Runtime sync docs page, docs/runtime/overview.html#how-a-change-reaches-every-agent-server (Ram changed his mind from Agent servers). md note updated.
+
+## 2026-12-02: index2 section 6, two parts
+- Text (version 2 of my three, picked by Ram): "The platform has two parts. The agent server, which you install in your organization, runs the agents and serves the UI. The cloud service provides it with state, search and reporting. Because the agent server is stateless, it runs standalone or scales out in a load-balanced cluster that stays in sync." Only "stays in sync" linked. Figure aria-label in index2 changed to two parts. md updated.
+- Ram: the platform has TWO parts (agent server, cloud service); the UI is static files run in the browser. Still "three parts": about.html, docs parts-of-the-system (he will fix docs later), index.html figure aria-label.
