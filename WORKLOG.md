@@ -3973,3 +3973,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 5 title
 - Section title: "Use agents from a chat, an agent harness or your own code" (Ram picked option 3 with "agent harness"). Sub-heading of the first part stays "Agents work together in a conversation". md updated. Rendered #use at 1280/375/320.
+
+## 2026-12-02: End of day, index2 vs index comparison given
+- Gave Ram a judgement on index2.html vs index.html for sign-ups. Main points: index2 argues the product better (one idea, evidence, concrete safety, conversation shown) but neither page asks for the sign-up: no call to action below the menu, "free / no credit card" is only on Pricing, and index2 dropped the hero demo link. Suggested for next session: hero buttons (live demo, get started free), a closing call to action, say it is free.
+- State at stop: index2.html is the experiment (noindex, not for upload); content/pages/index2.md mirrors it; section 5 title "Use agents from a chat, an agent harness or your own code". Open: 100-agent recall figure (96.0% used), duplicate two-agent pictures (hero vs section 5; Ram decides), "three parts" on About/docs/index.html figure label, index2 meta description rewritten by me (not yet approved).
