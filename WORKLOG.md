@@ -4040,3 +4040,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home figure row
 - html/index.html "Validation checks" card: "Must complete successfully" -> "Cannot raise errors" (Ram's wording); figure aria-label and content/pages/index2.md updated. Shorter text, no render. Local only.
+
+## 2026-12-03: home search figure shows right agent first
+- html/index.html `.fa-stats`: each of the three columns (100 / 1,000 / 10,000 agents) now shows recall and right agent first (87.2%, 89.3%, 73.0%; retailer, fifty business areas, general internet assistant rows of the Search quality table). aria-label and content/pages/index2.md updated; `.fa-stats` CSS in html/styles/styles.css reworked (numbers aligned). Rendered at all 9 widths light+dark, no overflow.
+- Pending Ram: new title "Search matches each request to an agent by meaning" (chosen, not yet applied) and subtitle options 1-3 from his notes in content/newhome2.txt. Local only.
