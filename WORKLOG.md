@@ -3952,3 +3952,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 subtitle, sentences 2 and 3 swapped
 - Now: "An agent is static code. It runs the same way in production as in development. It must be validated with a sample request before it is published." md updated.
+
+## 2026-12-02: index2 section 4 subtitle wording
+- "...before it is published." -> "...before it can be published." md updated.
