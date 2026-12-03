@@ -4114,3 +4114,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home run-safely subtitle
 - Added after "An agent is static code.": "Its workflow is written once and published, not worked out by a model on each request." (Ram's pick; the contrast with skills without naming them). html/index.html + index2.md. Local only.
+
+## 2026-12-03: home run-safely subtitle
+- Added after "An agent is static code.": "Its workflow is written once and published, not worked out by a model on each request." (Ram's pick; the contrast with skills without naming them). html/index.html + index2.md. Local only.
