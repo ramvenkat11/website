@@ -3907,3 +3907,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 harness line wording
 - "It scales, is more cost-effective, is more secure, and is more stable." Four links kept (#accuracy, #cost, #security, #maintenance). md updated.
+
+## 2026-12-02: Harness page heading, "Security and stability"
+- html/harness.html: h2 "Security and maintenance" -> "Security and stability"; the four-point block's anchor is now #stability. harness.txt synced. index2's "more stable" link points to #stability.
