@@ -3885,3 +3885,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 text, skill sentence removed
 - Text is now: "An agent is static code. It must be validated with a sample request before it is published. It runs the same way in production as in development." md updated.
+
+## 2026-12-02: index2 section 5 in three parts
+- From Ram's brief (newhome2.txt): the two "use" sections became one section `#use`, heading "Use agents where you already work" (his). Part 1 "In a conversation": text on agents building on each other + small Browser chat / Chat apps cards + new conversation figure `.cx` (Book my trip... -> Travel desk $1,240; "Now get it paid back." -> Reimbursements, amount and city highlighted; "Reimbursements was never told the amount or the city."). Part 2 "From an agent harness" (two lines of advantages). Part 3 "Through the REST API" (external orchestrator, other frameworks, own applications). Old `.use` CSS removed. md rewritten for the section.
+- Rendered nine widths light+dark, no overflow; looked at #use 1280 light and 375 dark, and #run-safely 1280 light (title size intact).
