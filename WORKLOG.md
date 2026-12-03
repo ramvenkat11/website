@@ -4034,3 +4034,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: description vs Build with AI request
 - docsrc/search/describing-an-agent.html, "Writing a good description": added a paragraph and two bullets separating a search description (what the agent does for the user) from a Build with AI request (how the agent works). Built. Local only. Build with AI page not changed.
+
+## 2026-12-03: Search web page, description vs Build with AI request
+- html/search.html (+ content/pages/search.txt, search.md): one paragraph added to "The description is what search matches against", after the Describing an agent link; "Build with AI" links to demo-build.html. Text only, no render. Local only.
