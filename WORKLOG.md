@@ -3879,3 +3879,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 text
 - Added Ram's sentence: "It must be validated with a sample request before it is published." ("before published" -> "before it is published"). md updated.
+
+## 2026-12-02: index2 validation run card, last row
+- "Required before publishing" -> "Must complete successfully" (Ram wrote "Must succesfully complete"; spelling and word order fixed). aria-label + md updated.
