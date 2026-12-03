@@ -3992,3 +3992,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: Home hero buttons moved below the figure
 - "Get started free" / "Try the live demo" now sit under the hero figure (index.html and index2.html); margin 30px. Rendered hero at nine widths light+dark, no overflow; looked at 1280 light and 375 dark. On a phone the buttons are below a tall figure (hero is ~975px at 375).
+
+## 2026-12-03: "Two parts" everywhere
+- about.html (+about.txt), docs Parts of the system (lead and figure aria-label), What is Tactet (Deployment), How it fits together (lead) now say two parts: an agent server and a cloud service; the agent server serves the UI. Docs rebuilt. Pricing's "Both run in your organization" left as is (reported).
