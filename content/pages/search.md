@@ -26,6 +26,8 @@ A developer describes each agent in plain language (most major languages) after 
 
 A description should be written with the user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as "calls the travel API and summarizes the JSON", matches poorly because users do not ask for a mechanism. The check that runs when a description is submitted returns it to the developer with an explanation of what to change. When two agents accidentally overlap, a request in their shared area returns both. More precise descriptions separate them. See Describing an agent.
 
+A description is not the request a developer gives to Build with AI. That request is written for the AI that writes the agent, and it says how the agent works: the systems it calls and the steps it takes. A description is written for search, and it says what the agent does for the user, in the words a user would use.
+
 Tags divide an account's agents into pools, such as one for the help desk and another for finance. When no tag is given, every tag is searched.
 
 ## How it works

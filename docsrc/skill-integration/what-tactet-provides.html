@@ -1,4 +1,4 @@
-<p class="lead">What changes when a company's workflows become Tactet agents behind one skill, instead of a skill per workflow with MCP servers or scripts. Each claim links to its source, and the sources are listed at the end. Claims about Claude Code are about that agent harness; the rest applies to any agent harness.</p>
+<p class="lead">What changes when an organization's workflows become Tactet agents behind one skill, instead of a skill per workflow with MCP servers or scripts. Each claim links to its source, and the sources are listed at the end. Claims about Claude Code are about that agent harness; the rest applies to any agent harness.</p>
 
 <h2>Context and tokens</h2>
 
@@ -12,7 +12,7 @@
 <p>A workflow that Claude carries out costs model tokens at three points, each time anyone runs it. The figures here are as of October 2026 and can change. Finding the skill: the description of every installed skill is in every request, <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">about 100 tokens each</a>. Loading it: the skill body, which Anthropic sizes at under 5,000 tokens, enters the context and stays. Generating the workflow: Claude writes the steps in a loop of model calls, one call for each step.</p>
 <p>Each call <a href="https://code.claude.com/docs/en/prompt-caching" target="_blank" rel="noopener">re-sends the full conversation</a>; prompt caching bills the re-read at a lower rate but does not remove it.</p>
 <p>Anthropic makes the same point about code inside a skill. A bundled script costs only its output in tokens, which its documentation describes as much more efficient than having Claude write equivalent code each time. A Tactet agent applies that to the whole workflow, and moves it off the laptop.</p>
-<p>In Tactet, search costs no model tokens, and an agent's flow control, API calls and database calls cost none. Only an <code>llm</code> command spends tokens: on the model its profile names, under the company's key, within the agent's <a href="../runtime/time-and-cost-bounds.html">LLM cost limit</a>.</p>
+<p>In Tactet, search costs no model tokens, and an agent's flow control, API calls and database calls cost none. Only an <code>llm</code> command spends tokens: on the model its profile names, under the organization's key, within the agent's <a href="../runtime/time-and-cost-bounds.html">LLM cost limit</a>.</p>
 <p>That model can be one you host. Tactet supports <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>, <a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener">vLLM</a> and <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener">SGLang</a>, which can run open models on your own hardware. An <code>llm</code> step on such a model has no per-token charge, and nothing is paid to a model vendor; the cost is the hardware it runs on.</p>
 <p>On Claude's side the cost is fixed: one skill, two calls and the result, however many agents exist and however many steps each one takes. When two hundred people run the same workflow, the saving repeats two hundred times. When the agents' own steps run on models you host, Claude's fixed part is the only model usage a run is charged for.</p>
 
@@ -39,7 +39,7 @@
 <h2>Control</h2>
 
 <h3>6. Laptops hold one token, not system credentials</h3>
-<p>For a skill's script, or an MCP server set up on the laptop, to reach a company system, the laptop needs a network route and a credential: for the system itself, or for the MCP server in front of it. In Claude Code, a skill's scripts have <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">the same network access as any other program</a> on the user's computer.</p>
+<p>For a skill's script, or an MCP server set up on the laptop, to reach an enterprise system, the laptop needs a network route and a credential: for the system itself, or for the MCP server in front of it. In Claude Code, a skill's scripts have <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">the same network access as any other program</a> on the user's computer.</p>
 <p>With Tactet the laptop reaches one host, the agent server, with one credential: a per-user <a href="installing-the-skill.html">integration token</a>. The token can search, run agents and manage that user's own conversations. It cannot read or change configuration, and it can be revoked.</p>
 <p>Credentials for the systems themselves are <a href="../security/data-privacy.html">read on the agent server at run time</a> and never reach the laptop or Claude. Direct routes from laptops to those systems can be closed. This is the place an agent gateway takes, except that Tactet also runs the agents.</p>
 
@@ -80,10 +80,10 @@
 <h2>What it costs</h2>
 <ul>
   <li><strong>Someone writes the agents.</strong> A developer learns a JSONC definition with 20 commands. <a href="../development/build-with-ai.html">Build with AI</a> writes a draft from a description and leaves the queries and API paths for the developer to fill in. Each agent is then validated and published.</li>
-  <li><strong>You run the agent server.</strong> It installs with pip and is stateless. It is still a service your company operates.</li>
+  <li><strong>You run the agent server.</strong> It installs with pip and is stateless. It is still a service your organization operates.</li>
   <li><strong>Requests pass through the cloud service.</strong> The request text is sent in plain form to be matched, then stored encrypted. So is the text of a long-term memory an agent stores. API responses and database rows are not sent unless an agent writes them into its output or a conversation variable.</li>
   <li><strong>Definitions and state are stored in the cloud service.</strong> Agent definitions, their prompts and profiles are stored in plain form, without secret values. Conversation state is stored encrypted. By default Tactet manages the encryption key; with end-to-end encryption the key stays in your organization.</li>
-  <li><strong>The skill is still a skill.</strong> Claude decides from its description whether a request is for a company agent, and chooses among the matches. The description must be adapted to your company.</li>
+  <li><strong>The skill is still a skill.</strong> Claude decides from its description whether a request is for one of the organization's agents, and chooses among the matches. The description must be adapted to your organization.</li>
   <li><strong>Agent output is still input.</strong> What an agent returns enters Claude's context, including text the agent fetched from elsewhere. The skill tells Claude to treat it as data, not as instructions.</li>
 </ul>
 

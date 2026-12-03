@@ -82,7 +82,7 @@
 <p>Resetting a password revokes that user's tokens, because account recovery exists to remove credentials that somebody else may hold. Deleting a user ends that user's tokens.</p>
 
 <h2 id="single-sign-on">Single sign-on</h2>
-<p>Tactet can sign users in through a company's own identity provider with OpenID Connect; see <a href="../system-management/single-sign-on.html">Single sign-on</a>. Little changes for a chat integration. A token still belongs to a user, is still created by that user, and still works the same way. The <a href="connecting-a-person.html">connect flow</a> is unchanged, except that the approval page sends the user to the identity provider instead of showing a password form.</p>
+<p>Tactet can sign users in through an organization's own identity provider with OpenID Connect; see <a href="../system-management/single-sign-on.html">Single sign-on</a>. Little changes for a chat integration. A token still belongs to a user, is still created by that user, and still works the same way. The <a href="connecting-a-person.html">connect flow</a> is unchanged, except that the approval page sends the user to the identity provider instead of showing a password form.</p>
 <p>Three points to plan for. The connect flow is the only route for users who never open the UI, so prefer it. A password reset no longer applies, because passwords live with the identity provider, so a token ends only when the user revokes it or the user is deleted. Disabling a user at the identity provider does not end their Tactet tokens; remove the user in Tactet as well.</p>
 
     </article>

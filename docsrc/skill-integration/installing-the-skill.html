@@ -43,10 +43,10 @@ python3 tactet/scripts/tactet.py execAgent '{"agentName": "order_status", "input
 <p>The script calls your agent server over the network. In a harness that runs on your machine, such as Claude Code or Cursor, the script uses the machine's network and reaches the agent server directly. In a harness that runs scripts in a hosted environment, whether that environment can reach your agent server depends on the network settings of the harness's account.</p>
 <p>In Claude Code a skill can be distributed to a team through a plugin. Other harnesses have their own ways, and the folder is the same in each.</p>
 
-<h2>Adapting the skill to your company</h2>
+<h2>Adapting the skill to your organization</h2>
 <h3>The description</h3>
-<p>The description in <code>SKILL.md</code> is the only thing the harness reads to decide whether a request is for the company's agents. If it is too broad, general requests go to <code>search</code>; if it is too narrow, requests that should reach an agent never do. Edit its examples to name the kinds of work your agents do, then test several requests that should use the skill and several that should not.</p>
+<p>The description in <code>SKILL.md</code> is the only thing the harness reads to decide whether a request is for the organization's agents. If it is too broad, general requests go to <code>search</code>; if it is too narrow, requests that should reach an agent never do. Edit its examples to name the kinds of work your agents do, then test several requests that should use the skill and several that should not.</p>
 <h3>Tag scoping</h3>
-<p><code>search</code> accepts a <a href="../search/tags.html">tag</a> and returns only the agents that carry it. A company that wants narrower triggers can install two copies of the skill, one for support agents and one for finance agents, each with its own name, its own description, and instructions that pass its tag to <code>search</code>.</p>
+<p><code>search</code> accepts a <a href="../search/tags.html">tag</a> and returns only the agents that carry it. An organization that wants narrower triggers can install two copies of the skill, one for support agents and one for finance agents, each with its own name, its own description, and instructions that pass its tag to <code>search</code>.</p>
 <h3>Long-running agents</h3>
 <p>The script waits up to 600 seconds for an agent to finish. Each agent has its own <a href="../runtime/time-and-cost-bounds.html">time limit</a>, set with the draft. If an agent's limit is longer than 600 seconds, raise <code>TIMEOUT</code> in the script to match.</p>

@@ -18,7 +18,7 @@ Right arrows: "Do we have enough 7731s in Berlin?" (Inventory: Berlin has 42 uni
 
 Search matches a request to an agent by meaning, without calling an LLM. It returns at most three matches, in less than a second, with high recall.
 
-[figure: the request "Get me paid back for my New York trip" above a field of fifty agent names that fades out at the bottom. One agent, Expense filing, is picked. Under it, three figures: "96.0% recall with 100 agents", "95.7% recall with 1,000 agents", "88.2% recall with 10,000 agents".]
+[figure: the request "Get me paid back for my New York trip" above a field of fifty agent names that fades out at the bottom. One agent, Expense filing, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 96.0%, 95.7%, 88.2%. Row "Top-1 accuracy": 87.2%, 89.3%, 73.0%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
 ## A built-in development environment
 
@@ -30,7 +30,7 @@ Build the agent interactively with AI, then validate and publish, all from the d
 
 An agent is static code. It runs the same way in production as in development. It must be validated with a sample request before it can be published.
 
-[figure: two pictures. "Validation checks", four rows: "Static correctness" (tick); "Reject incorrect or unsafe Python, x.__class__" (red cross); "Trace every command" (tick); "Must complete successfully" (tick). "Run time controls", four rows: "Time limit" with an input box showing 60 seconds; "LLM cost limit" with an input box showing 1.00 US dollars; "Enterprise systems, Approved ones only"; "Secrets, Stay in your vault".]
+[figure: two pictures. "Validation checks", four rows: "Static correctness" (tick); "Reject incorrect or unsafe Python, x.__class__" (red cross); "Trace every command" (tick); "Cannot raise errors" (tick). "Run time controls", four rows: "Time limit" with an input box showing 60 seconds; "LLM cost limit" with an input box showing 1.00 US dollars; "Enterprise systems, Approved ones only"; "Secrets, Stay in your vault".]
 
 ## Use agents from a chat, an agent harness or your own code
 
@@ -58,7 +58,7 @@ Link: REST API
 
 The platform has two parts: an agent server in your organization, and a cloud service behind it. The agent server runs the agents and serves the UI. It is self-contained: it needs no database or other services in your organization. Run one server, or scale out in a load-balanced cluster. Agents always run with the latest settings.
 
-[figure: the architecture diagram. Your organization (Browser, Slack · Teams, Claude Code, REST client; agent server cluster; company systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Unchanged.]
+[figure: the architecture diagram. Your organization (Browser, Slack · Teams, Claude Code, REST client; agent server cluster; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Unchanged.]
 
 ## Built for enterprise operations
 

@@ -11,7 +11,7 @@ The UI includes a complete development environment for agents. An agent goes thr
 
 ## Build with AI
 
-Build with AI writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use, and it knows the profiles and prompts of the account. It never sees the company’s APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.
+Build with AI writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use, and it knows the profiles and prompts of the account. It never sees the organization’s APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.
 
 Try the Build with AI demo with a description of an agent or one of the examples.
 
@@ -75,7 +75,7 @@ An agent names the systems it calls and the prompts it sends. The connection det
 
 A profile is shared by every agent that names it. A secret is read from the vault by name, so its value appears in neither the profile nor the agent. A prompt’s system and user text are written like any other string: plain text, or a Python expression that reads the agent’s variables.
 
-The agent runtime handles everything the agent does not specify: credentials, connections to company systems, streaming, conversation state, pauses for a user’s answer, and the time and cost limits for every run.
+The agent runtime handles everything the agent does not specify: credentials, connections to enterprise systems, streaming, conversation state, pauses for a user’s answer, and the time and cost limits for every run.
 
 ## Where to read more
 

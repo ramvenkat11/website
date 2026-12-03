@@ -70,7 +70,7 @@
 
 <h2 id="one-skill-for-all-the-agents-in-tactet">One skill for all the agents in Tactet</h2>
 <p>Every harness loads the name and description of each installed skill into its context, and chooses among them by reading those descriptions. As of October 2026, Anthropic <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise" target="_blank" rel="noopener">recommends keeping the number small</a>, because selection gets less reliable as the list grows. Its API allows <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">20 skills per request</a>; for more capabilities, it recommends routing requests to different skill sets by task type.</p>
-<p>Tactet does that routing. The skill takes one slot in the harness's list. Behind it, Tactet matches the request against the descriptions of every published agent, with accuracy measured and published at up to ten thousand agents; see <a href="../search/search-quality.html">Search quality</a>. The harness decides whether a request is for the company's systems at all. Tactet decides which agents fit.</p>
+<p>Tactet does that routing. The skill takes one slot in the harness's list. Behind it, Tactet matches the request against the descriptions of every published agent, with accuracy measured and published at up to ten thousand agents; see <a href="../search/search-quality.html">Search quality</a>. The harness decides whether a request is for the organization's systems at all. Tactet decides which agents fit.</p>
 
 <h2 id="the-two-calls">The two calls</h2>
 <p>The skill uses two calls on the Tactet REST API, the same API the UI and the Slack, Teams and Google Chat bots use.</p>
@@ -82,7 +82,7 @@
 
 <h2 id="a-request-step-by-step">A request, step by step</h2>
 <ol>
-  <li>The harness judges from the skill's description that the request is for a company agent. It sends the request to <code>search</code> as the user wrote it. Tactet refuses a request shorter than eight characters, so a message such as "thanks" is treated as conversation.</li>
+  <li>The harness judges from the skill's description that the request is for one of the organization's agents. It sends the request to <code>search</code> as the user wrote it. Tactet refuses a request shorter than eight characters, so a message such as "thanks" is treated as conversation.</li>
   <li>It reads the titles of the matches and runs the one that fits. It asks the user only when more than one title fits equally well and the choice changes what happens. When nothing matches, it says that no internal agent covers the request and answers as it normally would. Tactet never guesses an agent to run.</li>
   <li>It calls <code>execAgent</code> with the user's request as the <code>request</code> input, passing the conversation id from earlier in the same chat if there is one. It remembers the id that comes back, and which agent ran.</li>
   <li>If the agent asks questions, the harness puts them to the user and runs the same agent again, with the same conversation id and the answers as inputs, under the keys the questions arrived under. A password is never collected in the chat: the harness gives the user the link to the conversation in the UI instead. While a question is unanswered, only that agent can run in the conversation.</li>
@@ -96,14 +96,14 @@
 <h2 id="the-harness-drives-a-request-with-several-parts">The harness drives a request with several parts</h2>
 <p>A request often has more than one part. The harness splits it, sends each part through <code>search</code> and <code>execAgent</code> in turn, and passes the same conversation id every time. Each agent sees what the earlier ones produced, because agents share the conversation's state. When the last part is done, the harness composes one answer from the results.</p>
 <p>A part is separate when it could be asked on its own and a different agent would answer it. A clause that only qualifies the request, such as a period, a currency or a format, stays with its part.</p>
-<p>Tactet supplies the parts: one validated agent per request, each running inside the company. The harness supplies the plan: how to split the request, in what order, and how to present the whole. Neither side has to know the other's agents or the other's plan in advance.</p>
+<p>Tactet supplies the parts: one validated agent per request, each running inside the organization. The harness supplies the plan: how to split the request, in what order, and how to present the whole. Neither side has to know the other's agents or the other's plan in advance.</p>
 
 <h2 id="an-example">An example</h2>
 <p>A support engineer types into the agent harness: <em>Has order 48812 shipped? If not, open a ticket with the warehouse.</em></p>
-<p>The harness sees two parts and a dependency between them. It sends the first part, <em>has order 48812 shipped?</em>, to <code>search</code>, and runs the order-lookup agent that comes back. The agent runs on the company's agent server against the orders database and returns: not shipped, held for an address check.</p>
+<p>The harness sees two parts and a dependency between them. It sends the first part, <em>has order 48812 shipped?</em>, to <code>search</code>, and runs the order-lookup agent that comes back. The agent runs on the organization's agent server against the orders database and returns: not shipped, held for an address check.</p>
 <p>Because the answer is "not shipped", the harness sends the second part to <code>search</code> and runs the warehouse-ticket agent with the same conversation id. That agent already has the order details in the conversation's state. It creates the ticket and returns its number.</p>
 <p>The harness composes one answer: <em>Order 48812 has not shipped. It is held for an address check. Ticket WH-1183 opened with the warehouse.</em></p>
-<p>Two agents ran, written by two different developers, neither knowing about the other. The harness decided the order and the condition. Tactet did each step inside the company, with credentials that never left the agent server, and recorded both runs under the engineer's name.</p>
+<p>Two agents ran, written by two different developers, neither knowing about the other. The harness decided the order and the condition. Tactet did each step inside the organization, with credentials that never left the agent server, and recorded both runs under the engineer's name.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../skill-integration/what-tactet-provides.html'><small>Previous</small>What Tactet adds</a><a class=next href='../skill-integration/installing-the-skill.html'><small>Next</small>Installing the skill</a></nav>

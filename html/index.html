@@ -103,14 +103,17 @@
         <h2>Semantic search, tested with 10,000&nbsp;agents</h2>
         <p><a href="search.html">Search</a> matches a request to an agent by meaning, without calling an&nbsp;LLM. It returns at most three matches, in less than a&nbsp;second, with <a href="docs/search/search-quality.html">high&nbsp;recall</a>.</p>
       </div>
-      <div class="fa" role="img" aria-label="A request, Get me paid back for my New York trip, above a field of fifty agent names that fades out at the bottom. One agent, Expense filing, is picked. Below it, recall at three catalog sizes: 96.0 percent with 100 agents, 95.7 percent with 1,000 agents and 88.2 percent with 10,000 agents.">
+      <div class="fa" role="img" aria-label="A request, Get me paid back for my New York trip, above a field of fifty agent names that fades out at the bottom. One agent, Expense filing, is picked. Below it, two results at three catalog sizes. With 100 agents: recall 96.0 percent, top-1 accuracy 87.2 percent. With 1,000 agents: recall 95.7 percent, top-1 accuracy 89.3 percent. With 10,000 agents: recall 88.2 percent, top-1 accuracy 73.0 percent. Beside these, on its own: latency, less than 1 second.">
         <div class="fa-ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg>Get me paid back for my New York trip</div>
         <div class="fa-grid"><span>Vacation request</span><span>Invoice status</span><span class="hit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Expense filing</span><span>Inventory</span><span>Part reorder</span><span>Ticket summary</span><span>Travel desk</span><span>Leave balance</span><span>Order status</span><span>Supplier lookup</span><span>Purchasing</span><span>Contract review</span><span>Inventory count</span><span>Price check</span><span>Shipment tracking</span><span>Payroll query</span><span>Badge access</span><span>Asset request</span><span>Benefits enrollment</span><span>Onboarding</span><span>Timesheet</span><span>Credit check</span><span>Returns</span><span>Quote builder</span><span>Password reset</span><span>Room booking</span><span>Vendor onboarding</span><span>Budget check</span><span>Warranty lookup</span><span>Policy lookup</span><span>Incident report</span><span>Change request</span><span>Stock transfer</span><span>Delivery slot</span><span>Refund status</span><span>Lead lookup</span><span>Renewal quote</span><span>Training record</span><span>Safety check</span><span>Meeting notes</span><span>Shift roster</span><span>Tax form</span><span>Fleet booking</span><span>Access review</span><span>Price update</span><span>Shift swap</span><span>Customer lookup</span><span>Claim status</span><span>Parts catalog</span><span>Audit request</span><span>Visitor pass</span></div>
-        <ul class="fa-stats">
-          <li><b>96.0%</b><span>recall with 100&nbsp;agents</span></li>
-          <li><b>95.7%</b><span>recall with 1,000&nbsp;agents</span></li>
-          <li><b>88.2%</b><span>recall with 10,000&nbsp;agents</span></li>
-        </ul>
+        <div class="fa-foot">
+          <div class="fa-stats">
+            <i></i><strong>100 <em>agents</em></strong><strong>1,000 <em>agents</em></strong><strong>10,000 <em>agents</em></strong>
+            <span>Recall</span><b>96.0%</b><b>95.7%</b><b>88.2%</b>
+            <span>Top&#8209;1 accuracy</span><b>87.2%</b><b>89.3%</b><b>73.0%</b>
+          </div>
+          <div class="fa-speed"><b>&lt;&nbsp;1&nbsp;second</b><span>Latency</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -174,14 +177,14 @@
         <h2>Agents run safely, repeatably and&nbsp;predictably</h2>
         <p>An agent is static code. It <a href="runtime.html">runs</a> the same way in production as in&nbsp;development. It must be validated with a sample request before it can be&nbsp;published.</p>
       </div>
-      <div class="safe3" role="img" aria-label="Two pictures. Validation checks: the agent is checked for static correctness, incorrect or unsafe Python is rejected, such as x.__class__, every command is traced, and the run must complete successfully. Run time controls: the time limit is a setting, shown as 60 seconds, and the LLM cost limit is a setting, shown as 1.00 US dollars. An agent reaches approved enterprise systems only, and secrets stay in your vault.">
+      <div class="safe3" role="img" aria-label="Two pictures. Validation checks: the agent is checked for static correctness, incorrect or unsafe Python is rejected, such as x.__class__, every command is traced, and the run cannot raise errors. Run time controls: the time limit is a setting, shown as 60 seconds, and the LLM cost limit is a setting, shown as 1.00 US dollars. An agent reaches approved enterprise systems only, and secrets stay in your vault.">
         <div class="s3-card">
           <b>Validation checks</b>
           <ul class="s3-code s3-rj">
             <li class="ck"><b>Static correctness</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
             <li class="no"><b>Reject incorrect or unsafe Python</b><span></span><em><code>x.__class__</code><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></em></li>
             <li class="ck"><b>Trace every command</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
-            <li class="ck"><b>Must complete successfully</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
+            <li class="ck"><b>Cannot raise errors</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
           </ul>
         </div>
         <div class="s3-card s3-run">
@@ -249,7 +252,7 @@
         <p>The platform has two parts: an agent server in your organization, and a cloud service behind&nbsp;it. The agent server runs the agents and serves the&nbsp;UI. It is self&#8209;contained: it needs no database or other services in your organization. Run one server, or scale out in a load-balanced cluster. Agents always run with the <a href="docs/runtime/overview.html#how-a-change-reaches-every-agent-server">latest&nbsp;settings</a>.</p>
       </div>
       <div class="ui-fig">
-      <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has two parts: an agent server in your organization, which also serves the UI, and a cloud service, which is shared or dedicated. The parts are drawn in the same dark colour. A browser running the UI, used by users, developers and admins, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls company systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server keeps no state: an encrypted link connects it to the cloud service, which provides state, search and reports.">
+      <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has two parts: an agent server in your organization, which also serves the UI, and a cloud service, which is shared or dedicated. The parts are drawn in the same dark colour. A browser running the UI, used by users, developers and admins, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls enterprise systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server keeps no state: an encrypted link connects it to the cloud service, which provides state, search and reports.">
           <div class="arch-flow">
             <div class="arch-org">
             <span class="arch-org-lbl">Your organization</span>
@@ -267,7 +270,7 @@
                 <span class="cc-server-links"><a href="docs/getting-started/registering-and-downloading.html#install">pip</a><i class="sep">&nbsp;&middot; </i><a href="docs/getting-started/registering-and-downloading.html#to-install-from-the-source">GitHub</a></span>
               </div>
               <div class="arch-sys">
-                <div class="arch-branch"><div class="arch-node"><i class="sys-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></i><strong><a href="docs/profiles/overview.html">Company systems</a></strong><span><a href="docs/profiles/api-profiles.html">APIs</a><i class="sep">&nbsp;&middot; </i><a href="docs/profiles/db-profiles.html">Databases</a><i class="sep">&nbsp;&middot; </i><a href="docs/profiles/mcp-servers.html">MCP&nbsp;servers</a></span></div></div>
+                <div class="arch-branch"><div class="arch-node"><i class="sys-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></i><strong><a href="docs/profiles/overview.html">Enterprise systems</a></strong><span><a href="docs/profiles/api-profiles.html">APIs</a><i class="sep">&nbsp;&middot; </i><a href="docs/profiles/db-profiles.html">Databases</a><i class="sep">&nbsp;&middot; </i><a href="docs/profiles/mcp-servers.html">MCP&nbsp;servers</a></span></div></div>
                 <div class="arch-branch"><div class="arch-node"><i class="sys-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg></i><strong><a href="docs/llm/vendors.html">Local LLMs</a></strong><span>Ollama<i class="sep">&nbsp;&middot; </i>vLLM<i class="sep">&nbsp;&middot; </i>SGLang<i class="sep">&nbsp;&middot; </i><a href="docs/llm/llm-adapters.html">Other</a></span></div></div>
                 <div class="arch-branch arch-branch-ext" aria-hidden="true"></div>
               </div>
