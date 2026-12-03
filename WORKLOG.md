@@ -3904,3 +3904,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 5, small icons on the two lower cards
 - "From an agent harness" and "Through the REST API" now use the `.pcard` form of the enterprise section: a small icon before the title (terminal; braces with arrow), text, link. Large drawings removed. Rendered nine widths light+dark, no overflow; looked at 1280 light and 375 dark.
+
+## 2026-12-02: index2 harness line wording
+- "It scales, is more cost-effective, is more secure, and is more stable." Four links kept (#accuracy, #cost, #security, #maintenance). md updated.
