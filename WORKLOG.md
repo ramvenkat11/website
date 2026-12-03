@@ -4054,3 +4054,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-03: home search figure, search time row
 - `.fa-stats` table in html/index.html: third row "Search time", one value "< 1 second" spanning the three agent-count columns. aria-label and content/pages/index2.md updated. Rendered 1280-320 (plus 400, 340); no overflow.
 - Section title and subtitle still open. Ram's notes in content/newhome2.txt now read: title "Search matches a request to an agent by meaning"; subtitle "Users say what they need, and search matches each request to the agent built to handle that request." Not applied. Local only.
+
+## 2026-12-03: home search figure, speed moved out of the table
+- Ram: speed and result quality are orthogonal. "Search time" row removed from `.fa-stats`; new `.fa-time` line under the request pill: clock icon, "Found in < 1 second". aria-label and content/pages/index2.md updated. Rendered at 9 widths light+dark, no overflow. Title/subtitle of the section still open. Local only.
