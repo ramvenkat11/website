@@ -3964,3 +3964,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 5 heading
 - "Use agents where you already work" -> "Agents work together in a conversation" (Ram picked option 2 of three). md updated. Noted that the first part's sub-heading "In a conversation" now repeats the title.
+
+## 2026-12-02: index2 section 5 sub-headings
+- Removed the "In a conversation" sub-heading. The two lower cards are now "Agent harness" and "REST API" (were "From an agent harness", "Through the REST API", which continued the old title). md updated. Rendered #use at 1280 and 375.
