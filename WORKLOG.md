@@ -3980,3 +3980,9 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 hero buttons
 - Two buttons under the hero text: "Get started free" (blue, gettingstarted.html) and "Try the live demo" (outline, demo-search.html). In the first render the blue button's text was dark in light mode (some hero rule wins over .btn-blue; not traced); forced white in index2's own styles and confirmed by measuring the computed colour. Rendered hero at nine widths; looked at 1280 light and 320 dark. md updated.
+
+## 2026-12-02: New home page is live locally
+- html/index.html now holds the version-2 page (was index2.html): no noindex, no inline styles; its 70 lines of CSS are appended to html/styles/styles.css. Old home page backed up at content/home_before_2026-12-02.html. I did the swap before Ram finished offering to do it himself; he chose to keep it.
+- Verified: rendered index.html whole and by section at nine widths light+dark, no horizontal overflow; section images compared byte-for-byte with index2.html at 1280 light and 375 dark: 13 of 14 identical, the 14th (architecture, dark 375) visually identical on inspection.
+- Left for Ram: delete html/index2.html (still there, noindex); content/home_links.md is a stale snapshot of the old home; content/pages/index2.md is the text mirror of the new home. Not uploaded, not committed.
+- Pending: Ram's proposed hero opener "Create lots of agents with AI" (asked for comments only).
