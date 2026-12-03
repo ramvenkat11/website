@@ -100,8 +100,8 @@
   <section class="section soft" id="search">
     <div class="container">
       <div class="section-head center">
-        <h2>Semantic search, tested with 10,000&nbsp;agents</h2>
-        <p><a href="search.html">Search</a> matches a request to an agent by meaning, without calling an&nbsp;LLM. It returns at most three matches, in less than a&nbsp;second, with <a href="docs/search/search-quality.html">high&nbsp;recall</a>.</p>
+        <h2>Search matches a user request to the agent built to handle&nbsp;it</h2>
+        <p><a href="search.html">Search</a> returns at most three matches, without calling an&nbsp;LLM. Recall shows how often the right agent is among them. See <a href="docs/search/search-quality.html">Search&nbsp;quality</a>.</p>
       </div>
       <div class="fa" role="img" aria-label="A request, Get me paid back for my New York trip, above a field of fifty agent names that fades out at the bottom. One agent, Expense filing, is picked. Below it, two results at three catalog sizes. With 100 agents: recall 96.0 percent, top-1 accuracy 87.2 percent. With 1,000 agents: recall 95.7 percent, top-1 accuracy 89.3 percent. With 10,000 agents: recall 88.2 percent, top-1 accuracy 73.0 percent. Beside these, on its own: latency, less than 1 second.">
         <div class="fa-ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg>Get me paid back for my New York trip</div>
@@ -121,7 +121,7 @@
     <div class="container">
       <div class="section-head center">
         <h2>A built&#8209;in development&nbsp;environment</h2>
-        <p>Build the agent <a href="demo-build.html">interactively with&nbsp;AI</a>, then validate and publish, all from the <a href="development.html">development&nbsp;environment</a>.</p>
+        <p>Build the agent <a href="demo-build.html">interactively with&nbsp;AI</a>, then validate and publish, all from the <a href="development.html">development&nbsp;environment</a>. Many commands are platform features: <a href="docs/commands/ask.html"><code>ask</code></a> saves the agent&rsquo;s state and resumes after the user answers, <a href="docs/commands/memory.html"><code>memory</code></a> indexes and searches a vector database, and <a href="docs/commands/llm.html"><code>llm</code></a> encapsulates the interaction with LLM&nbsp;vendors.</p>
       </div>
       <div class="fr" aria-label="The structure of an agent and the 20 commands. An agent is written in JSONC with Python expressions. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to numpy.mean([1, 2, 3]), a Python expression that uses the NumPy package and is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Instrumentation.">
         <div class="fr-map"><span class="fr-map-t">An agent is defined in JSON with Python expressions</span>
@@ -175,7 +175,7 @@
     <div class="container">
       <div class="section-head center">
         <h2>Agents run safely, repeatably and&nbsp;predictably</h2>
-        <p>An agent is static code. It <a href="runtime.html">runs</a> the same way in production as in&nbsp;development. It must be validated with a sample request before it can be&nbsp;published.</p>
+        <p>An agent is static code. Its workflow is written once and published, not worked out by a model on each request. It must be validated with a sample request before it can be published. See <a href="runtime.html">Controlled&nbsp;runtime</a>.</p>
       </div>
       <div class="safe3" role="img" aria-label="Two pictures. Validation checks: the agent is checked for static correctness, incorrect or unsafe Python is rejected, such as x.__class__, every command is traced, and the run cannot raise errors. Run time controls: the time limit is a setting, shown as 60 seconds, and the LLM cost limit is a setting, shown as 1.00 US dollars. An agent reaches approved enterprise systems only, and secrets stay in your vault.">
         <div class="s3-card">
@@ -207,7 +207,7 @@
       <div class="u1">
         <div class="u1-text">
           <h3>Agents work together in a&nbsp;conversation</h3>
-          <p>Users chat with multiple agents in a conversation. Each request finds its own agent, and the agents <a href="conversation.html">build on each other</a> using shared message history and variables. Nothing is prewired between&nbsp;them.</p>
+          <p>Users chat with multiple agents in a conversation. Each request finds its own agent, and the agents <a href="conversation.html">build on each other</a> using shared message history and variables. Nothing is&nbsp;prewired.</p>
           <div class="u1-apps">
             <article class="way mini">
               <h3>Browser chat</h3>
@@ -249,7 +249,7 @@
     <div class="container">
       <div class="section-head center">
         <h2>How the platform&nbsp;works</h2>
-        <p>The platform has two parts: an agent server in your organization, and a cloud service behind&nbsp;it. The agent server runs the agents and serves the&nbsp;UI. It is self&#8209;contained: it needs no database or other services in your organization. Run one server, or scale out in a load-balanced cluster. Agents always run with the <a href="docs/runtime/overview.html#how-a-change-reaches-every-agent-server">latest&nbsp;settings</a>.</p>
+        <p>The platform has two parts: an agent server in your organization, and a cloud service behind&nbsp;it. The self&#8209;contained agent server runs the agents and serves the&nbsp;UI, with no dependencies to set&nbsp;up. Run one server, or scale out in a load-balanced cluster. Agents always run with the <a href="docs/runtime/overview.html#how-a-change-reaches-every-agent-server">latest&nbsp;settings</a>.</p>
       </div>
       <div class="ui-fig">
       <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has two parts: an agent server in your organization, which also serves the UI, and a cloud service, which is shared or dedicated. The parts are drawn in the same dark colour. A browser running the UI, used by users, developers and admins, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls enterprise systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server keeps no state: an encrypted link connects it to the cloud service, which provides state, search and reports.">

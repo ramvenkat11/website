@@ -14,21 +14,21 @@ Create lots of agents with AI, each focused on a single task that can be express
 Left arrows: "Build, validate, publish agents" and "Describe agents in English" (Inventory: Reports inventory stock levels by part and site. Purchasing: Raises purchase orders with approved suppliers.)
 Right arrows: "Do we have enough 7731s in Berlin?" (Inventory: Berlin has 42 units of part 7731, below its reorder point of 60.) and "Buy 18 more." (Purchasing: Done. PO-5519 orders 18 units of part 7731 for Berlin.)]
 
-## Semantic search, tested with 10,000 agents
+## Search matches a user request to the agent built to handle it
 
-Search matches a request to an agent by meaning, without calling an LLM. It returns at most three matches, in less than a second, with high recall.
+Search returns at most three matches, without calling an LLM. Recall shows how often the right agent is among them. See Search quality.
 
 [figure: the request "Get me paid back for my New York trip" above a field of fifty agent names that fades out at the bottom. One agent, Expense filing, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 96.0%, 95.7%, 88.2%. Row "Top-1 accuracy": 87.2%, 89.3%, 73.0%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
 ## A built-in development environment
 
-Build the agent interactively with AI, then validate and publish, all from the development environment.
+Build the agent interactively with AI, then validate and publish, all from the development environment. Many commands are platform features: ask saves the agent's state and resumes after the user answers, memory indexes and searches a vector database, and llm encapsulates the interaction with LLM vendors.
 
 [figure, titled "An agent is defined in JSON with Python expressions": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
 ## Agents run safely, repeatably and predictably
 
-An agent is static code. It runs the same way in production as in development. It must be validated with a sample request before it can be published.
+An agent is static code. Its workflow is written once and published, not worked out by a model on each request. It must be validated with a sample request before it can be published. See Controlled runtime.
 
 [figure: two pictures. "Validation checks", four rows: "Static correctness" (tick); "Reject incorrect or unsafe Python, x.__class__" (red cross); "Trace every command" (tick); "Cannot raise errors" (tick). "Run time controls", four rows: "Time limit" with an input box showing 60 seconds; "LLM cost limit" with an input box showing 1.00 US dollars; "Enterprise systems, Approved ones only"; "Secrets, Stay in your vault".]
 
@@ -36,7 +36,7 @@ An agent is static code. It runs the same way in production as in development. I
 
 ### Agents work together in a conversation
 
-Users chat with multiple agents in a conversation. Each request finds its own agent, and the agents build on each other using shared message history and variables. Nothing is prewired between them.
+Users chat with multiple agents in a conversation. Each request finds its own agent, and the agents build on each other using shared message history and variables. Nothing is prewired.
 
 [two small cards: Browser chat. Tactet UI, or your own. Link: Demo: Chat with agents. | Chat apps. Slack or Microsoft Teams, through a bot. Link: Chat integrations]
 
@@ -56,7 +56,7 @@ Link: REST API
 
 ## How the platform works
 
-The platform has two parts: an agent server in your organization, and a cloud service behind it. The agent server runs the agents and serves the UI. It is self-contained: it needs no database or other services in your organization. Run one server, or scale out in a load-balanced cluster. Agents always run with the latest settings.
+The platform has two parts: an agent server in your organization, and a cloud service behind it. The self-contained agent server runs the agents and serves the UI, with no dependencies to set up. Run one server, or scale out in a load-balanced cluster. Agents always run with the latest settings.
 
 [figure: the architecture diagram. Your organization (Browser, Slack · Teams, Claude Code, REST client; agent server cluster; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Unchanged.]
 

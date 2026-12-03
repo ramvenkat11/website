@@ -132,6 +132,26 @@ To see what size alone does, we cut the general internet assistant catalog down 
 
 > NOTE, NOT ON THE PAGE. "About half of the gap": fifty business areas 89.3% first; this catalog 81.0% at 2,000 agents and 73.0% at 10,000. 8.3 of the 16.3 points are there at 2,000. The source file adds that the two catalogs also differ in who wrote the requests, and that these causes have not been fully separated.
 
+## How fast search is
+
+We timed 100 requests on each catalog, one at a time. Each time is the round trip from a machine on the east coast of the United States, outside the cloud provider's network, to the search service and back.
+
+| Catalog | Agents | Median | 90th percentile | 95th percentile | 99th percentile | Slowest |
+|---|---|---|---|---|---|---|
+| A university | 50 | 328 ms | 389 ms | 402 ms | 523 ms | 529 ms |
+| A clinic group | 50 | 311 ms | 368 ms | 377 ms | 397 ms | 411 ms |
+| A software company | 100 | 335 ms | 396 ms | 417 ms | 428 ms | 451 ms |
+| A large corporation | 100 | 316 ms | 394 ms | 403 ms | 432 ms | 461 ms |
+| A retailer | 100 | 320 ms | 396 ms | 411 ms | 438 ms | 449 ms |
+| Fifty business areas | 1,000 | 430 ms | 514 ms | 532 ms | 542 ms | 542 ms |
+| A general internet assistant | 10,000 | 786 ms | 922 ms | 934 ms | 999 ms | 1,075 ms |
+
+- Up to 100 agents, the size of the catalog makes no difference: about a third of a second.
+- At 1,000 agents a search takes about 0.1 seconds longer, and at 10,000 agents about half a second longer.
+- With 100 requests per catalog, the 99th percentile is the second-slowest request, so it is a rough figure.
+
+> NOTE, NOT ON THE PAGE. Section "How fast search is", added 2026-12-03. Measured 10:47-10:51 on s2otest, Spanner at 1,000 processing units, production's search statement for each size (every row under 200 agents, candidates first at 200 and above). The round trip went from Ram's machine straight to Spanner; it does NOT include our API server's own work (licence check, metering, Cloud Run), which has never been measured. Time inside Spanner alone, median: 155-192 ms up to 100 agents, 240 ms at 1,000, 598 ms at 10,000. Every timing: s2oserver tests/searchruns/redo/latency1000_<catalog>.jsonl. Percentiles are nearest-rank.
+
 ## Search within a tag
 
 A tag groups agents, and a search can be limited to one tag. We tested what that does to the results on the two largest catalogs.
