@@ -4144,3 +4144,10 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home text mirror renamed
 - content/pages/index2.md moved to content/pages/index.md (plain mv; Ram commits). There was no index.md or index.txt before. Mentions of "index2" remain only inside the notes of that file and in WORKLOG history.
+
+## 2026-12-03: home example requests tested in the live demo (no page change yet)
+- Ram's brief (content/newhome2.txt): hero and section 2 examples should use demo agents and requests that really match them; he allows short titles and short descriptions if the match is checked.
+- Tested on tactet.com/demo-search.html with scratchpad dm/run.mjs (headless Chrome types the request, real mouse click on .s2o-match picks the first match).
+- Right agent first: "How many 7731s does Berlin have on the shelf?" (inventory, 3 shown); "Where is my blender?" (order_status) then "I do not want it anymore." (returns_refunds); "Eight of us need somewhere to sit down together Thursday at 2, with video." (room_booking, single match, ran) then "Two guests from Acme are coming Thursday." (visitor_badges); "Can I take next week off?" (leave_balance); "Why did I get less money in March?" (payslips, single match); "Will finance accept my New York trip spending?" (expense_reports).
+- Failed: today's hero request "Do we have enough 7731s in Berlin?" (warehouse_capacity first, inventory absent); "Buy 18 more." after inventory (office_supplies first, purchase_orders third); "My screen is cracked." (warranty first); "Did the bolts from Acme leave yet?" (order_status first); "Find us a spot for eight on Thursday at 2." (desk_booking first); "Will my New York trip claim go through?" (insurance_policies).
+- Next: Ram picks; then apply to html/index.html and content/pages/index.md with aria-labels.
