@@ -3858,3 +3858,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 left card is "Compile time"
 - Rows: "Reject unsafe Python" (x.__class__), "Reject what is not on the allowlist" (eval(formula)), "Operator rewriting" (** -> bounded_pow, blue swap icon), and my fourth "Reject unknown commands" ("sql": { ... }). Right card title back to "Run time". aria-label + md updated. Gave Ram other candidates for the fourth row. Rendered nine widths light+dark, no overflow; looked at 1280 and 320 light.
+
+## 2026-12-02: index2 section 4 compile-time rows final for now
+- Left card "Compile time": "Check syntax, functions, profiles, secrets" (green tick), "Reject unsafe Python" (x.__class__), "Reject what is not on the allowlist" (eval(formula)), "Operator rewriting" (** -> bounded_pow). "Reject unknown commands" removed. Labels may wrap; fixed an overflow at 860. aria-label + md updated. Rendered nine widths light+dark, no overflow; looked at 1280, 1000, 860, 700 light and 320 dark.
