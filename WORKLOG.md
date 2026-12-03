@@ -3923,3 +3923,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 6 reverted
 - Ram asked to revert version 2. Section 6 text, links and figure aria-label are back to the three-parts version. Commented on his new draft in newhome2.txt; waiting.
+
+## 2026-12-02: index2 section 6, version C
+- Text: "The platform has two parts: an agent server in your organization, and a cloud service behind it. The agent server runs the agents, serves the UI, and is the only part that reaches your systems and LLMs. It encrypts conversations before they reach the cloud. It is stateless, so it scales out in a load-balanced cluster, and agents always run with the latest settings." Link on "latest settings" -> Runtime sync docs. Figure aria-label says two parts. md updated.
