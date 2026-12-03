@@ -4141,3 +4141,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-03: home follow-ups
 - Roles chip is now "User · Developer" (Ram: no width trouble there); my chip-scaling CSS reverted to the original rules. Harness card ends "...than using a large number of skills or tools." Validation row 4 back to Ram's "Cannot raise errors" with a tick; aria-label and index2.md match. No overflow at 15 widths.
 - "dev and prod" on the home page vs spelled-out elsewhere: Ram says the discrepancy is fine; nothing to change. Local only.
+
+## 2026-12-03: home text mirror renamed
+- content/pages/index2.md moved to content/pages/index.md (plain mv; Ram commits). There was no index.md or index.txt before. Mentions of "index2" remain only inside the notes of that file and in WORKLOG history.
