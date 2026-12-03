@@ -3935,3 +3935,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 6, encryption sentence removed
 - Removed "It encrypts conversations before they reach the cloud." and its link; the Security & privacy card in the next section says it. Text is now three sentences. md updated.
+
+## 2026-12-02: newhome2.txt holds version 1 of section 6
+- Wrote my version 1 of the section 6 text into content/newhome2.txt for Ram to edit ("...It is self-contained: it needs no database and no other service in your organization. Run one server, or scale out in a load-balanced cluster. Agents always run with the latest settings."). index2.html not changed yet.
