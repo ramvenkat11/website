@@ -3932,3 +3932,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 6 trimmed
 - Removed "and is the only part that reaches your systems and LLMs" (the figure shows it). Sentence is now "The agent server runs the agents and serves the UI." md updated.
+
+## 2026-12-02: index2 section 6, encryption sentence removed
+- Removed "It encrypts conversations before they reach the cloud." and its link; the Security & privacy card in the next section says it. Text is now three sentences. md updated.
