@@ -125,6 +125,24 @@
   <li>Overlap costs position before it costs recall. As agents overlap more, the right agent moves to second or third place more often than it drops out of the result.</li>
 </ul>
 
+<h2 id="how-many-agents-search-returns">How many agents search returns</h2>
+<p>Search returns one agent when it is sure, and two or three when it is not. Every percentage is a share of all the requests sent to that catalog.</p>
+<div class="tablewrap"><table class="fields nums">
+<thead><tr><th>Catalog</th><th>Agents</th><th>One agent returned</th><th>Two agents returned</th><th>Three agents returned</th><th>No agent returned</th></tr></thead>
+<tbody>
+<tr><td>A university</td><td>50</td><td>77.6%</td><td>9.0%</td><td>13.4%</td><td>0.0%</td></tr>
+<tr><td>A clinic group</td><td>50</td><td>67.4%</td><td>16.6%</td><td>16.0%</td><td>0.0%</td></tr>
+<tr><td>A software company</td><td>100</td><td>67.8%</td><td>12.5%</td><td>19.6%</td><td>0.1%</td></tr>
+<tr><td>A large corporation</td><td>100</td><td>70.7%</td><td>13.0%</td><td>15.5%</td><td>0.8%</td></tr>
+<tr><td>A retailer</td><td>100</td><td>59.3%</td><td>19.0%</td><td>21.6%</td><td>0.1%</td></tr>
+<tr><td>Fifty business areas</td><td>1,000</td><td>59.5%</td><td>12.7%</td><td>27.8%</td><td>0.0%</td></tr>
+<tr><td>A general internet assistant</td><td>10,000</td><td>32.7%</td><td>13.2%</td><td>54.1%</td><td>0.1%</td></tr>
+</tbody></table></div>
+<ul>
+  <li>How often search returns a single agent follows how much the agents overlap, not how many there are. The retailer, with 100 agents, and the fifty business areas, with 1,000, both get a single agent for about 59% of requests.</li>
+  <li>On every catalog, search returns two agents for 9% to 19% of requests. What changes is how often it returns three: 13% on the easiest catalog, 54% on the hardest.</li>
+</ul>
+
 <h2 id="when-search-does-not-return-the-right-agent">When search does not return the right agent</h2>
 <p>Search fails to find the right agent in a small percentage of cases, as the last column of the previous table shows. This section expands on that column to show what search returns in those cases.</p>
 <div class="tablewrap"><table class="fields nums">
@@ -258,7 +276,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../search/search-settings.html'><small>Previous</small>Search settings</a><a class=next href='../development/index.html'><small>Next</small>Development process</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#why-keyword-search-does-not-work'>Why keyword search does not work</a></li><li class=l2><a href='#why-selection-by-an-llm-does-not-scale'>Why selection by an LLM does not scale</a></li><li class=l2><a href='#semantic-search'>Semantic search</a></li><li class=l2><a href='#how-we-test-search'>How we test search</a></li><li class=l2><a href='#test-results'>Test results</a></li><li class=l2><a href='#what-the-results-show'>What the results show</a></li><li class=l2><a href='#when-search-does-not-return-the-right-agent'>When search does not return the right agent</a></li><li class=l2><a href='#how-search-scales-with-catalog-size'>How search scales with catalog size</a></li><li class=l2><a href='#search-within-a-tag'>Search within a tag</a></li><li class=l3><a href='#how-tags-help'>How tags help</a></li><li class=l2><a href='#across-languages'>Across languages</a></li><li class=l2><a href='#what-the-results-mean-for-your-agents'>What the results mean for your agents</a></li><li class=l3><a href='#the-number-of-results-is-search-s-confidence'>The number of results is search&rsquo;s confidence</a></li><li class=l3><a href='#one-agent-that-takes-the-subject-beats-many-look-alike-agents'>One agent that takes the subject beats many look-alike agents</a></li><li class=l3><a href='#tag-along-the-line-that-separates-users'>Tag along the line that separates users</a></li><li class=l3><a href='#let-agents-turn-away-requests-outside-their-job'>Let agents turn away requests outside their job</a></li><li class=l3><a href='#describe-agents-in-english-when-users-ask-in-several-languages'>Describe agents in English when users ask in several languages</a></li><li class=l2><a href='#future-direction'>Future direction</a></li><li class=l2><a href='#sources'>Sources</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#why-keyword-search-does-not-work'>Why keyword search does not work</a></li><li class=l2><a href='#why-selection-by-an-llm-does-not-scale'>Why selection by an LLM does not scale</a></li><li class=l2><a href='#semantic-search'>Semantic search</a></li><li class=l2><a href='#how-we-test-search'>How we test search</a></li><li class=l2><a href='#test-results'>Test results</a></li><li class=l2><a href='#what-the-results-show'>What the results show</a></li><li class=l2><a href='#how-many-agents-search-returns'>How many agents search returns</a></li><li class=l2><a href='#when-search-does-not-return-the-right-agent'>When search does not return the right agent</a></li><li class=l2><a href='#how-search-scales-with-catalog-size'>How search scales with catalog size</a></li><li class=l2><a href='#search-within-a-tag'>Search within a tag</a></li><li class=l3><a href='#how-tags-help'>How tags help</a></li><li class=l2><a href='#across-languages'>Across languages</a></li><li class=l2><a href='#what-the-results-mean-for-your-agents'>What the results mean for your agents</a></li><li class=l3><a href='#the-number-of-results-is-search-s-confidence'>The number of results is search&rsquo;s confidence</a></li><li class=l3><a href='#one-agent-that-takes-the-subject-beats-many-look-alike-agents'>One agent that takes the subject beats many look-alike agents</a></li><li class=l3><a href='#tag-along-the-line-that-separates-users'>Tag along the line that separates users</a></li><li class=l3><a href='#let-agents-turn-away-requests-outside-their-job'>Let agents turn away requests outside their job</a></li><li class=l3><a href='#describe-agents-in-english-when-users-ask-in-several-languages'>Describe agents in English when users ask in several languages</a></li><li class=l2><a href='#future-direction'>Future direction</a></li><li class=l2><a href='#sources'>Sources</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

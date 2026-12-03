@@ -69,6 +69,27 @@ Every percentage is a share of all the requests sent to that catalog. Recall is 
 
 > NOTE, NOT ON THE PAGE. Removed "In the vast majority of cases, the right agent comes first": it does not hold at 10,000 agents (73.0%).
 
+## How many agents search returns
+
+Search returns one agent when it is sure, and two or three when it is not. Every percentage is a share of all the requests sent to that catalog.
+
+| Catalog | Agents | One agent returned | Two agents returned | Three agents returned | No agent returned |
+|---|---|---|---|---|---|
+| A university | 50 | 77.6% | 9.0% | 13.4% | 0.0% |
+| A clinic group | 50 | 67.4% | 16.6% | 16.0% | 0.0% |
+| A software company | 100 | 67.8% | 12.5% | 19.6% | 0.1% |
+| A large corporation | 100 | 70.7% | 13.0% | 15.5% | 0.8% |
+| A retailer | 100 | 59.3% | 19.0% | 21.6% | 0.1% |
+| Fifty business areas | 1,000 | 59.5% | 12.7% | 27.8% | 0.0% |
+| A general internet assistant | 10,000 | 32.7% | 13.2% | 54.1% | 0.1% |
+
+- How often search returns a single agent follows how much the agents overlap, not how many there are. The retailer, with 100 agents, and the fifty business areas, with 1,000, both get a single agent for about 59% of requests.
+- On every catalog, search returns two agents for 9% to 19% of requests. What changes is how often it returns three: 13% on the easiest catalog, 54% on the hardest.
+
+> NOTE, NOT ON THE PAGE. Section "How many agents search returns", added 2026-12-03. The table is from Ram's md. Each row adds up to 100%. The two bullets that came with it restated the table ("a single agent for 59% to 78%", "three agents for 54%"); they are replaced by two observations. Single agent by overlap: Low 77.6%; Medium 67.4% to 70.7%; High 59.3% and 59.5%; Very high 32.7%. Two agents: 9.0% to 19.0% on all seven catalogs, 12.7% at 1,000 agents and 13.2% at 10,000. Three agents: 13.4% to 54.1%.
+
+> NOTE, NOT ON THE PAGE. Section "How many agents search returns" above. Source: ~/IdeaProjects/website/content/search_10000_and_three_results.md, table "How often each number of results is shown", at showOneGap 1.7 and showTwoGap 1.0. "Two agents returned" = its "one or two only" column minus "third added when close". "No agent returned" = 100% minus one and two-or-three; it matches the first column of the next section's table.
+
 ## When search does not return the right agent
 
 Search fails to find the right agent in a small percentage of cases, as the last column of the previous table shows. This section expands on that column to show what search returns in those cases.
