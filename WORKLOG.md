@@ -3849,3 +3849,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 4 cards refined
 - Validation card shows only rejected code (four rows: import os, x.__class__ = Unsafe Python; eval(formula), open(path) = Not on the allowlist; all "Not run"). Run time card: "Time limit" and "LLM cost limit" are drawn as input controls (60 seconds, 1.00 US dollars, with a stepper) so they read as configurable; profiles and vault rows unchanged. aria-label and md updated. Rendered nine widths light+dark, no overflow; looked at 1280 light and 320 dark.
+
+## 2026-12-02: index2 section 4 cards reworded
+- Left card "Rejected at validation": four distinct rows, each with a red cross and no repeated words (import os / An import; x.__class__ / A private name; lambda x: x + 1 / A lambda; eval(formula) / Not on the allowlist). Right card "Limited at run time": Time limit and LLM cost limit inputs; "Enterprise systems / Approved ones only" (no "profiles" without a definition); "Secrets / Stay in your vault" (was Credentials). aria-label + md updated. Rendered nine widths light+dark, no overflow; looked at 1280 light and 320 light.
