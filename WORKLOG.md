@@ -4007,3 +4007,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: Pricing card title
 - Card title "Agent server and UI" -> "Agent server" (html + txt).
+
+## 2026-12-03: Pre-deploy check (Ram asked "Can I deploy?")
+- Pass: config.js apiUrl/demoUrl are production; no HTML comments in served pages or built docs; 168 pages link-checked, 0 broken links or anchors; sitemap has 165 URLs incl. account-limits, not index2; 22 pages swept at 1280/860/375/320 with 0 horizontal overflow; looked at pricing 1280, demo-build 1280, gettingstarted 375 dark. Docs build 147 pages, 35 examples valid.
+- Told Ram before deploying: delete html/index2.html (noindex duplicate would be uploaded); deploy --delete will remove old URLs (docs/rest-api/workflows.html, docs/development/draft-with-ai.html, demo-draft.html) with no redirects; Account limits values need checking against seeded settings (his own note) and it makes monthly allowances and SSO-paid public; ui1 demo still says "Draft with AI".
+- Nothing uploaded by me.
