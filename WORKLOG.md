@@ -4047,3 +4047,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home search figure stats alignment
 - `.fa-stats` in html/styles/styles.css: tabular digits; each column is a centred two-column grid, heading centred over its two rows. Rendered at 9 widths. Title and subtitle of the section still pending Ram's pick. Local only.
+
+## 2026-12-03: home search figure stats as a table
+- After two alignment complaints, `.fa-stats` in html/index.html is now a 4-column grid: labels "Recall" / "Right agent first" once on the left, numbers centred under "100 / 1,000 / 10,000 agents". CSS in html/styles/styles.css (breakpoints 560, 400, 340). Rendered 1280-320 plus 340/400/560/561; no overflow. index2.md updated; aria-label unchanged (same content). Local only.
