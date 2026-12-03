@@ -11,14 +11,14 @@ Create lots of agents with AI, each focused on a single task that can be express
 [two buttons under the hero figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
 [figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Agents".
-Left arrows: "Build, validate, publish agents" and "Describe agents in English" (Inventory: Reports inventory stock levels by part and site. Purchasing: Raises purchase orders with approved suppliers.)
-Right arrows: "Do we have enough 7731s in Berlin?" (Inventory: Berlin has 42 units of part 7731, below its reorder point of 60.) and "Buy 18 more." (Purchasing: Done. PO-5519 orders 18 units of part 7731 for Berlin.)]
+Left arrows: "Build, validate, publish agents" and "Describe agents in English" (Inventory: Shows how much of a product is in stock at each warehouse. Purchase orders: Creates a purchase order from an approved vendor.)
+Right arrows: "How many 7731s are in stock at each warehouse?" (Inventory: Berlin has 42 units. Lyon has 6, below its reorder point of 20.) and "Buy 18 more." (Purchase orders: Done. PO-5519 orders 18 units of part 7731 for Lyon.)]
 
 ## Search matches a user request to the agent built to handle it
 
 Search returns at most three matches, without calling an LLM. Recall shows how often the right agent is among them. See Search quality.
 
-[figure: the request "Get me paid back for my New York trip" above a field of fifty agent names that fades out at the bottom. One agent, Expense filing, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 96.0%, 95.7%, 88.2%. Row "Top-1 accuracy": 87.2%, 89.3%, 73.0%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
+[figure: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 96.0%, 95.7%, 88.2%. Row "Top-1 accuracy": 87.2%, 89.3%, 73.0%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
 ## A built-in development environment
 
@@ -131,3 +131,5 @@ Integrate at three levels: from Python expressions inside an agent, through the 
 > NOTE, NOT ON THE PAGE. Polish pass, 2026-12-02. (1) Section subtitles use the hero text style: brighter, 16px, medium weight, links in ink. (2) Claude changed the hero figure's second request without asking; Ram objected and it was reverted the same day. The hero follow-up is "Buy 18 more." again. (3) Meta description and og:description now cover the whole page: "Tactet is a model-neutral agent platform for the enterprise. Have lots of agents, each focused on a single task. Semantic search finds the right agent for any request, and the platform runs it safely, with a built-in development environment and enterprise controls."
 >
 > NOTE, NOT ON THE PAGE. 2026-12-03: this file is now the text of the home page, html/index.html (index2.html was promoted on 2026-12-02; the old home is backed up at content/home_before_2026-12-02.html). Hero opener changed by Ram to "Create lots of agents with AI"; "with AI" links to demo-build.html. The meta description follows.
+>
+> NOTE, NOT ON THE PAGE. Hero and search examples changed on 2026-12-03 to agents from the demo (inventory, purchase_orders, payslips), with Ram's chosen requests. In the live demo "How many 7731s are in stock at each warehouse?" and "Why did I get less money in March?" are single matches; "Buy 18 more." puts Purchase orders third. Short agent names, short descriptions (first clause of the demo descriptions) and the two answers are Claude's drafts.
