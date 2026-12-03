@@ -4108,3 +4108,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home conversation line
 - "Nothing is prewired between them." -> "Nothing is prewired." (html/index.html + index2.md); now matches About. Local only.
+
+## 2026-12-03: home development-environment subtitle, llm clause
+- "llm provides model neutrality" -> "llm encapsulates the interaction with LLM vendors" (Ram's pick). html/index.html + index2.md. Local only.
