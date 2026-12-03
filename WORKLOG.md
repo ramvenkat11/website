@@ -4060,3 +4060,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home search figure, speed as its own block
 - Ram rejected the "Found in < 1 second" line under the request ("Very bad": placement, look and wording). After numbered questions: removed it; new `.fa-speed` block at the right end of the card footer (`.fa-foot`), divided from the quality table by a line: bold "< 1 second" over "Search time". Stacks under the table at <=820px as "Search time < 1 second". aria-label and index2.md updated. Rendered 1280-320 plus 821/820; no overflow. Title/subtitle still open. Local only.
+
+## 2026-12-03: home search figure label
+- "Search time" -> "Latency" (Ram) in the speed block, aria-label and index2.md. Shorter text, no render. Local only.
