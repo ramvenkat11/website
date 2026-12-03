@@ -3898,3 +3898,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: index2 section 5 text from Ram's edits
 - Three paragraphs replaced with Ram's wording (grammar only): conversation ("Users chat with multiple agents in a conversation... using shared message history and variables..."), harness ("One skill connects all the agents to a harness such as Claude Code. It scales with the number of agents, is more cost-effective and more secure, and needs less maintenance."), REST API ("...uses just two calls: search to find the agent, and execAgent to run it."). md updated. Text change, not rendered.
+
+## 2026-12-02: index2 harness line, four links
+- Each of the four advantages links to its part of harness.html: #accuracy, #cost, #security, #maintenance. Added ids `cost` (the "A small context" row) and `maintenance` (the four-point block) to html/harness.html; no visible change. Lesson from Ram: when a sentence lists claims that a page backs up, link each claim without being asked.
