@@ -4102,3 +4102,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home development-environment subtitle, second edit
 - Ram's revised wording applied (grammar fixed): "ask stores the agent's state, then restores it and continues where it left off after the user answers, memory indexes and searches a vector database, and llm provides model neutrality." html/index.html + index2.md. Text only. Local only.
+
+## 2026-12-03: home development-environment subtitle tightened
+- "ask saves the agent's state and resumes after the user answers, memory indexes and searches a vector database, and llm provides model neutrality." (Ram picked option 1). html/index.html + index2.md. Local only.
