@@ -4083,3 +4083,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: company systems -> enterprise systems
 - Ram's choice. All 16 page uses (home figure label + aria-label, harness x8 incl. figure label + aria, development, why, 3 docs pages) and the content/pages mirrors now say "enterprise systems"; "a company system" -> "an enterprise system". Docs rebuilt, links clean. Rendered home #user-interfaces (1280/375/320) and the harness security figure (1280/320): label fits; at 320 the home label wraps to two lines like its neighbours. No "company" left outside the listed exceptions. Local only.
+
+## 2026-12-03: home search section title and subtitle
+- html/index.html #search: h2 "Search matches a user request to the agent built to handle it"; subtitle (Ram's, from content/newhome2.txt, grammar fixed): "Search returns at most three matches. Recall shows how often the right agent is within these three. Top-1 accuracy shows how often the right agent is on top. See Search quality." Links: Search -> search.html, Search quality -> docs page. His "Top-1%" written as "Top-1 accuracy" to match the figure row. index2.md updated. Heading rendered at 9 widths, no overflow. Meta description not affected. Local only.
