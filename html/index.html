@@ -121,7 +121,7 @@
     <div class="container">
       <div class="section-head center">
         <h2>A built&#8209;in development&nbsp;environment</h2>
-        <p>Build the agent <a href="demo-build.html">interactively with&nbsp;AI</a>, then validate and publish, all from the <a href="development.html">development&nbsp;environment</a>. Many commands are platform features: <a href="docs/commands/ask.html"><code>ask</code></a> saves the agent&rsquo;s state and resumes after the user answers, <a href="docs/commands/memory.html"><code>memory</code></a> indexes and searches a vector database, and <a href="docs/commands/llm.html"><code>llm</code></a> encapsulates the interaction with LLM&nbsp;vendors.</p>
+        <p>Build the agent <a href="demo-build.html">interactively with&nbsp;AI</a>, then validate and publish, all from the development&nbsp;environment. Many commands are platform features: <a href="docs/commands/ask.html"><code>ask</code></a> saves the agent&rsquo;s state and resumes after the user answers, <a href="docs/commands/memory.html"><code>memory</code></a> indexes long&#8209;term memories in a vector database and searches them, and <a href="docs/commands/llm.html"><code>llm</code></a> encapsulates the interaction with LLM&nbsp;vendors. See <a href="development.html">Agent&nbsp;development</a>.</p>
       </div>
       <div class="fr" aria-label="The structure of an agent and the 20 commands. An agent is written in JSONC with Python expressions. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to numpy.mean([1, 2, 3]), a Python expression that uses the NumPy package and is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Instrumentation.">
         <div class="fr-map"><span class="fr-map-t">An agent is defined in JSON with Python expressions</span>
@@ -177,18 +177,18 @@
         <h2>Agents run safely, repeatably and&nbsp;predictably</h2>
         <p>An agent is static code. Its workflow is written once and published, not worked out by a model on each request. It must be validated with a sample request before it can be published. See <a href="runtime.html">Controlled&nbsp;runtime</a>.</p>
       </div>
-      <div class="safe3" role="img" aria-label="Two pictures. Validation checks: the agent is checked for static correctness, incorrect or unsafe Python is rejected, such as x.__class__, every command is traced, and the run cannot raise errors. Run time controls: the time limit is a setting, shown as 60 seconds, and the LLM cost limit is a setting, shown as 1.00 US dollars. An agent reaches approved enterprise systems only, and secrets stay in your vault.">
+      <div class="safe3" role="img" aria-label="Two pictures. Validation checks: the agent is checked for static correctness, incorrect or unsafe Python is rejected, such as x.__class__, Python objects that are not in your allowlist are rejected, and the run cannot raise errors. Runtime controls: the time limit is a setting, shown as 60 seconds, and the LLM cost limit is a setting, shown as 1.00 US dollars. An agent reaches approved enterprise systems only, and secrets stay in your vault.">
         <div class="s3-card">
           <b>Validation checks</b>
           <ul class="s3-code s3-rj">
-            <li class="ck"><b>Static correctness</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
+            <li class="ck"><b>Check static correctness</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
             <li class="no"><b>Reject incorrect or unsafe Python</b><span></span><em><code>x.__class__</code><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></em></li>
-            <li class="ck"><b>Trace every command</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
+            <li class="no"><b>Reject Python objects not in your allowlist</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></em></li>
             <li class="ck"><b>Cannot raise errors</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
           </ul>
         </div>
         <div class="s3-card s3-run">
-          <b>Run time controls</b>
+          <b>Runtime controls</b>
           <ul class="s3-code s3-rt">
             <li><b>Time limit</b><span></span><em class="in"><i>60</i>seconds<svg class="stp" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l3-3 3 3M3 10l3 3 3-3"/></svg></em></li>
             <li><b>LLM cost limit</b><span></span><em class="in"><i>1.00</i>US dollars<svg class="stp" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l3-3 3 3M3 10l3 3 3-3"/></svg></em></li>
@@ -216,7 +216,7 @@
             </article>
             <article class="way mini">
               <h3>Chat apps</h3>
-              <p>Slack or Microsoft&nbsp;Teams, through a&nbsp;<a href="docs/chat-integrations/index.html">bot</a></p>
+              <p>Slack or Microsoft&nbsp;Teams, through a&nbsp;bot</p>
               <a class="way-link" href="docs/chat-integrations/index.html">Chat integrations</a>
             </article>
           </div>
@@ -233,7 +233,7 @@
         <article class="pcard">
           <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="m7 10 3 2.500L7 15"/><path d="M12.500 15H17"/></svg></div>
           <h3>Agent harness</h3>
-          <p>One skill connects all the agents to a harness such as Claude&nbsp;Code. It <a href="harness.html#accuracy">scales</a>, is <a href="harness.html#cost">more cost&#8209;effective</a>, is <a href="harness.html#security">more secure</a>, and is <a href="harness.html#stability">more&nbsp;stable</a>.</p>
+          <p>One skill connects all the agents to a harness such as Claude&nbsp;Code. It <a href="harness.html#accuracy">scales</a>, is <a href="harness.html#cost">more cost&#8209;effective</a>, is <a href="harness.html#security">more secure</a>, and is <a href="harness.html#stability">more&nbsp;stable</a> than using a large number of skills or&nbsp;tools.</p>
           <a class="way-link" href="harness.html">Focused agents vs&nbsp;skills</a>
         </article>
         <article class="pcard">
@@ -257,7 +257,7 @@
             <div class="arch-org">
             <span class="arch-org-lbl">Your organization</span>
             <div class="cc-clients">
-              <div class="arch-node cc-cc cc-ui"><strong><a href="docs/gui/index.html">Browser</a></strong><div class="arch-chips cc-skill cc-roles"><span><a href="docs/system-management/users-and-roles.html">User &middot; Developer &middot; Admin</a></span></div></div>
+              <div class="arch-node cc-cc cc-ui"><strong><a href="docs/gui/index.html">Browser</a></strong><div class="arch-chips cc-skill cc-roles"><span><a href="docs/system-management/users-and-roles.html">User &middot; Developer</a></span></div></div>
               <div class="arch-node cc-cc"><strong class="cc-pair-box"><a class="cc-pair" href="docs/chat-integrations/index.html">Slack<span class="cc-sep"> &middot; </span>Teams</a></strong><div class="arch-chips cc-skill"><span><a href="docs/chat-integrations/index.html">Bot</a></span></div></div>
               <div class="arch-node cc-cc"><strong><a href="docs/skill-integration/index.html">Claude&nbsp;Code</a></strong><div class="arch-chips cc-skill"><span><a href="https://github.com/tactet-ai/tactet-skill" target="_blank" rel="noopener">tactet-skill</a></span></div></div>
               <div class="arch-node cc-cc"><strong><a href="docs/rest-api/clients.html">REST client</a></strong><div class="arch-chips cc-skill"><span><a href="docs/rest-api/overview.html">REST&nbsp;API</a></span></div></div>

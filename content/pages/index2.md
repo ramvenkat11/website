@@ -22,7 +22,7 @@ Search returns at most three matches, without calling an LLM. Recall shows how o
 
 ## A built-in development environment
 
-Build the agent interactively with AI, then validate and publish, all from the development environment. Many commands are platform features: ask saves the agent's state and resumes after the user answers, memory indexes and searches a vector database, and llm encapsulates the interaction with LLM vendors.
+Build the agent interactively with AI, then validate and publish, all from the development environment. Many commands are platform features: ask saves the agent's state and resumes after the user answers, memory indexes long-term memories in a vector database and searches them, and llm encapsulates the interaction with LLM vendors. See Agent development.
 
 [figure, titled "An agent is defined in JSON with Python expressions": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
@@ -30,7 +30,7 @@ Build the agent interactively with AI, then validate and publish, all from the d
 
 An agent is static code. Its workflow is written once and published, not worked out by a model on each request. It must be validated with a sample request before it can be published. See Controlled runtime.
 
-[figure: two pictures. "Validation checks", four rows: "Static correctness" (tick); "Reject incorrect or unsafe Python, x.__class__" (red cross); "Trace every command" (tick); "Cannot raise errors" (tick). "Run time controls", four rows: "Time limit" with an input box showing 60 seconds; "LLM cost limit" with an input box showing 1.00 US dollars; "Enterprise systems, Approved ones only"; "Secrets, Stay in your vault".]
+[figure: two pictures. "Validation checks", four rows: "Check static correctness" (tick); "Reject incorrect or unsafe Python, x.__class__" (red cross); "Reject Python objects not in your allowlist" (red cross); "Cannot raise errors" (tick). "Runtime controls", four rows: "Time limit" with an input box showing 60 seconds; "LLM cost limit" with an input box showing 1.00 US dollars; "Enterprise systems, Approved ones only"; "Secrets, Stay in your vault".]
 
 ## Use agents from a chat, an agent harness or your own code
 
@@ -44,7 +44,7 @@ Users chat with multiple agents in a conversation. Each request finds its own ag
 
 ### Agent harness
 
-One skill connects all the agents to a harness such as Claude Code. It scales, is more cost-effective, is more secure, and is more stable.
+One skill connects all the agents to a harness such as Claude Code. It scales, is more cost-effective, is more secure, and is more stable than using a large number of skills or tools.
 
 Link: Focused agents vs skills
 
