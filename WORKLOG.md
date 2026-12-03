@@ -3938,3 +3938,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-02: newhome2.txt holds version 1 of section 6
 - Wrote my version 1 of the section 6 text into content/newhome2.txt for Ram to edit ("...It is self-contained: it needs no database and no other service in your organization. Run one server, or scale out in a load-balanced cluster. Agents always run with the latest settings."). index2.html not changed yet.
+
+## 2026-12-02: index2 section 6 from newhome2.txt
+- Applied Ram's edited text: "...The agent server runs the agents and serves the UI. It is self-contained: it needs no database or other services in your organization. Run one server, or scale out in a load-balanced cluster. Agents always run with the latest settings." Link on "latest settings" kept. md updated.
