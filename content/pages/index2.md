@@ -1,59 +1,121 @@
 # Home page, version 2 (experiment): html/index2.html
 
-Only the new text is here. The hero heading and figure, the framework section, the architecture section and the enterprise section are copied from index.html without change.
-
-Section order: hero, Focused agents, Framework, Agents run safely, Use from a conversation, Use from an orchestrator, Architecture, Enterprise.
+Edit this file. Text in [brackets] describes a figure or cards and is not page text.
 
 ## Hero
 
-Model-neutral agent platform for the enterprise (heading, unchanged)
+# Model-neutral agent platform for the enterprise
 
 Have lots of agents, each focused on a single task that can be expressed in a few sentences. The platform finds and runs the right agent for any request.
 
-[figure: the hero figure, unchanged]
+[figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Agents".
+Left arrows: "Build, validate, publish agents" and "Describe agents in English" (Inventory: Reports inventory stock levels by part and site. Purchasing: Raises purchase orders with approved suppliers.)
+Right arrows: "Do we have enough 7731s in Berlin?" (Inventory: Berlin has 42 units of part 7731, below its reorder point of 60.) and "Buy 18 more." (Purchasing: Done. PO-5519 orders 18 units of part 7731 for Berlin.)]
 
-## Focused agents, and lots of them
+## Semantic search, tested with 10,000 agents
 
-A focused agent does one task, such as checking an order or filing an expense. That is why an organization can have thousands of them, and why semantic search can match each request to the right one.
+Search matches a request to an agent by meaning, without calling an LLM. It returns at most three matches, in less than a second, with high recall.
 
-[figure: the request "Is part 7731 in stock in Berlin?" above a field of fifty agent names that fades out at the bottom. One agent, Inventory, is picked.]
+[figure: the request "Get me paid back for my New York trip" above a field of fifty agent names that fades out at the bottom. One agent, Expense filing, is picked. Under it, three figures: "96.0% recall with 100 agents", "95.7% recall with 1,000 agents", "88.2% recall with 10,000 agents".]
 
-## A complete agent framework with nothing new to learn
+## A built-in development environment
 
-(unchanged)
+Build the agent interactively with AI, then validate and publish, all from the development environment.
 
-## Agents run safely
+[figure, titled "An agent is defined in JSON with Python expressions": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
-Every agent is protected twice: when it is validated, and every time it runs. The controlled runtime is part of the platform, so developers do not build these controls themselves.
+## Agents run safely, repeatably and predictably
 
-[figure: the two small cards from the Controlled runtime page. Validation: Compile, Test run. Run time: Time, Cost, Access.]
+An agent is static code. It must be validated with a sample request before it is published. It runs the same way in production as in development.
 
-## Use agents from a conversation
+[figure: two pictures. "Validation run", four rows: "Static correctness" (tick); "Reject incorrect or unsafe Python, x.__class__" (red cross); "Trace every command" (tick); "Must complete successfully" (tick). "Run time", four rows: "Time limit" with an input box showing 60 seconds; "LLM cost limit" with an input box showing 1.00 US dollars; "Enterprise systems, Approved ones only"; "Secrets, Stay in your vault".]
 
-Users say what they need, in the Tactet UI or in a chat app. Each request is matched to an agent, and agents build on each other in the same conversation without prewiring.
+## Use agents where you already work
 
-[cards, unchanged: Browser chat, Chat apps]
+### In a conversation
 
-## Use agents from an orchestrator
+Users chat with multiple agents in a conversation. Each request finds its own agent, and the agents build on each other using shared message history and variables. Nothing is prewired between them.
 
-An agent harness, or an application of your own, can split a request into parts and run an agent for each part. Every client uses the same two calls: search finds the right agent, and execAgent runs it. An integration token identifies the user.
+[two small cards: Browser chat. Tactet UI, or your own. Link: Demo: Chat with agents. | Chat apps. Slack or Microsoft Teams, through a bot. Link: Chat integrations]
 
-[cards, unchanged: Agent harness, REST API]
+[figure: one conversation, two agents. User: "Book my trip for Tuesday's meeting in New York". Travel desk: "Booked UA1191 and one hotel night. $1,240." User: "Now get it paid back." Reimbursements: "Filed $1,240 for the New York trip. Sent to your manager." The amount and the city are highlighted in the answers. Line under the conversation: "Reimbursements was never told the amount or the city."]
+
+### From an agent harness
+
+One skill connects all the agents to a harness such as Claude Code. It scales, is more cost-effective, is more secure, and is more stable.
+
+Link: Focused agents vs skills
+
+### Through the REST API
+
+An external orchestrator, another agent framework or an application of your own uses just two calls: search to find the agent, and execAgent to run it.
+
+Link: REST API
 
 ## Stateless agent servers scale horizontally and stay in sync
 
-(unchanged)
+An agent server is stateless: the cloud service provides state, search and reporting. Run one agent server or several in a load-balanced cluster.
+
+Every agent run starts from a snapshot of the latest agent version, profiles and runtime settings. A change made while it runs takes effect on the next run.
+
+[figure: the architecture diagram. Your organization (Browser, Slack · Teams, Claude Code, REST client; agent server cluster; company systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Unchanged.]
 
 ## Built for enterprise operations
 
-(unchanged)
+### Security & privacy
 
-> NOTE, NOT ON THE PAGE. Every heading and sentence above that is not marked "unchanged" is a draft by Claude, 2026-12-02, for Ram to rewrite. Home page lines are Ram's.
+Secrets live in your vault. Conversations and memories are encrypted, by default or, optionally, end to end. Data privacy lists how each kind of data is handled.
+
+### Identity & access
+
+Four roles: users, developers, administrators and owners. Service accounts for bots and scripts. Built-in authentication as well as single sign-on.
+
+### Change control
+
+Agents are versioned. An audit log records who changed what, and when. Profiles and prompts live outside the agent, so the same agent runs in dev and prod.
+
+### Model neutrality
+
+Bring your own keys. GPT, Claude, Gemini, Ollama, vLLM, SGLang and compatible LLMs are supported out of the box. Others need a small adapter class.
+
+### Observability
+
+Every agent run is recorded. Reports show agent performance, errors, LLM cost and usage. Reports break down by published version, so a regression stands out.
+
+### Integration
+
+Integrate at three levels: from Python expressions inside an agent, through the REST API, and with hooks that run your code at the platform's decision points.
+
+> NOTE, NOT ON THE PAGE. Whose words. Ram's: the hero heading and hero text; the framework, architecture and enterprise sections (copied from index.html); "with higher accuracy and scalability than an LLM". Section 2 ("Lots of agents work as a single application") is Ram's wording from content/newhome.txt, 2026-12-02. Claude's drafts, for Ram to rewrite: the headings and text of "Agents run safely", "Use agents from a conversation" and "Use agents from an orchestrator".
 >
-> NOTE, NOT ON THE PAGE. Links on the new text: focused -> docs/introduction/tactet-agents.html; Semantic search -> search.html; controlled runtime -> runtime.html; build on each other -> conversation.html.
+> NOTE, NOT ON THE PAGE. Hero figure: the middle box says "Agents" where index.html says "Thousands of agents" (Ram, 2026-12-02); nothing else in the box changed. The "Live demo" link under the hero figure is removed. The "Live demo" link under the framework figure is still there.
+>
+> NOTE, NOT ON THE PAGE. Links. Hero: focused -> docs/introduction/tactet-agents.html; finds -> search.html; runs -> runtime.html. Section 2: focused -> docs/introduction/tactet-agents.html; search -> search.html; high accuracy -> docs/search/search-quality.html. Agents run safely: controlled runtime -> runtime.html. Conversation: build on each other -> conversation.html. Unchanged sections keep their links.
 >
 > NOTE, NOT ON THE PAGE. Dropped from the old "Use agents where you already work" text: "The rest is up to the client." and "A client can run the best match automatically or let the user choose."
 >
-> NOTE, NOT ON THE PAGE. index2.html is rebuilt from index.html by a script in the session scratchpad; hand edits to index2.html are fine from here on, the script will not be run again unless asked. The page carries a noindex tag and is not in the sitemap or any menu.
+> NOTE, NOT ON THE PAGE. index2.html carries a noindex tag and is in no menu or sitemap. Its new styles are inside the page. It sits in html/, which is what a deploy uploads.
 >
-> NOTE, NOT ON THE PAGE. Hero text is Ram's wording of 2026-12-02 (the core idea). It replaces the three hero lines of index.html. Links: focused -> docs/introduction/tactet-agents.html; finds -> search.html; runs -> runtime.html. Hero links no longer on the page: with AI (demo), development environment, accuracy and scalability (Search quality), conversation, state, reporting.
+> NOTE, NOT ON THE PAGE. Section 3 (framework) text is Ram's wording of 2026-12-02. Links: AI -> demo-build.html (the live demo, as Ram asked); development environment -> development.html. The figure title is now "An agent is defined in JSON with Python expressions". There is no separate Live demo line. Heading unchanged.
+>
+> NOTE, NOT ON THE PAGE. Section 3 heading and text are Ram's wording from content/newhome.txt (2026-12-02). "self-explanatory" is Claude's word for Ram's X ("obvious, intuitive, what they do is straightforward"); other candidates: "that do what their names say", "straightforward". Links: interactively with AI -> demo-build.html; development environment -> development.html; 20 commands -> docs/commands/index.html.
+>
+> NOTE, NOT ON THE PAGE. Section 4 redone on 2026-12-02 to say concrete things (Ram: "too blah"). Text and figure are Claude's drafts. Facts: eval is refused because the allowlist does not name it; x.__class__ is refused by the compiler; 60 s and $1.00 are the default limits of a new draft (Account limits). Links: Unsafe Python -> docs/agent-definition/python-expressions.html; code written by an LLM -> docs/llm/code-from-llm.html; time and cost limits -> docs/runtime/time-and-cost-bounds.html; profiles -> docs/profiles/overview.html; Controlled runtime -> runtime.html.
+>
+> NOTE, NOT ON THE PAGE. Section 2 is about search only (Ram, 2026-12-02), so that it does not repeat the hero. Heading, sentence and the three figures are Claude's drafts. Sources: 95.7% and 88.2% are "Right agent in the result" on the Search quality page; "under a second" is the settled speed claim; "without calling an LLM" is from the Focused agents vs skills page. Links: Search -> search.html; high recall -> docs/search/search-quality.html (in the sentence; there is no link under the figure). The sentence about focused agents being predictable like a program is no longer on the page.
+>
+> NOTE, NOT ON THE PAGE. Section 4 heading and text are Ram's wording from content/newhome2.txt (2026-12-02), with grammar fixes only. The figure is unchanged from Claude's concrete version. The text has no links; the "Controlled runtime" link is under the figure.
+>
+> NOTE, NOT ON THE PAGE. Recall figures (2026-12-02): 1,000 agents = Fifty business areas (95.7%); 10,000 agents = general internet assistant (88.2%). For 100 agents the Search quality page has three catalogs: software company 97.8%, large corporation 96.1%, retailer 96.0%. The page uses the lowest, 96.0%. Ram to confirm which to show.
+>
+> NOTE, NOT ON THE PAGE. Section 4 heading and text follow Ram's edit in content/newhome2.txt (2026-12-02). "Agent runs" -> "Agents run"; "as in dev" -> "as in development". "runs" links to runtime.html, as Ram bracketed it; the link under the figure is removed. The figure (validation and run time cards) stays, per his note that those images can show what happens.
+>
+> NOTE, NOT ON THE PAGE. Section 5 rebuilt on 2026-12-02 from Ram's brief in content/newhome2.txt: one section in three parts (conversations, agent harness, REST API) in place of the two "use" sections. The heading is Ram's from index.html. All other text and the conversation figure are Claude's drafts. The trip example follows the Conversation page (Travel desk, Reimbursements, $1,240); the follow-up request "Now get it paid back." shares no word with "Reimbursements". Harness facts are from the Focused agents vs skills page (search at no token cost; credentials stay on the agent server). Dropped: "An integration token identifies the user."
+>
+> NOTE, NOT ON THE PAGE. The three paragraphs of section 5 are Ram's wording from content/newhome2.txt (2026-12-02), with grammar fixes only: the harness line was one sentence with a dash and "less maintenance"; it is now two sentences ending "needs less maintenance", and "scales with agents" became "scales with the number of agents".
+>
+> NOTE, NOT ON THE PAGE. Harness line links, each to its part of the Focused agents vs skills page: "scales with the number of agents" -> harness.html#accuracy; "more cost-effective" -> harness.html#cost; "more secure" -> harness.html#security; "needs less maintenance" -> harness.html#maintenance. The anchors #cost and #maintenance were added to html/harness.html for this (no visible change there).
+>
+> NOTE, NOT ON THE PAGE. The harness and REST API cards carry a small icon before the title, like the cards in "Built for enterprise operations" (Ram, 2026-12-02). The large drawings are gone.
+>
+> NOTE, NOT ON THE PAGE. Harness line is now Ram's "It scales, is more cost-effective, is more secure, and is more stable." Links: scales -> harness.html#accuracy; more cost-effective -> #cost; more secure -> #security; more stable -> #stability (the heading on that page is now "Security and stability").

@@ -71,7 +71,7 @@
         <p class="hero-lead">When users submit a request, <a class="hero-attr" href="search.html">semantic search</a> matches it to the right agent, with higher <a class="hero-attr hero-attr-long" href="docs/search/search-quality.html">accuracy and scalability</a> than an&nbsp;LLM. The agent runs the request with built&#8209;in&nbsp;<a class="hero-attr" href="runtime.html">guardrails</a>.</p>
         <p class="hero-lead">Agents build on each other in a <a class="hero-attr" href="conversation.html">conversation</a> without prewiring. The platform handles all <a class="hero-attr" href="conversation.html#state">state</a> and&nbsp;<a class="hero-attr" href="docs/reports/index.html">reporting</a>.</p>
       </div>
-      <div class="appsrv" aria-label="Developers build, validate and publish agents, and describe them in English, for example Inventory, which reports inventory stock levels by part and site, and Purchasing, which raises purchase orders with approved suppliers. The Tactet agent platform holds thousands of agents. Clients send requests to it: a first request, Is part 7731 in stock in Berlin?, is matched to Inventory, which answers Berlin has 42 units of part 7731, below its reorder point of 60. A follow-up, Reorder the part, is matched to Purchasing, which answers Done. PO-5519 orders 18 units of part 7731 for Berlin.">
+      <div class="appsrv" aria-label="Developers build, validate and publish agents, and describe them in English, for example Inventory, which reports inventory stock levels by part and site, and Purchasing, which raises purchase orders with approved suppliers. The Tactet agent platform holds thousands of agents. Clients send requests to it: a first request, Do we have enough 7731s in Berlin?, is matched to Inventory, which answers Berlin has 42 units of part 7731, below its reorder point of 60. A follow-up, Buy 18 more, is matched to Purchasing, which answers Done. PO-5519 orders 18 units of part 7731 for Berlin.">
         <div class="as-side as-dev">
           <div class="as-actor"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/></svg></span><span class="nm">Developers</span></div>
           <i class="rail"></i>
@@ -87,13 +87,13 @@
           <div class="as-flow r"><span class="lbl">Build, validate, publish agents</span><i class="ln"></i></div>
         </div>
         <div class="as-lane as-right as-r1">
-          <div class="as-flow l"><span class="lbl">Is part 7731 in stock in Berlin?</span><i class="ln"></i><span class="sub"><b class="as-agent">Inventory</b>: Berlin has 42 units of part 7731, below its reorder point of&nbsp;60.</span></div>
+          <div class="as-flow l"><span class="lbl">Do we have enough 7731s in Berlin?</span><i class="ln"></i><span class="sub"><b class="as-agent">Inventory</b>: Berlin has 42 units of part 7731, below its reorder point of&nbsp;60.</span></div>
         </div>
         <div class="as-lane as-left as-r2">
           <div class="as-flow r"><span class="lbl">Describe agents in English</span><i class="ln"></i><span class="sub"><b class="as-agent">Inventory</b>: Reports inventory stock levels by part and site.</span><span class="sub"><b class="as-agent">Purchasing</b>: Raises purchase orders with approved suppliers.</span></div>
         </div>
         <div class="as-lane as-right as-r2">
-          <div class="as-flow l"><span class="lbl">Reorder the part.</span><i class="ln"></i><span class="sub"><b class="as-agent">Purchasing</b>: Done. PO&#8209;5519 orders 18 units of part 7731 for&nbsp;Berlin.</span></div>
+          <div class="as-flow l"><span class="lbl">Buy 18 more.</span><i class="ln"></i><span class="sub"><b class="as-agent">Purchasing</b>: Done. PO&#8209;5519 orders 18 units of part 7731 for&nbsp;Berlin.</span></div>
         </div>
       </div>
       <p class="hero-caption"><a href="demo-search.html">Live demo</a></p>

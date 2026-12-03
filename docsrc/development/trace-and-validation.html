@@ -80,6 +80,11 @@
   <li><strong>Show all</strong> and <strong>Hide all</strong> turn every filter on or off at once; each appears only when it would change something. The header counts the lines shown and the lines hidden.</li>
   <li>Filters change only what you see. They never re-run anything.</li>
 </ul>
+<h3>Sensitive values are masked</h3>
+<p>The validation output masks a value that looks like a credential before it shows it. This applies to what a command was called with: the URL, headers, query parameters and body of an API call, the connection string of a database call, and the request sent to an LLM.</p>
+<p>A value is masked when its name suggests a credential, such as a password, a token, an API key, a cookie or a session, or when the value itself has the form of one, such as a JWT or a vendor's API key. A masked value keeps its first and last character, as in <code>s***9</code>. A password inside a URL or a connection string is masked in place, and the rest of the URL or connection string is shown.</p>
+<p>Masking recognizes a name or a form, so a credential with an unusual name and an unusual form can still appear in the output. Keep credentials in <a href="../security/secret-vault.html">secrets</a> and profiles, not in the agent.</p>
+
 <p><strong>Clear</strong> empties the console and removes the errors shown for the last run. It does not change whether the draft is validated: if the last run failed, the Validate tab goes back to showing the stored status. Validation runs are your own testing and are not counted in the reports.</p>
 
 <h2>Why validation errors are not fixed by AI</h2>
