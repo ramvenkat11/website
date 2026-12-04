@@ -4282,3 +4282,6 @@ Ram edited content/pages/docs/writing-an-orchestrator.md; html now matches: "You
 ## 2026-12-04: orchestrator page wording; docs-to-web links checked
 - writing-an-orchestrator (html + md): "does not appear in the user's conversation history" (Ram). Docs rebuilt. Local only.
 - Ram's rule: docs never link to web pages; only web pages link to docs. Scan of docsrc found 5 links out: data-privacy -> legal/privacy.html; tactet-agents -> harness.html; license and billing -> pricing.html; registering-and-downloading -> https://tactet.com/gettingstarted.html. Reported, not changed. [conversation] on the orchestrator page still unlinked (two docs candidates).
+
+## 2026-12-04: orchestrator page, conversation link
+"A conversation is a built-in concept" -> ../../conversation.html (Ram). Ram withdrew the docs-never-link-to-web-pages rule the same day: docs may link to web pages; the five links found stay. Docs rebuilt. Local only.
