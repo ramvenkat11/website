@@ -4258,3 +4258,6 @@ Link under the card -> docs/rest-api/writing-an-orchestrator.html (Ram). Label s
 
 ## 2026-12-04: md for the orchestrator page
 content/pages/docs/writing-an-orchestrator.md written: same text as the docs page, figure described, notes on decisions, additions and links. Home REST API card link label left for Ram.
+
+## 2026-12-04: execAgent `transient` field documented
+docsrc/rest-api/running-agents.html: new `transient` row in the request table and a new section "Transient conversations" (out of the user's history, kept 24 hours, changeable on any call, everything else the same). Ram's answers: 24 hours (not 7 days); this page only; document as working. Docs rebuilt. Meta description unchanged (lead unchanged). Not rendered. Local only.
