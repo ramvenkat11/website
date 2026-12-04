@@ -4294,3 +4294,6 @@ Ram edited content/pages/docs/writing-an-orchestrator.md; html now matches: "You
 
 ## 2026-12-04: home section 5, harness and third card
 From Ram's content/newhome.txt: harness card text "An agent harness can work well only with a small number of tools or skills. One tactet-skill gives the harness thousands of agents, and the harness can combine it with other skills. This is more secure and cost-effective." Third card heading "Create your own", text "You can create your own orchestrator with just two calls: ...", link text "Writing an orchestrator". index.md updated. Text only, not rendered. Local only.
+
+## 2026-12-04: home harness card, last sentence removed
+"This is more secure and cost-effective." removed (Ram). index.md updated. Local only.
