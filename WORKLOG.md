@@ -4275,3 +4275,6 @@ docsrc/rest-api/running-agents.html "Transient conversations": two uses as a lis
 - "The plan" section -> "Asking the user to approve the plan": new first paragraph (send the plan, wait for approval before running any agent; search runs no agent), table kept, "before anything runs" dropped from the last sentence. md updated to match.
 - Rendered the figure at 1280-320 (9 widths) light+dark, no page overflow. Looked at 1280 light, 860 dark, 375 dark, 320 light: clean. Scaling SVG, so no sweep. Renderer for this session: /private/tmp/claude-501/s/649716813935/scratchpad/shot.mjs. Local only.
 - Still open: step 4 label "part by part, one conversation" vs parallel; which convid to keep after parallel runs.
+
+## 2026-12-04: orchestrator page, Ram's md edits applied
+Ram edited content/pages/docs/writing-an-orchestrator.md; html now matches: "You can also write an agent in Tactet..." in steps 2 and 5; new section "Transient conversations" after the steps (his text; "home page", 24 hours); "Executing agents in parallel" replaced by his version (Use the LLM / start / transient / ask / combine). Slips fixed in both files. [transient] -> running-agents.html#transient-conversations; [conversation] left unlinked, asked Ram for the page. Docs rebuilt. Text only, not rendered. Local only.
