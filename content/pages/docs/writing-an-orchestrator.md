@@ -14,18 +14,8 @@ An agent harness with the Tactet skill already works this way; see Finding and r
 3. **Search each part.** Send each part to `search`. It returns up to three agents, best first. The first agent is the pick, and the others are the alternates. See [search quality] to decide whether to use alternates.
 4. **Run the parts in order.** Call `execAgent` for each part, with the agent's name and the part under `inputs.request`. The first call starts a conversation and returns its `convid`. Send that `convid` with every later call, so that each agent builds on what the earlier agents left in the conversation. See Agents building on each other.
 5. **Combine the results.** Give the LLM the user's request and the output of each agent, and ask it to write one answer. You can also use another agent in Tactet for this and call that agent.
-6. **Keep the conversation.** Keep the `convid` and send it with the user's next request. Tactet stores the conversation; see Conversations.
+6. **Keep the conversation.** Keep the `convid` and send it with the user's next request. Tactet stores the conversation; see Conversations. Alternatively, set the [transient] flag to `true` in the `execAgent` calls so that this conversation does not appear in the user's conversation history.
 
-
-## Transient conversations
-
-A [conversation] is a built-in concept in Tactet. An agent always executes in the context of a conversation.
-
-When you set the [transient] flag to `true` in an `execAgent` call, the conversation becomes transient.
-
-A transient conversation does not appear in the user's conversation history. It is also deleted after 24 hours.
-
-You can use transient conversations when you call agents from your own orchestrator.
 
 ## Asking the user to approve the plan
 
