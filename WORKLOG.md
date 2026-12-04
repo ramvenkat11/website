@@ -4306,3 +4306,9 @@ config.js apiUrl is production; no broken links or anchors on the six pages chan
 
 ## 2026-12-04: section 5 heading, tried "your own application", back to "code"
 Ram picked "your own application", then said go back to code. Heading is "Orchestrate from a conversation, a harness or your own code" again; index.md restored. Local only.
+
+## 2026-12-04: hero example, inventory pair tested (no page change)
+- Ram: not sales; generic; inventory "was not bad"; follow-up must depend on the first answer and say the minimum; no keywords shared between request and agent title/description.
+- Live demo (tactet.com/demo-search.html, scratchpad dm/run.mjs copy): "How many 7731s does Berlin have on the shelf?" -> inventory first of 3 (17 of 17 runs). Follow-ups after it: "Buy more from Acme." -> purchase_orders first of 4 (3 of 3); run twice, the PO was for item 7731, ship to Berlin, taken from the conversation. "Buy 200 more from Acme." -> purchase_orders first of 3 (1 run). "Place the order." -> purchase_orders first of 3 but repeats "order".
+- Failed (purchase_orders not first): "Order more.", "Reorder it.", "Order what we are short.", "Buy what is missing.", "Get more from the supplier.", "Restock it.", "Have Acme send another batch.", "Bring it back up to 500.", "Ask the vendor for more.", "Top it up.", "Buy more." (office_supplies first, 2 of 2).
+- Drafts given to Ram; hero unchanged.
