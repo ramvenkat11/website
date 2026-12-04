@@ -4183,3 +4183,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - docsrc/search/search-quality.html + md, bullets derived again: "overlap matters more than how many agents" (was "decides the results, not"); scaling: fall slows, 1.8 points 2,000 to 3,000 and 0.6 for 9,000 to 10,000; single wrong agent 1.0% at 2,000 and 1.2% at 10,000 (dropped "returns two or three agents more often": no per-size column in the new data); tag bullet now 89.2% to 98.2% (88% figure removed, not re-measured); "96 to 99 times in 100 on every catalog".
 - gen/figures.py search-scaling uses the new per-size table. Docs rebuilt, 147 pages. Chart not re-rendered (values moved by 0.1 at most).
 - Open: "Results by catalog size" table and "How fast search is" are in the md but not on the page; "98% to 100%" refused cannot be derived from the tables; hero request single-match question. Local only.
+
+## 2026-12-03: search quality insights, big differences only
+- Ram's rule: about 2 points is normal variance (reindexing; the 2,000 to 9,000 sizes are random cuts); insights come only from big differences and the page does not mention variance.
+- docsrc/search/search-quality.html + md: restored "overlap decides the results, not how many agents"; "A single wrong agent stays at about 1% to 2% of requests on every catalog, whatever the size."; scaling bullets now "The results fall smoothly as the catalog grows." and "It stays at about 1% of requests at every size."; "scores close to English." with no figure. Kept: 96 to 99 times in 100 on every catalog; tag bullet with 89.2% to 98.2%. Docs rebuilt. Local only.
+- Still open: search-quality.txt not deleted (rm denied by the permission prompt); "Results by catalog size" and "How fast search is" in the md but not on the page; hero request match.
