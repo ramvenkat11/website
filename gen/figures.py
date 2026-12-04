@@ -189,7 +189,8 @@ ORCH_STEPS = [
     ("User", "Your orchestrator", "1. Request"),
     ("Your orchestrator", "LLM", "2. Split into parts"),
     ("Your orchestrator", "Tactet", "3. search, once for each part"),
-    ("Your orchestrator", "Tactet", "4. execAgent, part by part, one conversation"),
+    ("Your orchestrator", "Tactet", "4. execAgent, part 1, new conversation"),
+    ("Your orchestrator", "Tactet", "4. execAgent, part 2, same conversation"),
     ("Your orchestrator", "LLM", "5. Combine the results"),
     ("Your orchestrator", "User", "6. One answer"),
 ]
@@ -245,7 +246,7 @@ def _orchestrator_flow():
     f = Fig("orchestrator-flow", _orchestrator_height(ORCH_STEPS), "An orchestrator: an LLM splits and combines, Tactet finds and runs the agents",
             description="Six steps between a user, your orchestrator, an LLM and the Tactet REST API. 1: the user sends a request to the "
             "orchestrator. 2: the orchestrator asks the LLM to split the request into parts. 3: it calls search on Tactet once for each part. "
-            "4: it calls execAgent on Tactet part by part, in one conversation. 5: it asks the LLM to combine the results. "
+            "4: it calls execAgent on Tactet for part 1, which starts a conversation, and then for part 2 in the same conversation. 5: it asks the LLM to combine the results. "
             "6: it returns one answer to the user.")
     return _orchestrator_sequence(f, ORCH_STEPS)
 

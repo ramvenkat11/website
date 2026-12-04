@@ -2,7 +2,7 @@
 
 An orchestrator takes a user request, splits it into parts if needed, runs an agent for each part and returns one answer. An LLM splits the request and combines the results, and Tactet does the rest through two calls: `search` finds the agent for a part and `execAgent` runs it.
 
-[figure: a sequence diagram between four parties: User, Your orchestrator, LLM (any vendor), Tactet (REST API). Six steps. 1. Request (user to orchestrator). 2. Split into parts (orchestrator to LLM). 3. search, once for each part (orchestrator to Tactet). 4. execAgent, part by part, one conversation (orchestrator to Tactet). 5. Combine the results (orchestrator to LLM). 6. One answer (orchestrator to user). Caption: "An orchestrator: an LLM splits and combines, Tactet finds and runs the agents".]
+[figure: a sequence diagram between four parties: User, Your orchestrator, LLM (any vendor), Tactet (REST API). Seven arrows. 1. Request (user to orchestrator). 2. Split into parts (orchestrator to LLM). 3. search, once for each part (orchestrator to Tactet). 4. execAgent, part 1, new conversation and then 4. execAgent, part 2, same conversation (orchestrator to Tactet, one after the other). 5. Combine the results (orchestrator to LLM). 6. One answer (orchestrator to user). Caption: "An orchestrator: an LLM splits and combines, Tactet finds and runs the agents".]
 
 An agent harness with the Tactet skill already works this way; see Finding and running an agent. Write an orchestrator to do the same in an application of your own.
 
@@ -11,7 +11,7 @@ An agent harness with the Tactet skill already works this way; see Finding and r
 
 1. **Take the request and the user's token.** Send the integration token on every call, so that each agent runs as that user. See Authentication.
 2. **Split the request.** Ask the LLM to split the request into parts, in the order in which they must run. Each part is a request that one agent can handle, at least 8 characters long. You can also write an agent in Tactet to do this and call that agent.
-3. **Search each part.** Send each part to `search`. It returns up to three agents, best first. The first agent is the pick, and the others are the alternates. See [search quality] to decide whether to use alternates.
+3. **Search each part.** Send each part to `search`. The `search` calls can run in parallel. It returns up to three agents, best first. The first agent is the pick, and the others are the alternates. See [search quality] to decide whether to use alternates.
 4. **Run the parts in order.** Call `execAgent` for each part, with the agent's name and the part under `inputs.request`. The first call starts a conversation and returns its `convid`. Send that `convid` with every later call, so that each agent builds on what the earlier agents left in the conversation. See Agents building on each other.
 5. **Combine the results.** Give the LLM the user's request and the output of each agent, and ask it to write one answer. You can also use another agent in Tactet for this and call that agent.
 6. **Keep the conversation.** Keep the `convid` and send it with the user's next request. Tactet stores the conversation; see Conversations. Alternatively, set the [transient] flag to `true` in the `execAgent` calls so that this conversation does not appear in the user's conversation history.
