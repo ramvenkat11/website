@@ -4239,3 +4239,6 @@ Ram had it put back. index.md updated. Local only.
 
 ## 2026-12-04: home section 5 heading shortened
 "Orchestrate from a conversation, a harness or your own code" (Ram, option 2). Measured: one line at 1280/1000/860, two at 700, three on phones (412-320). index.md updated. Ram then sent "Orchestrate from a conversation, a harness or create own code"; asked what he means before changing. Local only.
+
+## 2026-12-04: home section 5 card heading
+First card heading -> "Conversation" (Ram). index.md updated. Local only. Ram asked whether the card text shows that conversations are built in; options given.
