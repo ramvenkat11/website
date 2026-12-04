@@ -4297,3 +4297,6 @@ From Ram's content/newhome.txt: harness card text "An agent harness can work wel
 
 ## 2026-12-04: home harness card, last sentence removed
 "This is more secure and cost-effective." removed (Ram). index.md updated. Local only.
+
+## 2026-12-04: home "Create your own" card, second sentence
+Added "Use it from another agent framework or an application of your own." (Ram picked option 1, to even the card lengths). index.md updated. Not rendered. Local only.
