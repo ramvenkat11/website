@@ -4285,3 +4285,9 @@ Ram edited content/pages/docs/writing-an-orchestrator.md; html now matches: "You
 
 ## 2026-12-04: orchestrator page, conversation link
 "A conversation is a built-in concept" -> ../../conversation.html (Ram). Ram withdrew the docs-never-link-to-web-pages rule the same day: docs may link to web pages; the five links found stay. Docs rebuilt. Local only.
+
+## 2026-12-04: UI configuration moved into the UI (agent server 0.14.3)
+- From Ram's note: `uiConfig`, POST /api/auth/getUiConfig and the "UI configuration" box are gone; settings are one JSON object in <meta name="tactet-ui-config"> of the UI's index.html; read at page load; change on reload; unknown/invalid key -> default, named in the browser console; an upgrade replaces index.html.
+- docsrc/gui/how-the-gui-runs.html: new section "The UI's settings" (meta tag example, key table with apiBase added, the facts above); "Settings from the agent server" removed; "Serving the UI from somewhere else" now one paragraph on apiBase and CORS.
+- docsrc/system-management/agent-servers.html: section "The UI's settings" removed. docsrc/search/search-settings.html "The UI": points to how-the-gui-runs.html#the-ui-s-settings; "each copy of the UI"; change on reload.
+- No uiConfig/getUiConfig left in docsrc. Docs rebuilt, 35 examples valid. Leads unchanged, so meta unchanged. Looked at how-the-gui-runs at 1280 light and 375 dark; no page overflow at 1280/860/375/320. On phones the key table scrolls sideways inside its wrapper, as it did on the Agent servers page. Version 0.14.3 not named in the docs. Local only.
