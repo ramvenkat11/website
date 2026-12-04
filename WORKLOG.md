@@ -4242,3 +4242,6 @@ Ram had it put back. index.md updated. Local only.
 
 ## 2026-12-04: home section 5 card heading
 First card heading -> "Conversation" (Ram). index.md updated. Local only. Ram asked whether the card text shows that conversations are built in; options given.
+
+## 2026-12-04: conversation card first sentence
+"Conversations are built into the platform." replaces "Users chat with multiple agents in a conversation." (Ram, option 1). index.md updated. Local only.
