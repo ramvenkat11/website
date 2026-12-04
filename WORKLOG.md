@@ -4300,3 +4300,6 @@ From Ram's content/newhome.txt: harness card text "An agent harness can work wel
 
 ## 2026-12-04: home "Create your own" card, second sentence
 Added "Use it from another agent framework or an application of your own." (Ram picked option 1, to even the card lengths). index.md updated. Not rendered. Local only.
+
+## 2026-12-04: pre-deploy check
+config.js apiUrl is production; no broken links or anchors on the six pages changed today. Home section 5 cards rendered at 9 widths light+dark, no overflow; looked at 1280 light and 375 dark: both cards three lines on desktop, even. Open items listed to Ram (figure step 4 wording, which convid after parallel runs, version 0.14.3, hero examples, "create own code" heading). Not deployed.
