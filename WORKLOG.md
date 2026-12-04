@@ -4214,3 +4214,8 @@ Validation card rows now carry Ram's labels from content/newhome.txt: Static cor
 
 ## 2026-12-03: hero last sentence
 Hero text now ends "Agents work together in a conversation." (Ram), "conversation" -> conversation.html. index.md updated. Meta descriptions not changed. Not rendered. Local only.
+
+## 2026-12-03: hero sentence in meta; hero checked
+- Home meta description and og:description now carry "Agents work together in a conversation." (Ram).
+- Hero rendered at 9 widths light+dark, no horizontal overflow. Looked at: 1280 light, 1000 dark, 860 light, 700 dark, 412 light, 384 dark, 375 light, 360 light, 320 dark. Hero text wraps cleanly. Reported, not changed: first request breaks "do I / need to do?" at 384/375 (from the nbsp added earlier); short last line "in a conversation." on desktop.
+- Local only.
