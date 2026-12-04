@@ -4330,3 +4330,6 @@ Step 3 gains "The search calls can run in parallel." (Ram). md updated. Figures 
 
 ## 2026-12-04: orchestrator serial figure, two execAgent arrows
 orchestrator-flow step 4 is now two arrows, one after the other: "4. execAgent, part 1, new conversation" and "4. execAgent, part 2, same conversation" (Ram). Description (aria) and md updated. Rendered 9 widths light+dark, no overflow; looked at 1280 light and 360 dark. Local only.
+
+## 2026-12-04: license clause 4(f) setting name
+html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram; the real setting, and what the server project's LICENSE.md says since today). No "Search2o" left in html/legal. Local only.
