@@ -4303,3 +4303,6 @@ Added "Use it from another agent framework or an application of your own." (Ram 
 
 ## 2026-12-04: pre-deploy check
 config.js apiUrl is production; no broken links or anchors on the six pages changed today. Home section 5 cards rendered at 9 widths light+dark, no overflow; looked at 1280 light and 375 dark: both cards three lines on desktop, even. Open items listed to Ram (figure step 4 wording, which convid after parallel runs, version 0.14.3, hero examples, "create own code" heading). Not deployed.
+
+## 2026-12-04: section 5 heading, tried "your own application", back to "code"
+Ram picked "your own application", then said go back to code. Heading is "Orchestrate from a conversation, a harness or your own code" again; index.md restored. Local only.
