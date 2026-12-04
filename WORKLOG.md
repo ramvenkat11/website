@@ -4324,3 +4324,6 @@ Ram removed the "Transient conversations" section from the md and added to the l
 
 ## 2026-12-04: UI configuration docs change reverted
 Ram: the move of uiConfig into the UI's index.html was wrong and is reverted on the server; it is back in the agent server configuration. docsrc/gui/how-the-gui-runs.html, docsrc/system-management/agent-servers.html and docsrc/search/search-settings.html restored to their text before today's change (from the parent of commit 91b93bd4, which had taken the change). Docs rebuilt. Local only, uncommitted.
+
+## 2026-12-04: orchestrator page, searches in parallel
+Step 3 gains "The search calls can run in parallel." (Ram). md updated. Figures unchanged ("3. search, once for each part"). Docs rebuilt. Local only.
