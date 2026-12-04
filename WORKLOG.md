@@ -4205,3 +4205,9 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 
 ## 2026-12-03: home section 4 labels
 Validation card rows now carry Ram's labels from content/newhome.txt: Static correctness; Incorrect or unsafe Python; Python objects not in your allowlist; Runs successfully without errors. Figure aria-label and content/pages/index.md updated. Local only.
+
+## 2026-12-03: search quality refusal sentence removed; section 4 checked
+- Search quality docs page: removed "A business catalog in English refuses 98% to 100%..." (Ram); next sentence completed to stand alone. md noted. Docs rebuilt, not deployed.
+- Ram decided: "Results by catalog size" and the timing table stay in the md only; content/pages/search.md is fine as is.
+- Live tactet.com matches local for home, search, harness, search-quality, what-tactet-provides (Ram deployed) as of before this change.
+- Home section 4 card looked at: 1280 light, 860 dark, 412 light, 384 light, 360 dark, 320 light. "Runs successfully without errors" wraps only at 320.
