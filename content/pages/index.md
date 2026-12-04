@@ -18,7 +18,7 @@ Right arrows: "How many 7731s are in stock at each warehouse?" (Inventory: Berli
 
 Search returns at most three matches, without calling an LLM. Recall shows how often the right agent is among them. See Search quality.
 
-[figure: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 96.0%, 95.7%, 88.2%. Row "Top-1 accuracy": 87.2%, 89.3%, 73.0%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
+[figure: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 95.9%, 95.7%, 88.1%. Row "Top-1 accuracy": 87.2%, 89.2%, 73.0%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
 ## A built-in development environment
 
@@ -133,3 +133,5 @@ Integrate at three levels: from Python expressions inside an agent, through the 
 > NOTE, NOT ON THE PAGE. 2026-12-03: this file is now the text of the home page, html/index.html (index2.html was promoted on 2026-12-02; the old home is backed up at content/home_before_2026-12-02.html). Hero opener changed by Ram to "Create lots of agents with AI"; "with AI" links to demo-build.html. The meta description follows.
 >
 > NOTE, NOT ON THE PAGE. Hero and search examples changed on 2026-12-03 to agents from the demo (inventory, purchase_orders, payslips), with Ram's chosen requests. In the live demo "How many 7731s are in stock at each warehouse?" and "Why did I get less money in March?" are single matches; "Buy 18 more." puts Purchase orders third. Short agent names, short descriptions (first clause of the demo descriptions) and the two answers are Claude's drafts.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-03: search figures in the section 2 picture follow the new Search quality data (search configuration change on the server): 100 agents = the retailer, 95.9% and 87.2% (the same catalog as before; the large corporation is now the lowest of the 100-agent catalogs for recall, 94.8%, with 88.9% first); 1,000 agents = 95.7% and 89.2%; 10,000 agents = 88.1% and 73.0%. Earlier notes above quote the old figures.
