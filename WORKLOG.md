@@ -4261,3 +4261,6 @@ content/pages/docs/writing-an-orchestrator.md written: same text as the docs pag
 
 ## 2026-12-04: execAgent `transient` field documented
 docsrc/rest-api/running-agents.html: new `transient` row in the request table and a new section "Transient conversations" (out of the user's history, kept 24 hours, changeable on any call, everything else the same). Ram's answers: 24 hours (not 7 days); this page only; document as working. Docs rebuilt. Meta description unchanged (lead unchanged). Not rendered. Local only.
+
+## 2026-12-04: transient section, orchestrator use added
+docsrc/rest-api/running-agents.html "Transient conversations": two uses as a list (API/embedded client; own orchestrator running agents in parallel) and two points for the parallel case (new conversation per call, "A conversation runs one agent at a time."; ask -> answer on that convid or drop the branch). 24 hours kept. Docs rebuilt. Not rendered. Local only. Reported: writing-an-orchestrator.html covers only runs in order in one conversation.
