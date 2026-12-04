@@ -4321,3 +4321,6 @@ Ram removed the "Transient conversations" section from the md and added to the l
 - gen/figures.py: new figure orchestrator-parallel (same lanes; two execAgent arrows "part 1/part 2, new conversation" inside a dashed "In parallel" box); shared drawing moved to _orchestrator_sequence. Placed in "Executing agents in parallel" before the list. Looked at 1280 light and 375 dark.
 - Parallel section: ask bullet replaced by "Handle each ask. Each parallel call handles the ask of its own agent, in its own conversation. See When an agent asks the user for input." (Ram: ask belongs to the serial flow, which already has its section). md updated with the figure description.
 - Ram: docs do not name agent server versions yet. Docs rebuilt. Local only.
+
+## 2026-12-04: UI configuration docs change reverted
+Ram: the move of uiConfig into the UI's index.html was wrong and is reverted on the server; it is back in the agent server configuration. docsrc/gui/how-the-gui-runs.html, docsrc/system-management/agent-servers.html and docsrc/search/search-settings.html restored to their text before today's change (from the parent of commit 91b93bd4, which had taken the change). Docs rebuilt. Local only, uncommitted.
