@@ -4255,3 +4255,6 @@ First card heading -> "Conversation" (Ram). index.md updated. Local only. Ram as
 
 ## 2026-12-04: home REST API card link
 Link under the card -> docs/rest-api/writing-an-orchestrator.html (Ram). Label still "REST API"; asked Ram. Ram confirmed the orchestrator page relies on the shared conversation for dependent parts. Local only.
+
+## 2026-12-04: md for the orchestrator page
+content/pages/docs/writing-an-orchestrator.md written: same text as the docs page, figure described, notes on decisions, additions and links. Home REST API card link label left for Ram.
