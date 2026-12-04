@@ -4233,3 +4233,6 @@ Heading "Agent harness as the orchestrator"; text is paraphrase 2 of Ram's draft
 
 ## 2026-12-04: home Agent harness part, last sentence restored
 Ram had it put back. index.md updated. Local only.
+
+## 2026-12-04: home section 5 heading
+"Orchestrate agents from a conversation, an agent harness or your own code" (Ram picked from options); harness card heading back to "Agent harness". index.md updated. Not rendered. Local only.
