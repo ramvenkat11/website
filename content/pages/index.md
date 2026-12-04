@@ -11,8 +11,8 @@ Create lots of agents with AI, each focused on a single task that can be express
 [two buttons under the hero figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
 [figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Agents".
-Left arrows: "Build, validate, publish agents" and "Describe agents in English" (Inventory: Shows how much of a product is in stock at each warehouse. Purchase orders: Creates a purchase order from an approved vendor.)
-Right arrows: "How many 7731s are in stock at each warehouse?" (Inventory: Berlin has 42 units. Lyon has 6, below its reorder point of 20.) and "Buy 18 more." (Purchase orders: Done. PO-5519 orders 18 units of part 7731 for Lyon.)]
+Left arrows: "Build, validate, publish agents" and "Describe agents in English" (Onboarding: Gives a new employee their first-week checklist. Hardware requests: Handles requests for a new laptop, monitor, keyboard or headset.)
+Right arrows: "I start on Monday. What do I need to do?" (Onboarding: Sign your contract, meet your manager at 10, and finish security training by Wednesday.) and "I will also need a computer." (Hardware requests: Your laptop is reserved for Monday. Pick it up from IT at 9.)]
 
 ## Search matches a user request to the agent built to handle it
 
@@ -135,3 +135,7 @@ Integrate at three levels: from Python expressions inside an agent, through the 
 > NOTE, NOT ON THE PAGE. Hero and search examples changed on 2026-12-03 to agents from the demo (inventory, purchase_orders, payslips), with Ram's chosen requests. In the live demo "How many 7731s are in stock at each warehouse?" and "Why did I get less money in March?" are single matches; "Buy 18 more." puts Purchase orders third. Short agent names, short descriptions (first clause of the demo descriptions) and the two answers are Claude's drafts.
 >
 > NOTE, NOT ON THE PAGE. 2026-12-03: search figures in the section 2 picture follow the new Search quality data (search configuration change on the server): 100 agents = the retailer, 95.9% and 87.2% (the same catalog as before; the large corporation is now the lowest of the 100-agent catalogs for recall, 94.8%, with 88.9% first); 1,000 agents = 95.7% and 89.2%; 10,000 agents = 88.1% and 73.0%. Earlier notes above quote the old figures.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-03: hero first request changed to "What is our inventory of 7731s?". After the search configuration change, "How many 7731s are in stock at each warehouse?" returned two agents in the live demo; the new request is a single match (3 of 3 runs after the change). Seven other wordings returned three agents. "Buy 18 more." is unchanged (Purchase orders third of four).
+>
+> NOTE, NOT ON THE PAGE. 2026-12-03: hero example replaced. Ram: a request cannot use the agent's name or match its keywords, and it must be a single match. No inventory wording met both (about 30 tried). The new pair uses the demo agents onboarding and hardware_requests: "I start on Monday. What do I need to do?" and "I will also need a computer." were each a single match in the live demo in 4 of 4 runs, and the second answer used "Monday" from the first. Agent names, short descriptions and the two answers are Claude's drafts. Earlier notes about Inventory and Purchase orders describe the replaced example.

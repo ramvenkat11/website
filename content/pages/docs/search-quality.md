@@ -148,25 +148,29 @@ The figures behind the chart above. Every percentage is a share of all the reque
 | 9,000 | 26,964 | 88.6% | 73.6% | 1.2% |
 | 10,000 | 29,959 | 88.1% | 73.0% | 1.2% |
 
-## How fast search is
+> NOTE, NOT ON THE PAGE. Ram removed the section "How fast search is" from the docs page on 2026-12-03. The data is kept here.
 
-We timed 100 requests on each catalog, one at a time. Each time is the round trip from a machine on the east coast of the United States, outside the cloud provider's network, to the search service and back.
+We timed 100 requests on each catalog, one at a time, from a machine on our office network.
 
-| Catalog | Agents | Median | 90th percentile | 95th percentile | 99th percentile | Slowest |
-|---|---|---|---|---|---|---|
-| A university | 50 | 305 ms | 349 ms | 361 ms | 376 ms | 431 ms |
-| A clinic group | 50 | 297 ms | 352 ms | 359 ms | 400 ms | 424 ms |
-| A software company | 100 | 312 ms | 348 ms | 360 ms | 368 ms | 373 ms |
-| A large corporation | 100 | 301 ms | 329 ms | 340 ms | 351 ms | 371 ms |
-| A retailer | 100 | 302 ms | 329 ms | 342 ms | 350 ms | 352 ms |
-| Fifty business areas | 1,000 | 386 ms | 464 ms | 503 ms | 528 ms | 536 ms |
-| A general internet assistant | 10,000 | 566 ms | 600 ms | 613 ms | 632 ms | 656 ms |
+| Catalog | Agents | Median | 95th percentile | Slowest |
+| --- | --- | --- | --- | --- |
+| A university | 50 | 305 ms | 361 ms | 431 ms |
+| A clinic group | 50 | 297 ms | 359 ms | 424 ms |
+| A software company | 100 | 312 ms | 360 ms | 373 ms |
+| A large corporation | 100 | 301 ms | 340 ms | 371 ms |
+| A retailer | 100 | 302 ms | 342 ms | 352 ms |
+| Fifty business areas | 1,000 | 386 ms | 503 ms | 536 ms |
+| A general internet assistant | 10,000 | 566 ms | 613 ms | 656 ms |
 
-- Up to 100 agents, the size of the catalog makes no difference: about a third of a second.
-- At 1,000 agents a search takes about 0.1 seconds longer, and at 10,000 agents about a quarter of a second longer.
-- With 100 requests per catalog, the 99th percentile is the second-slowest request, so it is a rough figure.
+- A typical search takes about 0.3 seconds on a catalog of up to 100 agents, about 0.4 seconds at 1,000 agents and about 0.6 seconds at 10,000.
+- Search time grows far more slowly than the catalog. A catalog 100 times larger takes about twice as long to search.
+- The times are steady. On every catalog, the slowest of the 100 requests took less than 0.7 seconds.
+
+> NOTE, NOT ON THE PAGE. Section written on the docs page on 2026-12-03 for Ram to keep or drop. Medians: 297 to 312 ms up to 100 agents, 386 ms at 1,000, 566 ms at 10,000 (566 against about 300 is 1.9 times). Slowest request on any catalog: 656 ms. Dropped the bullet about the 99th percentile being a rough figure.
 
 > NOTE, NOT ON THE PAGE. Section "How fast search is", added 2026-12-03. Measured 10:47-10:51 on s2otest, Spanner at 1,000 processing units, production's search statement for each size (every row under 200 agents, candidates first at 200 and above). The round trip went from Ram's machine straight to Spanner; it does NOT include our API server's own work (licence check, metering, Cloud Run), which has never been measured. Time inside Spanner alone, median: 155-192 ms up to 100 agents, 240 ms at 1,000, 598 ms at 10,000. Every timing: s2oserver tests/searchruns/redo/latency1000_<catalog>.jsonl. Percentiles are nearest-rank. The figures in the table were measured again after the search configuration change of 2026-12-03; the details in this note describe the earlier run.
+
+> NOTE, NOT ON THE PAGE. 2026-12-03, Ram: the 90th and 99th percentile columns are removed, and the page says only that the test was run from a machine on our office network. Removed figures (90th and 99th percentile): A university 349 ms and 376 ms; A clinic group 352 ms and 400 ms; A software company 348 ms and 368 ms; A large corporation 329 ms and 351 ms; A retailer 329 ms and 350 ms; Fifty business areas 464 ms and 528 ms; A general internet assistant 600 ms and 632 ms.
 
 ## Search within a tag
 
