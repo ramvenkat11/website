@@ -4278,3 +4278,7 @@ docsrc/rest-api/running-agents.html "Transient conversations": two uses as a lis
 
 ## 2026-12-04: orchestrator page, Ram's md edits applied
 Ram edited content/pages/docs/writing-an-orchestrator.md; html now matches: "You can also write an agent in Tactet..." in steps 2 and 5; new section "Transient conversations" after the steps (his text; "home page", 24 hours); "Executing agents in parallel" replaced by his version (Use the LLM / start / transient / ask / combine). Slips fixed in both files. [transient] -> running-agents.html#transient-conversations; [conversation] left unlinked, asked Ram for the page. Docs rebuilt. Text only, not rendered. Local only.
+
+## 2026-12-04: orchestrator page wording; docs-to-web links checked
+- writing-an-orchestrator (html + md): "does not appear in the user's conversation history" (Ram). Docs rebuilt. Local only.
+- Ram's rule: docs never link to web pages; only web pages link to docs. Scan of docsrc found 5 links out: data-privacy -> legal/privacy.html; tactet-agents -> harness.html; license and billing -> pricing.html; registering-and-downloading -> https://tactet.com/gettingstarted.html. Reported, not changed. [conversation] on the orchestrator page still unlinked (two docs candidates).
