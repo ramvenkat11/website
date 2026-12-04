@@ -4202,3 +4202,6 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-03: timing section removed from the Search quality page
 - Ram: remove it. docsrc/search/search-quality.html no longer has "How fast search is"; the md keeps the table under a NOT ON THE PAGE note. Docs rebuilt. Local only.
 - Open: Ram says the hero request and description still share words; I listed the lines and asked which word.
+
+## 2026-12-03: home section 4 labels
+Validation card rows now carry Ram's labels from content/newhome.txt: Static correctness; Incorrect or unsafe Python; Python objects not in your allowlist; Runs successfully without errors. Figure aria-label and content/pages/index.md updated. Local only.
