@@ -11,8 +11,8 @@ Create lots of agents with AI, each focused on a single task that can be express
 [two buttons under the hero figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
 [figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Agents".
-Left arrows: "Build, validate, publish agents" and "Describe agents in English" (Onboarding: Gives a new employee their first-week checklist. Hardware requests: Handles requests for a new laptop, monitor, keyboard or headset.)
-Right arrows: "I start on Monday. What do I need to do?" (Onboarding: Sign your contract, meet your manager at 10, and finish security training by Wednesday.) and "I will also need a computer." (Hardware requests: Your laptop is reserved for Monday. Pick it up from IT at 9.)]
+Left arrows: "Build, validate, publish agents" and "Describe agents in English" (Inventory: Reports stock levels by product and site. Purchase orders: Raises a PO with an approved vendor.)
+Right arrows: "How many 7731s does Berlin have on the shelf?" (Inventory: Berlin has 42 units, below its reorder point of 60.) and "Buy more from Acme." (Purchase orders: Done. PO-5519 buys 18 units of 7731 for Berlin.)]
 
 ## Search matches a user request to the agent built to handle it
 
@@ -157,3 +157,5 @@ Integrate at three levels: from Python expressions inside an agent, through the 
 > NOTE, NOT ON THE PAGE. REST API card: the link under the card goes to docs/rest-api/writing-an-orchestrator.html since 2026-12-04 (Ram); it went to the REST API overview. The link text is still "REST API".
 
 > NOTE, NOT ON THE PAGE. Section 5 cards, 2026-12-04 (later): the harness card text and the third card ("Create your own", link text "Writing an orchestrator") are Ram's wording from content/newhome.txt; "cam" corrected to "can". The harness card link is unchanged.
+
+> NOTE, NOT ON THE PAGE. 2026-12-04: hero example is Inventory then Purchase orders again (Ram approved). Rule now: the right agent must be the first match, several matches are fine, and a request shares no keyword with the agent's title or description. Live demo: "How many 7731s does Berlin have on the shelf?" -> inventory first of three (17 of 17 runs); "Buy more from Acme." -> purchase_orders first of four (3 of 3), and the PO took item 7731 and Berlin from the conversation. Descriptions and answers are Claude's drafts, approved by Ram. The note of 2026-12-03 above describes the replaced Onboarding example.

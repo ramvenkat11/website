@@ -32,11 +32,12 @@
 <p><code>execAgent</code> returns the result code <code>ask</code> and the questions. Pass the questions on to the user, send the answers back to the same agent in the same conversation, and continue with the next part when the agent finishes. See <a href="running-agents.html#answering-an-ask">Answering an ask</a>.</p>
 <h2>Executing agents in parallel</h2>
 <p>A common workflow is to run the user request as several parts in parallel. An agent harness does this.</p>
+<!--figure:orchestrator-parallel-->
 <p>To do that in your own orchestrator:</p>
 <ul>
 <li><b>Use the LLM</b> to split the request into parts that can be parallelized.</li>
 <li><b>Start a conversation for each parallel call.</b> Call <code>execAgent</code> without a <code>convid</code>. A conversation runs one agent at a time.</li>
 <li><b>Make each of these conversations transient.</b> Send <code>transient: true</code>.</li>
-<li><b>Handle an agent that asks for input.</b> The response carries the questions and the <code>convid</code> of that agent's conversation. Pass the questions on to the user and send the answers with that <code>convid</code>, or drop that part.</li>
+<li><b>Handle each ask.</b> Each parallel call handles the <code>ask</code> of its own agent, in its own conversation. See <a href="#when-an-agent-asks-the-user-for-input">When an agent asks the user for input</a>.</li>
 <li><b>Combine the results.</b> Once every call has completed, combine the outputs as in step 5.</li>
 </ul>

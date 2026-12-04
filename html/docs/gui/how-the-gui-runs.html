@@ -74,35 +74,16 @@
 <h2 id="where-the-ui-lives">Where the UI lives</h2>
 <p>The UI&rsquo;s files sit in the agent server&rsquo;s <code>ui</code> directory, and the server serves them at its <code>/ui</code> path. Installing the agent server is sufficient.</p>
 
-<h2 id="the-ui-s-settings">The UI's settings</h2>
-<p>The UI's settings are one JSON object in the <code>&lt;meta name="tactet-ui-config"&gt;</code> tag of the UI's <code>index.html</code>. The UI reads the object once, when the page loads. A change takes effect when the user reloads the page.</p>
-<figure class=code data-lang=text><div class=bar><span>index.html</span></div><pre><code>&lt;meta
-    name=&quot;tactet-ui-config&quot;
-    content=&#x27;{
-        &quot;apiBase&quot;: &quot;&quot;,
-        &quot;apiTimeoutSeconds&quot;: 90,
-        &quot;toastDurationSeconds&quot;: 10,
-        &quot;search&quot;: {
-            &quot;tag&quot;: &quot;&quot;,
-            &quot;searchBehavior&quot;: &quot;executeTopMatch&quot;,
-            &quot;followupBehavior&quot;: &quot;executeTopMatch&quot;
-        }
-    }&#x27;
-/&gt;</code></pre></figure>
-<div class="tablewrap"><table class="fields">
-<thead><tr><th>Key</th><th>Meaning</th><th>Default</th></tr></thead>
-<tbody>
-<tr><td><code>apiBase</code></td><td>Base URL of the agent server's REST API. Empty means the same origin as the UI.</td><td><code>""</code></td></tr>
-<tr><td><code>apiTimeoutSeconds</code></td><td>Timeout, in seconds, for REST calls from the UI. Keep it well above 30: submitting a description indexes the agent, which takes 15 to 30 seconds.</td><td><code>90</code></td></tr>
-<tr><td><code>toastDurationSeconds</code></td><td>How long a notification stays visible in the UI, in seconds.</td><td><code>10</code></td></tr>
-<tr><td><code>search.tag</code></td><td>The <a href="../search/tags.html">tag</a> the UI sends with every search, follow-ups included. Empty searches every tag.</td><td><code>""</code></td></tr>
-<tr><td><code>search.searchBehavior</code></td><td>What the UI does with the matches of a new search; see <a href="../search/search-settings.html#the-ui">Search settings</a>.</td><td><code>executeTopMatch</code></td></tr>
-<tr><td><code>search.followupBehavior</code></td><td>What the UI does with the matches of a follow-up in a conversation.</td><td><code>executeTopMatch</code></td></tr>
-</tbody></table></div>
-<p>A key that is left out or not valid takes its default, and the browser console names that key. The settings belong to one copy of the UI, so two copies of the UI can use different search behaviors or a different tag. An upgrade that replaces the UI's files replaces <code>index.html</code> and its settings.</p>
-
 <h2 id="serving-the-ui-from-somewhere-else">Serving the UI from somewhere else</h2>
-<p>The files are static, so any web server or CDN can serve them. Set <code>apiBase</code> to the base URL of the agent server's REST API. When the UI and the agent server are on different origins, add the UI's origin to the server's allowed CORS origins.</p>
+<p>The files are static, so any web server or CDN can serve them. <code>index.html</code> carries one setting in a <code>&lt;meta name="tactet-ui-config"&gt;</code> tag:</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Setting</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>apiBase</code></td><td>Base URL of the agent server's REST API. Empty means the same origin as the UI. When the UI and the agent server are on different origins, add the UI's origin to the server's allowed CORS origins.</td></tr>
+</tbody></table></div>
+
+<h2 id="settings-from-the-agent-server">Settings from the agent server</h2>
+<p>Everything else the UI needs, the REST timeout, how long a notification stays visible and the search behavior, is the <code>uiConfig</code> object of the <a href="../system-management/agent-servers.html#the-ui-s-settings">agent server configuration</a>. The UI fetches it with <code>POST /api/auth/getUiConfig</code> each time the page loads; the call needs no sign-in. A change takes effect when the agent server restarts and each user reloads the UI.</p>
 
 <h2 id="your-own-client">Your own client</h2>
 <p>The UI is one client of the REST API, not a privileged one. A search box in your intranet, a bot, or a full application of your own can offer the same experience; see <a href="../rest-api/clients.html">Creating your own client</a> and <a href="../chat-integrations/index.html">Chat integrations</a>.</p>
@@ -110,7 +91,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../gui/index.html'><small>Previous</small>UI</a><a class=next href='../gui/search.html'><small>Next</small>Search and conversations</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#only-the-rest-api'>Only the REST API</a></li><li class=l2><a href='#where-the-ui-lives'>Where the UI lives</a></li><li class=l2><a href='#the-ui-s-settings'>The UI's settings</a></li><li class=l2><a href='#serving-the-ui-from-somewhere-else'>Serving the UI from somewhere else</a></li><li class=l2><a href='#your-own-client'>Your own client</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#only-the-rest-api'>Only the REST API</a></li><li class=l2><a href='#where-the-ui-lives'>Where the UI lives</a></li><li class=l2><a href='#serving-the-ui-from-somewhere-else'>Serving the UI from somewhere else</a></li><li class=l2><a href='#settings-from-the-agent-server'>Settings from the agent server</a></li><li class=l2><a href='#your-own-client'>Your own client</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

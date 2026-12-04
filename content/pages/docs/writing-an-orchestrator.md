@@ -44,12 +44,14 @@ The user approves the plan, or picks an alternate for a part. The orchestrator t
 
 A common workflow is to run the user request as several parts in parallel. An agent harness does this.
 
+[figure: the same four parties as the first figure. Seven arrows. 1. Request (user to orchestrator). 2. Split into parts (orchestrator to LLM). 3. search, once for each part (orchestrator to Tactet). 4. execAgent, part 1, new conversation and 4. execAgent, part 2, new conversation (orchestrator to Tactet), inside a dashed box labelled "In parallel". 5. Combine the results (orchestrator to LLM). 6. One answer (orchestrator to user). Caption: "Parallel parts: each execAgent call starts a conversation of its own".]
+
 To do that in your own orchestrator:
 
 - **Use the LLM** to split the request into parts that can be parallelized.
 - **Start a conversation for each parallel call.** Call `execAgent` without a `convid`. A conversation runs one agent at a time.
 - **Make each of these conversations transient.** Send `transient: true`.
-- **Handle an agent that asks for input.** The response carries the questions and the `convid` of that agent's conversation. Pass the questions on to the user and send the answers with that `convid`, or drop that part.
+- **Handle each ask.** Each parallel call handles the `ask` of its own agent, in its own conversation. See When an agent asks the user for input.
 - **Combine the results.** Once every call has completed, combine the outputs as in step 5.
 
 > NOTE, NOT ON THE PAGE. Written on 2026-12-04 from Ram's brief. The docs page is docsrc/rest-api/writing-an-orchestrator.html (REST API section, after Conversations); the figure is orchestrator-flow in gen/figures.py. Ram's decisions: no code, one image ("this is AI code gen age"); the user's token is passed through; one conversation, parts in order; a part that needs an earlier result relies on the shared conversation; the LLM writes a single answer; the conversation is Tactet's (the convid); the user approves the plan up front, not each step (2026-12-04, later: approval is out of the steps and the figure, and is a section of its own); no match: split in a different way or return an error (Ram, md edit of 2026-12-04); an ask is passed on to the user. The page is illustrative: no orchestrator was built or run.

@@ -200,23 +200,65 @@ ORCH_FIRST_STEP = 96
 ORCH_STEP_PITCH = 40
 
 
-@figure("orchestrator-flow")
-def _orchestrator_flow():
-    height = ORCH_FIRST_STEP + ORCH_STEP_PITCH * len(ORCH_STEPS)
-    f = Fig("orchestrator-flow", height, "An orchestrator: an LLM splits and combines, Tactet finds and runs the agents",
-            description="Six steps between a user, your orchestrator, an LLM and the Tactet REST API. 1: the user sends a request to the "
-            "orchestrator. 2: the orchestrator asks the LLM to split the request into parts. 3: it calls search on Tactet once for each part. "
-            "4: it calls execAgent on Tactet part by part, in one conversation. 5: it asks the LLM to combine the results. "
-            "6: it returns one answer to the user.")
+ORCH_PARALLEL_STEPS = [
+    ("User", "Your orchestrator", "1. Request"),
+    ("Your orchestrator", "LLM", "2. Split into parts"),
+    ("Your orchestrator", "Tactet", "3. search, once for each part"),
+    ("Your orchestrator", "Tactet", "4. execAgent, part 1, new conversation"),
+    ("Your orchestrator", "Tactet", "4. execAgent, part 2, new conversation"),
+    ("Your orchestrator", "LLM", "5. Combine the results"),
+    ("Your orchestrator", "User", "6. One answer"),
+]
+ORCH_PARALLEL_FIRST_ROW = 3
+ORCH_PARALLEL_LAST_ROW = 4
+ORCH_GROUP_LEFT = 180
+ORCH_GROUP_RIGHT = 712
+ORCH_GROUP_LABEL_RIGHT = 258
+ORCH_GROUP_PAD = ORCH_STEP_PITCH / 2
+
+
+def _orchestrator_sequence(f, steps, group_rows=None):
+    height = _orchestrator_height(steps)
     lane_x = {}
     for label, sub, kind, x in ORCH_LANES:
         lane_x[label] = x
         f.line(x, ORCH_HEAD_TOP + ORCH_HEAD_HEIGHT, x, height - 10, dashed=True)
         f.box(x - ORCH_HEAD_WIDTH / 2, ORCH_HEAD_TOP, ORCH_HEAD_WIDTH, ORCH_HEAD_HEIGHT, label, sub, kind=kind)
-    for index, (source, target, label) in enumerate(ORCH_STEPS):
+    if group_rows:
+        first_row, last_row = group_rows
+        top = ORCH_FIRST_STEP + first_row * ORCH_STEP_PITCH - ORCH_GROUP_PAD
+        bottom = ORCH_FIRST_STEP + last_row * ORCH_STEP_PITCH + ORCH_GROUP_PAD
+        f.box(ORCH_GROUP_LEFT, top, ORCH_GROUP_RIGHT - ORCH_GROUP_LEFT, bottom - top, kind="none")
+        f.text(ORCH_GROUP_LABEL_RIGHT, (top + bottom) / 2, "In parallel", size=11, anchor="end", weight=600)
+    for index, (source, target, label) in enumerate(steps):
         y = ORCH_FIRST_STEP + index * ORCH_STEP_PITCH
         f.arrow(lane_x[source], y, lane_x[target], y, label)
     return f.render()
+
+
+def _orchestrator_height(steps):
+    return ORCH_FIRST_STEP + ORCH_STEP_PITCH * len(steps)
+
+
+@figure("orchestrator-flow")
+def _orchestrator_flow():
+    f = Fig("orchestrator-flow", _orchestrator_height(ORCH_STEPS), "An orchestrator: an LLM splits and combines, Tactet finds and runs the agents",
+            description="Six steps between a user, your orchestrator, an LLM and the Tactet REST API. 1: the user sends a request to the "
+            "orchestrator. 2: the orchestrator asks the LLM to split the request into parts. 3: it calls search on Tactet once for each part. "
+            "4: it calls execAgent on Tactet part by part, in one conversation. 5: it asks the LLM to combine the results. "
+            "6: it returns one answer to the user.")
+    return _orchestrator_sequence(f, ORCH_STEPS)
+
+
+@figure("orchestrator-parallel")
+def _orchestrator_parallel():
+    f = Fig("orchestrator-parallel", _orchestrator_height(ORCH_PARALLEL_STEPS),
+            "Parallel parts: each execAgent call starts a conversation of its own",
+            description="The same steps between a user, your orchestrator, an LLM and the Tactet REST API, with the parts run in parallel. "
+            "1: the user sends a request to the orchestrator. 2: the orchestrator asks the LLM to split the request into parts. "
+            "3: it calls search on Tactet once for each part. 4: it calls execAgent on Tactet for part 1 and for part 2 at the same time, "
+            "each in a new conversation. 5: it asks the LLM to combine the results. 6: it returns one answer to the user.")
+    return _orchestrator_sequence(f, ORCH_PARALLEL_STEPS, (ORCH_PARALLEL_FIRST_ROW, ORCH_PARALLEL_LAST_ROW))
 
 
 @figure("assistant-connections")
