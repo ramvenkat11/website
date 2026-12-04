@@ -4327,3 +4327,6 @@ Ram: the move of uiConfig into the UI's index.html was wrong and is reverted on 
 
 ## 2026-12-04: orchestrator page, searches in parallel
 Step 3 gains "The search calls can run in parallel." (Ram). md updated. Figures unchanged ("3. search, once for each part"). Docs rebuilt. Local only.
+
+## 2026-12-04: orchestrator serial figure, two execAgent arrows
+orchestrator-flow step 4 is now two arrows, one after the other: "4. execAgent, part 1, new conversation" and "4. execAgent, part 2, same conversation" (Ram). Description (aria) and md updated. Rendered 9 widths light+dark, no overflow; looked at 1280 light and 360 dark. Local only.
