@@ -4230,3 +4230,6 @@ Heading "Agent harness as the orchestrator"; text is paraphrase 2 of Ram's draft
 
 ## 2026-12-04: home Agent harness part, last sentence removed
 "It is more secure, more cost-effective and more stable." removed (Ram). index.md updated. Local only.
+
+## 2026-12-04: home Agent harness part, last sentence restored
+Ram had it put back. index.md updated. Local only.
