@@ -44,15 +44,15 @@ Conversations are built into the platform. Each request finds its own agent, and
 
 ### Agent harness
 
-An agent harness such as Claude Code cannot find the right tool or skill among a large number of them. One tactet-skill gives the harness thousands of focused agents, and the harness keeps its agentic loop. It is more secure, more cost-effective and more stable.
+An agent harness can work well only with a small number of tools or skills. One tactet-skill gives the harness thousands of agents, and the harness can combine it with other skills.
 
 Link: Focused agents vs skills
 
-### REST API
+### Create your own
 
-An external orchestrator, another agent framework or an application of your own uses just two calls: search to find the agent, and execAgent to run it.
+You can create your own orchestrator with just two calls: search to find the agent, and execAgent to run it. Use it from another agent framework or an application of your own.
 
-Link: REST API
+Link: Writing an orchestrator
 
 ## How the platform works
 
@@ -155,3 +155,5 @@ Integrate at three levels: from Python expressions inside an agent, through the 
 > NOTE, NOT ON THE PAGE. Conversation card, first sentence is now "Conversations are built into the platform." (option 1, chosen by Ram on 2026-12-04; replaces "Users chat with multiple agents in a conversation.").
 
 > NOTE, NOT ON THE PAGE. REST API card: the link under the card goes to docs/rest-api/writing-an-orchestrator.html since 2026-12-04 (Ram); it went to the REST API overview. The link text is still "REST API".
+
+> NOTE, NOT ON THE PAGE. Section 5 cards, 2026-12-04 (later): the harness card text and the third card ("Create your own", link text "Writing an orchestrator") are Ram's wording from content/newhome.txt; "cam" corrected to "can". The harness card link is unchanged.

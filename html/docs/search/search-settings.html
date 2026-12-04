@@ -83,7 +83,7 @@
 <p>A follow-up is a request typed into a conversation that already exists. A client can search it like a new request and keep the agent that answered last as a fallback or among the choices, or it can keep the whole conversation on the agent that answered last. See <a href="how-matching-works.html#follow-ups">Follow-ups</a>.</p>
 
 <h2 id="the-ui">The UI</h2>
-<p>The UI reads its behavior from the <code>uiConfig</code> object of the <a href="../system-management/agent-servers.html#the-ui-s-settings">agent server configuration</a> it is served by, so each agent server in an account can behave differently. By default the best match runs at once, and a follow-up is searched again with the previous agent as the fallback. A change takes effect when the agent server restarts and each user reloads the UI.</p>
+<p>The UI reads its behavior from the <a href="../gui/how-the-gui-runs.html#the-ui-s-settings">settings in its <code>index.html</code></a>, so each copy of the UI can behave differently. By default the best match runs at once, and a follow-up is searched again with the previous agent as the fallback. A change takes effect when the user reloads the UI.</p>
 <p><code>search.searchBehavior</code>, for a new search:</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Value</th><th>What happens</th></tr></thead>

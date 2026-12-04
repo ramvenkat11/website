@@ -41,29 +41,6 @@
 <tr><td><code>owner</code></td><td>The account and billing.</td></tr>
 </tbody></table></div>
 
-<h2>The UI's settings</h2>
-<p>The <code>uiConfig</code> object holds the settings the <a href="../gui/how-the-gui-runs.html">UI</a> reads from the agent server when the page loads. Each agent server configuration has its own, so two agent servers in one account can serve the UI with different search behaviors or a different tag. A key that is missing takes the default below. A change takes effect when the agent server restarts and each user reloads the UI.</p>
-<x-code lang="jsonc" nocheck>
-"uiConfig": {
-  "apiTimeoutSeconds": 90,
-  "toastDurationSeconds": 10,
-  "search": {
-    "tag": "",
-    "searchBehavior": "executeTopMatch",
-    "followupBehavior": "executeTopMatch"
-  }
-}
-</x-code>
-<div class="tablewrap"><table class="fields">
-<thead><tr><th>Key</th><th>Meaning</th><th>Default</th></tr></thead>
-<tbody>
-<tr><td><code>apiTimeoutSeconds</code></td><td>Timeout, in seconds, for REST calls from the UI. Keep it well above 30: submitting a description indexes the agent, which takes 15 to 30 seconds.</td><td><code>90</code></td></tr>
-<tr><td><code>toastDurationSeconds</code></td><td>How long a notification stays visible in the UI, in seconds.</td><td><code>10</code></td></tr>
-<tr><td><code>search.tag</code></td><td>The <a href="../search/tags.html">tag</a> the UI sends with every search, follow-ups included. Empty searches every tag.</td><td><code>""</code></td></tr>
-<tr><td><code>search.searchBehavior</code></td><td>What the UI does with the matches of a new search; see <a href="../search/search-settings.html#the-ui">Search settings</a>.</td><td><code>executeTopMatch</code></td></tr>
-<tr><td><code>search.followupBehavior</code></td><td>What the UI does with the matches of a follow-up in a conversation.</td><td><code>executeTopMatch</code></td></tr>
-</tbody></table></div>
-
 <h2>Startup errors</h2>
 <p>Problems found at startup are written to the agent server's log. An allowlist entry the agent server cannot import is skipped, and the rest of the allowlist loads. A <a href="../hooks/index.html">hook</a> or an LLM adapter that cannot be loaded stops the agent server from running agents until it is fixed and the agent server restarted.</p>
 
