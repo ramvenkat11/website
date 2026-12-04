@@ -4211,3 +4211,6 @@ Validation card rows now carry Ram's labels from content/newhome.txt: Static cor
 - Ram decided: "Results by catalog size" and the timing table stay in the md only; content/pages/search.md is fine as is.
 - Live tactet.com matches local for home, search, harness, search-quality, what-tactet-provides (Ram deployed) as of before this change.
 - Home section 4 card looked at: 1280 light, 860 dark, 412 light, 384 light, 360 dark, 320 light. "Runs successfully without errors" wraps only at 320.
+
+## 2026-12-03: hero last sentence
+Hero text now ends "Agents work together in a conversation." (Ram), "conversation" -> conversation.html. index.md updated. Meta descriptions not changed. Not rendered. Local only.
