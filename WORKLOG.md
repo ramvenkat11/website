@@ -4227,3 +4227,6 @@ Hero text now ends "Agents work together in a conversation." (Ram), "conversatio
 
 ## 2026-12-04: home Agent harness part
 Heading "Agent harness as the orchestrator"; text is paraphrase 2 of Ram's draft; tactet-skill -> GitHub; links into harness.html removed from the text, link under the card kept. index.md updated. Not rendered. Local only.
+
+## 2026-12-04: home Agent harness part, last sentence removed
+"It is more secure, more cost-effective and more stable." removed (Ram). index.md updated. Local only.
