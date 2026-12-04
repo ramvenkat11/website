@@ -4252,3 +4252,6 @@ First card heading -> "Conversation" (Ram). index.md updated. Local only. Ram as
 - My additions, told to Ram: stop after a second split; the sample plan's agent names (Travel desk, Reimbursements, alternates) are invented.
 - building-on-each-other.html lead: "Tactet has no orchestrator." -> "Agents build on each other through the conversation. ..." plus a sentence linking the new page. tactet-agents.html: "custom orchestrator" links the new page.
 - Not deployed.
+
+## 2026-12-04: home REST API card link
+Link under the card -> docs/rest-api/writing-an-orchestrator.html (Ram). Label still "REST API"; asked Ram. Ram confirmed the orchestrator page relies on the shared conversation for dependent parts. Local only.
