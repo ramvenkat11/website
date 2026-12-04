@@ -4264,3 +4264,8 @@ docsrc/rest-api/running-agents.html: new `transient` row in the request table an
 
 ## 2026-12-04: transient section, orchestrator use added
 docsrc/rest-api/running-agents.html "Transient conversations": two uses as a list (API/embedded client; own orchestrator running agents in parallel) and two points for the parallel case (new conversation per call, "A conversation runs one agent at a time."; ask -> answer on that convid or drop the branch). 24 hours kept. Docs rebuilt. Not rendered. Local only. Reported: writing-an-orchestrator.html covers only runs in order in one conversation.
+
+## 2026-12-04: orchestrator page, parallel runs
+- docsrc/rest-api/writing-an-orchestrator.html: new last section "Executing agents in parallel" (Ram's heading, left empty in the md): dependent parts in order in one conversation; other parts in parallel, each a new transient conversation (24 hours), ask -> answer on that convid or drop the part; combine when all return. My additions: LLM says which parts depend on an earlier part.
+- Ram's md edits of 11:28 brought into the html: lead ("a user request ... if needed", "It is a small program." gone), "integration token", Search quality link in step 3, plan step optional, no-match section (split differently or return an error). md section filled, notes updated. Docs rebuilt; meta descriptions follow the lead.
+- Not changed, reported: figure orchestrator-flow step 6 still "part by part, one conversation"; step 7 does not say which convid to keep after parallel runs; "The plan" section still says the user approves before anything runs although the step is optional. Not rendered. Local only.
