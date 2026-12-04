@@ -4165,3 +4165,8 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - html/index.html hero: agents Inventory ("Shows how much of a product is in stock at each warehouse.") and Purchase orders ("Creates a purchase order from an approved vendor."), answers "Berlin has 42 units. Lyon has 6, below its reorder point of 20." and "Done. PO-5519 orders 18 units of part 7731 for Lyon." (names, descriptions, answers are my drafts; told Ram). Search figure: picked chip Payslips; "Payroll query" chip became "Expense filing", "Purchasing" chip became "Purchase orders". Both aria-labels and content/pages/index.md updated. No nbsp in the new hero lines (they overflowed the lane at 320-340).
 - Rendered .appsrv and .fa at 1280-320 light and dark; lane overflow measured 0 at 12 widths.
 - Told Ram that "Buy 18 more." is not a single match in the demo (purchase_orders third). Local only.
+
+## 2026-12-03: home example requests retested after a server search config change
+- Live demo, each run twice unless noted. "How many 7731s are in stock at each warehouse?" now gives 2 matches (inventory first, warehouse_capacity second); it was a single match before. "Buy 18 more." unchanged: 4 matches, purchase_orders third. "Why did I get less money in March?" still a single match (payslips).
+- Still single: "What is our inventory of 7731s?" (2 runs) and, after it, "Raise a PO with Acme for 18 more." (1 run). "Check inventory levels for part 7731." now gives 2 matches.
+- No page change; waiting for Ram.
