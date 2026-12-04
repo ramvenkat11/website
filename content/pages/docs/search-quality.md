@@ -50,7 +50,7 @@ Every percentage is a share of all the requests sent to that catalog. Recall is 
 | A university | 50 | Low | 98.0% | 93.8% | 3.4% | 0.8% | 2.0% |
 | A clinic group | 50 | Medium | 97.6% | 91.8% | 5.2% | 0.6% | 2.4% |
 | A software company | 100 | Medium | 97.8% | 91.5% | 4.8% | 1.5% | 2.2% |
-| A large corporation | 100 | Medium | 94.8% | 88.9% | 4.8% | 1.1% | 5.2% |
+| A large corporation | 100 | Medium | 95.9% | 89.5% | 5.3% | 1.1% | 4.1% |
 | A retailer | 100 | High | 95.9% | 87.2% | 7.6% | 1.1% | 4.1% |
 | Fifty business areas | 1,000 | High | 95.7% | 89.2% | 5.2% | 1.3% | 4.3% |
 | A general internet assistant | 10,000 | Very high | 88.1% | 73.0% | 11.0% | 4.1% | 11.9% |
@@ -78,7 +78,7 @@ Search returns one agent when it is sure, and two or three when it is not. Every
 | A university | 50 | 76.4% | 10.2% | 13.4% | 0.0% |
 | A clinic group | 50 | 65.4% | 17.6% | 17.0% | 0.0% |
 | A software company | 100 | 67.2% | 13.3% | 19.4% | 0.1% |
-| A large corporation | 100 | 71.2% | 13.7% | 14.5% | 0.6% |
+| A large corporation | 100 | 69.8% | 14.1% | 15.3% | 0.8% |
 | A retailer | 100 | 58.7% | 20.3% | 20.9% | 0.1% |
 | Fifty business areas | 1,000 | 58.6% | 14.1% | 27.3% | 0.0% |
 | A general internet assistant | 10,000 | 31.9% | 15.2% | 52.8% | 0.1% |
@@ -99,7 +99,7 @@ Search fails to find the right agent in a small percentage of cases, as the last
 | A university | 0.0% | 1.2% | 0.0% | 0.8% | 2.0% |
 | A clinic group | 0.0% | 1.0% | 0.0% | 1.4% | 2.4% |
 | A software company | 0.1% | 0.9% | 0.2% | 1.0% | 2.2% |
-| A large corporation | 0.6% | 2.4% | 0.7% | 1.5% | 5.2% |
+| A large corporation | 0.8% | 1.5% | 0.6% | 1.2% | 4.1% |
 | A retailer | 0.1% | 1.4% | 0.2% | 2.4% | 4.1% |
 | Fifty business areas | 0.0% | 0.4% | 0.4% | 3.5% | 4.3% |
 | A general internet assistant | 0.1% | 1.2% | 0.9% | 9.7% | 11.9% |
@@ -157,7 +157,7 @@ We timed 100 requests on each catalog, one at a time, from a machine on our offi
 | A university | 50 | 305 ms | 361 ms | 431 ms |
 | A clinic group | 50 | 297 ms | 359 ms | 424 ms |
 | A software company | 100 | 312 ms | 360 ms | 373 ms |
-| A large corporation | 100 | 301 ms | 340 ms | 371 ms |
+| A large corporation | 100 | 314 ms | 394 ms | 442 ms |
 | A retailer | 100 | 302 ms | 342 ms | 352 ms |
 | Fifty business areas | 1,000 | 386 ms | 503 ms | 536 ms |
 | A general internet assistant | 10,000 | 566 ms | 613 ms | 656 ms |
@@ -226,7 +226,7 @@ We ran the large corporation catalog in five languages: Spanish, German, French,
 
 | Catalog language | Request language | Right agent in the result | Right agent first | Right agent second | Right agent third | Right agent not returned | Unrelated requests refused |
 |---|---|---|---|---|---|---|---|
-| English | English | 94.8% | 88.9% | 4.8% | 1.1% | 5.2% | 97.6% |
+| English | English | 95.9% | 89.5% | 5.3% | 1.1% | 4.1% | 97.6% |
 | Spanish | Spanish | 94.8% | 85.5% | 6.9% | 2.4% | 5.2% | 90.2% |
 | German | German | 93.7% | 87.1% | 4.8% | 1.8% | 6.3% | 82.9% |
 | French | French | 95.3% | 87.2% | 6.6% | 1.5% | 4.7% | 68.3% |
@@ -283,7 +283,7 @@ A tag pays most when it separates agents that do similar jobs for different user
 
 ### Let agents turn away requests outside their job
 
-A business catalog in English refuses 98% to 100% of requests about something else entirely. A very large catalog of broad agents refuses almost none of them, and a catalog asked in its own language other than English refuses fewer. For these catalogs, write each agent to recognize a request outside its job and say so.
+A very large catalog of broad agents refuses almost none of the requests about something else entirely, and a catalog asked in its own language other than English refuses fewer than a catalog in English. For these catalogs, write each agent to recognize a request outside its job and say so.
 
 ### Describe agents in English when users ask in several languages
 
@@ -316,3 +316,5 @@ We will keep improving our indexing and search techniques, for both search resul
 > NOTE, NOT ON THE PAGE. 2026-12-03: the search configuration changed on the server for throughput and every table on this page was measured again (data from the cloud session). Sentences changed to follow the new data: two agents "10% to 20%" and three agents "53%"; a single wrong agent "between 0.4% and 2.4%"; languages "within about one point", "five to six points", "up to three points"; a single agent right "97 to 99 times in 100"; lone match "at most 2.4%" and user chooses "24% to 41%"; speed "about a quarter of a second longer" at 10,000 agents. Checked and left as they were: "does not go below 88%", "about 59%", "13% on the easiest catalog", "score like a catalog of 100", "about three times in four", "6% to 13%", "98% to 100%" refused, "about half" for tags, "96 times in 100 at 10,000 agents".
 
 > NOTE, NOT ON THE PAGE. 2026-12-03, rule from Ram for every insight on this page: draw an insight only from a big difference. A difference of about 2 points between two runs, two catalogs or two sizes is normal variance (reindexing, which agents a random cut contains), and the page does not explain it or build a sentence on it. The sizes from 2,000 to 9,000 are random cuts, so single steps between them are not read. Applied on 2026-12-03: "overlap decides the results" restored; scaling bullets no longer compare steps; a single wrong agent "about 1% to 2%" and "about 1%" by size; "scores close to English" without a figure; "96 to 99 times in 100 on every catalog"; the tag bullet uses 89.2% to 98.2% in place of the 88% figure, which was not measured again. The chart uses the table in "Results by catalog size". Left as it was: "refuses 98% to 100%" (not derivable from the tables).
+
+> NOTE, NOT ON THE PAGE. 2026-12-03: the sentence "A business catalog in English refuses 98% to 100% of requests about something else entirely." was removed (Ram); the tables do not give it. The next sentence was completed so that it stands alone. "Results by catalog size" and the timing table stay in this file only (Ram).

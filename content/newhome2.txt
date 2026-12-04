@@ -1,12 +1,17 @@
-
-
-For both hero and section 2:
-
-find agents in the demo.
-use those descriptions
-Use queries that will match those agents.
-Responses need not match that agent.
-
-
-
-Give me choices
+                                                                                                                                                                                                                                         
+  search2o now sends an optional `transient` boolean in agentExecuted (persistence/activity.py                                                                                                                                           
+  AgentExecutedModel does not have it yet, so it is currently ignored).                                                                                                                                                                  
+                                                                                                                                                                                                                                         
+  Meaning, as clients see it on execAgent:                                                                                                                                                                                               
+  - transient = true: the conversation is kept out of the user's conversation history                                                                                                                                                    
+    (pinned and unpinned lists) and kept for a shorter time (24 hours instead of the
+    normal retention).                                                                                                                                                                                                                   
+  - transient = false: a normal conversation.                                                                                                                                                                                            
+  - Field absent: a new conversation is normal; an existing one keeps its current setting.                                                                                                                                               
+                                                                                                                                                                                                                                         
+  The flag can change on any call. When it is present, the conversation takes the new value                                                                                                                                              
+  and the retention that goes with it. Everything else (state, ask/resume, follow-ups,                                                                                                                                                   
+  memories, the agent_executed record, getConversation by convid) stays as it is.                                                                                                                                                        
+                                                                                                                                                                                                                                         
+  Needed on the cloud: accept the field, store it on the conversation, apply the matching                                                                                                                                                
+  retention, and exclude transient conversations from the conversation lists.  

@@ -142,6 +142,7 @@ TOC = [
         ("streaming", "Streaming"),
         ("search", "Search"),
         ("conversations", "Conversations"),
+        ("writing-an-orchestrator", "Writing an orchestrator"),
         ("automating-with-an-llm", "Automating tasks with an LLM"),
         ("clients", "Creating your own client"),
     ]),

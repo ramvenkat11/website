@@ -1,0 +1,47 @@
+<p class="lead">An orchestrator takes a user request, splits it into parts if needed, runs an agent for each part and returns one answer. An LLM splits the request and combines the results, and Tactet does the rest through two calls: <a href="search.html"><code>search</code></a> finds the agent for a part and <a href="running-agents.html"><code>execAgent</code></a> runs it.</p>
+
+<!--figure:orchestrator-flow-->
+
+<p>An agent harness with the Tactet skill already works this way; see <a href="../skill-integration/finding-and-running-an-agent.html">Finding and running an agent</a>. Write an orchestrator to do the same in an application of your own.</p>
+
+<h2>The steps</h2>
+<ol>
+<li><b>Take the request and the user's token.</b> Send the integration token on every call, so that each agent runs as that user. See <a href="authentication.html">Authentication</a>.</li>
+<li><b>Split the request.</b> Ask the LLM to split the request into parts, in the order in which they must run. Each part is a request that one agent can handle, at least 8 characters long. You can also write an agent in Tactet to do this and call that agent.</li>
+<li><b>Search each part.</b> Send each part to <code>search</code>. It returns up to three agents, best first. The first agent is the pick, and the others are the alternates. See <a href="../search/search-quality.html">Search quality</a> to decide whether to use alternates.</li>
+<li><b>Run the parts in order.</b> Call <code>execAgent</code> for each part, with the agent's name and the part under <code>inputs.request</code>. The first call starts a conversation and returns its <code>convid</code>. Send that <code>convid</code> with every later call, so that each agent builds on what the earlier agents left in the conversation. See <a href="../agent-execution/building-on-each-other.html">Agents building on each other</a>.</li>
+<li><b>Combine the results.</b> Give the LLM the user's request and the output of each agent, and ask it to write one answer. You can also use another agent in Tactet for this and call that agent.</li>
+<li><b>Keep the conversation.</b> Keep the <code>convid</code> and send it with the user's next request. Tactet stores the conversation; see <a href="conversations.html">Conversations</a>.</li>
+</ol>
+
+<h2>Transient conversations</h2>
+<p>A <a href="../../conversation.html">conversation</a> is a built-in concept in Tactet. An agent always executes in the context of a conversation.</p>
+<p>When you set the <a href="running-agents.html#transient-conversations"><code>transient</code></a> flag to <code>true</code> in an <code>execAgent</code> call, the conversation becomes transient.</p>
+<p>A transient conversation does not appear in the user's conversation history. It is also deleted after 24 hours.</p>
+<p>You can use transient conversations when you call agents from your own orchestrator.</p>
+<h2>Asking the user to approve the plan</h2>
+<p>An orchestrator can send its plan to the user and wait for approval before it runs any agent. Search runs no agent, so nothing has happened in any system at this point.</p>
+<p>A plan lists each part of the request, the agent picked for it and the alternates. For the request "Book my trip for Tuesday's meeting in New York and get it paid back", a plan looks like this:</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Part</th><th>Agent picked</th><th>Alternates</th></tr></thead>
+<tbody>
+<tr><td>1. Book a trip to New York for Tuesday's meeting</td><td>Travel desk</td><td>Executive travel</td></tr>
+<tr><td>2. Get the cost of the trip paid back</td><td>Reimbursements</td><td>Expense policy, Corporate cards</td></tr>
+</tbody></table></div>
+<p>The user approves the plan, or picks an alternate for a part. The orchestrator then runs the agents that the user chose.</p>
+
+<h2>When no agent matches a part</h2>
+<p><code>search</code> returns an empty list for that part. In this case, you can either tell the LLM which part matched no agent and ask it to split the request in a different way, or respond to the user with an error.</p>
+
+<h2>When an agent asks the user for input</h2>
+<p><code>execAgent</code> returns the result code <code>ask</code> and the questions. Pass the questions on to the user, send the answers back to the same agent in the same conversation, and continue with the next part when the agent finishes. See <a href="running-agents.html#answering-an-ask">Answering an ask</a>.</p>
+<h2>Executing agents in parallel</h2>
+<p>A common workflow is to run the user request as several parts in parallel. An agent harness does this.</p>
+<p>To do that in your own orchestrator:</p>
+<ul>
+<li><b>Use the LLM</b> to split the request into parts that can be parallelized.</li>
+<li><b>Start a conversation for each parallel call.</b> Call <code>execAgent</code> without a <code>convid</code>. A conversation runs one agent at a time.</li>
+<li><b>Make each of these conversations transient.</b> Send <code>transient: true</code>.</li>
+<li><b>Handle an agent that asks for input.</b> The response carries the questions and the <code>convid</code> of that agent's conversation. Pass the questions on to the user and send the answers with that <code>convid</code>, or drop that part.</li>
+<li><b>Combine the results.</b> Once every call has completed, combine the outputs as in step 5.</li>
+</ul>

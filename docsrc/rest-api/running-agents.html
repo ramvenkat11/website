@@ -8,6 +8,7 @@
 <tr><td><code>inputs</code></td><td>A JSON object. The agent reads it as <code>sys.inputs</code>. The value under <code>request</code> is what the agent reads as <code>sys.request</code>; the search box sends the user's text there.</td></tr>
 <tr><td><code>convid</code></td><td>Leave it out to start a new conversation. Send the id from an earlier response to continue that conversation.</td></tr>
 <tr><td><code>stream</code></td><td><code>false</code> (the default) returns one response when the agent finishes. <code>true</code> streams the run; see <a href="streaming.html">Streaming</a>.</td></tr>
+<tr><td><code>transient</code></td><td><code>true</code> makes the conversation transient; <code>false</code> makes it a normal conversation. Leave it out and a new conversation is normal, and an existing conversation keeps its setting. See <a href="#transient-conversations">Transient conversations</a>.</td></tr>
 </tbody></table></div>
 <x-code lang="bash">
 $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
@@ -62,6 +63,19 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 
 <h2>Continuing a conversation</h2>
 <p>A call with a <code>convid</code> restores the conversation's state before the agent runs: agent and conversation variables and the message history. The agent named in the call does not need to be the one that ran before; a conversation moves from one agent to another, as it does after a follow-up search. A conversation expires when it has not been used for the retention period, unless the user pinned it. See <a href="../support-licensing/account-limits.html">Account limits</a>.</p>
+
+<h2 id="transient-conversations">Transient conversations</h2>
+<p>A transient conversation is kept out of the user's conversation history and is kept for 24 hours instead of the retention period. Send <code>transient</code> on any call to change the setting. Follow-ups, answers to an <code>ask</code>, memories and run records work as they do in a normal conversation.</p>
+<p>Two kinds of client use transient conversations:</p>
+<ul>
+<li>An API client or an embedded client whose conversations should stay out of the user's history.</li>
+<li>An orchestrator of your own that runs several agents in parallel and combines their results.</li>
+</ul>
+<p>An orchestrator that runs agents in parallel does two things:</p>
+<ul>
+<li>It starts a new conversation for each parallel call by leaving out <code>convid</code>. A conversation runs one agent at a time.</li>
+<li>It handles an agent that pauses on <code>ask</code>. The response carries the questions and the <code>convid</code>. The orchestrator answers the questions on that conversation, or drops that branch. See <a href="#answering-an-ask">Answering an ask</a>.</li>
+</ul>
 
 <h2>Validating a draft</h2>
 <p><code>POST /api/dev/validateDraftStream</code> runs a developer's draft against its validation request, with tracing on. The request names the <code>draftid</code> and takes the same <code>inputs</code> and <code>stream</code> fields. The response adds <code>validationSuccess</code>, <code>validationErrors</code> and <code>runtimeError</code> to the fields above. The UI's validation view is this call with <code>stream: true</code>. An ask during validation arrives as the same blocks, and a call with <code>followup: true</code> and the answers in <code>inputs</code> continues the run.</p>

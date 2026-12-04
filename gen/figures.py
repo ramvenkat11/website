@@ -183,6 +183,42 @@ def _skill_flow():
     return f.render()
 
 
+ORCH_LANES = [("User", "", "soft", 80), ("Your orchestrator", "", "accent", 270),
+              ("LLM", "any vendor", "soft", 470), ("Tactet", "REST API", "dark", 640)]
+ORCH_STEPS = [
+    ("User", "Your orchestrator", "1. Request"),
+    ("Your orchestrator", "LLM", "2. Split into parts"),
+    ("Your orchestrator", "Tactet", "3. search, once for each part"),
+    ("Your orchestrator", "Tactet", "4. execAgent, part by part, one conversation"),
+    ("Your orchestrator", "LLM", "5. Combine the results"),
+    ("Your orchestrator", "User", "6. One answer"),
+]
+ORCH_HEAD_TOP = 14
+ORCH_HEAD_HEIGHT = 46
+ORCH_HEAD_WIDTH = 150
+ORCH_FIRST_STEP = 96
+ORCH_STEP_PITCH = 40
+
+
+@figure("orchestrator-flow")
+def _orchestrator_flow():
+    height = ORCH_FIRST_STEP + ORCH_STEP_PITCH * len(ORCH_STEPS)
+    f = Fig("orchestrator-flow", height, "An orchestrator: an LLM splits and combines, Tactet finds and runs the agents",
+            description="Six steps between a user, your orchestrator, an LLM and the Tactet REST API. 1: the user sends a request to the "
+            "orchestrator. 2: the orchestrator asks the LLM to split the request into parts. 3: it calls search on Tactet once for each part. "
+            "4: it calls execAgent on Tactet part by part, in one conversation. 5: it asks the LLM to combine the results. "
+            "6: it returns one answer to the user.")
+    lane_x = {}
+    for label, sub, kind, x in ORCH_LANES:
+        lane_x[label] = x
+        f.line(x, ORCH_HEAD_TOP + ORCH_HEAD_HEIGHT, x, height - 10, dashed=True)
+        f.box(x - ORCH_HEAD_WIDTH / 2, ORCH_HEAD_TOP, ORCH_HEAD_WIDTH, ORCH_HEAD_HEIGHT, label, sub, kind=kind)
+    for index, (source, target, label) in enumerate(ORCH_STEPS):
+        y = ORCH_FIRST_STEP + index * ORCH_STEP_PITCH
+        f.arrow(lane_x[source], y, lane_x[target], y, label)
+    return f.render()
+
+
 @figure("assistant-connections")
 def _assistant_connections():
     f = Fig("assistant-connections", 170, "With MCP servers or an agent gateway, the agent code runs in Claude Code either way")

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tactet</title>
-<meta name="description" content="Tactet is a model-neutral agent platform for the enterprise. Create lots of agents with AI, each focused on a single task. Semantic search finds the right agent for any request, and the platform runs it safely, with a built-in development environment and enterprise controls.">
+<meta name="description" content="Tactet is a model-neutral agent platform for the enterprise. Create lots of agents with AI, each focused on a single task. Semantic search finds the right agent for any request, and the platform runs it safely. Agents work together in a conversation. It comes with a built-in development environment and enterprise controls.">
 <meta property="og:title" content="Tactet">
-<meta property="og:description" content="Tactet is a model-neutral agent platform for the enterprise. Create lots of agents with AI, each focused on a single task. Semantic search finds the right agent for any request, and the platform runs it safely, with a built-in development environment and enterprise controls.">
+<meta property="og:description" content="Tactet is a model-neutral agent platform for the enterprise. Create lots of agents with AI, each focused on a single task. Semantic search finds the right agent for any request, and the platform runs it safely. Agents work together in a conversation. It comes with a built-in development environment and enterprise controls.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/">
 <meta property="og:url" content="https://tactet.com/">
@@ -67,7 +67,7 @@
     <div class="container">
       <div class="hero-head as-head">
         <h1 class="hero-claim">Model&#8209;neutral agent platform for the&nbsp;enterprise</h1>
-        <p class="hero-lead">Create lots of agents <a class="hero-attr" href="demo-build.html">with&nbsp;AI</a>, each <a class="hero-attr" href="docs/introduction/tactet-agents.html">focused</a> on a single task that can be expressed in a few&nbsp;sentences. The platform <a class="hero-attr" href="search.html">finds</a> and <a class="hero-attr" href="runtime.html">runs</a> the right agent for any&nbsp;request.</p>
+        <p class="hero-lead">Create lots of agents <a class="hero-attr" href="demo-build.html">with&nbsp;AI</a>, each <a class="hero-attr" href="docs/introduction/tactet-agents.html">focused</a> on a single task that can be expressed in a few&nbsp;sentences. The platform <a class="hero-attr" href="search.html">finds</a> and <a class="hero-attr" href="runtime.html">runs</a> the right agent for any&nbsp;request. Agents work together in a&nbsp;<a class="hero-attr" href="conversation.html">conversation</a>.</p>
       </div>
       <div class="appsrv" aria-label="Developers build, validate and publish agents, and describe them in English, for example Onboarding, which gives a new employee their first-week checklist, and Hardware requests, which handles requests for a new laptop, monitor, keyboard or headset. The Tactet agent platform holds the agents. Clients send requests to it: a first request, I start on Monday. What do I need to do?, is matched to Onboarding, which answers Sign your contract, meet your manager at 10, and finish security training by Wednesday. A follow-up, I will also need a computer, is matched to Hardware requests, which answers Your laptop is reserved for Monday. Pick it up from IT at 9.">
         <div class="as-side as-dev">
@@ -202,12 +202,12 @@
   <section class="section" id="use">
     <div class="container">
       <div class="section-head center">
-        <h2>Use agents from a chat, an agent harness or your own&nbsp;code</h2>
+        <h2>Orchestrate from a conversation, a harness or your own&nbsp;code</h2>
       </div>
       <div class="u1">
         <div class="u1-text">
-          <h3>Agents work together in a&nbsp;conversation</h3>
-          <p>Users chat with multiple agents in a conversation. Each request finds its own agent, and the agents <a href="conversation.html">build on each other</a> using shared message history and variables. Nothing is&nbsp;prewired.</p>
+          <h3>Conversation</h3>
+          <p>Conversations are built into the platform. Each request finds its own agent, and the agents <a href="conversation.html">build on each other</a> using shared message history and variables. Nothing is&nbsp;prewired.</p>
           <div class="u1-apps">
             <article class="way mini">
               <h3>Browser chat</h3>
@@ -233,14 +233,14 @@
         <article class="pcard">
           <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="m7 10 3 2.500L7 15"/><path d="M12.500 15H17"/></svg></div>
           <h3>Agent harness</h3>
-          <p>One skill connects all the agents to a harness such as Claude&nbsp;Code. It <a href="harness.html#accuracy">scales</a>, is <a href="harness.html#cost">more cost&#8209;effective</a>, is <a href="harness.html#security">more secure</a>, and is <a href="harness.html#stability">more&nbsp;stable</a> than using a large number of skills or&nbsp;tools.</p>
+          <p>An agent harness such as Claude&nbsp;Code cannot find the right tool or skill among a large number of them. One <a href="https://github.com/tactet-ai/tactet-skill" target="_blank" rel="noopener">tactet&#8209;skill</a> gives the harness thousands of focused agents, and the harness keeps its agentic loop. It is more secure, more cost&#8209;effective and more&nbsp;stable.</p>
           <a class="way-link" href="harness.html">Focused agents vs&nbsp;skills</a>
         </article>
         <article class="pcard">
           <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4c-2.500 0-1.500 4-4 4 2.500 0 1.500 4 4 4"/><path d="M16 4c2.500 0 1.500 4 4 4-2.500 0-1.500 4-4 4"/><path d="M4 17h16"/><path d="m17 14 3 3-3 3"/></svg></div>
           <h3>REST API</h3>
           <p>An external orchestrator, another agent framework or an application of your own uses just two calls: <code>search</code> to find the agent, and <code>execAgent</code> to run&nbsp;it.</p>
-          <a class="way-link" href="docs/rest-api/overview.html">REST API</a>
+          <a class="way-link" href="docs/rest-api/writing-an-orchestrator.html">REST API</a>
         </article>
       </div>
     </div>

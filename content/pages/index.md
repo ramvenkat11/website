@@ -6,7 +6,7 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 # Model-neutral agent platform for the enterprise
 
-Create lots of agents with AI, each focused on a single task that can be expressed in a few sentences. The platform finds and runs the right agent for any request.
+Create lots of agents with AI, each focused on a single task that can be expressed in a few sentences. The platform finds and runs the right agent for any request. Agents work together in a conversation.
 
 [two buttons under the hero figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
@@ -32,11 +32,11 @@ An agent is static code. Its workflow is written once and published, not worked 
 
 [figure: two pictures. "Validation checks", four rows: "Static correctness" (tick); "Incorrect or unsafe Python, x.__class__" (red cross); "Python objects not in your allowlist" (red cross); "Runs successfully without errors" (tick). "Runtime controls", four rows: "Time limit" with an input box showing 60 seconds; "LLM cost limit" with an input box showing 1.00 US dollars; "Enterprise systems, Approved ones only"; "Secrets, Stay in your vault".]
 
-## Use agents from a chat, an agent harness or your own code
+## Orchestrate from a conversation, a harness or your own code
 
-### Agents work together in a conversation
+### Conversation
 
-Users chat with multiple agents in a conversation. Each request finds its own agent, and the agents build on each other using shared message history and variables. Nothing is prewired.
+Conversations are built into the platform. Each request finds its own agent, and the agents build on each other using shared message history and variables. Nothing is prewired.
 
 [two small cards: Browser chat. Tactet UI, or your own. Link: Demo: Chat with agents. | Chat apps. Slack or Microsoft Teams, through a bot. Link: Chat integrations]
 
@@ -44,7 +44,7 @@ Users chat with multiple agents in a conversation. Each request finds its own ag
 
 ### Agent harness
 
-One skill connects all the agents to a harness such as Claude Code. It scales, is more cost-effective, is more secure, and is more stable than using a large number of skills or tools.
+An agent harness such as Claude Code cannot find the right tool or skill among a large number of them. One tactet-skill gives the harness thousands of focused agents, and the harness keeps its agentic loop. It is more secure, more cost-effective and more stable.
 
 Link: Focused agents vs skills
 
@@ -141,3 +141,17 @@ Integrate at three levels: from Python expressions inside an agent, through the 
 > NOTE, NOT ON THE PAGE. 2026-12-03: hero example replaced. Ram: a request cannot use the agent's name or match its keywords, and it must be a single match. No inventory wording met both (about 30 tried). The new pair uses the demo agents onboarding and hardware_requests: "I start on Monday. What do I need to do?" and "I will also need a computer." were each a single match in the live demo in 4 of 4 runs, and the second answer used "Monday" from the first. Agent names, short descriptions and the two answers are Claude's drafts. Earlier notes about Inventory and Purchase orders describe the replaced example.
 
 > NOTE, NOT ON THE PAGE. Section 4, validation card: the four row labels are Ram's wording from content/newhome.txt (2026-12-03). Ticks and crosses unchanged.
+
+> NOTE, NOT ON THE PAGE. Hero, last sentence "Agents work together in a conversation." is Ram's (2026-12-03); "conversation" links to conversation.html. It repeats the heading of the first part of section 5 on purpose.
+
+> NOTE, NOT ON THE PAGE. Agent harness part (2026-12-04): heading and text from Ram's draft in content/newhome.txt, paraphrase option 2 chosen by Ram. "tactet-skill" links to https://github.com/tactet-ai/tactet-skill. The four links into harness.html are removed from the text; the "Focused agents vs skills" link under the card stays.
+
+> NOTE, NOT ON THE PAGE. Section 5 heading "Orchestrate agents from a conversation, an agent harness or your own code" chosen by Ram on 2026-12-04 (was "Use agents from a chat, an agent harness or your own code"). The harness card heading is "Agent harness" again.
+
+> NOTE, NOT ON THE PAGE. Section 5 heading shortened to "Orchestrate from a conversation, a harness or your own code" (Ram, 2026-12-04) so that it fits on one line.
+
+> NOTE, NOT ON THE PAGE. Section 5, first card heading is "Conversation" (Ram, 2026-12-04; was "Agents work together in a conversation", which the hero now says).
+
+> NOTE, NOT ON THE PAGE. Conversation card, first sentence is now "Conversations are built into the platform." (option 1, chosen by Ram on 2026-12-04; replaces "Users chat with multiple agents in a conversation.").
+
+> NOTE, NOT ON THE PAGE. REST API card: the link under the card goes to docs/rest-api/writing-an-orchestrator.html since 2026-12-04 (Ram); it went to the REST API overview. The link text is still "REST API".
