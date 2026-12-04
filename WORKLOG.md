@@ -4188,3 +4188,9 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 - Ram's rule: about 2 points is normal variance (reindexing; the 2,000 to 9,000 sizes are random cuts); insights come only from big differences and the page does not mention variance.
 - docsrc/search/search-quality.html + md: restored "overlap decides the results, not how many agents"; "A single wrong agent stays at about 1% to 2% of requests on every catalog, whatever the size."; scaling bullets now "The results fall smoothly as the catalog grows." and "It stays at about 1% of requests at every size."; "scores close to English." with no figure. Kept: 96 to 99 times in 100 on every catalog; tag bullet with 89.2% to 98.2%. Docs rebuilt. Local only.
 - Still open: search-quality.txt not deleted (rm denied by the permission prompt); "Results by catalog size" and "How fast search is" in the md but not on the page; hero request match.
+
+## 2026-12-03: hero request repicked; speed section on the Search quality page
+- Hero first request is now "What is our inventory of 7731s?" (html/index.html label + aria, content/pages/index.md): single match in the live demo, 3 of 3 runs after the config change; seven other wordings gave three agents. Lane overflow measured 0 at 12 widths; looked at 1280.
+- docsrc/search/search-quality.html: new section "How fast search is" before "Search within a tag" (intro from the md, timing table, three bullets: about 0.3 / 0.4 / 0.6 seconds; 100 times larger takes about twice as long; slowest request under 0.7 seconds). md bullets changed to match. "ms" kept on the number's line with nbsp. Ram will decide whether to keep the section. Docs rebuilt.
+- Flagged: the md note says the earlier timing run went straight to the database and did not include the API server's own work; the intro says "to the search service and back".
+- Ram removed content/pages/docs/search-quality.txt himself. Local only.
