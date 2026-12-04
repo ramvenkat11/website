@@ -4198,3 +4198,7 @@ Old .ss-* markup and CSS removed. Next: Ram reviews.
 ## 2026-12-03: hero example replaced (no agent words, single matches); speed section trimmed
 - Ram: a request cannot use the agent name or match keywords. About 30 inventory wordings tried in all; none is both keyword-free and a single match. New hero pair from the demo agents onboarding and hardware_requests: "I start on Monday. What do I need to do?" then "I will also need a computer."; each a single match in 4 of 4 live demo runs, second answer used "Monday". html/index.html labels, agent names (Onboarding, Hardware requests), short descriptions, answers, aria-label; content/pages/index.md. Names, descriptions and answers are my drafts. Rendered .appsrv at 9 widths light/dark; lane overflow 0 at 12 widths.
 - docsrc/search/search-quality.html + md, "How fast search is": 90th and 99th percentile columns removed (figures kept in an md note); intro now "We timed 100 requests on each catalog, one at a time, from a machine on our office network." Docs rebuilt. Section still for Ram to keep or drop. Local only.
+
+## 2026-12-03: timing section removed from the Search quality page
+- Ram: remove it. docsrc/search/search-quality.html no longer has "How fast search is"; the md keeps the table under a NOT ON THE PAGE note. Docs rebuilt. Local only.
+- Open: Ram says the hero request and description still share words; I listed the lines and asked which word.
