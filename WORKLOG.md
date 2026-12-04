@@ -4236,3 +4236,6 @@ Ram had it put back. index.md updated. Local only.
 
 ## 2026-12-04: home section 5 heading
 "Orchestrate agents from a conversation, an agent harness or your own code" (Ram picked from options); harness card heading back to "Agent harness". index.md updated. Not rendered. Local only.
+
+## 2026-12-04: home section 5 heading shortened
+"Orchestrate from a conversation, a harness or your own code" (Ram, option 2). Measured: one line at 1280/1000/860, two at 700, three on phones (412-320). index.md updated. Ram then sent "Orchestrate from a conversation, a harness or create own code"; asked what he means before changing. Local only.
