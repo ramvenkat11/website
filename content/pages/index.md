@@ -30,7 +30,7 @@ Build the agent interactively with AI, then validate and publish, all from the d
 
 An agent is static code. Its workflow is written once and published, not worked out by a model on each request. It must be validated with a sample request before it can be published. See Controlled runtime.
 
-[figure: two pictures. "Validation checks", four rows: "Check static correctness" (tick); "Reject incorrect or unsafe Python, x.__class__" (red cross); "Reject Python objects not in your allowlist" (red cross); "Cannot raise errors" (tick). "Runtime controls", four rows: "Time limit" with an input box showing 60 seconds; "LLM cost limit" with an input box showing 1.00 US dollars; "Enterprise systems, Approved ones only"; "Secrets, Stay in your vault".]
+[figure: two pictures. "Validation checks", four rows: "Static correctness" (tick); "Incorrect or unsafe Python, x.__class__" (red cross); "Python objects not in your allowlist" (red cross); "Runs successfully without errors" (tick). "Runtime controls", four rows: "Time limit" with an input box showing 60 seconds; "LLM cost limit" with an input box showing 1.00 US dollars; "Enterprise systems, Approved ones only"; "Secrets, Stay in your vault".]
 
 ## Use agents from a chat, an agent harness or your own code
 
@@ -139,3 +139,5 @@ Integrate at three levels: from Python expressions inside an agent, through the 
 > NOTE, NOT ON THE PAGE. 2026-12-03: hero first request changed to "What is our inventory of 7731s?". After the search configuration change, "How many 7731s are in stock at each warehouse?" returned two agents in the live demo; the new request is a single match (3 of 3 runs after the change). Seven other wordings returned three agents. "Buy 18 more." is unchanged (Purchase orders third of four).
 >
 > NOTE, NOT ON THE PAGE. 2026-12-03: hero example replaced. Ram: a request cannot use the agent's name or match its keywords, and it must be a single match. No inventory wording met both (about 30 tried). The new pair uses the demo agents onboarding and hardware_requests: "I start on Monday. What do I need to do?" and "I will also need a computer." were each a single match in the live demo in 4 of 4 runs, and the second answer used "Monday" from the first. Agent names, short descriptions and the two answers are Claude's drafts. Earlier notes about Inventory and Purchase orders describe the replaced example.
+
+> NOTE, NOT ON THE PAGE. Section 4, validation card: the four row labels are Ram's wording from content/newhome.txt (2026-12-03). Ticks and crosses unchanged.

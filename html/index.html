@@ -177,14 +177,14 @@
         <h2>Agents run safely, repeatably and&nbsp;predictably</h2>
         <p>An agent is static code. Its workflow is written once and published, not worked out by a model on each request. It must be validated with a sample request before it can be published. See <a href="runtime.html">Controlled&nbsp;runtime</a>.</p>
       </div>
-      <div class="safe3" role="img" aria-label="Two pictures. Validation checks: the agent is checked for static correctness, incorrect or unsafe Python is rejected, such as x.__class__, Python objects that are not in your allowlist are rejected, and the run cannot raise errors. Runtime controls: the time limit is a setting, shown as 60 seconds, and the LLM cost limit is a setting, shown as 1.00 US dollars. An agent reaches approved enterprise systems only, and secrets stay in your vault.">
+      <div class="safe3" role="img" aria-label="Two pictures. Validation checks: static correctness passes, incorrect or unsafe Python is rejected, such as x.__class__, Python objects not in your allowlist are rejected, and the agent runs successfully without errors. Runtime controls: the time limit is a setting, shown as 60 seconds, and the LLM cost limit is a setting, shown as 1.00 US dollars. An agent reaches approved enterprise systems only, and secrets stay in your vault.">
         <div class="s3-card">
           <b>Validation checks</b>
           <ul class="s3-code s3-rj">
-            <li class="ck"><b>Check static correctness</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
-            <li class="no"><b>Reject incorrect or unsafe Python</b><span></span><em><code>x.__class__</code><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></em></li>
-            <li class="no"><b>Reject Python objects not in your allowlist</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></em></li>
-            <li class="ck"><b>Cannot raise errors</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
+            <li class="ck"><b>Static correctness</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
+            <li class="no"><b>Incorrect or unsafe Python</b><span></span><em><code>x.__class__</code><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></em></li>
+            <li class="no"><b>Python objects not in your allowlist</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></em></li>
+            <li class="ck"><b>Runs successfully without errors</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
           </ul>
         </div>
         <div class="s3-card s3-run">
