@@ -4245,3 +4245,10 @@ First card heading -> "Conversation" (Ram). index.md updated. Local only. Ram as
 
 ## 2026-12-04: conversation card first sentence
 "Conversations are built into the platform." replaces "Users chat with multiple agents in a conversation." (Ram, option 1). index.md updated. Local only.
+
+## 2026-12-04: docs page "Writing an orchestrator"
+- New docsrc/rest-api/writing-an-orchestrator.html (toc: REST API, after Conversations); 148 docs pages. Ram's brief: no code, one image; user's token; one conversation; LLM writes one answer; convid is the Tactet conversation; plan approved up front; no match -> LLM splits again; ask -> passed on to the user. Illustrative, nothing was run.
+- New figure orchestrator-flow in gen/figures.py (sequence: User, Your orchestrator, LLM, Tactet; 8 steps). Looked at 1280 light and 375 dark only.
+- My additions, told to Ram: stop after a second split; the sample plan's agent names (Travel desk, Reimbursements, alternates) are invented.
+- building-on-each-other.html lead: "Tactet has no orchestrator." -> "Agents build on each other through the conversation. ..." plus a sentence linking the new page. tactet-agents.html: "custom orchestrator" links the new page.
+- Not deployed.
