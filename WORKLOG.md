@@ -4352,3 +4352,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Sections reordered to follow the statements: hero, development environment, search, orchestrate, run safely, how the platform works, enterprise. soft/plain backgrounds re-alternated. content/pages/index.md follows.
 - Rendered hero at nine widths light and dark, whole page at 1280 and 375. At 375 and narrower the first statement wraps to two lines.
 - Open: whether section titles should echo the three claims. Not deployed.
+- Home section title: "Use agents from a conversation, a harness or your own code" (was "Orchestrate from..."), Ram's ok. Search title stays: it must say requests are matched to agents, people do not search for agents.
