@@ -4345,3 +4345,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - License effective date changed to December 5, 2026 in the same three files (version stays 1.0).
 - Pricing figure no longer says free: UI pill "Open source", agent server pill "Source-available", cloud "Currently free" pill removed; aria-label follows. Rendered nine widths light and dark. Not deployed.
 - Home search heading: "Search matches a request to the agent built to handle it" ("user" dropped at Ram's word); content/pages/index.md follows. Hero heading: Ram finds "Build, run and use agents on one model-neutral platform" closest; not applied yet. Not deployed.
+- Hero rework: Ram is considering a hero with no single headline (rotating line ruled out). Scratch mock-up of three forms built outside the repo (scratchpad mock/hero-options.html); html/index.html untouched. Title/og text for the hero is a deferred separate pass (memory project-home-hero-heading-rework).
