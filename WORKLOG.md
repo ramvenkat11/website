@@ -4346,3 +4346,9 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Pricing figure no longer says free: UI pill "Open source", agent server pill "Source-available", cloud "Currently free" pill removed; aria-label follows. Rendered nine widths light and dark. Not deployed.
 - Home search heading: "Search matches a request to the agent built to handle it" ("user" dropped at Ram's word); content/pages/index.md follows. Hero heading: Ram finds "Build, run and use agents on one model-neutral platform" closest; not applied yet. Not deployed.
 - Hero rework: Ram is considering a hero with no single headline (rotating line ruled out). Scratch mock-up of three forms built outside the repo (scratchpad mock/hero-options.html); html/index.html untouched. Title/og text for the hero is a deferred separate pass (memory project-home-hero-heading-rework).
+
+## 2026-12-05 Home: three-statement hero and section reorder
+- Hero h1 is now three statements ("Create a few focused agents today." / "Scale to thousands later." / "Use them from any client."), one per line (new .hero-claims rules in styles.css); the hero paragraph is removed (as in the mock-up Ram chose). Title tag, meta description and og text NOT changed: deferred separate pass by Ram's word.
+- Sections reordered to follow the statements: hero, development environment, search, orchestrate, run safely, how the platform works, enterprise. soft/plain backgrounds re-alternated. content/pages/index.md follows.
+- Rendered hero at nine widths light and dark, whole page at 1280 and 375. At 375 and narrower the first statement wraps to two lines.
+- Open: whether section titles should echo the three claims. Not deployed.
