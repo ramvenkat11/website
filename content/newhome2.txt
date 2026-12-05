@@ -1,17 +1,19 @@
-                                                                                                                                                                                                                                         
-  search2o now sends an optional `transient` boolean in agentExecuted (persistence/activity.py                                                                                                                                           
-  AgentExecutedModel does not have it yet, so it is currently ignored).                                                                                                                                                                  
-                                                                                                                                                                                                                                         
-  Meaning, as clients see it on execAgent:                                                                                                                                                                                               
-  - transient = true: the conversation is kept out of the user's conversation history                                                                                                                                                    
-    (pinned and unpinned lists) and kept for a shorter time (24 hours instead of the
-    normal retention).                                                                                                                                                                                                                   
-  - transient = false: a normal conversation.                                                                                                                                                                                            
-  - Field absent: a new conversation is normal; an existing one keeps its current setting.                                                                                                                                               
-                                                                                                                                                                                                                                         
-  The flag can change on any call. When it is present, the conversation takes the new value                                                                                                                                              
-  and the retention that goes with it. Everything else (state, ask/resume, follow-ups,                                                                                                                                                   
-  memories, the agent_executed record, getConversation by convid) stays as it is.                                                                                                                                                        
-                                                                                                                                                                                                                                         
-  Needed on the cloud: accept the field, store it on the conversation, apply the matching                                                                                                                                                
-  retention, and exclude transient conversations from the conversation lists.  
+  The hero heading today is "Model‑neutral agent platform for the enterprise". Three questions before I write anything:
+
+  1. What is wrong with the current line? (Too descriptive, too generic, "model‑neutral" is the wrong lead, something else?)
+  2. Is the brief from November still the brief: a benefit, a bold claim that makes people read on, no explaining, used in the og card and ads as well?
+  3. Should the backbone idea from section 5 be in the heading, or does the heading carry a different point?
+
+---
+
+1 It undersells
+2 I have no set idea - open to anything
+3 - it can be.
+
+I want to convey: Tactet is a complete agentic platform that people can set up and start using today.
+Everything (building agents, running them and using them) comes with it.
+There is nothign to install, run, other than the agent server.
+Users can get started with the builtin UI or integrte with their own UI in minutes (with AI generated UI - our own AI is AI generated)
+
+The platform will stay with you as your needs grow. It can handle thousands of agents. The interface can be anything: Chat apps, harness, your own apps.
+

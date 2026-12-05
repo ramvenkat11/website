@@ -1,6 +1,6 @@
 # Tactet Software License Agreement
 
-Version 1.0 — Effective November 22, 2026
+Version 1.0 — Effective December 5, 2026
 
 Copyright (c) 2025–2026 Tactet, Inc. All rights reserved.
 
@@ -42,7 +42,7 @@ The Software is licensed for business, professional, and evaluation use by organ
 
 "Service Agreement" means the Tactet Terms of Service, available at https://tactet.com/legal/terms.html, as updated by Tactet from time to time, or any separate written agreement between you and Tactet governing your use of the Tactet Services.
 
-"Software" means the version of the Tactet Agent Server with which this Agreement is provided, including the software Tactet makes available through GitHub, the Python Package Index ("PyPI"), or otherwise distributes as the "tactet" Python package, in source or built form, together with the user interface, Documentation, and other files included in that distribution.
+"Software" means the version of the Tactet Agent Server with which this Agreement is provided, including the software Tactet makes available through GitHub, the Python Package Index ("PyPI"), or otherwise distributes as the "tactet" Python package, in source or built form. The Software does not include the Tactet user interface, which is distributed in the same package and is licensed separately under the MIT License.
 
 References to the "Tactet Agent Server" mean the Software or a running instance of it.
 
