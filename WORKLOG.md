@@ -4333,3 +4333,9 @@ orchestrator-flow step 4 is now two arrows, one after the other: "4. execAgent, 
 
 ## 2026-12-04: license clause 4(f) setting name
 html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram; the real setting, and what the server project's LICENSE.md says since today). No "Search2o" left in html/legal. Local only.
+
+## 2026-12-05 UI is MIT licensed
+- Ram: the UI and tactet-skill are MIT now; the site said the UI is source-available. Changed: html/pricing.html (figure UI label "Open source · free", figure aria-label, one sentence with a link to the UI LICENSE), content/pages/pricing.txt, docsrc/support-licensing/license.html (lead and UI section; docs rebuilt, meta description follows the lead). Figure rendered at nine widths, light and dark.
+- Home section 5 "backbone" ideas parked (memory project-home-section-5-backbone). Hero heading work started: three brief questions asked, no answer yet.
+- Open for Ram: html/legal/license.html "Software" definition still includes "the user interface"; the docs UI link assumes github.com/tactet-ai/ui/blob/main/LICENSE.
+- Nothing deployed.
