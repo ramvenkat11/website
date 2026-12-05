@@ -4353,3 +4353,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Rendered hero at nine widths light and dark, whole page at 1280 and 375. At 375 and narrower the first statement wraps to two lines.
 - Open: whether section titles should echo the three claims. Not deployed.
 - Home section title: "Use agents from a conversation, a harness or your own code" (was "Orchestrate from..."), Ram's ok. Search title stays: it must say requests are matched to agents, people do not search for agents.
+- Home development section: title "Create agents with AI-assisted development"; subtitle now opens "A development environment is built into the platform: build the agent interactively, then validate and publish it." All five links kept (demo-build, ask, memory, llm, development). Text-only, no render.
