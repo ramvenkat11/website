@@ -4339,3 +4339,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Home section 5 "backbone" ideas parked (memory project-home-section-5-backbone). Hero heading work started: three brief questions asked, no answer yet.
 - Open for Ram: html/legal/license.html "Software" definition still includes "the user interface"; the docs UI link assumes github.com/tactet-ai/ui/blob/main/LICENSE.
 - Nothing deployed.
+
+## 2026-12-05 License: UI taken out of "Software"
+- Ram approved: the "Software" definition now ends "in source or built form. The Software does not include the Tactet user interface, which is distributed in the same package and is licensed separately under the MIT License." Applied to html/legal/license.html, content/legal/license.md and, at Ram's explicit request, ../agent-server/LICENSE.md (uncommitted there). Not deployed.
