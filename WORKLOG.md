@@ -4342,3 +4342,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-05 License: UI taken out of "Software"
 - Ram approved: the "Software" definition now ends "in source or built form. The Software does not include the Tactet user interface, which is distributed in the same package and is licensed separately under the MIT License." Applied to html/legal/license.html, content/legal/license.md and, at Ram's explicit request, ../agent-server/LICENSE.md (uncommitted there). Not deployed.
+- License effective date changed to December 5, 2026 in the same three files (version stays 1.0).
