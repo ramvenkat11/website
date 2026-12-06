@@ -4468,3 +4468,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-06 Docs: Search quality, skills point
 - docsrc/search/search-quality.html, "Why selection by an LLM does not scale": two paragraphs added after the three studies. (1) The studies used short tool definitions: LongFuncEval about 160 tokens per tool (8,192/49, 120,000/741 from its Table 3), deterioration at about 400 tools (417 at 65,536 tokens). (2) A Tactet agent compares with a skill, not a tool; a harness gives the model every skill's name and description, up to 1,024 characters (limit confirmed in skill-creator's quick_validate.py), so a list of skills grows faster and selection deteriorates with fewer skills.
 - Written about the description the model reads when choosing, not the full skill body (a harness loads the body after choosing); flagged to Ram. Docs rebuilt. Local only.
+
+## 2026-12-06: Search quality, skills paragraphs removed
+- Ram found the two paragraphs (short tool definitions; skill vs tool) distracting. Removed both from docsrc/search/search-quality.html; docs rebuilt (150 pages). Section is back to the three studies followed by "Even for a small set of agents". Not deployed.
