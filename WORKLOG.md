@@ -4394,3 +4394,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Next candidates: home scale section middle sentence + "See" link to the new page; test numbers on the home page.
 - how-the-platform-scales.html: ending 'Plan for about 24 runs per second' replaced by 'A single agent server handles considerable load, probably hundreds of users... run your own tests to size your cluster' (Ram: run length is unpredictable); design section gains the sync sentence (link Runtime sync) and GET /health for load balancers (link agent-servers.html#health). Rebuilt.
 - scales page ending: 'Please run your own tests to size your cluster.'
+- Home scale subtitle middle sentence (placeholder resolved, Ram's wording): 'It is stateless and asynchronous, and scales horizontally.' with 'scales horizontally' linked to docs/introduction/how-the-platform-scales.html.
