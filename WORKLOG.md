@@ -4429,3 +4429,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06 Home: development subtitle shortened
 - html/index.html #framework-runtime subtitle is now "A [development environment -> development.html] is built into the platform. Explain the agentic workflow of a single task, and the AI writes a [focused] agent based on your [enterprise systems] and [allowlist]. Then refine, validate and publish it. Try the [Build with AI demo]." content/pages/index.md in step. Three lines at desktop (was five). Rendered at nine widths light and dark; no overflow.
+
+## 2026-12-06 Home: agent figure title names the commands
+- html/index.html #framework-runtime figure title (.fr-map-t) is now "An agent is defined in JSON with Python expressions and 20 commands that cover agentic workflow and platform features"; the figure aria-label's second sentence says the same (was "written in JSONC with Python expressions"); content/pages/index.md in step.
+- Rendered the figure at nine widths light and dark; no overflow. Title: one line at 1280/1000, two at 860, three at 384, four at 320.
