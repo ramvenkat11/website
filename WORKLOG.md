@@ -4396,3 +4396,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - scales page ending: 'Please run your own tests to size your cluster.'
 - Home scale subtitle middle sentence (placeholder resolved, Ram's wording): 'It is stateless and asynchronous, and scales horizontally.' with 'scales horizontally' linked to docs/introduction/how-the-platform-scales.html.
 - Home platform section (Ram's rewrite): title back to 'How the platform works'; subtitle 'You install the agent server in your organization. It is self-contained and has no dependency other than the cloud service. It runs the agents and calls your enterprise systems and LLMs. Every client talks to the agent server. The server is stateless and asynchronous, and scales horizontally.' Links: 'install the agent server' -> gettingstarted.html; 'scales horizontally' -> docs/introduction/how-the-platform-scales.html.
+- Link text narrowed to the word 'install' (Ram).
