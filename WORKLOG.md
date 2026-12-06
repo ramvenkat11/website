@@ -4426,3 +4426,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-06 Home: build demo link in the development subtitle
 - html/index.html #framework-runtime subtitle: "the AI writes" lost its link; last sentence is now "See [Agent development], or generate an agent of your own in the [Build with AI demo -> demo-build.html]." content/pages/index.md in step.
 - Rendered the section head at nine widths light and dark; no overflow. The subtitle is five lines at desktop widths.
+
+## 2026-12-06 Home: development subtitle shortened
+- html/index.html #framework-runtime subtitle is now "A [development environment -> development.html] is built into the platform. Explain the agentic workflow of a single task, and the AI writes a [focused] agent based on your [enterprise systems] and [allowlist]. Then refine, validate and publish it. Try the [Build with AI demo]." content/pages/index.md in step. Three lines at desktop (was five). Rendered at nine widths light and dark; no overflow.
