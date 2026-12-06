@@ -4445,3 +4445,8 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06 Home: agent figure title, final wording
 - .fr-map-t is now "An agent is defined in JSON with Python expressions. The 20 built-in commands cover workflow and agentic features." aria-label and content/pages/index.md in step. One line at 860 and wider; three or four lines on phones. Rendered at nine widths light and dark; no overflow.
+
+## 2026-12-06 Home: search section introduces routing
+- html/index.html #search: h2 "Search routes each request to the agent built to handle it"; subtitle "Every request, from any client, is matched to an agent using the descriptions you write. An LLM cannot do this at scale: its [accuracy drops sharply -> docs/search/search-quality.html#why-selection-by-an-llm-does-not-scale] once it has to read hundreds of descriptions. [Search -> search.html] stays accurate among thousands, without calling an LLM. See [Search quality]." Figure unchanged. content/pages/index.md in step.
+- Dropped from the subtitle: "returns at most three matches" and the sentence defining Recall (the figure still shows the word Recall); flagged to Ram.
+- Rendered the section head at nine widths light and dark; no overflow.
