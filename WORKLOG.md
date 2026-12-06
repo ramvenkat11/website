@@ -4519,3 +4519,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Hero title "Platform for focused AI agents"; three lines bold again
 - h1 now "Platform for focused AI agents". Ram liked how the three lines stood out before, so .hero-lines is ink colour, weight 650, clamp(18px,1.7vw,22px) (17px at <=400): bold like the title, one step smaller. My reading of "stood out"; he may want them larger. Title and all three lines are one line each from 360 up; at 320 title and third line wrap evenly. Looked at 1280 light and five phones light; no overflow at 9 widths. md updated. Not deployed.
+
+## 2026-12-06: Search subtitle LLM sentence shortened
+- Now "An [LLM cannot do this] at scale." linking to search-quality.html#why-selection-by-an-llm-does-not-scale (Ram: no explaining on the home page). "See Search quality." kept after it. html and md. Not deployed.
