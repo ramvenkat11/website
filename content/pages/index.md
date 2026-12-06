@@ -16,13 +16,13 @@ Right arrows: "How many 7731s does Berlin have on the shelf?" (Inventory: Berlin
 
 ## Create agents with AI-assisted development
 
-A development environment is built into the platform. Explain the agentic workflow, and the AI writes the agent based on your enterprise systems and allowlist. You can refine the generated agent in the code editor, then validate it with a sample request and publish it. See Agent development.
+A development environment is built into the platform. Explain the agentic workflow of a single task, and the AI writes a focused agent based on your enterprise systems and allowlist. Then refine, validate and publish it. Try the Build with AI demo.
 
-[figure, titled "An agent is defined in JSON with Python expressions": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
+[figure, titled "An agent is defined in JSON with Python expressions. The 20 built-in commands cover workflow and agentic features.": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
-## Search matches a request to the agent built to handle it
+## Search routes each request to the agent built to handle it
 
-Search returns at most three matches, without calling an LLM. Recall shows how often the right agent is among them. See Search quality.
+A request is matched to the right agent in under a second, using the descriptions you write, even among thousands of agents. An LLM cannot do this at scale: its accuracy drops sharply as the number of descriptions grows. See Search quality.
 
 [figure: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 95.9%, 95.7%, 88.1%. Row "Top-1 accuracy": 87.2%, 89.2%, 73.0%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
@@ -32,7 +32,7 @@ Search returns at most three matches, without calling an LLM. Recall shows how o
 
 Conversations are built into the platform. Each request finds its own agent, and the agents build on each other using shared message history and variables. Nothing is prewired.
 
-[two small cards: Browser chat. Tactet UI, or your own. Link: Demo: Chat with agents. | Chat apps. Slack or Microsoft Teams, through a bot. Link: Chat integrations]
+[two small cards: Browser chat. Tactet UI, or build your own with AI. Link: Demo: Chat with agents. | Chat apps. Slack or Microsoft Teams, through a bot. Link: Chat integrations]
 
 [figure: one conversation, two agents. User: "Book my trip for Tuesday's meeting in New York". Travel desk: "Booked UA1191 and one hotel night. $1,240." User: "Now get it paid back." Reimbursements: "Filed $1,240 for the New York trip. Sent to your manager." The amount and the city are highlighted in the answers. Line under the conversation: "Reimbursements was never told the amount or the city."]
 

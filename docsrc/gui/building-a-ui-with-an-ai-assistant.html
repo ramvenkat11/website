@@ -13,20 +13,166 @@ $ curl http://127.0.0.1:9020/openapi.json > openapi.json
 $ git clone https://github.com/tactet-ai/ui.git
 </x-code>
 
+<h2>How the Tactet UI calls the server</h2>
+<p>The Tactet UI does not write its REST calls by hand. It generates them from the OpenAPI schema with <a href="https://orval.dev">Orval</a>, and your UI can do the same.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>File in the UI repository</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><code>src/schema/openapi.json</code></td><td>The schema, saved from the agent server as it is.</td></tr>
+<tr><td><code>src/orval/tactet.schemas.ts</code></td><td>One TypeScript type for every request and response model in the schema.</td></tr>
+<tr><td><code>src/orval/tactet.ts</code></td><td>One function for every endpoint, and one function that returns the endpoint&rsquo;s path.</td></tr>
+<tr><td><code>src/shared/orvalFetcher.ts</code></td><td>The fetcher: the single function every generated call goes through.</td></tr>
+</tbody></table></div>
+<p>A function has the name of the last part of its path. <code>/api/exec/search</code> is <code>search()</code>, and <code>getSearchUrl()</code> returns the path. A function takes the request model of its endpoint and returns the response model, so the compiler rejects a field the endpoint does not declare.</p>
+<x-code lang="ts" title="Search, then run the best match">
+import { search, execAgent } from "./api/tactet";
+import type { ExecuteAgentModel } from "./api/tactet.schemas";
+
+async function ask(request: string, convid?: string) {
+  const found = await search({ request });
+  if (!found.success) return found.error?.message;
+
+  const agents = found.searchResults ?? [];
+  if (agents.length === 0) return "No agent covers this request.";
+
+  const body: ExecuteAgentModel = {
+    agentName: agents[0].agentName,
+    inputs: { request },
+    ...(convid ? { convid } : {}),
+  };
+  const run = await execAgent(body);
+  if (!run.success) return run.error?.message;
+  return run;
+}
+</x-code>
+<p>The generated functions do not throw. A response always has <code>success</code>, and a call that could not reach the server comes back as <code>success: false</code> with a message, in the same shape as an error from the server. The code that calls a function checks one field and never needs a <code>try</code>.</p>
+
+<h2>Generating the client for your own UI</h2>
+<p>There are two ways to get the generated client.</p>
+<ul>
+  <li><strong>Copy it.</strong> Take <code>src/orval/tactet.ts</code> and <code>src/orval/tactet.schemas.ts</code> from the UI repository. The first lines of <code>tactet.ts</code> name the schema version they were generated from. Use this when that version is the version of your agent server.</li>
+  <li><strong>Generate it.</strong> Run Orval on the schema of your own agent server. The UI repository holds the generated files but not the Orval configuration, so add the two files below.</li>
+</ul>
+<x-code lang="bash">
+$ npm install --save-dev orval
+$ curl http://127.0.0.1:9020/openapi.json > openapi.json
+$ npx orval
+</x-code>
+<x-code lang="js" title="orval.config.mjs">
+import { defineConfig } from "orval";
+
+export default defineConfig({
+  tactet: {
+    input: { target: "./openapi.json" },
+    output: {
+      target: "./src/api/tactet.ts",
+      client: "fetch",
+      mode: "split",
+      override: {
+        mutator: { path: "./src/api/fetcher.ts", name: "fetcher" },
+        fetch: { includeHttpResponseReturnType: false },
+      },
+    },
+  },
+});
+</x-code>
+<p>The fetcher is yours to write. Orval calls it with the path and the options of <code>fetch</code>, and expects the parsed response. This one is sufficient to start from:</p>
+<x-code lang="ts" title="src/api/fetcher.ts">
+const BASE = "";
+
+export async function fetcher<T>(url: string, options: RequestInit = {}): Promise<T> {
+  const failed = (message: string) => ({ success: false, error: { message } }) as T;
+  try {
+    const res = await fetch(BASE + url, { ...options, credentials: "include" });
+    const text = await res.text();
+    if (res.status === 401) window.dispatchEvent(new Event("tactet:signed-out"));
+    return text ? (JSON.parse(text) as T) : ({ success: res.ok } as T);
+  } catch {
+    return failed("Could not reach the agent server.");
+  }
+}
+</x-code>
+<p><code>BASE</code> is the address of the agent server, and it is empty when the UI is served from the same origin. <code>credentials: "include"</code> sends the session cookie. The event on status 401 is where your UI shows its sign-in form. The fetcher of the Tactet UI also applies a timeout and passes on a signal that cancels the call.</p>
+<p>Run <code>npx orval</code> again each time the agent server is upgraded. The compiler then points at every call that the new schema changed. Orval writes TypeScript. In a TypeScript project, the <code>lib</code> setting needs <code>DOM.Iterable</code>. A UI in another language can use an OpenAPI generator for that language on the same schema.</p>
+
+<h2>The functions a chat page uses</h2>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Step</th><th>Function</th><th>Request and response types</th></tr></thead>
+<tbody>
+<tr><td>Read the account name and the sign-in methods, before sign-in</td><td><code>getAccountName()</code></td><td><code>AccountNameResponseModel</code></td></tr>
+<tr><td>Sign in</td><td><code>login()</code></td><td><code>LoginModel</code>, <code>LoginResponseModel</code></td></tr>
+<tr><td>Find out whether there is a session</td><td><code>getUserProfile()</code></td><td><code>UserProfileResponseModel</code></td></tr>
+<tr><td>Find agents for a request</td><td><code>search()</code></td><td><code>SearchModel</code>, <code>SearchResponseModel</code>, <code>AgentTitleModel</code></td></tr>
+<tr><td>Run an agent</td><td><code>execAgent()</code>, or <code>getExecAgentUrl()</code> for a streamed run</td><td><code>ExecuteAgentModel</code>, <code>ExecAgentResponseModel</code>, <code>ContentPartApi</code></td></tr>
+<tr><td>List conversations</td><td><code>getPinnedConversations()</code>, <code>getUnpinnedConversations()</code></td><td><code>PinnedConversationsResponseModel</code>, <code>UnpinnedConversationsResponseModel</code></td></tr>
+<tr><td>Open a conversation</td><td><code>getConversation()</code></td><td><code>ConversationRequestModel</code>, <code>GetConversationResponseModel</code></td></tr>
+<tr><td>Rename, pin, delete</td><td><code>setConversationTitle()</code>, <code>setPinned()</code>, <code>deleteConversation()</code></td><td><code>BaseResponseModel</code></td></tr>
+<tr><td>Sign out</td><td><code>logout()</code></td><td><code>BaseResponseModel</code></td></tr>
+</tbody></table></div>
+<p>When the page loads, the Tactet UI calls <code>getAccountName()</code> and then <code>getUserProfile()</code>. A profile means the user is signed in. No profile means the sign-in form is shown. Search returns up to three agents with the best match first, and an empty list when no agent matches.</p>
+
+<h2>Streaming with the generated types</h2>
+<p>The generated <code>execAgent()</code> waits for the whole response, so it does not suit a streamed run. For a stream, the Tactet UI calls <code>fetch</code> itself. It keeps the generated path and the generated request type, so the body is still checked by the compiler.</p>
+<x-code lang="ts" title="A streamed run">
+import { getExecAgentUrl } from "./api/tactet";
+import type { ContentPartApi, ExecAgentResponseModel, ExecuteAgentModel } from "./api/tactet.schemas";
+
+type Line =
+  | { type: "progress"; value: string }
+  | { type: "data"; value: ContentPartApi }
+  | { type: "agent"; value: ExecAgentResponseModel }
+  | { type: "noop" }
+  | { type: "end" };
+
+async function run(body: ExecuteAgentModel, onLine: (line: Line) => void, signal: AbortSignal) {
+  const res = await fetch(BASE + getExecAgentUrl(), {
+    method: "POST",
+    credentials: "include",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ ...body, stream: true }),
+    signal,
+  });
+  const reader = res.body!.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    let end: number;
+    while ((end = buffer.indexOf("\n")) !== -1) {
+      const text = buffer.slice(0, end).trim();
+      buffer = buffer.slice(end + 1);
+      if (text) onLine(JSON.parse(text) as Line);
+    }
+  }
+}
+</x-code>
+<p>The lines of a stream are not models in the OpenAPI schema, so <code>Line</code> is the one type you declare by hand. Its parts are generated types: a <code>data</code> line carries a <code>ContentPartApi</code>, and the <code>agent</code> line carries an <code>ExecAgentResponseModel</code> with <code>resultCode</code>, <code>convid</code> and <code>askInput</code>. A response that is not a stream, such as status 401 or 422, has an ordinary JSON body with <code>error.message</code>. Aborting the signal closes the connection, which stops the agent. See <a href="../rest-api/streaming.html">Streaming</a> for every line type.</p>
+<p>In the UI repository, this code is in <code>src/shared/ndjsonStream.ts</code> and <code>src/shared/useJsonStream.ts</code>, and the search page that uses it is <code>src/modules/SearchConversationModule.tsx</code>.</p>
+
 <h2>Instructions to start from</h2>
 <p>These instructions describe a chat page for end users. Change them to describe the UI you want.</p>
 <x-code lang="text" title="A chat page for end users">
 Write a web UI in <your framework> for the Tactet agent server. Use only the endpoints
 and models in openapi.json. Do not invent endpoints, fields or values.
 
+  - Call the server only through the generated functions in src/api/tactet.ts. Take every
+    request and response type from src/api/tactet.schemas.ts. Do not write a fetch call
+    for an endpoint that has a generated function, and do not declare a type that the
+    generated files already have.
+  - The one exception is a streamed execAgent call. Use getExecAgentUrl() for the path and
+    ExecuteAgentModel for the body, and read the response line by line.
+  - Do not edit the generated files. When the schema changes, run npx orval again.
   - Every call is a POST with a JSON body to BASE/api/..., where BASE is the address of
     the agent server. Send only the fields an endpoint declares.
   - Sign in with /api/auth/login. The server sets an HTTP-only session cookie. Send the
     cookie on every call, and never store a token in the page.
   - When a response has status 401, show the sign-in form, then repeat the call.
   - Every response has "success". When it is false, show error.message to the user.
-  - For each request the user types, call /api/exec/search and run the first result with
-    /api/exec/execAgent. When search returns no result, say that no agent covers the
+  - For each request the user types, call /api/exec/search. It returns up to three
+    agents, best match first. Run the first with /api/exec/execAgent, or show the list
+    and let the user choose. When the list is empty, say that no agent covers the
     request.
   - Put the request in inputs.request. Leave convid out to start a conversation, and
     pass the convid of the last response to continue one.
@@ -34,8 +180,10 @@ and models in openapi.json. Do not invent endpoints, fields or values.
     lines as status, append data lines to the answer, and read resultCode and askInput
     from the agent line.
   - A text part is markdown. An image part is base64 with a mimeType.
-  - When resultCode is "ask", show a form built from askInput, and call execAgent again
-    with the same convid and the answers.
+  - When resultCode is "ask", askInput is a set of blocks, keyed by the branch that
+    asked. Each block has a message and a list of inputs. Show one form section per
+    block. Call execAgent again with the same convid, and with inputs set to the
+    answers: the same keys, each with one dictionary of input name to answer.
   - Give the user a stop button that closes the connection.
   - List the user's conversations in a side panel, with rename, pin and delete.
 </x-code>
@@ -48,5 +196,9 @@ and models in openapi.json. Do not invent endpoints, fields or values.
   <li>An agent that asks needs the same <code>convid</code> on the next call, or the agent starts again from the beginning.</li>
   <li>A streamed response is read as it arrives. Code that waits for the whole body shows nothing until the run ends.</li>
   <li>A body with an unknown field is rejected with status 422, so a field the assistant invented fails on the first call.</li>
+  <li>Request and response types are imported from the generated files. A type that the assistant declared itself for a request or a response is a copy that falls out of step with the server.</li>
+  <li>Every call checks <code>success</code> and shows <code>error.message</code> when it is false.</li>
+  <li>The fetcher sends the session cookie, with <code>credentials: "include"</code>. Without it, every call after sign-in returns status 401.</li>
+  <li>A search request has at least 8 characters. A shorter one is rejected with status 422.</li>
   <li>A UI served from another origin than the agent server needs that origin among the server&rsquo;s allowed CORS origins when an administrator has narrowed them. See <a href="../rest-api/clients.html#a-client-in-a-browser">A client in a browser</a>.</li>
 </ul>

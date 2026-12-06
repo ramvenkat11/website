@@ -458,6 +458,7 @@ def header(depth) -> str:
           <a class="navlink" href="{r}demo-build.html">Build with AI</a>
           <a class="navlink" href="{r}demo-search.html">Chat with agents</a>
           <a class="navlink" href="{r}demo-trace.html">Trace an agent run</a>
+          <a class="navlink" href="{rel(depth)}index.html">Ask the docs</a>
         </div>
       </details>
       <a class="navlink" href="{r}why.html">Why Tactet</a>

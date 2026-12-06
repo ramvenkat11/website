@@ -11,6 +11,8 @@
   <li>The <a href="https://arxiv.org/abs/2505.03275" target="_blank" rel="noopener">RAG-MCP</a> study gave the model every tool description, and the model selected the right tool 13.62% of the time.</li>
   <li>The <a href="https://arxiv.org/abs/2410.11710" target="_blank" rel="noopener">MTU-Bench</a> study reports the same decline as the number of tools increases.</li>
 </ul>
+<p>These studies used short tool definitions. In LongFuncEval, a tool's name, description and arguments took about 160 tokens together, and performance deteriorated when the list reached about 400 tools.</p>
+<p>A Tactet agent compares with a skill, not with a tool. A tool describes one call. A skill, like a Tactet agent, describes a whole workflow. A harness gives the model the name and description of every installed skill, and the description of a skill can be up to 1,024 characters, because it has to say what the skill does and when to use it. A list of skills grows faster than a list of tools, so selection deteriorates with fewer skills than the studies measured with tools.</p>
 <p>Even for a small set of agents, selection by an LLM spends tokens on the whole list for every request, and typically takes several seconds.</p>
 
 <h2>Semantic search</h2>

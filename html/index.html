@@ -50,6 +50,7 @@
           <a class="navlink" href="demo-build.html">Build with AI</a>
           <a class="navlink" href="demo-search.html">Chat with agents</a>
           <a class="navlink" href="demo-trace.html">Trace an agent run</a>
+          <a class="navlink" href="docs/index.html">Ask the docs</a>
         </div>
       </details>
       <a class="navlink" href="why.html">Why Tactet</a>
@@ -100,10 +101,10 @@
     <div class="container">
       <div class="section-head center">
         <h2>Create agents with AI&#8209;assisted&nbsp;development</h2>
-        <p>A development environment is built into the platform. Explain the agentic workflow, and <a href="demo-build.html">the AI writes the&nbsp;agent</a> based on your <a href="docs/profiles/overview.html">enterprise&nbsp;systems</a> and <a href="docs/runtime/allowlist.html">allowlist</a>. You can refine the generated agent in the code editor, then validate it with a sample request and publish&nbsp;it. See <a href="development.html">Agent&nbsp;development</a>.</p>
+        <p>A <a href="development.html">development&nbsp;environment</a> is built into the platform. Explain the agentic workflow of a single task, and the AI writes a <a href="docs/introduction/tactet-agents.html">focused</a> agent based on your <a href="docs/profiles/overview.html">enterprise&nbsp;systems</a> and <a href="docs/runtime/allowlist.html">allowlist</a>. Then refine, validate and publish&nbsp;it. Try the <a href="demo-build.html">Build with AI&nbsp;demo</a>.</p>
       </div>
-      <div class="fr" aria-label="The structure of an agent and the 20 commands. An agent is written in JSONC with Python expressions. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to numpy.mean([1, 2, 3]), a Python expression that uses the NumPy package and is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Instrumentation.">
-        <div class="fr-map"><span class="fr-map-t">An agent is defined in JSON with Python expressions</span>
+      <div class="fr" aria-label="The structure of an agent and the 20 commands. An agent is defined in JSON with Python expressions. The 20 built-in commands cover workflow and agentic features. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to numpy.mean([1, 2, 3]), a Python expression that uses the NumPy package and is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Instrumentation.">
+        <div class="fr-map"><span class="fr-map-t">An agent is defined in JSON with Python&nbsp;expressions. The 20 built&#8209;in commands cover workflow and agentic&nbsp;features.</span>
           <div class="fr-body">
             <div class="fr-out">
               <div class="fr-lines">
@@ -153,8 +154,8 @@
   <section class="section" id="search">
     <div class="container">
       <div class="section-head center">
-        <h2>Search matches a request to the agent built to handle&nbsp;it</h2>
-        <p><a href="search.html">Search</a> returns at most three matches, without calling an&nbsp;LLM. Recall shows how often the right agent is among them. See <a href="docs/search/search-quality.html">Search&nbsp;quality</a>.</p>
+        <h2>Search routes each request to the agent built to handle&nbsp;it</h2>
+        <p>A request is <a href="search.html">matched to the right agent</a> in under a second, using the descriptions you write, even among thousands of&nbsp;agents. An LLM cannot do this at scale: its <a href="docs/search/search-quality.html#why-selection-by-an-llm-does-not-scale">accuracy drops sharply</a> as the number of descriptions&nbsp;grows. See <a href="docs/search/search-quality.html">Search&nbsp;quality</a>.</p>
       </div>
       <div class="fa" role="img" aria-label="A request, Why did I get less money in March?, above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Below it, two results at three catalog sizes. With 100 agents: recall 95.9 percent, top-1 accuracy 87.2 percent. With 1,000 agents: recall 95.7 percent, top-1 accuracy 89.2 percent. With 10,000 agents: recall 88.1 percent, top-1 accuracy 73.0 percent. Beside these, on its own: latency, less than 1 second.">
         <div class="fa-ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg>Why did I get less money in&nbsp;March?</div>
@@ -182,7 +183,7 @@
           <div class="u1-apps">
             <article class="way mini">
               <h3>Browser chat</h3>
-              <p><a href="docs/gui/index.html">Tactet&nbsp;UI</a>, or <a href="docs/rest-api/clients.html">your&nbsp;own</a></p>
+              <p><a href="docs/gui/index.html">Tactet&nbsp;UI</a>, or <a href="docs/gui/building-a-ui-with-an-ai-assistant.html">build your own with&nbsp;AI</a></p>
               <a class="way-link" href="demo-search.html">Demo: Chat with agents</a>
             </article>
             <article class="way mini">
