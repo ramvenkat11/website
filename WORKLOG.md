@@ -4516,3 +4516,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Hero: title plus three lines
 - h1.hero-claim is now "Model-neutral platform for focused agents" (no full stop), in the title style (clamp 21-28px bold). The three statements are p.hero-lines with one span per line: 18px (17px at <=400), weight 500, body colour. .hero-tag rule removed; .hero-claims rules are now unused in index.html (left in the CSS). Line counts: title 1 line from 480 up, 2 balanced lines on phones; the three lines 1 line each down to 360, third wraps evenly at 320. Looked at 1280 light, 1000/860/700 dark, five phones light and dark; no overflow. md updated. Title tag/meta/og pass still deferred. Not deployed.
+
+## 2026-12-06: Hero title "Platform for focused AI agents"; three lines bold again
+- h1 now "Platform for focused AI agents". Ram liked how the three lines stood out before, so .hero-lines is ink colour, weight 650, clamp(18px,1.7vw,22px) (17px at <=400): bold like the title, one step smaller. My reading of "stood out"; he may want them larger. Title and all three lines are one line each from 360 up; at 320 title and third line wrap evenly. Looked at 1280 light and five phones light; no overflow at 9 widths. md updated. Not deployed.
