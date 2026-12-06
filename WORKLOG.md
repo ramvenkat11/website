@@ -4489,3 +4489,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Platform subtitle state link
 - "state" now -> docs/agent-execution/conversation-state.html, same as State in the figure (Ram). Not deployed.
+
+## 2026-12-06: Hero tagline
+- Added under the three hero statements: <p class="hero-tag">The model-neutral platform for focused AI agents.</p> (Ram picked candidate 1, placed below the statements). CSS .as-head .hero-tag in html/styles/styles.css (17px, body colour, balanced wrap). No link on "focused" (decided earlier: that link lives in the development subtitle). md updated. Rendered hero head at 9 widths light and dark: one line from 700 up, two balanced lines on phones, no overflow. Title/meta/og/h1 pass still deferred; tagline gives the title line. Not deployed.
