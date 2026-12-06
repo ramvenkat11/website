@@ -4471,3 +4471,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Search quality, skills paragraphs removed
 - Ram found the two paragraphs (short tool definitions; skill vs tool) distracting. Removed both from docsrc/search/search-quality.html; docs rebuilt (150 pages). Section is back to the three studies followed by "Even for a small set of agents". Not deployed.
+
+## 2026-12-06: Home platform section, first sentence
+- "You install the agent server in your organization" -> "You install the agent server from PyPI or from source" (Ram). "install" keeps its link to gettingstarted.html; PyPI and source are plain text. html/index.html and the content/pages copy updated. Not deployed.
