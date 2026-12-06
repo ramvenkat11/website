@@ -4507,3 +4507,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Platform subtitle, final wording
 - "The platform has two parts: an agent server in your organization that runs the agents, and a cloud service behind it that provides state, search and reporting. The agent server is stateless and asynchronous. Run one standalone for up to 80 simultaneous agent runs, or scale out in a load-balanced cluster. The agent server is source-available." Links unchanged (state, search, reporting, standalone, source-available). "behind it" kept on purpose: the licence says not to call the cloud service directly. html and md. Not deployed.
+
+## 2026-12-06: Hero third statement
+- "Use them from any client." -> "Use them in a chat or from a harness." (Ram: own apps not needed in hero; option 2). Measured line counts: one line from 412 up, two lines at 384 and below (first statement wraps from 375). The longer "Chat with them or use them from an agent harness." wrapped from 520 down, so not used. md updated. Hero aria-label not touched. Title/meta/og pass still deferred. Not deployed.
