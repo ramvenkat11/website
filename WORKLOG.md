@@ -4433,3 +4433,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-06 Home: agent figure title names the commands
 - html/index.html #framework-runtime figure title (.fr-map-t) is now "An agent is defined in JSON with Python expressions and 20 commands that cover agentic workflow and platform features"; the figure aria-label's second sentence says the same (was "written in JSONC with Python expressions"); content/pages/index.md in step.
 - Rendered the figure at nine widths light and dark; no overflow. Title: one line at 1280/1000, two at 860, three at 384, four at 320.
+
+## 2026-12-06 Home: agent figure title, two sentences
+- html/index.html .fr-map-t is now "An agent is defined in JSON with Python expressions.<br>Its 20 commands cover workflow steps and agentic features supported by the platform." Each sentence starts its own line. aria-label and content/pages/index.md in step. Rendered at nine widths light and dark; no overflow.
