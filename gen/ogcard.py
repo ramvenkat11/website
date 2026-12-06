@@ -33,8 +33,7 @@ d = ImageDraw.Draw(img)
 
 # headline: segments per line; "ink" and "muted" are flat, "accent" takes the blue-to-teal gradient over its own span
 LINES = [
-    [("Platform for focused", "ink")],
-    [("AI agents", "ink")],
+    [("Platform for focused AI agents", "ink")],
 ]
 def line_width(font, segs): return sum(font.getlength(t) for t, _ in segs)
 def draw_lines(img, x0, top, f, pitch, size):
