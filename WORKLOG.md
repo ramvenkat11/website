@@ -4524,3 +4524,10 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Now "An [LLM cannot do this] at scale." linking to search-quality.html#why-selection-by-an-llm-does-not-scale (Ram: no explaining on the home page). "See Search quality." kept after it. html and md. Not deployed.
 
 ## 2026-12-06: "See Search quality." removed from the search subtitle (html and md). Not deployed.
+
+## 2026-12-06: Title tag, meta, og text, footer tagline, social card
+- Home: <title> and og:title "Tactet — Platform for focused AI agents"; meta description = og:description, rewritten to follow the page (focused agents, AI-assisted development, scale to thousands, search routing, chat/harness/own code, agent server in your organization, model-neutral, enterprise controls).
+- Footer tagline on the 19 hand-written pages: "Platform for focused AI agents" (docs footer has no tagline).
+- Social card: gen/ogcard.py now draws html/images/og14.png with the new line; og:image -> og14.png and og:image:alt "Tactet, platform for focused AI agents." on the 19 pages and the gen/build.py template; docs rebuilt (150 pages). og13.png left in html/images (not deleted; nothing references it).
+- Old line still in: about.html (meta description, og:description, first paragraph, about.txt) and docsrc/introduction/what-is-tactet.html lead. Not touched; reported to Ram.
+- Not deployed.
