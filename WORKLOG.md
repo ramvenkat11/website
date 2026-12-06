@@ -4397,3 +4397,8 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Home scale subtitle middle sentence (placeholder resolved, Ram's wording): 'It is stateless and asynchronous, and scales horizontally.' with 'scales horizontally' linked to docs/introduction/how-the-platform-scales.html.
 - Home platform section (Ram's rewrite): title back to 'How the platform works'; subtitle 'You install the agent server in your organization. It is self-contained and has no dependency other than the cloud service. It runs the agents and calls your enterprise systems and LLMs. Every client talks to the agent server. The server is stateless and asynchronous, and scales horizontally.' Links: 'install the agent server' -> gettingstarted.html; 'scales horizontally' -> docs/introduction/how-the-platform-scales.html.
 - Link text narrowed to the word 'install' (Ram).
+
+## 2026-12-06 Docs: Building a UI with an AI assistant
+- New page docsrc/gui/building-a-ui-with-an-ai-assistant.html (last in the UI section of gen/toc.py): what to give the assistant (OpenAPI schema, MIT UI repo, REST API pages), starting instructions for a chat page, points to check. Lead says the Tactet UI is mostly AI generated.
+- docsrc/gui/how-the-gui-runs.html "Your own client": added a paragraph saying the same and linking to the new page.
+- Docs rebuilt (150 pages). Local only. Next: Ram decides the home "Browser chat" card wording and whether its "your own" link moves to the new page.
