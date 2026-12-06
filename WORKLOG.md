@@ -4474,3 +4474,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Home platform section, first sentence
 - "You install the agent server in your organization" -> "You install the agent server from PyPI or from source" (Ram). "install" keeps its link to gettingstarted.html; PyPI and source are plain text. html/index.html and the content/pages copy updated. Not deployed.
+
+## 2026-12-06: Home platform section subtitle
+- Ram went back to "in your organization" and added links: enterprise systems -> docs/profiles/overview.html, LLMs -> docs/llm/vendors.html (both targets already used on the home page). install and scales horizontally links unchanged. Not deployed.
