@@ -4457,3 +4457,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06 Home: search subtitle, LLM sentence
 - Now "An LLM cannot do this at scale: its [accuracy drops sharply] as the number of descriptions grows." (was "once it has to read hundreds of descriptions"). content/pages/index.md in step. Text-only, not rendered. The MTU-Bench bullet on the Search quality docs page stays (Ram: it is about an LLM choosing a tool from descriptions).
+
+## 2026-12-06 Home: search subtitle, Search sentence
+- Now "[Search] stays accurate among thousands, answers in under a second and uses no LLM tokens." (was "without calling an LLM"). content/pages/index.md in step. Text-only, not rendered.
