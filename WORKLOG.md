@@ -4495,3 +4495,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Hero tagline moved above, "AI" dropped
 - Ram: tagline looked silly below the statements, and "AI" is not needed. Now "The model-neutral platform for focused agents." as a small paragraph ABOVE the h1 (.as-head .hero-tag margin 0 auto 14px). I chose "above" myself; he did not name a place. md updated. Rendered 9 widths light+dark, no overflow; two balanced lines on phones. Not deployed.
+
+## 2026-12-06: Tagline without "The"
+- Now "Model-neutral platform for focused agents." (html and md). Not deployed.
