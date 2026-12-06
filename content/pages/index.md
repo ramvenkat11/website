@@ -50,7 +50,7 @@ Link: Writing an orchestrator
 
 ## How the platform works
 
-You install the agent server in your organization. It is self-contained and has no dependency other than the cloud service. It runs the agents and calls your enterprise systems and LLMs. Every client talks to the agent server. The server is stateless and asynchronous, and scales horizontally.
+The platform has two parts: an agent server in your organization, and a cloud service behind it that provides state, search and reporting. The agent server is stateless and asynchronous. It runs the agents and stays in sync. Run it standalone for up to 80 simultaneous agent runs, or scale out horizontally in a load-balanced cluster for larger loads. It is source-available.
 
 [figure: the architecture diagram. Your organization (Browser, Slack · Teams, Claude Code, REST client; agent server cluster; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Unchanged.]
 
