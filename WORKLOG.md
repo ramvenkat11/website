@@ -4460,3 +4460,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06 Home: search subtitle, Search sentence
 - Now "[Search] stays accurate among thousands, answers in under a second and uses no LLM tokens." (was "without calling an LLM"). content/pages/index.md in step. Text-only, not rendered.
+
+## 2026-12-06 Home: search subtitle, final for now
+- html/index.html #search subtitle: "A request is [matched to the right agent -> search.html] in under a second, using the descriptions you write, even among thousands of agents. An LLM cannot do this at scale: its [accuracy drops sharply -> search-quality.html#why-selection-by-an-llm-does-not-scale] as the number of descriptions grows. See [Search quality]." Three lines at desktop. content/pages/index.md in step. Rendered the section head at nine widths light and dark; no overflow.
+- "uses no LLM tokens" is no longer in the subtitle (Ram's draft dropped it).
