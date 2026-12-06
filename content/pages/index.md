@@ -26,7 +26,7 @@ A development environment is built into the platform. Explain the agentic workfl
 
 ## Search routes each request to the agent built to handle it
 
-A request is matched to the right agent in under a second, using the descriptions you write, even among thousands of agents. An LLM cannot do this at scale. See Search quality.
+A request is matched to the right agent in under a second, using the descriptions you write, even among thousands of agents. An LLM cannot do this at scale.
 
 [figure: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 95.9%, 95.7%, 88.1%. Row "Top-1 accuracy": 87.2%, 89.2%, 73.0%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
