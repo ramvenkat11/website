@@ -4522,3 +4522,5 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Search subtitle LLM sentence shortened
 - Now "An [LLM cannot do this] at scale." linking to search-quality.html#why-selection-by-an-llm-does-not-scale (Ram: no explaining on the home page). "See Search quality." kept after it. html and md. Not deployed.
+
+## 2026-12-06: "See Search quality." removed from the search subtitle (html and md). Not deployed.
