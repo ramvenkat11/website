@@ -4422,3 +4422,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - html/index.html #framework-runtime subtitle, second sentence: "Explain the agentic workflow of a single task, and [the AI writes -> demo-build.html] a [focused -> docs/introduction/tactet-agents.html] agent based on your enterprise systems and allowlist." content/pages/index.md in step. The focused link had been lost with the old hero paragraph.
 - Rendered the section head at nine widths light and dark; no overflow. At 320 the h2 second line "AI-assisted development" is a few px wider than the text column (fully visible, inside the page margin); it was so before this change.
 - Open with Ram: whether the hero gets a tagline (candidates discussed), which would also serve the deferred title/og pass.
+
+## 2026-12-06 Home: build demo link in the development subtitle
+- html/index.html #framework-runtime subtitle: "the AI writes" lost its link; last sentence is now "See [Agent development], or generate an agent of your own in the [Build with AI demo -> demo-build.html]." content/pages/index.md in step.
+- Rendered the section head at nine widths light and dark; no overflow. The subtitle is five lines at desktop widths.
