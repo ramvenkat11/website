@@ -135,6 +135,7 @@ TOC = [
         ("reports", "Reports"),
         ("account", "Admin and billing"),
         ("personal", "Profile and docs"),
+        ("building-a-ui-with-an-ai-assistant", "Building a UI with an AI assistant"),
     ]),
     ("rest-api", "REST API", [
         ("overview", "Overview"),

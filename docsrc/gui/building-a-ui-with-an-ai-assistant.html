@@ -1,0 +1,52 @@
+<p class="lead">An AI coding assistant can write a UI for Tactet from the agent server&rsquo;s OpenAPI schema. The Tactet UI itself, as it stands today, is mostly AI generated.</p>
+
+<p>A UI of your own is one more client of the <a href="../rest-api/overview.html">REST API</a>. The API is the same one the Tactet UI uses, so an assistant that has the schema can build anything the Tactet UI does: a search box in your intranet, a chat page with your branding, or a full application.</p>
+
+<h2>What to give the assistant</h2>
+<ul>
+  <li><strong>The OpenAPI schema.</strong> A running agent server serves it at <code>/openapi.json</code>. The schema names every endpoint and every request and response model, so the assistant does not have to guess them.</li>
+  <li><strong>The Tactet UI source.</strong> The <a href="https://github.com/tactet-ai/ui">UI repository</a> is open source under the MIT license. It is a working example of every call, written in React and TypeScript. You can clone it and have the assistant adapt it, or give it to the assistant as a reference for a UI in another framework. The end user search interface is a good part to start from.</li>
+  <li><strong>The REST API pages</strong> for the parts you are building: <a href="../rest-api/authentication.html">Authentication</a>, <a href="../rest-api/search.html">Search</a>, <a href="../rest-api/running-agents.html">Running agents</a>, <a href="../rest-api/streaming.html">Streaming</a> and <a href="../rest-api/conversations.html">Conversations</a>.</li>
+</ul>
+<x-code lang="bash">
+$ curl http://127.0.0.1:9020/openapi.json > openapi.json
+$ git clone https://github.com/tactet-ai/ui.git
+</x-code>
+
+<h2>Instructions to start from</h2>
+<p>These instructions describe a chat page for end users. Change them to describe the UI you want.</p>
+<x-code lang="text" title="A chat page for end users">
+Write a web UI in <your framework> for the Tactet agent server. Use only the endpoints
+and models in openapi.json. Do not invent endpoints, fields or values.
+
+  - Every call is a POST with a JSON body to BASE/api/..., where BASE is the address of
+    the agent server. Send only the fields an endpoint declares.
+  - Sign in with /api/auth/login. The server sets an HTTP-only session cookie. Send the
+    cookie on every call, and never store a token in the page.
+  - When a response has status 401, show the sign-in form, then repeat the call.
+  - Every response has "success". When it is false, show error.message to the user.
+  - For each request the user types, call /api/exec/search and run the first result with
+    /api/exec/execAgent. When search returns no result, say that no agent covers the
+    request.
+  - Put the request in inputs.request. Leave convid out to start a conversation, and
+    pass the convid of the last response to continue one.
+  - Call execAgent with "stream": true and read the response line by line. Show progress
+    lines as status, append data lines to the answer, and read resultCode and askInput
+    from the agent line.
+  - A text part is markdown. An image part is base64 with a mimeType.
+  - When resultCode is "ask", show a form built from askInput, and call execAgent again
+    with the same convid and the answers.
+  - Give the user a stop button that closes the connection.
+  - List the user's conversations in a side panel, with rename, pin and delete.
+</x-code>
+
+<h2>Points to check in the generated code</h2>
+<p>An assistant produces something plausible. Check these points against a running agent server.</p>
+<ul>
+  <li>The request goes in <code>inputs</code> under the name <code>request</code>. The request is not a top-level field.</li>
+  <li><code>convid</code> is left out to start a conversation. The field is not set to null and not set to an empty string.</li>
+  <li>An agent that asks needs the same <code>convid</code> on the next call, or the agent starts again from the beginning.</li>
+  <li>A streamed response is read as it arrives. Code that waits for the whole body shows nothing until the run ends.</li>
+  <li>A body with an unknown field is rejected with status 422, so a field the assistant invented fails on the first call.</li>
+  <li>A UI served from another origin than the agent server needs that origin among the server&rsquo;s allowed CORS origins when an administrator has narrowed them. See <a href="../rest-api/clients.html#a-client-in-a-browser">A client in a browser</a>.</li>
+</ul>
