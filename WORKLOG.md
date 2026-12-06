@@ -4417,3 +4417,8 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06 Docs: UI page retitled
 - gen/toc.py: docs/gui/building-a-ui-with-an-ai-assistant.html is now titled "Build with AI" (file name unchanged); link text in docsrc/gui/how-the-gui-runs.html follows. Docs rebuilt. Same title as Development > "Build with AI" (docs/development/build-with-ai.html); flagged to Ram.
+
+## 2026-12-06 Home: focused link back, in the development subtitle
+- html/index.html #framework-runtime subtitle, second sentence: "Explain the agentic workflow of a single task, and [the AI writes -> demo-build.html] a [focused -> docs/introduction/tactet-agents.html] agent based on your enterprise systems and allowlist." content/pages/index.md in step. The focused link had been lost with the old hero paragraph.
+- Rendered the section head at nine widths light and dark; no overflow. At 320 the h2 second line "AI-assisted development" is a few px wider than the text column (fully visible, inside the page margin); it was so before this change.
+- Open with Ram: whether the hero gets a tagline (candidates discussed), which would also serve the deferred title/og pass.
