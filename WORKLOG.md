@@ -4537,3 +4537,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: About opening sentence
 - "Tactet is a platform for focused AI agents, where you build, run and use them in one place." in the first paragraph, meta description and og:description of about.html, and about.txt (my paraphrase of Ram's line). Not deployed.
+
+## 2026-12-06: Social card on one line
+- gen/ogcard.py LINES is one line "Platform for focused AI agents"; size dropped from 72 to 68 to fit (996 of 1006 px). og14.png redrawn and looked at. Not deployed.
