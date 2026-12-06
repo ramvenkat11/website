@@ -66,10 +66,9 @@
     <div class="hero-bg"></div>
     <div class="container">
       <div class="hero-head as-head">
-        <h1 class="hero-claim">Model&#8209;neutral agent platform for the&nbsp;enterprise</h1>
-        <p class="hero-lead">Create lots of agents <a class="hero-attr" href="demo-build.html">with&nbsp;AI</a>, each <a class="hero-attr" href="docs/introduction/tactet-agents.html">focused</a> on a single task that can be expressed in a few&nbsp;sentences. The platform <a class="hero-attr" href="search.html">finds</a> and <a class="hero-attr" href="runtime.html">runs</a> the right agent for any&nbsp;request. Agents work together in a&nbsp;<a class="hero-attr" href="conversation.html">conversation</a>.</p>
+        <h1 class="hero-claim hero-claims"><span>Create a few focused agents&nbsp;today.</span> <span>Scale to thousands&nbsp;later.</span> <span>Use them from any&nbsp;client.</span></h1>
       </div>
-      <div class="appsrv" aria-label="Developers build, validate and publish agents, and describe them in English, for example Inventory, which reports stock levels by product and site, and Purchase orders, which raises a PO with an approved vendor. The Tactet agent platform holds the agents. Clients send requests to it: a first request, How many 7731s does Berlin have on the shelf?, is matched to Inventory, which answers Berlin has 42 units, below its reorder point of 60. A follow-up, Buy more from Acme, is matched to Purchase orders, which answers Done. PO-5519 buys 18 units of 7731 for Berlin.">
+      <div class="appsrv" aria-label="Developers build, validate and publish agents, and describe what each agent does, for example Inventory, which reports stock levels by product and site, and Purchase orders, which raises a PO with an approved vendor. The Tactet agent platform holds the agents. Clients send requests to it: a first request, How many 7731s does Berlin have on the shelf?, is matched to Inventory, which answers Berlin has 42 units, below its reorder point of 60. A follow-up, Buy more from Acme, is matched to Purchase orders, which answers Done. PO-5519 buys 18 units of 7731 for Berlin.">
         <div class="as-side as-dev">
           <div class="as-actor"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/></svg></span><span class="nm">Developers</span></div>
           <i class="rail"></i>
@@ -88,7 +87,7 @@
           <div class="as-flow l"><span class="lbl">How many 7731s does Berlin have on the shelf?</span><i class="ln"></i><span class="sub"><b class="as-agent">Inventory</b>: Berlin has 42 units, below its reorder point of 60.</span></div>
         </div>
         <div class="as-lane as-left as-r2">
-          <div class="as-flow r"><span class="lbl">Describe agents in English</span><i class="ln"></i><span class="sub"><b class="as-agent">Inventory</b>: Reports stock levels by product and site.</span><span class="sub"><b class="as-agent">Purchase orders</b>: Raises a PO with an approved vendor.</span></div>
+          <div class="as-flow r"><span class="lbl">Describe what each agent does</span><i class="ln"></i><span class="sub"><b class="as-agent">Inventory</b>: Reports stock levels by product and site.</span><span class="sub"><b class="as-agent">Purchase orders</b>: Raises a PO with an approved vendor.</span></div>
         </div>
         <div class="as-lane as-right as-r2">
           <div class="as-flow l"><span class="lbl">Buy more from Acme.</span><i class="ln"></i><span class="sub"><b class="as-agent">Purchase orders</b>: Done. PO&#8209;5519 buys 18 units of 7731 for Berlin.</span></div>
@@ -97,31 +96,11 @@
       <div class="hero-actions hero-cta"><a class="btn btn-blue" href="gettingstarted.html">Get started free</a><a class="btn btn-ghost" href="demo-search.html">Try the live demo</a></div>
     </div>
   </section>
-  <section class="section soft" id="search">
+  <section class="section soft" id="framework-runtime">
     <div class="container">
       <div class="section-head center">
-        <h2>Search matches a user request to the agent built to handle&nbsp;it</h2>
-        <p><a href="search.html">Search</a> returns at most three matches, without calling an&nbsp;LLM. Recall shows how often the right agent is among them. See <a href="docs/search/search-quality.html">Search&nbsp;quality</a>.</p>
-      </div>
-      <div class="fa" role="img" aria-label="A request, Why did I get less money in March?, above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Below it, two results at three catalog sizes. With 100 agents: recall 95.9 percent, top-1 accuracy 87.2 percent. With 1,000 agents: recall 95.7 percent, top-1 accuracy 89.2 percent. With 10,000 agents: recall 88.1 percent, top-1 accuracy 73.0 percent. Beside these, on its own: latency, less than 1 second.">
-        <div class="fa-ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg>Why did I get less money in&nbsp;March?</div>
-        <div class="fa-grid"><span>Vacation request</span><span>Invoice status</span><span class="hit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Payslips</span><span>Inventory</span><span>Part reorder</span><span>Ticket summary</span><span>Travel desk</span><span>Leave balance</span><span>Order status</span><span>Supplier lookup</span><span>Purchase orders</span><span>Contract review</span><span>Inventory count</span><span>Price check</span><span>Shipment tracking</span><span>Expense filing</span><span>Badge access</span><span>Asset request</span><span>Benefits enrollment</span><span>Onboarding</span><span>Timesheet</span><span>Credit check</span><span>Returns</span><span>Quote builder</span><span>Password reset</span><span>Room booking</span><span>Vendor onboarding</span><span>Budget check</span><span>Warranty lookup</span><span>Policy lookup</span><span>Incident report</span><span>Change request</span><span>Stock transfer</span><span>Delivery slot</span><span>Refund status</span><span>Lead lookup</span><span>Renewal quote</span><span>Training record</span><span>Safety check</span><span>Meeting notes</span><span>Shift roster</span><span>Tax form</span><span>Fleet booking</span><span>Access review</span><span>Price update</span><span>Shift swap</span><span>Customer lookup</span><span>Claim status</span><span>Parts catalog</span><span>Audit request</span><span>Visitor pass</span></div>
-        <div class="fa-foot">
-          <div class="fa-stats">
-            <i></i><strong>100 <em>agents</em></strong><strong>1,000 <em>agents</em></strong><strong>10,000 <em>agents</em></strong>
-            <span>Recall</span><b>95.9%</b><b>95.7%</b><b>88.1%</b>
-            <span>Top&#8209;1 accuracy</span><b>87.2%</b><b>89.2%</b><b>73.0%</b>
-          </div>
-          <div class="fa-speed"><b>&lt;&nbsp;1&nbsp;second</b><span>Latency</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="framework-runtime">
-    <div class="container">
-      <div class="section-head center">
-        <h2>A built&#8209;in development&nbsp;environment</h2>
-        <p>Build the agent <a href="demo-build.html">interactively with&nbsp;AI</a>, then validate and publish, all from the development&nbsp;environment. Many commands are platform features: <a href="docs/commands/ask.html"><code>ask</code></a> saves the agent&rsquo;s state and resumes after the user answers, <a href="docs/commands/memory.html"><code>memory</code></a> indexes long&#8209;term memories in a vector database and searches them, and <a href="docs/commands/llm.html"><code>llm</code></a> encapsulates the interaction with LLM&nbsp;vendors. See <a href="development.html">Agent&nbsp;development</a>.</p>
+        <h2>Create agents with AI&#8209;assisted&nbsp;development</h2>
+        <p>A development environment is built into the platform. Explain the agentic workflow, and <a href="demo-build.html">the AI writes the&nbsp;agent</a> based on your <a href="docs/profiles/overview.html">enterprise&nbsp;systems</a> and <a href="docs/runtime/allowlist.html">allowlist</a>. You can refine the generated agent in the code editor, then validate it with a sample request and publish&nbsp;it. See <a href="development.html">Agent&nbsp;development</a>.</p>
       </div>
       <div class="fr" aria-label="The structure of an agent and the 20 commands. An agent is written in JSONC with Python expressions. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to numpy.mean([1, 2, 3]), a Python expression that uses the NumPy package and is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Instrumentation.">
         <div class="fr-map"><span class="fr-map-t">An agent is defined in JSON with Python expressions</span>
@@ -171,38 +150,30 @@
       </div>
     </div>
   </section>
-  <section class="section soft" id="run-safely">
+  <section class="section" id="search">
     <div class="container">
       <div class="section-head center">
-        <h2>Agents run safely, repeatably and&nbsp;predictably</h2>
-        <p>An agent is static code. Its workflow is written once and published, not worked out by a model on each request. It must be validated with a sample request before it can be published. See <a href="runtime.html">Controlled&nbsp;runtime</a>.</p>
+        <h2>Search matches a request to the agent built to handle&nbsp;it</h2>
+        <p><a href="search.html">Search</a> returns at most three matches, without calling an&nbsp;LLM. Recall shows how often the right agent is among them. See <a href="docs/search/search-quality.html">Search&nbsp;quality</a>.</p>
       </div>
-      <div class="safe3" role="img" aria-label="Two pictures. Validation checks: static correctness passes, incorrect or unsafe Python is rejected, such as x.__class__, Python objects not in your allowlist are rejected, and the agent runs successfully without errors. Runtime controls: the time limit is a setting, shown as 60 seconds, and the LLM cost limit is a setting, shown as 1.00 US dollars. An agent reaches approved enterprise systems only, and secrets stay in your vault.">
-        <div class="s3-card">
-          <b>Validation checks</b>
-          <ul class="s3-code s3-rj">
-            <li class="ck"><b>Static correctness</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
-            <li class="no"><b>Incorrect or unsafe Python</b><span></span><em><code>x.__class__</code><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></em></li>
-            <li class="no"><b>Python objects not in your allowlist</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></em></li>
-            <li class="ck"><b>Runs successfully without errors</b><span></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></em></li>
-          </ul>
-        </div>
-        <div class="s3-card s3-run">
-          <b>Runtime controls</b>
-          <ul class="s3-code s3-rt">
-            <li><b>Time limit</b><span></span><em class="in"><i>60</i>seconds<svg class="stp" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l3-3 3 3M3 10l3 3 3-3"/></svg></em></li>
-            <li><b>LLM cost limit</b><span></span><em class="in"><i>1.00</i>US dollars<svg class="stp" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l3-3 3 3M3 10l3 3 3-3"/></svg></em></li>
-            <li><b>Enterprise systems</b><span></span><em class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Approved ones only</em></li>
-            <li><b>Secrets</b><span></span><em class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Stay in your vault</em></li>
-          </ul>
+      <div class="fa" role="img" aria-label="A request, Why did I get less money in March?, above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Below it, two results at three catalog sizes. With 100 agents: recall 95.9 percent, top-1 accuracy 87.2 percent. With 1,000 agents: recall 95.7 percent, top-1 accuracy 89.2 percent. With 10,000 agents: recall 88.1 percent, top-1 accuracy 73.0 percent. Beside these, on its own: latency, less than 1 second.">
+        <div class="fa-ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg>Why did I get less money in&nbsp;March?</div>
+        <div class="fa-grid"><span>Vacation request</span><span>Invoice status</span><span class="hit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Payslips</span><span>Inventory</span><span>Part reorder</span><span>Ticket summary</span><span>Travel desk</span><span>Leave balance</span><span>Order status</span><span>Supplier lookup</span><span>Purchase orders</span><span>Contract review</span><span>Inventory count</span><span>Price check</span><span>Shipment tracking</span><span>Expense filing</span><span>Badge access</span><span>Asset request</span><span>Benefits enrollment</span><span>Onboarding</span><span>Timesheet</span><span>Credit check</span><span>Returns</span><span>Quote builder</span><span>Password reset</span><span>Room booking</span><span>Vendor onboarding</span><span>Budget check</span><span>Warranty lookup</span><span>Policy lookup</span><span>Incident report</span><span>Change request</span><span>Stock transfer</span><span>Delivery slot</span><span>Refund status</span><span>Lead lookup</span><span>Renewal quote</span><span>Training record</span><span>Safety check</span><span>Meeting notes</span><span>Shift roster</span><span>Tax form</span><span>Fleet booking</span><span>Access review</span><span>Price update</span><span>Shift swap</span><span>Customer lookup</span><span>Claim status</span><span>Parts catalog</span><span>Audit request</span><span>Visitor pass</span></div>
+        <div class="fa-foot">
+          <div class="fa-stats">
+            <i></i><strong>100 <em>agents</em></strong><strong>1,000 <em>agents</em></strong><strong>10,000 <em>agents</em></strong>
+            <span>Recall</span><b>95.9%</b><b>95.7%</b><b>88.1%</b>
+            <span>Top&#8209;1 accuracy</span><b>87.2%</b><b>89.2%</b><b>73.0%</b>
+          </div>
+          <div class="fa-speed"><b>&lt;&nbsp;1&nbsp;second</b><span>Latency</span></div>
         </div>
       </div>
     </div>
   </section>
-  <section class="section" id="use">
+  <section class="section soft" id="use">
     <div class="container">
       <div class="section-head center">
-        <h2>Orchestrate from a conversation, a harness or your own&nbsp;code</h2>
+        <h2>Use agents from a conversation, a harness or your own&nbsp;code</h2>
       </div>
       <div class="u1">
         <div class="u1-text">
@@ -245,14 +216,14 @@
       </div>
     </div>
   </section>
-  <section class="section soft" id="user-interfaces">
+  <section class="section" id="user-interfaces">
     <div class="container">
       <div class="section-head center">
         <h2>How the platform&nbsp;works</h2>
-        <p>The platform has two parts: an agent server in your organization, and a cloud service behind&nbsp;it. The self&#8209;contained agent server runs the agents and serves the&nbsp;UI, with no dependencies to set&nbsp;up. Run one server, or scale out in a load-balanced cluster. Agents always run with the <a href="docs/runtime/overview.html#how-a-change-reaches-every-agent-server">latest&nbsp;settings</a>.</p>
+        <p>You <a href="gettingstarted.html">install</a> the agent server in your organization. It is self&#8209;contained and has no dependency other than the cloud&nbsp;service. It runs the agents and calls your enterprise systems and&nbsp;LLMs. Every client talks to the agent&nbsp;server. The server is stateless and asynchronous, and <a href="docs/introduction/how-the-platform-scales.html">scales&nbsp;horizontally</a>.</p>
       </div>
       <div class="ui-fig">
-      <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has two parts: an agent server in your organization, which also serves the UI, and a cloud service, which is shared or dedicated. The parts are drawn in the same dark colour. A browser running the UI, used by users, developers and admins, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls enterprise systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server keeps no state: an encrypted link connects it to the cloud service, which provides state, search and reports.">
+      <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has two parts: an agent server in your organization, which also serves the UI, and a cloud service, which is shared or dedicated. The parts are drawn in the same dark colour. A browser running the UI, used by users, developers and admins, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls enterprise systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server is stateless and async: an encrypted link connects it to the cloud service, which provides state, search and reports.">
           <div class="arch-flow">
             <div class="arch-org">
             <span class="arch-org-lbl">Your organization</span>
@@ -267,6 +238,7 @@
             <div class="cc-main">
               <div class="arch-node cc-server">
                 <div class="cc-server-head"><span class="cc-cluster" aria-hidden="true"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg></i><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg></i><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg></i></span><strong>Agent server cluster</strong></div>
+                <span class="cc-server-links cc-server-traits">Stateless<i class="sep">&nbsp;&middot; </i>Async</span>
                 <span class="cc-server-links"><a href="docs/getting-started/registering-and-downloading.html#install">pip</a><i class="sep">&nbsp;&middot; </i><a href="docs/getting-started/registering-and-downloading.html#to-install-from-the-source">GitHub</a></span>
               </div>
               <div class="arch-sys">
@@ -298,7 +270,7 @@
     </div>
   </section>
 
-  <section class="section" id="platform">
+  <section class="section soft" id="platform">
     <div class="container">
       <div class="section-head center">
         <h2>Built for enterprise&nbsp;operations</h2>

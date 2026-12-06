@@ -1,0 +1,26 @@
+<p class="lead">An agent server is a single asynchronous process that keeps no state. One agent server runs many agents at the same time, and more agent servers behind a load balancer carry more load.</p>
+
+<h2>The design</h2>
+<p>An agent server runs as one asynchronous process and uses one processor core. An agent run spends most of its time waiting: for an LLM to answer, or for an API, a database or an MCP server in your organization. All of these calls are asynchronous, so a waiting run costs the agent server almost nothing, and one process carries many runs at the same time.</p>
+<p>An agent server keeps no state of its own. Agent definitions, configuration and conversation state are kept in the <a href="parts-of-the-system.html">cloud service</a>, which is scalable by design. Any agent server can take any request, and a follow-up in a conversation can be served by a different agent server from the one that served the first request.</p>
+<p>Capacity grows by adding agent servers behind a load balancer. The agent servers keep themselves in sync: each one picks up a change to the configuration or to a profile before its next agent run; see <a href="../runtime/overview.html">Runtime sync</a>. A load balancer checks an agent server with <a href="../system-management/agent-servers.html#health"><code>GET /health</code></a>, which the agent server answers by itself, without sign-in. See <a href="../system-management/agent-servers.html#running-many-agent-servers">Running many agent servers</a>.</p>
+
+<h2>What one agent server carries</h2>
+<p>In a load test, one agent server ran on a Google Cloud machine with 2 vCPUs, and the number of agents running on it at the same time was raised step by step. The agent server used one core, and the second vCPU was left to the operating system. The load was 10 published agents that call an LLM, run by 30 users in three-turn conversations against the cloud service.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Agents at once</th><th>Runs per second</th><th>Median time added</th><th>Failed runs</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>0.3</td><td>0.29 s</td><td>0</td></tr>
+<tr><td>25</td><td>7.5</td><td>0.28 s</td><td>0</td></tr>
+<tr><td>50</td><td>14.7</td><td>0.31 s</td><td>0</td></tr>
+<tr><td>80</td><td>23.8</td><td>0.32 s</td><td>0</td></tr>
+<tr><td>100</td><td>26.2</td><td>0.60 s</td><td>0</td></tr>
+</tbody></table></div>
+<p>The time added is what Tactet added to each run: everything except the LLM's own time to answer. It includes the agent server's work and its calls to the cloud service.</p>
+<ul>
+  <li><strong>From 1 to 80 agents at once, the time added barely moves.</strong> The median rises by 0.03 seconds.</li>
+  <li><strong>At 80 agents at once, the agent server completes about 24 runs per second,</strong> with no failed runs.</li>
+  <li><strong>Throughput levels off at about 26 runs per second</strong> from 90 agents at once. Beyond that, more agents make each run wait longer.</li>
+  <li><strong>The agent server process used about 140 MB of memory</strong> at every level.</li>
+</ul>
+<p>A single agent server handles considerable load, probably hundreds of users, depending on how they use the platform. How long an agent runs depends on the agent and on the LLMs and systems it calls. Please run your own tests to size your cluster.</p>

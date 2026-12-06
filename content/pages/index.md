@@ -4,35 +4,29 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 ## Hero
 
-# Model-neutral agent platform for the enterprise
+# Create a few focused agents today. Scale to thousands later. Use them from any client.
 
-Create lots of agents with AI, each focused on a single task that can be expressed in a few sentences. The platform finds and runs the right agent for any request. Agents work together in a conversation.
+[the heading is three statements, one per line; no paragraph under it]
 
 [two buttons under the hero figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
 [figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Agents".
-Left arrows: "Build, validate, publish agents" and "Describe agents in English" (Inventory: Reports stock levels by product and site. Purchase orders: Raises a PO with an approved vendor.)
+Left arrows: "Build, validate, publish agents" and "Describe what each agent does" (Inventory: Reports stock levels by product and site. Purchase orders: Raises a PO with an approved vendor.)
 Right arrows: "How many 7731s does Berlin have on the shelf?" (Inventory: Berlin has 42 units, below its reorder point of 60.) and "Buy more from Acme." (Purchase orders: Done. PO-5519 buys 18 units of 7731 for Berlin.)]
 
-## Search matches a user request to the agent built to handle it
+## Create agents with AI-assisted development
+
+A development environment is built into the platform. Explain the agentic workflow, and the AI writes the agent based on your enterprise systems and allowlist. You can refine the generated agent in the code editor, then validate it with a sample request and publish it. See Agent development.
+
+[figure, titled "An agent is defined in JSON with Python expressions": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
+
+## Search matches a request to the agent built to handle it
 
 Search returns at most three matches, without calling an LLM. Recall shows how often the right agent is among them. See Search quality.
 
 [figure: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 95.9%, 95.7%, 88.1%. Row "Top-1 accuracy": 87.2%, 89.2%, 73.0%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
-## A built-in development environment
-
-Build the agent interactively with AI, then validate and publish, all from the development environment. Many commands are platform features: ask saves the agent's state and resumes after the user answers, memory indexes long-term memories in a vector database and searches them, and llm encapsulates the interaction with LLM vendors. See Agent development.
-
-[figure, titled "An agent is defined in JSON with Python expressions": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
-
-## Agents run safely, repeatably and predictably
-
-An agent is static code. Its workflow is written once and published, not worked out by a model on each request. It must be validated with a sample request before it can be published. See Controlled runtime.
-
-[figure: two pictures. "Validation checks", four rows: "Static correctness" (tick); "Incorrect or unsafe Python, x.__class__" (red cross); "Python objects not in your allowlist" (red cross); "Runs successfully without errors" (tick). "Runtime controls", four rows: "Time limit" with an input box showing 60 seconds; "LLM cost limit" with an input box showing 1.00 US dollars; "Enterprise systems, Approved ones only"; "Secrets, Stay in your vault".]
-
-## Orchestrate from a conversation, a harness or your own code
+## Use agents from a conversation, a harness or your own code
 
 ### Conversation
 
@@ -56,7 +50,7 @@ Link: Writing an orchestrator
 
 ## How the platform works
 
-The platform has two parts: an agent server in your organization, and a cloud service behind it. The self-contained agent server runs the agents and serves the UI, with no dependencies to set up. Run one server, or scale out in a load-balanced cluster. Agents always run with the latest settings.
+You install the agent server in your organization. It is self-contained and has no dependency other than the cloud service. It runs the agents and calls your enterprise systems and LLMs. Every client talks to the agent server. The server is stateless and asynchronous, and scales horizontally.
 
 [figure: the architecture diagram. Your organization (Browser, Slack · Teams, Claude Code, REST client; agent server cluster; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Unchanged.]
 

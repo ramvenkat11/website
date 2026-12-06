@@ -10,6 +10,7 @@ TOC = [
         ("tactet-agents", "Focused agents"),
         ("parts-of-the-system", "Parts of the system"),
         ("how-it-fits-together", "How it fits together"),
+        ("how-the-platform-scales", "How the platform scales"),
     ]),
     ("getting-started", "Getting started", [
         ("registering-and-downloading", "Creating an account and downloading"),

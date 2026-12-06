@@ -191,6 +191,7 @@
       </figure>
       <div class="fw-text">
         <p>A command is a key, and its value contains the command&rsquo;s fields: an object for most commands, and a single value for simple ones such as <code>progress</code> and <code>trace</code>. To use a command a second time in the same function, add a suffix after a dot: <code>api</code>, then <code>api.2</code>. The <a href="docs/agent-definition/syntax.html">syntax</a> and <a href="docs/agent-definition/structure.html">structure</a> pages explain all the rules.</p>
+        <p>Many commands are platform features: <a href="docs/commands/ask.html"><code>ask</code></a> saves the agent&rsquo;s state and resumes after the user answers, <a href="docs/commands/memory.html"><code>memory</code></a> indexes long&#8209;term memories in a vector database and searches them, and <a href="docs/commands/llm.html"><code>llm</code></a> encapsulates the interaction with LLM vendors.</p>
         <p>Every run starts in <code>main</code>. Another function runs when a function calls it with <code>func</code> or <code>parallel</code>, or when an LLM calls it as a tool.</p>
       </div>
     </div>
