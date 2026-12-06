@@ -1,11 +1,11 @@
-"""Draws the social card html/images/og13.png (1200x630): the wordmark from gen/wordmark.py,
+"""Draws the social card html/images/og14.png (1200x630): the wordmark from gen/wordmark.py,
 the home page heading (which is the tagline), and the address. Run with the system python3 (needs PIL)."""
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 import math
 import os
 from wordmark import draw_wordmark
 W, H = 1200, 630
-OUT_NAME = "og13.png"
+OUT_NAME = "og14.png"
 BASE = (9, 15, 29); GLOW = (28, 48, 93); INK = (238, 243, 251); MUTED = (138, 154, 182)
 BLUE = (77, 141, 255); TEAL = (45, 212, 191); RULE = (34, 44, 66)
 FONT = "/System/Library/Fonts/HelveticaNeue.ttc"
@@ -33,8 +33,8 @@ d = ImageDraw.Draw(img)
 
 # headline: segments per line; "ink" and "muted" are flat, "accent" takes the blue-to-teal gradient over its own span
 LINES = [
-    [("Model-neutral agent platform", "ink")],
-    [("for the enterprise", "ink")],
+    [("Platform for focused", "ink")],
+    [("AI agents", "ink")],
 ]
 def line_width(font, segs): return sum(font.getlength(t) for t, _ in segs)
 def draw_lines(img, x0, top, f, pitch, size):
