@@ -4483,3 +4483,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Change control card reverted
 - Ram asked to revert: the card again ends "Profiles and prompts live outside the agent, so the same agent runs in dev and prod." (html and md). Not deployed.
+
+## 2026-12-06: Home platform subtitle, two-parts version
+- Subtitle of "How the platform works" replaced with Ram's line: "The platform has two parts: ... provides state, search and reporting. The agent server is stateless and asynchronous. It runs the agents and stays in sync. Run it standalone for up to 80 simultaneous agent runs, or scale out horizontally in a load-balanced cluster for larger loads. It is source-available." Links: state -> docs/security/data-privacy.html, search -> search.html, reporting -> docs/reports/index.html (my pick, already used on the page), stays in sync -> docs/runtime/overview.html, standalone -> docs/introduction/how-the-platform-scales.html, source-available -> github.com/tactet-ai/agent-server. install link gone from this section. md updated. Not deployed.
