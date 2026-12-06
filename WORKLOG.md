@@ -4354,3 +4354,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Open: whether section titles should echo the three claims. Not deployed.
 - Home section title: "Use agents from a conversation, a harness or your own code" (was "Orchestrate from..."), Ram's ok. Search title stays: it must say requests are matched to agents, people do not search for agents.
 - Home development section: title "Create agents with AI-assisted development"; subtitle now opens "A development environment is built into the platform: build the agent interactively, then validate and publish it." All five links kept (demo-build, ask, memory, llm, development). Text-only, no render.
+
+## 2026-12-05 demo-build profiles note (done)
+- html/demo-build.html: new note paragraph under the cards defines a profile (link docs/profiles/index.html) and says how the demo differs from the product (agent generated knowing the account: chosen profiles, expression allowlist, other guardrails; link docs/development/build-with-ai.html#what-it-knows; the demo knows only the LLM profiles of a demo account, verified in s2odemo app.py usedProfiles). "Keep in mind" prompts bullet no longer mentions profiles. content/pages/demo-build.txt follows. Meta description unchanged (still accurate). Rendered nine widths light and dark. Not deployed.
