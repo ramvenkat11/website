@@ -4407,3 +4407,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - docsrc/gui/building-a-ui-with-an-ai-assistant.html rewritten from content/docs-prompt-building-a-ui.md (written by the UI session): four new sections (how the Tactet UI calls the server, generating the client, the functions a chat page uses, streaming with the generated types), three new instruction lines, corrected search and ask lines, four new points to check.
 - The code blocks in the prompt file had been collapsed onto single lines by a formatter; line breaks were restored by hand. No agent server version is named on the page.
 - Docs rebuilt (150 pages). Local only.
+
+## 2026-12-06 Demo dropdown: Ask the docs
+- Fourth link "Ask the docs" added to the Demo dropdown, to docs/index.html (the docs front page with the question box): 19 site pages (html/*.html, html/legal/*.html) and the docs header in gen/build.py. Docs rebuilt. Local only, not rendered yet.
