@@ -4510,3 +4510,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Hero third statement
 - "Use them from any client." -> "Use them in a chat or from a harness." (Ram: own apps not needed in hero; option 2). Measured line counts: one line from 412 up, two lines at 384 and below (first statement wraps from 375). The longer "Chat with them or use them from an agent harness." wrapped from 520 down, so not used. md updated. Hero aria-label not touched. Title/meta/og pass still deferred. Not deployed.
+
+## 2026-12-06: Hero: tagline styled as a title, "focused" dropped from statement 1
+- Statement 1 now "Create a few agents today." (tagline above carries "focused"). .hero-tag keeps 17px but takes the statements style: ink colour, weight 700, letter-spacing -0.025em, line-height 1.3. I read "keep the same size" as its own 17px. Statement 1 now one line at every width; statement 3 two lines at 384 and below. Looked at 1280 light and five phone widths dark; no overflow. md updated. Not deployed.
