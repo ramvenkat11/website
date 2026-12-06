@@ -4501,3 +4501,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: "stays in sync" moved to Change control
 - Platform subtitle: "It runs the agents." (sync removed). Change control card: added "Agent servers in a cluster stay in sync." (link docs/runtime/overview.html) after the audit log sentence; the Profiles and prompts sentence kept (Ram reverted its removal earlier). html and md. Not deployed.
+
+## 2026-12-06: Change control card shortened to 4 lines
+- Card: "Agents are versioned. An audit log records every change. Agent servers stay in sync. Profiles and prompts live outside the agent, so the same agent runs in dev and prod." ("who changed what, and when" and "in a cluster" cut). Line counts per card measured at 9 widths: 4 at 1280 like the others; never more than the tallest sibling. Looked at 1280 light, 384 dark. html and md. Not deployed.
