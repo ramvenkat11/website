@@ -4498,3 +4498,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Tagline without "The"
 - Now "Model-neutral platform for focused agents." (html and md). Not deployed.
+
+## 2026-12-06: "stays in sync" moved to Change control
+- Platform subtitle: "It runs the agents." (sync removed). Change control card: added "Agent servers in a cluster stay in sync." (link docs/runtime/overview.html) after the audit log sentence; the Profiles and prompts sentence kept (Ram reverted its removal earlier). html and md. Not deployed.
