@@ -4386,3 +4386,9 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Home scale section subtitle (Ram's edit): pip install / cloud state / encrypted / 'cloud scalable by design' sentences removed; ends 'See Security and privacy.' (link docs/security/index.html).
 - Home scale section subtitle (Ram's edit): 'nothing else to run' and the Security link out; ends 'It is self-contained and installs with pip install tactet.' (install link).
 - Home scale subtitle: 'your systems' -> 'your enterprise systems'. PLACEHOLDER (Ram): the middle sentence ('The agent server is stateless and fully async: one vCPU runs many agents at the same time, and more servers behind a load balancer add capacity.') is to be rewritten when the scale test results are published.
+
+## 2026-12-05 Docs: Introduction > How the platform scales (new page)
+- New docsrc/introduction/how-the-platform-scales.html, added to gen/toc.py after "How it fits together"; docs rebuilt (149 pages). Source: content/agent_server_capacity_test.md (Ram's new test: one agent server, 2 vCPU GCP machine, 80 agents at once, ~24 runs/s, 0 failed, ~0.3 s added, levels off ~26 runs/s, ~140 MB). Short version only: design (single async process on one core; runs wait on LLM and async calls to enterprise systems; stateless; cloud scalable by design; add servers behind a load balancer), five-row results table, four takeaways, planning figure. Left out: method, pool settings, sizing formula.
+- Rendered at 1280 light and 375 light; no overflow at 1280/860/375/320.
+- OPEN: docs page system-management/agent-server-sizing.html (old test: 50 runs/s, 107-165 MB) still exists, is in the toc and is linked from agent-servers.html; it now disagrees with the new page. Ram removed content/agent_server_sizing.md only. Asked whether to remove the docs page (needs his permission).
+- Next candidates: home scale section middle sentence + "See" link to the new page; test numbers on the home page.
