@@ -4531,3 +4531,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Social card: gen/ogcard.py now draws html/images/og14.png with the new line; og:image -> og14.png and og:image:alt "Tactet, platform for focused AI agents." on the 19 pages and the gen/build.py template; docs rebuilt (150 pages). og13.png left in html/images (not deleted; nothing references it).
 - Old line still in: about.html (meta description, og:description, first paragraph, about.txt) and docsrc/introduction/what-is-tactet.html lead. Not touched; reported to Ram.
 - Not deployed.
+
+## 2026-12-06: Old tagline removed everywhere
+- "Tactet is a model-neutral agent platform for the enterprise" -> "Tactet is a platform for focused AI agents" in about.html (meta description, og:description, first paragraph), content/pages/about.txt, docsrc/introduction/what-is-tactet.html lead (docs rebuilt, 150). No page under html/ carries the old line now. gen/linkedin_banner.py still has TITLE "Agent platform for the enterprise" (LinkedIn art, not the site; not touched). og13.png unchanged; og14.png is a new file. Not deployed.
