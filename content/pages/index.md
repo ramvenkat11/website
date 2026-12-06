@@ -4,9 +4,13 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 ## Hero
 
-# Create a few focused agents today. Scale to thousands later. Use them from any client.
+# Platform for focused AI agents
 
-[the heading is three statements, one per line; no paragraph under it]
+Create a few agents today.
+Scale to thousands later.
+Use them in a chat or from a harness.
+
+[the heading is the title; the three lines under it are smaller, one per line]
 
 [two buttons under the hero figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
@@ -22,7 +26,7 @@ A development environment is built into the platform. Explain the agentic workfl
 
 ## Search routes each request to the agent built to handle it
 
-A request is matched to the right agent in under a second, using the descriptions you write, even among thousands of agents. An LLM cannot do this at scale: its accuracy drops sharply as the number of descriptions grows. See Search quality.
+A request is matched to the right agent in under a second, using the descriptions you write, even among thousands of agents. An LLM cannot do this at scale. See Search quality.
 
 [figure: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 95.9%, 95.7%, 88.1%. Row "Top-1 accuracy": 87.2%, 89.2%, 73.0%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
@@ -50,7 +54,7 @@ Link: Writing an orchestrator
 
 ## How the platform works
 
-The platform has two parts: an agent server in your organization, and a cloud service behind it that provides state, search and reporting. The agent server is stateless and asynchronous. It runs the agents and stays in sync. Run it standalone for up to 80 simultaneous agent runs, or scale out horizontally in a load-balanced cluster for larger loads. It is source-available.
+The platform has two parts: an agent server in your organization that runs the agents, and a cloud service behind it that provides state, search and reporting. The agent server is stateless and asynchronous. Run one standalone for up to 80 simultaneous agent runs, or scale out in a load-balanced cluster. The agent server is source-available.
 
 [figure: the architecture diagram. Your organization (Browser, Slack · Teams, Claude Code, REST client; agent server cluster; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Unchanged.]
 
@@ -66,7 +70,7 @@ Four roles: users, developers, administrators and owners. Service accounts for b
 
 ### Change control
 
-Agents are versioned. An audit log records who changed what, and when. Profiles and prompts live outside the agent, so the same agent runs in dev and prod.
+Agents are versioned. An audit log records every change. Agent servers stay in sync. Profiles and prompts live outside the agent, so the same agent runs in dev and prod.
 
 ### Model neutrality
 

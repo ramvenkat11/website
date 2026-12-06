@@ -67,7 +67,8 @@
     <div class="hero-bg"></div>
     <div class="container">
       <div class="hero-head as-head">
-        <h1 class="hero-claim hero-claims"><span>Create a few focused agents&nbsp;today.</span> <span>Scale to thousands&nbsp;later.</span> <span>Use them from any&nbsp;client.</span></h1>
+        <h1 class="hero-claim">Platform for focused AI&nbsp;agents</h1>
+        <p class="hero-lines"><span>Create a few agents&nbsp;today.</span> <span>Scale to thousands&nbsp;later.</span> <span>Use them in a chat or from a&nbsp;harness.</span></p>
       </div>
       <div class="appsrv" aria-label="Developers build, validate and publish agents, and describe what each agent does, for example Inventory, which reports stock levels by product and site, and Purchase orders, which raises a PO with an approved vendor. The Tactet agent platform holds the agents. Clients send requests to it: a first request, How many 7731s does Berlin have on the shelf?, is matched to Inventory, which answers Berlin has 42 units, below its reorder point of 60. A follow-up, Buy more from Acme, is matched to Purchase orders, which answers Done. PO-5519 buys 18 units of 7731 for Berlin.">
         <div class="as-side as-dev">
@@ -155,7 +156,7 @@
     <div class="container">
       <div class="section-head center">
         <h2>Search routes each request to the agent built to handle&nbsp;it</h2>
-        <p>A request is <a href="search.html">matched to the right agent</a> in under a second, using the descriptions you write, even among thousands of&nbsp;agents. An LLM cannot do this at scale: its <a href="docs/search/search-quality.html#why-selection-by-an-llm-does-not-scale">accuracy drops sharply</a> as the number of descriptions&nbsp;grows. See <a href="docs/search/search-quality.html">Search&nbsp;quality</a>.</p>
+        <p>A request is <a href="search.html">matched to the right agent</a> in under a second, using the descriptions you write, even among thousands of&nbsp;agents. An <a href="docs/search/search-quality.html#why-selection-by-an-llm-does-not-scale">LLM cannot do this</a> at&nbsp;scale. See <a href="docs/search/search-quality.html">Search&nbsp;quality</a>.</p>
       </div>
       <div class="fa" role="img" aria-label="A request, Why did I get less money in March?, above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Below it, two results at three catalog sizes. With 100 agents: recall 95.9 percent, top-1 accuracy 87.2 percent. With 1,000 agents: recall 95.7 percent, top-1 accuracy 89.2 percent. With 10,000 agents: recall 88.1 percent, top-1 accuracy 73.0 percent. Beside these, on its own: latency, less than 1 second.">
         <div class="fa-ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg>Why did I get less money in&nbsp;March?</div>
@@ -221,7 +222,7 @@
     <div class="container">
       <div class="section-head center">
         <h2>How the platform&nbsp;works</h2>
-        <p>The platform has two parts: an agent server in your organization, and a cloud service behind it that provides <a href="docs/agent-execution/conversation-state.html">state</a>, <a href="search.html">search</a> and <a href="docs/reports/index.html">reporting</a>. The agent server is stateless and&nbsp;asynchronous. It runs the agents and <a href="docs/runtime/overview.html">stays in&nbsp;sync</a>. Run it <a href="docs/introduction/how-the-platform-scales.html">standalone</a> for up to 80 simultaneous agent runs, or scale out horizontally in a load&#8209;balanced cluster for larger&nbsp;loads. It is <a href="https://github.com/tactet-ai/agent-server" target="_blank" rel="noopener">source&#8209;available</a>.</p>
+        <p>The platform has two parts: an agent server in your organization that runs the agents, and a cloud service behind it that provides <a href="docs/agent-execution/conversation-state.html">state</a>, <a href="search.html">search</a> and <a href="docs/reports/index.html">reporting</a>. The agent server is stateless and&nbsp;asynchronous. Run one <a href="docs/introduction/how-the-platform-scales.html">standalone</a> for up to 80 simultaneous agent runs, or scale out in a load&#8209;balanced&nbsp;cluster. The agent server is <a href="https://github.com/tactet-ai/agent-server" target="_blank" rel="noopener">source&#8209;available</a>.</p>
       </div>
       <div class="ui-fig">
       <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has two parts: an agent server in your organization, which also serves the UI, and a cloud service, which is shared or dedicated. The parts are drawn in the same dark colour. A browser running the UI, used by users, developers and admins, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls enterprise systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server is stateless and async: an encrypted link connects it to the cloud service, which provides state, search and reports.">
@@ -290,7 +291,7 @@
         <article class="pcard">
           <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M2 12h6.5M15.5 12H22"/></svg></div>
           <h3>Change control</h3>
-          <p>Agents are <a href="docs/development/publishing.html#versions">versioned</a>. An <a href="docs/system-management/audit-log.html">audit log</a> records who changed what, and when. <a href="docs/profiles/overview.html">Profiles</a> and <a href="docs/agent-definition/prompts.html">prompts</a> live outside the agent, so the same agent runs in dev and&nbsp;prod.</p>
+          <p>Agents are <a href="docs/development/publishing.html#versions">versioned</a>. An <a href="docs/system-management/audit-log.html">audit log</a> records every change. Agent servers <a href="docs/runtime/overview.html">stay in&nbsp;sync</a>. <a href="docs/profiles/overview.html">Profiles</a> and <a href="docs/agent-definition/prompts.html">prompts</a> live outside the agent, so the same agent runs in dev and&nbsp;prod.</p>
         </article>
         <article class="pcard">
           <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div>
