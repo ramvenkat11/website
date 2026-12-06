@@ -4513,3 +4513,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Hero: tagline styled as a title, "focused" dropped from statement 1
 - Statement 1 now "Create a few agents today." (tagline above carries "focused"). .hero-tag keeps 17px but takes the statements style: ink colour, weight 700, letter-spacing -0.025em, line-height 1.3. I read "keep the same size" as its own 17px. Statement 1 now one line at every width; statement 3 two lines at 384 and below. Looked at 1280 light and five phone widths dark; no overflow. md updated. Not deployed.
+
+## 2026-12-06: Hero: title plus three lines
+- h1.hero-claim is now "Model-neutral platform for focused agents" (no full stop), in the title style (clamp 21-28px bold). The three statements are p.hero-lines with one span per line: 18px (17px at <=400), weight 500, body colour. .hero-tag rule removed; .hero-claims rules are now unused in index.html (left in the CSS). Line counts: title 1 line from 480 up, 2 balanced lines on phones; the three lines 1 line each down to 360, third wraps evenly at 320. Looked at 1280 light, 1000/860/700 dark, five phones light and dark; no overflow. md updated. Title tag/meta/og pass still deferred. Not deployed.
