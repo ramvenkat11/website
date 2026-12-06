@@ -4439,3 +4439,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06 Home: agent figure title on one line
 - html/index.html .fr-map-t is now "An agent is defined in JSON with Python expressions. Its 20 commands cover workflow and the platform's agentic features." (no line break). One line at 1000 and wider, two at 860 and 700, three on phones. aria-label and content/pages/index.md in step. Rendered at nine widths light and dark; no overflow.
+
+## 2026-12-06 Home: agent figure title, second sentence shortened
+- .fr-map-t second sentence is now "Its 20 commands cover workflow and agentic features." (Ram's wording). aria-label and content/pages/index.md in step. Text-only, not rendered.
