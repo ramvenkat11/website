@@ -4534,3 +4534,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Old tagline removed everywhere
 - "Tactet is a model-neutral agent platform for the enterprise" -> "Tactet is a platform for focused AI agents" in about.html (meta description, og:description, first paragraph), content/pages/about.txt, docsrc/introduction/what-is-tactet.html lead (docs rebuilt, 150). No page under html/ carries the old line now. gen/linkedin_banner.py still has TITLE "Agent platform for the enterprise" (LinkedIn art, not the site; not touched). og13.png unchanged; og14.png is a new file. Not deployed.
+
+## 2026-12-06: About opening sentence
+- "Tactet is a platform for focused AI agents, where you build, run and use them in one place." in the first paragraph, meta description and og:description of about.html, and about.txt (my paraphrase of Ram's line). Not deployed.
