@@ -4410,3 +4410,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06 Demo dropdown: Ask the docs
 - Fourth link "Ask the docs" added to the Demo dropdown, to docs/index.html (the docs front page with the question box): 19 site pages (html/*.html, html/legal/*.html) and the docs header in gen/build.py. Docs rebuilt. Local only, not rendered yet.
+
+## 2026-12-06 Home: Browser chat card
+- html/index.html #use Browser chat card line is now "Tactet UI, or build your own with AI"; the second link goes to docs/gui/building-a-ui-with-an-ai-assistant.html (was docs/rest-api/clients.html). content/pages/index.md in step.
+- Rendered #use .u1 at nine widths light and dark; no overflow. Local only.
