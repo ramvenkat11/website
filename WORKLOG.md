@@ -4402,3 +4402,8 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - New page docsrc/gui/building-a-ui-with-an-ai-assistant.html (last in the UI section of gen/toc.py): what to give the assistant (OpenAPI schema, MIT UI repo, REST API pages), starting instructions for a chat page, points to check. Lead says the Tactet UI is mostly AI generated.
 - docsrc/gui/how-the-gui-runs.html "Your own client": added a paragraph saying the same and linking to the new page.
 - Docs rebuilt (150 pages). Local only. Next: Ram decides the home "Browser chat" card wording and whether its "your own" link moves to the new page.
+
+## 2026-12-06 Docs: UI with AI assistant page, Orval content
+- docsrc/gui/building-a-ui-with-an-ai-assistant.html rewritten from content/docs-prompt-building-a-ui.md (written by the UI session): four new sections (how the Tactet UI calls the server, generating the client, the functions a chat page uses, streaming with the generated types), three new instruction lines, corrected search and ask lines, four new points to check.
+- The code blocks in the prompt file had been collapsed onto single lines by a formatter; line breaks were restored by hand. No agent server version is named on the page.
+- Docs rebuilt (150 pages). Local only.
