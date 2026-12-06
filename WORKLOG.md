@@ -4393,3 +4393,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - OPEN: docs page system-management/agent-server-sizing.html (old test: 50 runs/s, 107-165 MB) still exists, is in the toc and is linked from agent-servers.html; it now disagrees with the new page. Ram removed content/agent_server_sizing.md only. Asked whether to remove the docs page (needs his permission).
 - Next candidates: home scale section middle sentence + "See" link to the new page; test numbers on the home page.
 - how-the-platform-scales.html: ending 'Plan for about 24 runs per second' replaced by 'A single agent server handles considerable load, probably hundreds of users... run your own tests to size your cluster' (Ram: run length is unpredictable); design section gains the sync sentence (link Runtime sync) and GET /health for load balancers (link agent-servers.html#health). Rebuilt.
+- scales page ending: 'Please run your own tests to size your cluster.'
