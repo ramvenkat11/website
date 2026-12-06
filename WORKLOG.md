@@ -4414,3 +4414,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-06 Home: Browser chat card
 - html/index.html #use Browser chat card line is now "Tactet UI, or build your own with AI"; the second link goes to docs/gui/building-a-ui-with-an-ai-assistant.html (was docs/rest-api/clients.html). content/pages/index.md in step.
 - Rendered #use .u1 at nine widths light and dark; no overflow. Local only.
+
+## 2026-12-06 Docs: UI page retitled
+- gen/toc.py: docs/gui/building-a-ui-with-an-ai-assistant.html is now titled "Build with AI" (file name unchanged); link text in docsrc/gui/how-the-gui-runs.html follows. Docs rebuilt. Same title as Development > "Build with AI" (docs/development/build-with-ai.html); flagged to Ram.
