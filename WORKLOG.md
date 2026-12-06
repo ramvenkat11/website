@@ -4480,3 +4480,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Home Change control card
 - Ram: removed "Profiles and prompts live outside the agent, so the same agent runs in dev and prod." Added "Agent servers in a cluster stay in sync: each one picks up a change before its next agent run." (my wording, from the scaling docs page), "stay in sync" -> docs/runtime/overview.html. md copy updated. Platform subtitle (two-parts version in content/newhome2.txt) still not applied. Not deployed.
+
+## 2026-12-06: Change control card reverted
+- Ram asked to revert: the card again ends "Profiles and prompts live outside the agent, so the same agent runs in dev and prod." (html and md). Not deployed.
