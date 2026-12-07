@@ -4625,3 +4625,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-07 Focused agents page: closing clause
 - "single application" point now closes "To a user, the agents work as one application." html + md. Text-only. Not deployed.
+
+## 2026-12-07 Founder line on pricing and getting started
+- html/pricing.html (+ md), section "Get started, no credit card needed": new second paragraph "Tactet is an early-stage company, and the founder works directly with customers. If you need help designing or building your agents, email ram@tactet.com." html/gettingstarted.html closing callout: same line replaces the feedback sentence, keeps "or send a message using the message icon in the UI". Rendered both blocks at 9 widths light and dark: no overflow. Not deployed.
