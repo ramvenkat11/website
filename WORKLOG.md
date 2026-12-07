@@ -4619,3 +4619,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Fact stated everywhere: search returns each agent with name and title (not description); when more than one comes back, a user or an agent harness chooses by title.
 - Docs: search/describing-an-agent "The title" rewritten (both readers, example Vacation request / Vacation balance vs HR agent / HR assistant); one or two sentences added to search/how-matching-works, rest-api/search, development/drafts, development/publishing, gui/agents, introduction/tactet-agents, getting-started/your-first-agent, all linking to describing-an-agent.html#the-title.
 - Web: search.html (results section), conversation.html (follow-up), development.html (Describe), harness.html (How the Tactet skill works) + their md. Home page not touched. Text-only, no render; docs rebuilt. Not deployed.
+
+## 2026-12-07 Focused agents page: Ram's md edits applied
+- "single application" point now ends "so users do not need to know which agents exist"; "Every Tactet agent is a focused agent." is its own lead paragraph. html + md. Text-only. Not deployed.
