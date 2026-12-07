@@ -4577,3 +4577,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-07: content/pages is md only
 - Ram: delete all txt files; work with md from now on. Renamed to .md (content unchanged): about, conversation, demo-build, demo-search, demo-trace, harness, pricing, why, docs/search-quality-goals. development.md brought up to date from the newer development.txt ("organization" for "company"; the "Many commands are platform features" sentence). Still on disk because rm was denied by the permission prompt: development.txt, focused-agents.txt, runtime.txt, search.txt (Ram to run the rm). Memory updated.
+
+## 2026-12-07: Focused agents page, Ram's edits applied
+- From content/pages/focused-agents.md: lead "defines the workflow of the agent"; figure End facts: "When it judges the work complete, which can take hours or days." / "Typically ends in seconds." (aria-label follows); section title "Focused agents vs skills" (was "and a harness"); "(Expand more)" expanded by me: skill holds instructions the harness model follows or a script the harness runs; model decides at run time; work reaches systems from each user's machine (from harness.html); "a few sentences" for "two to five"; meta/og description says "defines its workflow". Figure re-rendered 9 widths light+dark, 0 overflow; looked at 1280 and 375 light. md matches. Not deployed.
