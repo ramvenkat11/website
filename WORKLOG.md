@@ -4611,3 +4611,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Hero h1 (html/index.html + content/pages/index.md), footer tagline on 20 site pages, og:image:alt on all pages and in gen/build.py, new social card html/images/og15.png (gen/ogcard.py, one line, size 64); all pages reference og15.png. og14.png and og13.png left in place, unreferenced. Docs rebuilt (149 pages).
 - Hero rendered at 9 widths light and dark: no overflow; title on one line down to 360, two lines at 320.
 - Not deployed. Next: publish on Ram's go-ahead.
+
+## 2026-12-07 Focused agents page: formal definition in the lead
+- html/focused-agents.html + md: lead rewritten as a definition, using the wording of docs Introduction > Focused agents (one well-defined task; task = one outcome asked for in a single request; developer defines steps; compiled and validated before publishing; reach fixed in definition; does not call other agents or generate arbitrary code). Meta/og description first two sentences aligned. Text-only, no render. Not deployed.
