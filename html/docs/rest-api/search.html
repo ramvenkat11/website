@@ -79,7 +79,7 @@
  <span class=str>&quot;searchResults&quot;</span>: [{<span class=str>&quot;agentName&quot;</span>: <span class=str>&quot;hr_policy&quot;</span>, <span class=str>&quot;agentTitle&quot;</span>: <span class=str>&quot;HR policies and entitlements&quot;</span>}]}</code></pre></figure>
 
 <h2 id="the-response">The response</h2>
-<p><code>searchResults</code> holds zero, one, two or three agents, best first; <a href="../search/how-matching-works.html">How matching works</a> says when each happens. An empty list means nothing matched. Say so to the user and run nothing. What to do with two or three matches, run the first or offer the choice, is the client's own <a href="../search/search-settings.html">search behavior</a>.</p>
+<p><code>searchResults</code> holds zero, one, two or three agents, best first; <a href="../search/how-matching-works.html">How matching works</a> says when each happens. Each agent carries its <code>agentName</code>, which <code>execAgent</code> takes, and its <code>agentTitle</code>, which a user or an LLM reads to choose among the matches; see <a href="../search/describing-an-agent.html#the-title">The title</a>. An empty list means nothing matched. Say so to the user and run nothing. What to do with two or three matches, run the first or offer the choice, is the client's own <a href="../search/search-settings.html">search behavior</a>.</p>
 
 <h2 id="running-the-match">Running the match</h2>
 <p>Search runs nothing. Take the chosen <code>agentName</code> and call <a href="running-agents.html"><code>execAgent</code></a> with the same request under <code>inputs.request</code>. For a follow-up, send the request to search again and pass the conversation's <code>convid</code> to <code>execAgent</code>, whichever agent matched.</p>

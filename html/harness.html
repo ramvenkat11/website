@@ -283,7 +283,7 @@
     <div class="container">
       <div class="section-head">
         <h2>How the Tactet&nbsp;skill works</h2>
-        <p>The Tactet&nbsp;skill makes two calls on the organization&rsquo;s agent server. <code>search</code> takes the user&rsquo;s request and returns the matching agents. <code>execAgent</code> runs the agent that the harness chooses and returns its output. When nothing matches, the harness answers as it normally would.</p>
+        <p>The Tactet&nbsp;skill makes two calls on the organization&rsquo;s agent server. <code>search</code> takes the user&rsquo;s request and returns the matching agents, each with its title. The harness reads the titles and chooses the agent that fits. <code>execAgent</code> runs that agent and returns its output. When nothing matches, the harness answers as it normally would.</p>
       </div>
       <div class="hn-seq" role="group" aria-label="The two calls. The agent harness, with the Tactet skill, sends the user&rsquo;s request to search on the agent server and receives the matching agents. It then sends the agent it chooses to execAgent and receives the agent&rsquo;s output.">
         <div class="hn-end" aria-hidden="true"><b>Agent harness</b><span>Tactet&nbsp;skill</span></div>

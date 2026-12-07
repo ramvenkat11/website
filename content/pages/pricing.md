@@ -34,6 +34,8 @@ An enterprise solution with custom pricing. Contact us.
 
 Tactet is in open beta. Create an account, install the agent server and start using it. Everything is currently free, and you will hear from us before anything changes.
 
+Tactet is an early‑stage company, and the founder works directly with customers. If you need help designing or building your agents, email ram@tactet.com.
+
 Get started
 
 

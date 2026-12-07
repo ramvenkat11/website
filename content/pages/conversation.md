@@ -47,7 +47,7 @@ A naming scheme can be short: one standard prompt name, such as chat, for every 
 
 A follow-up in a conversation is searched like a new request. If it belongs to another agent, that agent runs next with the conversation’s state already in place. If no new agent matches a follow-up, the agent that answered last answers again.
 
-What a client does with the matches depends on its search behavior. By default the UI runs the best match immediately. It can be set to run only a single match, or always show the matches, including the last agent that ran.
+What a client does with the matches depends on its search behavior. By default the UI runs the best match immediately. It can be set to run only a single match, or always show the matches, including the last agent that ran. The user chooses among the matches by their titles.
 
 The client always decides which agent runs next. An agent cannot run another agent. A request with several parts is coordinated from outside: an agent harness with the Tactet skill splits the request, sends each part through search and execAgent in the same conversation, and combines the results into one answer. See Agents building on each other.
 

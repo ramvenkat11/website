@@ -1,8 +1,10 @@
 # Focused agents
 
-A focused agent is built for one well‑defined task, the kind a user asks for in one sentence. Reporting the status of an invoice is a task. So is filing the expenses of a trip.
+A focused agent is an agent that performs one well‑defined task. A task is one outcome that a user would ask for in a single request, such as reporting the status of an invoice or filing the expenses of a trip.
 
-A developer defines the steps of the agent, and the agent is validated before it is published. Every Tactet agent is a focused agent.
+A developer defines the steps of a focused agent, and the agent is compiled and validated before it is published. The systems that it can reach are fixed in its definition. It does not call other agents, and it does not generate arbitrary code and run it.
+
+Every Tactet agent is a focused agent.
 
 
 ## Why focused agents
@@ -13,7 +15,7 @@ Focus makes an agent behave like a program: it is dependable and repeatable.
 
 **Agents are dependable.** Every run follows the same definition, so an agent performs in production as it did in development.
 
-**Thousands of agents work as a single application.** Each agent has one task, so descriptions overlap little, and an organization can publish thousands of agents. [Search] matches each request to the agent built to handle it, so users ask in one place and do not choose an agent.
+**Thousands of agents work as a single application.** Each agent has one task, so descriptions overlap little, and an organization can publish thousands of agents. [Search] matches each request to the agent built to handle it, so users do not need to know which agents exist. To a user, the agents work as one application.
 
 **Every run is bounded.** A single task has a predictable duration and cost, so every agent is published with a time limit and an LLM cost limit. See [Controlled runtime].
 
@@ -98,4 +100,4 @@ Why not just use skills? A skill, or a subagent in Claude Code, is also typicall
 
 > NOTE, NOT ON THE PAGE. Whose words. The sections "What counts as one task", "Why focused agents" and "Requests with several parts" follow the docs page Tactet agents. Claude's drafts, for Ram to rewrite: the two lead paragraphs, the figure (step names, the four facts, the captions).
 
-> NOTE, NOT ON THE PAGE. Title tag: "Focused agents — Tactet". Meta description and og:description: "A focused agent is built for one well-defined task. A developer defines its steps, and the agent is validated before it is published. This makes an agent behave like a program: dependable, repeatable, bounded and observable."
+> NOTE, NOT ON THE PAGE. Title tag: "Focused agents — Tactet". Meta description and og:description: "A focused agent is an agent that performs one well-defined task. A developer defines its steps, and the agent is compiled and validated before it is published. This makes an agent behave like a program: dependable, repeatable, bounded and observable."

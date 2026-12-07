@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Focused agents — Tactet</title>
-<meta name="description" content="A focused agent is built for one well-defined task. A developer defines its steps, and the agent is validated before it is published. This makes an agent behave like a program: dependable, repeatable, bounded and observable.">
+<meta name="description" content="A focused agent is an agent that performs one well-defined task. A developer defines its steps, and the agent is compiled and validated before it is published. This makes an agent behave like a program: dependable, repeatable, bounded and observable.">
 <meta property="og:title" content="Focused agents — Tactet">
-<meta property="og:description" content="A focused agent is built for one well-defined task. A developer defines its steps, and the agent is validated before it is published. This makes an agent behave like a program: dependable, repeatable, bounded and observable.">
+<meta property="og:description" content="A focused agent is an agent that performs one well-defined task. A developer defines its steps, and the agent is compiled and validated before it is published. This makes an agent behave like a program: dependable, repeatable, bounded and observable.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/focused-agents.html">
 <meta property="og:url" content="https://tactet.com/focused-agents.html">
@@ -62,8 +62,9 @@
   <section class="page-hero">
     <div class="container">
       <h1>Focused agents</h1>
-      <p class="lead">A focused agent is built for one well&#8209;defined task, the kind a user asks for in one sentence. Reporting the status of an invoice is a task. So is filing the expenses of a&nbsp;trip.</p>
-      <p class="lead">A developer defines the steps of the agent, and the agent is validated before it is published. Every Tactet agent is a focused&nbsp;agent.</p>
+      <p class="lead">A focused agent is an agent that performs one well&#8209;defined task. A task is one outcome that a user would ask for in a single request, such as reporting the status of an invoice or filing the expenses of a&nbsp;trip.</p>
+      <p class="lead">A developer defines the steps of a focused agent, and the agent is compiled and validated before it is published. The systems that it can reach are fixed in its definition. It does not call other agents, and it does not generate arbitrary code and run&nbsp;it.</p>
+      <p class="lead">Every Tactet agent is a focused&nbsp;agent.</p>
     </div>
   </section>
 
@@ -76,7 +77,7 @@
       <div class="fw-text">
         <p><b>Behavior is known before publication.</b> The steps of an agent are fixed in its definition, validated with a real run, and versioned. See <a href="development.html">Agent&nbsp;development</a>.</p>
         <p><b>Agents are dependable.</b> Every run follows the same definition, so an agent performs in production as it did in&nbsp;development.</p>
-        <p><b>Thousands of agents work as a single application.</b> Each agent has one task, so descriptions overlap little, and an organization can publish thousands of agents. <a href="search.html">Search</a> matches each request to the agent built to handle it, so users ask in one place and do not choose an&nbsp;agent.</p>
+        <p><b>Thousands of agents work as a single application.</b> Each agent has one task, so descriptions overlap little, and an organization can publish thousands of agents. <a href="search.html">Search</a> matches each request to the agent built to handle it, so users do not need to know which agents exist. To a user, the agents work as one&nbsp;application.</p>
         <p><b>Every run is bounded.</b> A single task has a predictable duration and cost, so every agent is published with a time limit and an LLM cost limit. See <a href="runtime.html">Controlled&nbsp;runtime</a>.</p>
         <p><b>Every run is observable.</b> Tactet records who ran which agent, which version ran, how long it took, the result and the LLM cost. See <a href="docs/reports/index.html">Reports</a>.</p>
       </div>

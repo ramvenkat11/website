@@ -18,6 +18,8 @@ Search only finds the matching agents. The client decides what happens next:
 
 The search call is the same from the Tactet UI, a chat bot, an agent harness or a custom client. See Search settings.
 
+Search returns each agent with its title. A user or an agent harness chooses among the matches by title, so a developer writes each title to tell the agent apart from similar agents. See The title.
+
 ## The description is what search matches against
 
 A developer describes each agent in plain language (most major languages) after publishing it. Search indexes that description and matches every request against it. A request such as "Book a trip to New York" matches this one.

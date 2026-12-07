@@ -35,7 +35,7 @@ Publishing gives the agent a version and makes it ready to run. When several dev
 
 ## Describe
 
-A published agent cannot be matched by search until it is described in plain language. Search indexes that description and makes the agent available to users.
+A published agent cannot be matched by search until it is described in plain language. Search indexes that description and makes the agent available to users. When search returns more than one agent, a user or an agent harness chooses among them by title.
 
 
 
