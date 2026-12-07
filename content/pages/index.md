@@ -4,7 +4,7 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 ## Hero
 
-# Platform for focused AI agents
+# A platform for focused AI agents
 
 Create a few focused agents today.
 Scale to thousands later, with search.
