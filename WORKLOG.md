@@ -4561,3 +4561,10 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-07: Hero third line
 - "Use them in a chat or from a harness." -> "Use them from chat or a harness." (Ram). Shorter, text-only; line count measured: one line at every width from 320 up. md updated. Not deployed.
+
+## 2026-12-07: New product page "Focused agents"; hero link and shorter second line
+- New html/focused-agents.html (generated once by scratchpad mkfocused.py from conversation.html head/footer; edit the html by hand from now on) + content/pages/focused-agents.txt + sitemap entry. Sections: lead; Focused and general-purpose agents (figure .fg: two panels, loop vs fixed steps, facts Steps/Reach/Code/End); Focused agents and a harness (table .fa-cmp: the nine Without/With Tactet rows from the home page of 2026-11-20, commit 77558084); What counts as one task; What focus provides; Requests with several parts; Where to read more. Text taken from docs Tactet agents page. CSS appended to styles.css (.fg*, .fa-cmp, .hero-lines a).
+- Product menu: "Focused agents" first, on 19 pages + new page + gen/build.py docs header (docs rebuilt, 149).
+- Home: hero line 1 "Create a few [focused] agents today." (link to focused-agents.html), line 2 "Scale to thousands later, with search." ("built-in" dropped: one line down to 360), development subtitle "focused" link -> focused-agents.html. md updated.
+- Rendered new page figure, table, whole page at 9 widths light+dark, 0 overflow; looked at figure 1280 light / 384 dark, table 1280 light / 375 light, whole page 1280 light; hero 1280 light / 384 dark.
+- harness.html and why.html untouched (Ram is thinking of merging them into this page). Not deployed.
