@@ -4555,3 +4555,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-06: Hooks cleanup finished
 - ../s2oserver/models/systemconfig.py now has 14 hooks; docs rebuilt (149 pages) and the settings table on hooks/overview no longer lists save/restore/deleteConversation.
 - html/conversation.html: "stored" linked to the deleted hooks page; now -> docs/agent-execution/conversation-state.html. No reference to hooks/conversation-state remains. Not deployed.
+
+## 2026-12-07: Hero second line
+- "Scale to thousands later." -> "Scale to thousands later, with built-in search." (Ram: option 1 of ten, "fine for now"). One line from 440 up; two lines at 412 and below, breaking after the comma. Looked at 1280 dark and five phones light; no overflow at 9 widths. md updated. Not deployed.
