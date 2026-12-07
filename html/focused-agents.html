@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Focused agents — Tactet</title>
-<meta name="description" content="A Tactet agent is focused: it is built for one well-defined task. A developer defines its steps, and the agent is validated before it is published. A general-purpose agent, such as an agent harness, works out its steps as it runs.">
+<meta name="description" content="A Tactet agent is focused: it is built for one well-defined task. A developer defines its workflow, and the agent is validated before it is published. A general-purpose agent, such as an agent harness, works out its steps as it runs.">
 <meta property="og:title" content="Focused agents — Tactet">
-<meta property="og:description" content="A Tactet agent is focused: it is built for one well-defined task. A developer defines its steps, and the agent is validated before it is published. A general-purpose agent, such as an agent harness, works out its steps as it runs.">
+<meta property="og:description" content="A Tactet agent is focused: it is built for one well-defined task. A developer defines its workflow, and the agent is validated before it is published. A general-purpose agent, such as an agent harness, works out its steps as it runs.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/focused-agents.html">
 <meta property="og:url" content="https://tactet.com/focused-agents.html">
@@ -63,7 +63,7 @@
     <div class="container">
       <h1>Focused agents</h1>
       <p class="lead">A Tactet agent is focused: it is built for one well&#8209;defined task, the kind a user asks for in one sentence. Reporting the status of an invoice is a task. So is filing the expenses of a&nbsp;trip.</p>
-      <p class="lead">A developer defines the steps of the agent, and the agent is validated before it is published. A general&#8209;purpose agent works differently: it works out its steps as it&nbsp;runs.</p>
+      <p class="lead">A developer defines the workflow of the agent, and the agent is validated before it is published. A general&#8209;purpose agent works differently: it works out its steps as it&nbsp;runs.</p>
     </div>
   </section>
 
@@ -73,7 +73,7 @@
         <h2>Focused and general&#8209;purpose agents</h2>
         <p>A general&#8209;purpose agent accepts any request. An LLM plans the steps at run time, chooses among many tools, and repeats until it judges the work complete. An agent harness, such as Claude&nbsp;Code, is a general&#8209;purpose agent. A focused agent performs one task. Where it uses an LLM, the LLM works within the steps the developer&nbsp;defined.</p>
       </div>
-      <div class="fg" role="group" aria-label="Two kinds of agent side by side. A general-purpose agent takes any request and goes around a loop: plan, pick a tool, run it, judge, and repeat until the LLM judges the work complete. An LLM decides its steps at run time, it can reach any tool it is given, it may generate code and run it, and it ends when it judges the work complete. A focused agent takes one task, for example invoice status, and runs the steps its developer defined: api, llm, db, return. A developer defines its steps before publishing, it reaches only the APIs, databases and MCP servers in its definition, it runs only compiled and validated steps, and it ends within a time limit and an LLM cost limit.">
+      <div class="fg" role="group" aria-label="Two kinds of agent side by side. A general-purpose agent takes any request and goes around a loop: plan, pick a tool, run it, judge, and repeat until the LLM judges the work complete. An LLM decides its steps at run time, it can reach any tool it is given, it may generate code and run it, and it ends when it judges the work complete, which can take hours or days. A focused agent takes one task, for example invoice status, and runs the steps its developer defined: api, llm, db, return. A developer defines its steps before publishing, it reaches only the APIs, databases and MCP servers in its definition, it runs only compiled and validated steps, and it typically ends in seconds.">
         <div class="fg-p">
           <div class="fg-h"><strong>General&#8209;purpose agent</strong><span>Accepts any request</span></div>
           <div class="fg-d" aria-hidden="true">
@@ -86,7 +86,7 @@
             <li><b>Steps</b><span>An LLM decides them at run&nbsp;time.</span></li>
             <li><b>Reach</b><span>Any tool it is&nbsp;given.</span></li>
             <li><b>Code</b><span>It may generate code and run&nbsp;it.</span></li>
-            <li><b>End</b><span>When it judges the work&nbsp;complete.</span></li>
+            <li><b>End</b><span>When it judges the work complete, which can take hours or&nbsp;days.</span></li>
           </ul>
         </div>
         <div class="fg-p is-fa">
@@ -101,40 +101,12 @@
             <li><b>Steps</b><span>A developer defines them before&nbsp;publishing.</span></li>
             <li><b>Reach</b><span>Only the APIs, databases and MCP servers in its&nbsp;definition.</span></li>
             <li><b>Code</b><span>It runs only compiled, validated&nbsp;steps.</span></li>
-            <li><b>End</b><span>Within a time limit and an LLM cost&nbsp;limit.</span></li>
+            <li><b>End</b><span>Typically ends in&nbsp;seconds.</span></li>
           </ul>
         </div>
       </div>
       <div class="fw-text">
         <p>A focused agent can be thought of as a subagent in Claude&nbsp;Code, or as a skill that you write. The main difference is that an LLM does not generate the code of a Tactet agent at run time. The agent is compiled and validated before it is published. A focused agent does not call other agents, and it does not generate arbitrary code and run&nbsp;it.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="fw-sec" id="harness">
-    <div class="container">
-      <div class="section-head">
-        <h2>Focused agents and a harness</h2>
-        <p>A harness suits open&#8209;ended work, where nobody can write the steps in advance. A business workflow is different: it reads or changes enterprise systems, and it has to run the same way every time. The usual way to give a harness a workflow is to write a skill for it. With Tactet, each workflow is a focused agent on your agent server, and one skill, the Tactet&nbsp;skill, connects the harness to all of&nbsp;them.</p>
-      </div>
-      <table class="fa-cmp">
-        <thead>
-          <tr><th scope="col"><span class="fa-sr">What differs</span></th><th scope="col">Without Tactet</th><th scope="col">With Tactet</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Selection</th><td data-l="Without Tactet">The model picks from a list that grows with every tool</td><td data-l="With Tactet">Search finds the agent, with no model&nbsp;call</td></tr>
-          <tr><th scope="row">Tokens</th><td data-l="Without Tactet">Workflow generated again on every&nbsp;run</td><td data-l="With Tactet">No tokens spent generating the&nbsp;workflow</td></tr>
-          <tr><th scope="row">Context</th><td data-l="Without Tactet">Context fills with steps and&nbsp;results</td><td data-l="With Tactet">Context holds only the&nbsp;result</td></tr>
-          <tr><th scope="row">Model upgrades</th><td data-l="Without Tactet">Each workflow needs a retest when the model&nbsp;changes</td><td data-l="With Tactet">Workflows do not change when the harness model&nbsp;changes</td></tr>
-          <tr><th scope="row">LLM choice</th><td data-l="Without Tactet">Every step runs on the harness&nbsp;model</td><td data-l="With Tactet">Each step uses the cheapest model that fits, even one you&nbsp;host</td></tr>
-          <tr><th scope="row">Control</th><td data-l="Without Tactet">The model decides what runs on your enterprise&nbsp;systems</td><td data-l="With Tactet">Agents do only what their authors fixed, within time and cost&nbsp;limits</td></tr>
-          <tr><th scope="row">Credentials</th><td data-l="Without Tactet">Credentials and scripts on every&nbsp;laptop</td><td data-l="With Tactet">Credentials stay on the&nbsp;server</td></tr>
-          <tr><th scope="row">Versions</th><td data-l="Without Tactet">A copy on every machine, at whatever&nbsp;version</td><td data-l="With Tactet">Validated agents, one version for&nbsp;everyone</td></tr>
-          <tr><th scope="row">Run record</th><td data-l="Without Tactet">A record only if you collect session&nbsp;telemetry</td><td data-l="With Tactet">Every run recorded, with its&nbsp;cost</td></tr>
-        </tbody>
-      </table>
-      <div class="fw-text">
-        <p>The harness still orchestrates. It splits a request into parts, runs an agent for each part, and combines the results. Tactet agents also combine with local skills in one request. <a href="harness.html">Focused agents vs skills</a> has the full&nbsp;comparison.</p>
       </div>
     </div>
   </section>
@@ -148,7 +120,7 @@
       <div class="fw-text">
         <ul>
           <li>A user can ask for it in one&nbsp;sentence.</li>
-          <li>A developer can describe it in two to five sentences, including what the agent leaves to other&nbsp;agents.</li>
+          <li>A developer can describe it in a few sentences, including what the agent leaves to other&nbsp;agents.</li>
           <li>It can be given a time limit and an LLM cost&nbsp;limit.</li>
         </ul>
         <p>Focused does not mean small. A focused agent can have many steps, call several systems, make several LLM calls, repeat steps in a loop, and pause to ask the user a question. An agent is focused because it has a single outcome, not because it has few&nbsp;steps.</p>
@@ -191,7 +163,7 @@
     <div class="container">
       <div class="section-head">
         <h2>Where to read more</h2>
-        <p><a href="docs/introduction/tactet-agents.html">Tactet agents</a> in the docs defines a focused agent. <a href="harness.html">Focused agents vs skills</a> compares the two ways to open a workflow to a harness, and <a href="why.html">Why Tactet</a> covers when another tool fits better. To write a focused agent, try the <a href="demo-build.html">Build with AI&nbsp;demo</a>.</p>
+        <p>Why not just use skills? A skill, or a subagent in Claude&nbsp;Code, is also typically focused on a single task, and <a href="harness.html">Focused agents vs skills</a> compares them with Tactet agents. <a href="docs/introduction/tactet-agents.html">Tactet agents</a> in the docs defines a focused agent, and <a href="why.html">Why Tactet</a> covers when another tool fits better. To write a focused agent, try the <a href="demo-build.html">Build with AI&nbsp;demo</a>.</p>
       </div>
     </div>
   </section>

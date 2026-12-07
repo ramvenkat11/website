@@ -11,7 +11,7 @@ The UI includes a complete development environment for agents. An agent goes thr
 
 ## Build with AI
 
-Build with AI writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use, and it knows the profiles and prompts of the account. It never sees the company’s APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.
+Build with AI writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use, and it knows the profiles and prompts of the account. It never sees the organization’s APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.
 
 Try the Build with AI demo with a description of an agent or one of the examples.
 
@@ -56,6 +56,8 @@ An agent is a set of functions. Each function contains an ordered list of named 
 [figure: The structure of an agent and the 20 commands]
 
 A command is a key, and its value contains the command’s fields: an object for most commands, and a single value for simple ones such as progress and trace. To use a command a second time in the same function, add a suffix after a dot: api, then api.2. The syntax and structure pages explain all the rules.
+
+Many commands are platform features: ask saves the agent’s state and resumes after the user answers, memory indexes long‑term memories in a vector database and searches them, and llm encapsulates the interaction with LLM vendors.
 
 Every run starts in main. Another function runs when a function calls it with func or parallel, or when an LLM calls it as a tool.
 

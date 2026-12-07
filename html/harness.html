@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Focused agents vs skills — Tactet</title>
-<meta name="description" content="The Tactet skill connects an agent harness, such as Claude Code, to every published agent. One skill replaces a skill for each business workflow, and the work runs on the organization&rsquo;s agent server.">
+<meta name="description" content="Tactet agents compared with skills and subagents in an agent harness such as Claude Code. One skill, the Tactet skill, connects the harness to every published agent, and the work runs on the organization&rsquo;s agent server.">
 <meta property="og:title" content="Focused agents vs skills — Tactet">
-<meta property="og:description" content="The Tactet skill connects an agent harness, such as Claude Code, to every published agent. One skill replaces a skill for each business workflow, and the work runs on the organization&rsquo;s agent server.">
+<meta property="og:description" content="Tactet agents compared with skills and subagents in an agent harness such as Claude Code. One skill, the Tactet skill, connects the harness to every published agent, and the work runs on the organization&rsquo;s agent server.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/harness.html">
 <meta property="og:url" content="https://tactet.com/harness.html">
@@ -62,7 +62,7 @@
   <section class="page-hero">
     <div class="container">
       <h1>Focused agents vs&nbsp;skills</h1>
-      <p class="lead">A business workflow reads or changes one or more enterprise systems and takes an action that a user understands: check an order, open a ticket, approve an expense. An agent harness, such as Claude&nbsp;Code, can carry out these workflows for a user. The usual way to give a harness a workflow is to write a skill for&nbsp;it.</p>
+      <p class="lead">A business workflow reads or changes one or more enterprise systems and takes an action that a user understands: check an order, open a ticket, approve an expense. An agent harness, such as Claude&nbsp;Code, can carry out these workflows for a user. The usual way to give a harness a workflow is to write a skill or a subagent for&nbsp;it.</p>
       <p class="lead">Tactet uses focused agents instead. Each workflow is an agent that runs on the organization&rsquo;s agent server, and one skill, <a href="https://github.com/tactet-ai/tactet-skill" target="_blank" rel="noopener">the Tactet&nbsp;skill</a>, connects the harness to every published agent. It works in any harness that supports the <a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a> standard. This page compares the two&nbsp;ways.</p>
     </div>
   </section>
@@ -116,6 +116,21 @@
           <svg class="hn-pic" viewBox="0 0 240 64" aria-hidden="true"><rect class="f" x="8" y="2" width="30" height="15" rx="4"/><rect class="f" x="8" y="24" width="30" height="15" rx="4"/><rect class="f" x="8" y="46" width="30" height="15" rx="4"/><path class="s" d="M42 9.5C68 9.5 68 31.5 96 31.5M42 31.5H96M42 53.5C68 53.5 68 31.5 96 31.5"/><rect class="n" x="100" y="5" width="130" height="54" rx="9"/><path class="w" d="M122 18h12l6 6v22h-18z"/><path class="w" d="M127 31h8M127 38h8"/><circle class="gf" cx="188" cy="32" r="12"/><path class="g" d="m182 32.5 4.5 4.5 8-9"/></svg>
           <p>A Tactet agent is that script, kept in one place. It is validated before it is published, it is versioned, and it runs on the agent server.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fw-sec" id="subagents">
+    <div class="container">
+      <div class="section-head">
+        <h2>Subagents and Tactet&nbsp;agents</h2>
+        <p>A subagent is the closest thing in a harness to a Tactet agent. In Claude&nbsp;Code, a <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">subagent</a> is a specialized assistant for one type of task. It runs in its own context window, with its own system prompt and its own set of tools, and it returns only a summary to the main&nbsp;conversation.</p>
+      </div>
+      <div class="fw-text">
+        <p><b>What a subagent solves.</b> The steps and the intermediate results of the work stay out of the main context. A skill does not do this: its steps run in the main&nbsp;conversation.</p>
+        <p><b>What stays the same as a skill.</b> A subagent is still a model that follows instructions, so the model decides the steps on every run. The harness model chooses a subagent by reading the descriptions of all of them, and those descriptions take up context. A subagent is a file that is installed with the harness: in a project, for a user, or through a plugin. It works with the tools and the permission rules of the user&rsquo;s session, and it can be given a different model, but only a Claude&nbsp;model.</p>
+        <p><b>A Tactet agent.</b> It also runs outside the harness context and returns only its result. Its steps are fixed and validated before it is published. Search chooses it, without a model call. It runs on the agent server, with credentials that stay there, and each of its LLM steps names its own model, from any&nbsp;vendor.</p>
+        <p>The sections below compare Tactet agents with skills. Each point applies to subagents as well, except where it concerns what fills the main&nbsp;context.</p>
       </div>
     </div>
   </section>
@@ -222,11 +237,35 @@
     </div>
   </section>
 
+  <section class="fw-sec" id="summary">
+    <div class="container">
+      <div class="section-head">
+        <h2>In summary</h2>
+      </div>
+      <table class="fa-cmp">
+        <thead>
+          <tr><th scope="col"><span class="fa-sr">What differs</span></th><th scope="col">A skill for each workflow</th><th scope="col">An agent for each workflow</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Selection</th><td data-l="A skill">The model picks from a list that grows with every&nbsp;skill</td><td data-l="An agent">Search finds the agent, with no model&nbsp;call</td></tr>
+          <tr><th scope="row">Tokens</th><td data-l="A skill">Workflow generated again on every&nbsp;run</td><td data-l="An agent">No tokens spent generating the&nbsp;workflow</td></tr>
+          <tr><th scope="row">Context</th><td data-l="A skill">Context fills with steps and&nbsp;results</td><td data-l="An agent">Context holds only the&nbsp;result</td></tr>
+          <tr><th scope="row">Model upgrades</th><td data-l="A skill">Each workflow needs a retest when the model&nbsp;changes</td><td data-l="An agent">Workflows do not change when the harness model&nbsp;changes</td></tr>
+          <tr><th scope="row">LLM choice</th><td data-l="A skill">Every step runs on the harness&nbsp;model</td><td data-l="An agent">Each step uses the cheapest model that fits, even one you&nbsp;host</td></tr>
+          <tr><th scope="row">Control</th><td data-l="A skill">The model decides what runs on your enterprise&nbsp;systems</td><td data-l="An agent">Agents do only what their authors fixed, within time and cost&nbsp;limits</td></tr>
+          <tr><th scope="row">Credentials</th><td data-l="A skill">Credentials and scripts on every&nbsp;laptop</td><td data-l="An agent">Credentials stay on the&nbsp;server</td></tr>
+          <tr><th scope="row">Versions</th><td data-l="A skill">A copy on every machine, at whatever&nbsp;version</td><td data-l="An agent">Validated agents, one version for&nbsp;everyone</td></tr>
+          <tr><th scope="row">Run record</th><td data-l="A skill">A record only if you collect session&nbsp;telemetry</td><td data-l="An agent">Every run recorded, with its&nbsp;cost</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="fw-sec" id="orchestrates">
     <div class="container">
       <div class="section-head">
-        <h2>The harness still orchestrates</h2>
-        <p>The harness keeps doing what it does well. It splits a request into parts, runs Tactet agents alongside its local skills, and combines the results.</p>
+        <h2>Using Tactet from an agent&nbsp;harness</h2>
+        <p>With the Tactet&nbsp;skill installed, a harness reaches every published agent. The harness keeps doing what it does well: it splits a request into parts, runs Tactet agents alongside its local skills, and combines the&nbsp;results.</p>
       </div>
       <div class="fw-text">
         <p>For example: a Tactet agent returns inventory data as a CSV, and a local skill loads it into Excel and analyzes it, in one request.</p>
