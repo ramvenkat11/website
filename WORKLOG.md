@@ -4595,3 +4595,8 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-07: harness.html section heading
 - "The harness still orchestrates" -> "Using Tactet from an agent harness" (Ram: the section started abruptly). Opening: "With the Tactet skill installed, a harness reaches every published agent. The harness keeps doing what it does well: it splits a request into parts, runs Tactet agents alongside its local skills, and combines the results." Section id stays #orchestrates. md matches. Text-only. Not deployed.
+
+## 2026-12-07: Pre-publish check
+- The sitemap is written by gen/build.py from SITE_PAGES, so my hand-added entry for focused-agents.html had been overwritten by a later docs build. Added "focused-agents.html" to SITE_PAGES; rebuilt; sitemap has 168 entries.
+- Checks: config.js apiUrl https://reg.api.tactet.com; 170 html pages, 0 comments, 0 broken internal links or anchors (404.html uses root-absolute paths by design); no page references og13.png; no reference to the deleted hooks page.
+- Open before/after publish: four duplicate txt files in content/pages (not served); og13.png still in html/images; new docs sentence about a dedicated cloud service vs pricing "in the future". Not deployed; waiting for Ram's go-ahead.
