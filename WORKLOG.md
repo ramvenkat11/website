@@ -4588,3 +4588,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - focused-agents.html: section "Focused agents vs skills" removed; in its place section #skills "Why not just use skills?" with one sentence and a link to harness.html. Section 1 closing paragraph restored to the four sentences Ram had reviewed (subagent/skill comparison back).
 - harness.html: new section #summary "In summary" after Stability, before "The harness still orchestrates": the nine-row table, columns "A skill for each workflow" / "An agent for each workflow". Uses .fa-cmp.
 - content/pages/focused-agents.md and harness.md updated. Rendered both changed sections at 9 widths light+dark, 0 overflow; looked at 1280 light of each. Not deployed.
+
+## 2026-12-07: Subagents on harness.html; skills question folded into Where to read more
+- harness.html: lead says "a skill or a subagent"; new section #subagents "Subagents and Tactet agents" after the skill scripts section (what a subagent solves; what stays the same as a skill; a Tactet agent; note that the sections below apply to subagents too except for main context). Facts from https://code.claude.com/docs/en/sub-agents, fetched 2026-12-07 (linked). Meta/og description now mentions subagents. harness.md matches. Rendered the section at 9 widths light+dark, 0 overflow; looked at 1280 light.
+- focused-agents.html: section "Why not just use skills?" removed; the question is now the first sentence of "Where to read more". md matches. Not deployed.
