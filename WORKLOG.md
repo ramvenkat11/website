@@ -4540,3 +4540,8 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Social card on one line
 - gen/ogcard.py LINES is one line "Platform for focused AI agents"; size dropped from 72 to 68 to fit (996 of 1006 px). og14.png redrawn and looked at. Not deployed.
+
+## 2026-12-06: Docs: conversation state hooks removed (notice from the agent server session)
+- Verified in ../search2o/tactet/models/systemconfig.py: HooksModel has 14 hooks; save, restore, deleteConversation are gone.
+- Edited docsrc: agent-execution/conversation-state (lead; section "Keeping the state in your organization" replaced by "Size limit": 3 MB per request, about 2.2 MB of state, message "This conversation could not be saved. Please try again."; dedicated cloud service sentence in Encryption; retention sentences), security/data-privacy (2 places), security/encryption, introduction/how-it-fits-together, introduction/parts-of-the-system, runtime/controlled-execution, hooks/overview (lead and "Only vault and encryptionKey return a value"). Docs rebuilt (150).
+- OPEN: docsrc/hooks/conversation-state.html and its toc entry still exist (deleting needs Ram's permission). The build reads ../s2oserver/models/systemconfig.py, which still lists the three hooks, so the generated settings table on hooks/overview still shows them until that copy is updated. Used "dedicated cloud service" for the notice's "private cloud"; pricing page says dedicated is a future offer. Not deployed.
