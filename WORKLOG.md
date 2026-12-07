@@ -4614,3 +4614,8 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-07 Focused agents page: formal definition in the lead
 - html/focused-agents.html + md: lead rewritten as a definition, using the wording of docs Introduction > Focused agents (one well-defined task; task = one outcome asked for in a single request; developer defines steps; compiled and validated before publishing; reach fixed in definition; does not call other agents or generate arbitrary code). Meta/og description first two sentences aligned. Text-only, no render. Not deployed.
+
+## 2026-12-07 Agent title: its role stated wherever it was missing
+- Fact stated everywhere: search returns each agent with name and title (not description); when more than one comes back, a user or an agent harness chooses by title.
+- Docs: search/describing-an-agent "The title" rewritten (both readers, example Vacation request / Vacation balance vs HR agent / HR assistant); one or two sentences added to search/how-matching-works, rest-api/search, development/drafts, development/publishing, gui/agents, introduction/tactet-agents, getting-started/your-first-agent, all linking to describing-an-agent.html#the-title.
+- Web: search.html (results section), conversation.html (follow-up), development.html (Describe), harness.html (How the Tactet skill works) + their md. Home page not touched. Text-only, no render; docs rebuilt. Not deployed.
