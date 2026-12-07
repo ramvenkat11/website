@@ -4600,3 +4600,9 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - The sitemap is written by gen/build.py from SITE_PAGES, so my hand-added entry for focused-agents.html had been overwritten by a later docs build. Added "focused-agents.html" to SITE_PAGES; rebuilt; sitemap has 168 entries.
 - Checks: config.js apiUrl https://reg.api.tactet.com; 170 html pages, 0 comments, 0 broken internal links or anchors (404.html uses root-absolute paths by design); no page references og13.png; no reference to the deleted hooks page.
 - Open before/after publish: four duplicate txt files in content/pages (not served); og13.png still in html/images; new docs sentence about a dedicated cloud service vs pricing "in the future". Not deployed; waiting for Ram's go-ahead.
+
+## 2026-12-07 Focused agents page: definition first, then why
+- html/focused-agents.html + content/pages/focused-agents.md: lead now defines a focused agent ("Every Tactet agent is a focused agent"); the general-purpose sentence left the lead. New first section "Why focused agents" (id benefits, moved up from "What focus provides", from Ram's md edits): intro "Focus makes an agent behave like a program: it is dependable and repeatable", five points (known before publication, dependable, thousands as a single application, bounded, observable -> docs/reports). Meta/og description rewritten. Rendered #benefits at 9 widths, light and dark: no overflow.
+- html/index.html: title tag and og:title now "Tactet — A platform for focused AI agents". Hero h1, footer tagline and the og14.png card still say "Platform for focused AI agents" (not asked).
+- Old home adjectives found in git: "repeatable, observable, cost-controlled" (2026-10-22), "dependable as code" (2026-11-06), "validated, bounded, observable, model-neutral" (2026-11-18).
+- Not deployed. Next: Ram's review; publish on his go-ahead.
