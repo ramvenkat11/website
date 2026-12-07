@@ -4568,3 +4568,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Home: hero line 1 "Create a few [focused] agents today." (link to focused-agents.html), line 2 "Scale to thousands later, with search." ("built-in" dropped: one line down to 360), development subtitle "focused" link -> focused-agents.html. md updated.
 - Rendered new page figure, table, whole page at 9 widths light+dark, 0 overflow; looked at figure 1280 light / 384 dark, table 1280 light / 375 light, whole page 1280 light; hero 1280 light / 384 dark.
 - harness.html and why.html untouched (Ram is thinking of merging them into this page). Not deployed.
+
+## 2026-12-07: content/pages/focused-agents.md
+- Markdown copy of the Focused agents page for Ram to edit: page text, the figure described in brackets, the table, link targets and "whose words" notes. Same text as html/focused-agents.html and focused-agents.txt.
