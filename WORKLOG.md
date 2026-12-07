@@ -4551,3 +4551,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Hooks Conversation state page deleted
 - Ram ran the rm himself; docsrc/hooks/conversation-state.html and html/docs/hooks/conversation-state.html are gone, nothing references them. Still open: generated hooks settings table lists save/restore/deleteConversation until ../s2oserver/models/systemconfig.py is updated. Not deployed.
+
+## 2026-12-06: Hooks cleanup finished
+- ../s2oserver/models/systemconfig.py now has 14 hooks; docs rebuilt (149 pages) and the settings table on hooks/overview no longer lists save/restore/deleteConversation.
+- html/conversation.html: "stored" linked to the deleted hooks page; now -> docs/agent-execution/conversation-state.html. No reference to hooks/conversation-state remains. Not deployed.
