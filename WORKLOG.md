@@ -4548,3 +4548,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-06: Hooks Conversation state page removed from the docs contents
 - Ram gave permission to delete it. Removed the toc entry in gen/toc.py; docs rebuilt (149 pages); no page links to it. The two files (docsrc/hooks/conversation-state.html, html/docs/hooks/conversation-state.html) are still on disk: the rm command was denied by the permission prompt, so Ram has to run it. Not deployed.
+
+## 2026-12-06: Hooks Conversation state page deleted
+- Ram ran the rm himself; docsrc/hooks/conversation-state.html and html/docs/hooks/conversation-state.html are gone, nothing references them. Still open: generated hooks settings table lists save/restore/deleteConversation until ../s2oserver/models/systemconfig.py is updated. Not deployed.
