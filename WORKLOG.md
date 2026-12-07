@@ -4571,3 +4571,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-07: content/pages/focused-agents.md
 - Markdown copy of the Focused agents page for Ram to edit: page text, the figure described in brackets, the table, link targets and "whose words" notes. Same text as html/focused-agents.html and focused-agents.txt.
+
+## 2026-12-07: Search subtitle ending
+- "An LLM cannot do this at scale. See [Search quality]." Link removed from "LLM cannot do this"; Search quality -> docs/search/search-quality.html (page top). html and md. Not deployed.
