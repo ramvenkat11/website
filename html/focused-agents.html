@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Focused agents — Tactet</title>
+<meta name="description" content="A Tactet agent is focused: it is built for one well-defined task. A developer defines its steps, and the agent is validated before it is published. A general-purpose agent, such as an agent harness, works out its steps as it runs.">
+<meta property="og:title" content="Focused agents — Tactet">
+<meta property="og:description" content="A Tactet agent is focused: it is built for one well-defined task. A developer defines its steps, and the agent is validated before it is published. A general-purpose agent, such as an agent harness, works out its steps as it runs.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://tactet.com/focused-agents.html">
+<meta property="og:url" content="https://tactet.com/focused-agents.html">
+<meta property="og:image" content="https://tactet.com/images/og14.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tactet, platform for focused AI agents.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/jetbrains-mono-latin.woff2" crossorigin>
+<link rel="stylesheet" href="styles/styles.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DYRX3801TG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DYRX3801TG');</script>
+</head>
+<body class="fw-page">
+
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="index.html" aria-label="Tactet home"><img class="logo-light" src="images/logo.png" alt="Tactet" width="243" height="61"><img class="logo-dark" src="images/logo-dark.png" alt="Tactet" width="243" height="61"></a>
+    <nav class="site-nav" aria-label="Main">
+      <details class="nav-menu">
+        <summary class="navlink">Product<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="nav-menu-list">
+          <a class="navlink" href="focused-agents.html" aria-current="page">Focused agents</a>
+          <a class="navlink" href="development.html">Agent development</a>
+          <a class="navlink" href="runtime.html">Controlled runtime</a>
+          <a class="navlink" href="search.html">Search</a>
+          <a class="navlink" href="conversation.html">Conversation</a>
+          <a class="navlink" href="harness.html">Focused agents vs skills</a>
+        </div>
+      </details>
+      <details class="nav-menu">
+        <summary class="navlink">Demo<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="nav-menu-list">
+          <a class="navlink" href="demo-build.html">Build with AI</a>
+          <a class="navlink" href="demo-search.html">Chat with agents</a>
+          <a class="navlink" href="demo-trace.html">Trace an agent run</a>
+          <a class="navlink" href="docs/index.html">Ask the docs</a>
+        </div>
+      </details>
+      <a class="navlink" href="why.html">Why Tactet</a>
+      <a class="navlink" href="docs/index.html">Docs</a>
+      <a class="navlink" href="pricing.html">Pricing</a>
+      <a class="navlink" href="about.html">About</a>
+      <a class="btn btn-blue nav-cta" href="gettingstarted.html">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Focused agents</h1>
+      <p class="lead">A Tactet agent is focused: it is built for one well&#8209;defined task, the kind a user asks for in one sentence. Reporting the status of an invoice is a task. So is filing the expenses of a&nbsp;trip.</p>
+      <p class="lead">A developer defines the steps of the agent, and the agent is validated before it is published. A general&#8209;purpose agent works differently: it works out its steps as it&nbsp;runs.</p>
+    </div>
+  </section>
+
+  <section class="fw-sec fw-first" id="general-purpose">
+    <div class="container">
+      <div class="section-head">
+        <h2>Focused and general&#8209;purpose agents</h2>
+        <p>A general&#8209;purpose agent accepts any request. An LLM plans the steps at run time, chooses among many tools, and repeats until it judges the work complete. An agent harness, such as Claude&nbsp;Code, is a general&#8209;purpose agent. A focused agent performs one task. Where it uses an LLM, the LLM works within the steps the developer&nbsp;defined.</p>
+      </div>
+      <div class="fg" role="group" aria-label="Two kinds of agent side by side. A general-purpose agent takes any request and goes around a loop: plan, pick a tool, run it, judge, and repeat until the LLM judges the work complete. An LLM decides its steps at run time, it can reach any tool it is given, it may generate code and run it, and it ends when it judges the work complete. A focused agent takes one task, for example invoice status, and runs the steps its developer defined: api, llm, db, return. A developer defines its steps before publishing, it reaches only the APIs, databases and MCP servers in its definition, it runs only compiled and validated steps, and it ends within a time limit and an LLM cost limit.">
+        <div class="fg-p">
+          <div class="fg-h"><strong>General&#8209;purpose agent</strong><span>Accepts any request</span></div>
+          <div class="fg-d" aria-hidden="true">
+            <span class="fg-req">Any request</span>
+            <div class="fg-steps"><i>Plan</i><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><i>Pick a tool</i><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><i>Run it</i><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><i>Judge</i></div>
+            <div class="fg-loop"></div>
+            <span class="fg-cap">Repeats until the LLM judges the work&nbsp;complete</span>
+          </div>
+          <ul class="fg-f">
+            <li><b>Steps</b><span>An LLM decides them at run&nbsp;time.</span></li>
+            <li><b>Reach</b><span>Any tool it is&nbsp;given.</span></li>
+            <li><b>Code</b><span>It may generate code and run&nbsp;it.</span></li>
+            <li><b>End</b><span>When it judges the work&nbsp;complete.</span></li>
+          </ul>
+        </div>
+        <div class="fg-p is-fa">
+          <div class="fg-h"><strong>Focused agent</strong><span>Performs one task</span></div>
+          <div class="fg-d" aria-hidden="true">
+            <span class="fg-req">Invoice status</span>
+            <div class="fg-steps"><i>api</i><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><i>llm</i><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><i>db</i><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><i>return</i></div>
+            <div class="fg-line"></div>
+            <span class="fg-cap">Runs the steps its developer&nbsp;defined</span>
+          </div>
+          <ul class="fg-f">
+            <li><b>Steps</b><span>A developer defines them before&nbsp;publishing.</span></li>
+            <li><b>Reach</b><span>Only the APIs, databases and MCP servers in its&nbsp;definition.</span></li>
+            <li><b>Code</b><span>It runs only compiled, validated&nbsp;steps.</span></li>
+            <li><b>End</b><span>Within a time limit and an LLM cost&nbsp;limit.</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="fw-text">
+        <p>A focused agent can be thought of as a subagent in Claude&nbsp;Code, or as a skill that you write. The main difference is that an LLM does not generate the code of a Tactet agent at run time. The agent is compiled and validated before it is published. A focused agent does not call other agents, and it does not generate arbitrary code and run&nbsp;it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fw-sec" id="harness">
+    <div class="container">
+      <div class="section-head">
+        <h2>Focused agents and a harness</h2>
+        <p>A harness suits open&#8209;ended work, where nobody can write the steps in advance. A business workflow is different: it reads or changes enterprise systems, and it has to run the same way every time. The usual way to give a harness a workflow is to write a skill for it. With Tactet, each workflow is a focused agent on your agent server, and one skill, the Tactet&nbsp;skill, connects the harness to all of&nbsp;them.</p>
+      </div>
+      <table class="fa-cmp">
+        <thead>
+          <tr><th scope="col"><span class="fa-sr">What differs</span></th><th scope="col">Without Tactet</th><th scope="col">With Tactet</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Selection</th><td data-l="Without Tactet">The model picks from a list that grows with every tool</td><td data-l="With Tactet">Search finds the agent, with no model&nbsp;call</td></tr>
+          <tr><th scope="row">Tokens</th><td data-l="Without Tactet">Workflow generated again on every&nbsp;run</td><td data-l="With Tactet">No tokens spent generating the&nbsp;workflow</td></tr>
+          <tr><th scope="row">Context</th><td data-l="Without Tactet">Context fills with steps and&nbsp;results</td><td data-l="With Tactet">Context holds only the&nbsp;result</td></tr>
+          <tr><th scope="row">Model upgrades</th><td data-l="Without Tactet">Each workflow needs a retest when the model&nbsp;changes</td><td data-l="With Tactet">Workflows do not change when the harness model&nbsp;changes</td></tr>
+          <tr><th scope="row">LLM choice</th><td data-l="Without Tactet">Every step runs on the harness&nbsp;model</td><td data-l="With Tactet">Each step uses the cheapest model that fits, even one you&nbsp;host</td></tr>
+          <tr><th scope="row">Control</th><td data-l="Without Tactet">The model decides what runs on your enterprise&nbsp;systems</td><td data-l="With Tactet">Agents do only what their authors fixed, within time and cost&nbsp;limits</td></tr>
+          <tr><th scope="row">Credentials</th><td data-l="Without Tactet">Credentials and scripts on every&nbsp;laptop</td><td data-l="With Tactet">Credentials stay on the&nbsp;server</td></tr>
+          <tr><th scope="row">Versions</th><td data-l="Without Tactet">A copy on every machine, at whatever&nbsp;version</td><td data-l="With Tactet">Validated agents, one version for&nbsp;everyone</td></tr>
+          <tr><th scope="row">Run record</th><td data-l="Without Tactet">A record only if you collect session&nbsp;telemetry</td><td data-l="With Tactet">Every run recorded, with its&nbsp;cost</td></tr>
+        </tbody>
+      </table>
+      <div class="fw-text">
+        <p>The harness still orchestrates. It splits a request into parts, runs an agent for each part, and combines the results. Tactet agents also combine with local skills in one request. <a href="harness.html">Focused agents vs skills</a> has the full&nbsp;comparison.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fw-sec" id="one-task">
+    <div class="container">
+      <div class="section-head">
+        <h2>What counts as one task</h2>
+        <p>A task is one outcome that a user would ask for in a single request. Three checks help to decide whether an agent is&nbsp;focused.</p>
+      </div>
+      <div class="fw-text">
+        <ul>
+          <li>A user can ask for it in one&nbsp;sentence.</li>
+          <li>A developer can describe it in two to five sentences, including what the agent leaves to other&nbsp;agents.</li>
+          <li>It can be given a time limit and an LLM cost&nbsp;limit.</li>
+        </ul>
+        <p>Focused does not mean small. A focused agent can have many steps, call several systems, make several LLM calls, repeat steps in a loop, and pause to ask the user a question. An agent is focused because it has a single outcome, not because it has few&nbsp;steps.</p>
+        <p><b>Vacation request.</b> Takes the dates from the request, checks the leave balance, files the request and reports the&nbsp;result.</p>
+        <p><b>Invoice status.</b> Takes an invoice number and reports where the invoice stands in accounts&nbsp;payable.</p>
+        <p><b>Expense filing for a trip.</b> Retrieves the trip&rsquo;s amounts, files the claim and asks the user before&nbsp;submitting.</p>
+        <p><b>Part reorder.</b> Compares the stock of a part with its reorder point and raises a purchase order with an approved&nbsp;supplier.</p>
+        <p>A &ldquo;finance assistant&rdquo; names a department, not a task. It is published as separate agents, such as invoice status, expense filing and purchase order approval. Each of them can be described, limited and matched on its own. Agents are divided by task, not by subject: one invoice status agent serves every supplier, because it takes the invoice number from the&nbsp;request.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fw-sec" id="benefits">
+    <div class="container">
+      <div class="section-head">
+        <h2>What focus provides</h2>
+      </div>
+      <div class="fw-text">
+        <p><b>Search can tell agents apart.</b> Each agent has one task, so descriptions overlap little, and an organization can publish thousands of agents. <a href="search.html">Search</a> matches each request to the agent built to handle&nbsp;it.</p>
+        <p><b>Every run is bounded.</b> A single task has a predictable duration and cost, so every agent is published with a time limit and an LLM cost limit. See <a href="runtime.html">Controlled&nbsp;runtime</a>.</p>
+        <p><b>Behavior is known before publication.</b> The steps of an agent are fixed in its definition, validated with a real run, and versioned. An agent performs in production as it did in development. See <a href="development.html">Agent&nbsp;development</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fw-sec" id="several-parts">
+    <div class="container">
+      <div class="section-head">
+        <h2>Requests with several parts</h2>
+        <p>A focused agent does not call another agent. Work that spans several tasks is coordinated outside the agents, in one of two&nbsp;ways.</p>
+      </div>
+      <div class="fw-text">
+        <p><b>In a conversation.</b> A user makes one request after another. Each request is matched to its own agent, and each agent builds on what earlier agents left in the conversation. See <a href="conversation.html">Conversation</a>.</p>
+        <p><b>With an orchestrator.</b> An agent harness with the Tactet skill splits a request into parts, runs an agent for each part, and combines the results. A custom orchestrator can be built on the <a href="docs/rest-api/overview.html">REST&nbsp;API</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fw-end">
+    <div class="container">
+      <div class="section-head">
+        <h2>Where to read more</h2>
+        <p><a href="docs/introduction/tactet-agents.html">Tactet agents</a> in the docs defines a focused agent. <a href="harness.html">Focused agents vs skills</a> compares the two ways to open a workflow to a harness, and <a href="why.html">Why Tactet</a> covers when another tool fits better. To write a focused agent, try the <a href="demo-build.html">Build with AI&nbsp;demo</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <img class="logo-light" src="images/logo.png" alt="Tactet" width="243" height="61"><img class="logo-dark" src="images/logo-dark.png" alt="Tactet" width="243" height="61">
+        <p>Platform for focused AI&nbsp;agents</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="about.html#contact">Contact</a>
+        <a href="legal/terms.html">Terms of Service</a>
+        <a href="legal/privacy.html">Privacy Policy</a>
+        <a href="legal/license.html">Software License</a>
+        <a href="legal/intellectual.html">Intellectual Property</a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>&copy; <span id="year">2026</span> Tactet, Inc. &middot; Virginia, USA</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
