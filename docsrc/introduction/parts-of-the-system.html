@@ -53,7 +53,7 @@
 <p>The UI is installed with the agent server, but the two are separate projects on GitHub: <a href="https://github.com/tactet-ai/agent-server" target="_blank" rel="noopener">agent-server</a> and <a href="https://github.com/tactet-ai/ui" target="_blank" rel="noopener">ui</a>. The UI uses nothing but the agent server's REST API, so a client of your own can replace it.</p>
 
 <h2>The cloud service</h2>
-<p>The cloud service holds all state, unless the account keeps conversation state through its <a href="../hooks/conversation-state.html">hooks</a>: accounts and users, agent definitions and drafts, configuration, conversation state, the search index, and the data behind the reports. It checks agent definitions, indexes the description a developer writes for a published agent, and answers searches. Only agent servers call the cloud service's API. Calling the cloud service directly can leave the platform in an inconsistent state. The Tactet license also prohibits it. The cloud service is shared or dedicated.</p>
+<p>The cloud service holds all state: accounts and users, agent definitions and drafts, configuration, conversation state, the search index, and the data behind the reports. It checks agent definitions, indexes the description a developer writes for a published agent, and answers searches. Only agent servers call the cloud service's API. Calling the cloud service directly can leave the platform in an inconsistent state. The Tactet license also prohibits it. The cloud service is shared or dedicated.</p>
 
 <h2>Other clients</h2>
 <p>The UI is one client of the agent server's REST API. Three other kinds of client use the same API.</p>
