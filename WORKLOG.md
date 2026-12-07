@@ -4574,3 +4574,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-07: Search subtitle ending
 - "An LLM cannot do this at scale. See [Search quality]." Link removed from "LLM cannot do this"; Search quality -> docs/search/search-quality.html (page top). html and md. Not deployed.
+
+## 2026-12-07: content/pages is md only
+- Ram: delete all txt files; work with md from now on. Renamed to .md (content unchanged): about, conversation, demo-build, demo-search, demo-trace, harness, pricing, why, docs/search-quality-goals. development.md brought up to date from the newer development.txt ("organization" for "company"; the "Many commands are platform features" sentence). Still on disk because rm was denied by the permission prompt: development.txt, focused-agents.txt, runtime.txt, search.txt (Ram to run the rm). Memory updated.
