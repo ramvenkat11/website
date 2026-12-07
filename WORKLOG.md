@@ -4622,3 +4622,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-07 Focused agents page: Ram's md edits applied
 - "single application" point now ends "so users do not need to know which agents exist"; "Every Tactet agent is a focused agent." is its own lead paragraph. html + md. Text-only. Not deployed.
+
+## 2026-12-07 Focused agents page: closing clause
+- "single application" point now closes "To a user, the agents work as one application." html + md. Text-only. Not deployed.
