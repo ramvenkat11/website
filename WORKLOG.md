@@ -4558,3 +4558,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-07: Hero second line
 - "Scale to thousands later." -> "Scale to thousands later, with built-in search." (Ram: option 1 of ten, "fine for now"). One line from 440 up; two lines at 412 and below, breaking after the comma. Looked at 1280 dark and five phones light; no overflow at 9 widths. md updated. Not deployed.
+
+## 2026-12-07: Hero third line
+- "Use them in a chat or from a harness." -> "Use them from chat or a harness." (Ram). Shorter, text-only; line count measured: one line at every width from 320 up. md updated. Not deployed.
