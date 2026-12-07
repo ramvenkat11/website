@@ -4606,3 +4606,8 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - html/index.html: title tag and og:title now "Tactet — A platform for focused AI agents". Hero h1, footer tagline and the og14.png card still say "Platform for focused AI agents" (not asked).
 - Old home adjectives found in git: "repeatable, observable, cost-controlled" (2026-10-22), "dependable as code" (2026-11-06), "validated, bounded, observable, model-neutral" (2026-11-18).
 - Not deployed. Next: Ram's review; publish on his go-ahead.
+
+## 2026-12-07 "A platform for focused AI agents" everywhere
+- Hero h1 (html/index.html + content/pages/index.md), footer tagline on 20 site pages, og:image:alt on all pages and in gen/build.py, new social card html/images/og15.png (gen/ogcard.py, one line, size 64); all pages reference og15.png. og14.png and og13.png left in place, unreferenced. Docs rebuilt (149 pages).
+- Hero rendered at 9 widths light and dark: no overflow; title on one line down to 360, two lines at 320.
+- Not deployed. Next: publish on Ram's go-ahead.
