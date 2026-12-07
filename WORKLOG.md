@@ -4592,3 +4592,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-07: Subagents on harness.html; skills question folded into Where to read more
 - harness.html: lead says "a skill or a subagent"; new section #subagents "Subagents and Tactet agents" after the skill scripts section (what a subagent solves; what stays the same as a skill; a Tactet agent; note that the sections below apply to subagents too except for main context). Facts from https://code.claude.com/docs/en/sub-agents, fetched 2026-12-07 (linked). Meta/og description now mentions subagents. harness.md matches. Rendered the section at 9 widths light+dark, 0 overflow; looked at 1280 light.
 - focused-agents.html: section "Why not just use skills?" removed; the question is now the first sentence of "Where to read more". md matches. Not deployed.
+
+## 2026-12-07: harness.html section heading
+- "The harness still orchestrates" -> "Using Tactet from an agent harness" (Ram: the section started abruptly). Opening: "With the Tactet skill installed, a harness reaches every published agent. The harness keeps doing what it does well: it splits a request into parts, runs Tactet agents alongside its local skills, and combines the results." Section id stays #orchestrates. md matches. Text-only. Not deployed.
