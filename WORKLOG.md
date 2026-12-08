@@ -4665,3 +4665,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Search latency paragraph: added "Reranking with Jev adds less than 0.2 seconds when search returns two or three agents" (links to the reranking section); removed the general-availability sentence (Ram).
 - Latency paragraph: Jev sentence now says "on top of this".
 - Jev table: columns "Wrong first made right" and "Right first made wrong" removed from the page (Ram); figures kept in an md note. Third bullet ("at most 1.6%") now rests on a column the page no longer shows; told Ram.
+- Jev section: bullet "Jev rarely makes things worse..." removed (Ram).
