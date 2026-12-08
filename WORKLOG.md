@@ -4664,3 +4664,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Search latency paragraph now reports the 95th percentile (under 0.4 s up to 100 agents, about 0.5 s at 1,000, about 0.6 s at 10,000) instead of the slowest request (Ram). Discussed, no change: home top-1 with Jev once deployed; Jev adds under 200 ms, called from Google Cloud.
 - Search latency paragraph: added "Reranking with Jev adds less than 0.2 seconds when search returns two or three agents" (links to the reranking section); removed the general-availability sentence (Ram).
 - Latency paragraph: Jev sentence now says "on top of this".
+- Jev table: columns "Wrong first made right" and "Right first made wrong" removed from the page (Ram); figures kept in an md note. Third bullet ("at most 1.6%") now rests on a column the page no longer shows; told Ram.
