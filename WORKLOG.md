@@ -4646,3 +4646,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - docsrc/search/search-quality.html brought in line with content/pages/docs/search-quality.md: large corporation row re-measured in three tables (95.9/89.5/5.3/1.1/4.1; 69.8/14.1/15.3/0.8; 0.8/1.5/0.6/1.2/4.1), "at or below 1.5%", "at most 1.5%".
 - "Across languages": the 16-row table removed from the page (Ram); intro now names what was tested and the four bullets carry the summary figures (93.7-95.7 vs 95.9; about 95; 91.5-94.5; refusals 68-90 vs 98). Table kept in the md under a note. Docs rebuilt. Not deployed.
 - Earlier same session, discussed only: Ram asked about renaming search to "semantic router"; no change made.
+
+## 2026-12-08 Search figures checked across the site
+- Compared every quoted search figure with the Search quality tables. Consistent: home figure (100 agents 95.9/87.2 = retailer; 1,000 = 95.7/89.2; 10,000 = 88.1/73.0; under 1 second), search.html, harness.html, scaling chart data in gen/figures.py, "under a second" in docs.
+- Fixed: docsrc/skill-integration/what-tactet-provides.html "94.8 to 98.0%" -> "95.9 to 98.0%" (large corporation re-measured). Docs rebuilt. Not deployed.
