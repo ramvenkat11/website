@@ -4641,3 +4641,8 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - html/index.html + index.md: "Requests, conversations and memories are encrypted, by default or, optionally, end to end. See Data privacy." (Ram's wording). Not deployed.
 - Then split into two sentences: "...are encrypted by default. Optionally, they are encrypted end to end." Card stays within the other cards' line counts.
 - Second sentence now "End-to-end encryption is optional." (link on "End-to-end encryption").
+
+## 2026-12-08 Search quality docs page: md changes applied, languages table removed
+- docsrc/search/search-quality.html brought in line with content/pages/docs/search-quality.md: large corporation row re-measured in three tables (95.9/89.5/5.3/1.1/4.1; 69.8/14.1/15.3/0.8; 0.8/1.5/0.6/1.2/4.1), "at or below 1.5%", "at most 1.5%".
+- "Across languages": the 16-row table removed from the page (Ram); intro now names what was tested and the four bullets carry the summary figures (93.7-95.7 vs 95.9; about 95; 91.5-94.5; refusals 68-90 vs 98). Table kept in the md under a note. Docs rebuilt. Not deployed.
+- Earlier same session, discussed only: Ram asked about renaming search to "semantic router"; no change made.
