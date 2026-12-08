@@ -229,20 +229,19 @@
 <p>When search returns two or three agents, a small decision model, Jev from typesafe.ai, can pick the best one among them. Jev sees the request and the title and description of each agent search returned. The agent it picks moves to first place, and the others keep search's order. When search returns one agent or none, nothing changes.</p>
 <p>We sent the same requests to Jev and judged its pick with the same rule as search. Every percentage is a share of the requests that remain once the faulty requests are left out.</p>
 <div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>Right agent first, search alone</th><th>Right agent first, with Jev</th><th>Wrong first made right</th><th>Right first made wrong</th></tr></thead>
+<thead><tr><th>Catalog</th><th>Right agent first, search alone</th><th>Right agent first, with Jev</th></tr></thead>
 <tbody>
-<tr><td>A university</td><td>95.1%</td><td>98.2%</td><td>4.1%</td><td>1.0%</td></tr>
-<tr><td>A clinic group</td><td>93.3%</td><td>96.6%</td><td>4.5%</td><td>1.2%</td></tr>
-<tr><td>A software company</td><td>92.4%</td><td>95.8%</td><td>5.1%</td><td>1.6%</td></tr>
-<tr><td>A large corporation</td><td>91.2%</td><td>95.5%</td><td>4.9%</td><td>0.6%</td></tr>
-<tr><td>A retailer</td><td>89.0%</td><td>96.1%</td><td>7.9%</td><td>0.7%</td></tr>
-<tr><td>Fifty business areas</td><td>89.8%</td><td>94.1%</td><td>5.8%</td><td>1.5%</td></tr>
-<tr><td>A general internet assistant</td><td>76.5%</td><td>87.7%</td><td>12.8%</td><td>1.5%</td></tr>
+<tr><td>A university</td><td>95.1%</td><td>98.2%</td></tr>
+<tr><td>A clinic group</td><td>93.3%</td><td>96.6%</td></tr>
+<tr><td>A software company</td><td>92.4%</td><td>95.8%</td></tr>
+<tr><td>A large corporation</td><td>91.2%</td><td>95.5%</td></tr>
+<tr><td>A retailer</td><td>89.0%</td><td>96.1%</td></tr>
+<tr><td>Fifty business areas</td><td>89.8%</td><td>94.1%</td></tr>
+<tr><td>A general internet assistant</td><td>76.5%</td><td>87.7%</td></tr>
 </tbody></table></div>
 <ul>
 <li>With Jev, the right agent comes first for 94% to 98% of requests on the business catalogs, against 89% to 95% for search alone.</li>
 <li>The gain is largest where agents overlap most: 7.1 points on the retailer and 11.2 points at 10,000 agents.</li>
-<li>Jev rarely makes things worse. It moves a wrong agent to first place for at most 1.6% of requests.</li>
 </ul>
 
 <h2 id="what-the-results-mean-for-your-agents">What the results mean for your agents</h2>

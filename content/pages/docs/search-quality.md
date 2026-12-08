@@ -36,9 +36,9 @@ We built seven catalogs of agents. Each agent has a title and a description of t
 | Fifty business areas | 50 different kinds of organization, 20 agents each | 1,000 | 10,000 |
 | A general internet assistant | 25 areas of everyday life, 500 domains, 20 agents each | 10,000 | 29,959 |
 
-- A first LLM writes the agents: name, title and description. It also writes a set number of requests for each agent, as an end user would ask them. Many are made hard on purpose: they mention something that belongs to one agent while asking for what another agent does.
+- A first LLM writes the agents: name, title and description. It also writes a set number of requests for each agent, as an end user would ask them. 
 - Every request is sent to the live search service, with the code and the settings we ship. Search returns zero, one, two or three agents for a request.
-- For every request, a second frontier LLM from a different vendor decides which answers are right. It sees the request and every agent in play: the agents search returned, plus the agent the request was written for. It sees only their titles and descriptions, in random order, with nothing showing where each came from. It marks every agent that could properly handle the request. An agent that would only partly help, or that does a neighbouring job, is not marked. Search's answer counts as right when the agent it returned was marked. A request where search returned only the agent it was written for needs no judgement.
+- For every request, a second frontier LLM from a different vendor decides which answers are right. It sees the request and every agent in play: the agents search returned, plus the agent the request was written for. It sees only their titles and descriptions, in random order, with nothing showing where each came from. It marks every agent that could properly handle the request. An agent that would only partly help, or that does a neighbouring job, is not marked. Search's answer counts as right when the agent it returned was marked. 
 - Requests that the judge found no agent could handle, including the agent they were written for, are left out of the results. Such a request does not fit even the agent it was written for, so the first LLM wrote it wrongly. These were 0.3% to 2.4% of the requests, depending on the catalog.
 - We report each catalog separately. The catalogs differ on purpose in how much their agents overlap, so we do not add them into one figure.
 
@@ -277,19 +277,20 @@ When search returns two or three agents, a small decision model, Jev from typesa
 
 We sent the same requests to Jev and judged its pick with the same rule as search. Every percentage is a share of the requests that remain once the faulty requests are left out.
 
-| Catalog | Right agent first, search alone | Right agent first, with Jev | Wrong first made right | Right first made wrong |
-|---|---|---|---|---|
-| A university | 95.1% | 98.2% | 4.1% | 1.0% |
-| A clinic group | 93.3% | 96.6% | 4.5% | 1.2% |
-| A software company | 92.4% | 95.8% | 5.1% | 1.6% |
-| A large corporation | 91.2% | 95.5% | 4.9% | 0.6% |
-| A retailer | 89.0% | 96.1% | 7.9% | 0.7% |
-| Fifty business areas | 89.8% | 94.1% | 5.8% | 1.5% |
-| A general internet assistant | 76.5% | 87.7% | 12.8% | 1.5% |
+| Catalog | Right agent first, search alone | Right agent first, with Jev |
+|---|---|---|
+| A university | 95.1% | 98.2% |
+| A clinic group | 93.3% | 96.6% |
+| A software company | 92.4% | 95.8% |
+| A large corporation | 91.2% | 95.5% |
+| A retailer | 89.0% | 96.1% |
+| Fifty business areas | 89.8% | 94.1% |
+| A general internet assistant | 76.5% | 87.7% |
+
+> NOTE, NOT ON THE PAGE. 2026-12-08 (Ram): the columns "Wrong first made right" and "Right first made wrong" are removed from the page. Their figures, by catalog in table order: 4.1% and 1.0%; 4.5% and 1.2%; 5.1% and 1.6%; 4.9% and 0.6%; 7.9% and 0.7%; 5.8% and 1.5%; 12.8% and 1.5%.
 
 - With Jev, the right agent comes first for 94% to 98% of requests on the business catalogs, against 89% to 95% for search alone.
 - The gain is largest where agents overlap most: 7.1 points on the retailer and 11.2 points at 10,000 agents.
-- Jev rarely makes things worse. It moves a wrong agent to first place for at most 1.6% of requests.
 
 > NOTE, NOT ON THE PAGE. Section "Reranking two or three results" (Ram, 2026-12-08: "Jev is applied to 2 or 3"). Jev (jev-latest) picks among ALL the agents search returned, two or three; options are the titles, criteria the descriptions. Sources: s2oserver docs/searchtests/harness/jev_fair_two.py (two results) and jev_three.py (three results, tests/searchruns/redo/jev_pick_three_1536.jsonl, 19,453 picks, 0 failed); scored against the marked-agent rule (judge_marks.py, vote 1, faulty requests left out). "Wrong first made right": search's first not marked, Jev's pick marked; "right first made wrong": the reverse. Jev on the first two only (not used on the page): 97.5, 96.3, 94.7, 94.5, 94.9, 93.1, 84.6. Not measured here: the language catalogs, tags and catalog sizes 2,000 to 9,000; Jev's latency.
 
