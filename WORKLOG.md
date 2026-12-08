@@ -4654,3 +4654,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-08 Search quality: Search latency paragraph
 - New section "Search latency" before "Search within a tag" (docsrc + md): 100 requests per catalog from the office network; no time above 0.7 s (slowest 656 ms); claim "under a second" during beta, a smaller number at general availability. Timing table stays md-only. Docs rebuilt. Not deployed.
 - Told Ram: the md note says the timing went straight to Spanner and excludes the API server's own work.
+- Search latency paragraph: added that the office is on the US East Coast, close to the Google Cloud region that hosts the cloud service.
