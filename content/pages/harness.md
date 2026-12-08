@@ -40,7 +40,7 @@ The sections below compare Tactet agents with skills. Each point applies to suba
 
 ## Accuracy at scale
 
-High-quality search. There can be thousands of workflows, and a harness has two ways to choose among them. The model can read every description, but a model’s accuracy drops sharply as the list grows. Or the harness can search the list first with keyword matching, such as regex or BM25, which matches words and not meaning. Tactet does neither. Its semantic search matches a request to an agent’s description by meaning, without calling an LLM. This is what lets a single Tactet skill replace a skill for each workflow. Tactet tests the search and publishes the results: with 1,000 agents, the right agent came first for 89.2% of 10,000 requests and was among the agents returned for 95.7%. Even with 10,000 agents, it was among the agents returned for 88.1%.
+High-quality search. There can be thousands of workflows, and a harness has two ways to choose among them. The model can read every description, but a model’s accuracy drops sharply as the list grows. Or the harness can search the list first with keyword matching, such as regex or BM25, which matches words and not meaning. Tactet does neither. Its semantic search matches a request to an agent’s description by meaning, without calling an LLM. This is what lets a single Tactet skill replace a skill for each workflow. Tactet tests the search and publishes the results: with 1,000 agents, the right agent came first for 89.8% of 10,000 requests and was among the agents returned for 96.2%. Even with 10,000 agents, it was among the agents returned for 90.7%.
 
 ## Cost
 

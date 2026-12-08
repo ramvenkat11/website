@@ -675,9 +675,9 @@ def _search_results():
 
 SCALE_SIZES = [2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000]
 SCALE_SERIES = [
-    ("Right agent in the result", "var(--blue)", [93.0, 92.1, 91.1, 90.4, 90.1, 89.6, 89.1, 88.6, 88.1]),
-    ("Right agent first", "var(--teal)", [81.0, 79.2, 77.5, 76.7, 76.1, 75.2, 74.3, 73.6, 73.0]),
-    ("One agent returned, wrong", "#d97706", [1.0, 1.1, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2]),
+    ("Right agent in the result", "var(--blue)", [94.1, 93.5, 92.8, 92.4, 91.9, 91.7, 91.3, 91.0, 90.7]),
+    ("Right agent first", "var(--teal)", [82.8, 81.1, 79.9, 79.3, 78.8, 78.1, 77.4, 76.9, 76.5]),
+    ("One agent returned, wrong", "#d97706", [0.8, 0.8, 0.9, 0.9, 0.8, 0.9, 0.9, 0.9, 0.9]),
 ]
 SCALE_PLOT_LEFT = 64
 SCALE_PLOT_RIGHT = 648
