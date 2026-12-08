@@ -4650,3 +4650,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-08 Search figures checked across the site
 - Compared every quoted search figure with the Search quality tables. Consistent: home figure (100 agents 95.9/87.2 = retailer; 1,000 = 95.7/89.2; 10,000 = 88.1/73.0; under 1 second), search.html, harness.html, scaling chart data in gen/figures.py, "under a second" in docs.
 - Fixed: docsrc/skill-integration/what-tactet-provides.html "94.8 to 98.0%" -> "95.9 to 98.0%" (large corporation re-measured). Docs rebuilt. Not deployed.
+
+## 2026-12-08 Search quality: Search latency paragraph
+- New section "Search latency" before "Search within a tag" (docsrc + md): 100 requests per catalog from the office network; no time above 0.7 s (slowest 656 ms); claim "under a second" during beta, a smaller number at general availability. Timing table stays md-only. Docs rebuilt. Not deployed.
+- Told Ram: the md note says the timing went straight to Spanner and excludes the API server's own work.
