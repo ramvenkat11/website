@@ -4640,3 +4640,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-07 Home: data card sentence
 - html/index.html + index.md: "Requests, conversations and memories are encrypted, by default or, optionally, end to end. See Data privacy." (Ram's wording). Not deployed.
 - Then split into two sentences: "...are encrypted by default. Optionally, they are encrypted end to end." Card stays within the other cards' line counts.
+- Second sentence now "End-to-end encryption is optional." (link on "End-to-end encryption").
