@@ -4655,3 +4655,9 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - New section "Search latency" before "Search within a tag" (docsrc + md): 100 requests per catalog from the office network; no time above 0.7 s (slowest 656 ms); claim "under a second" during beta, a smaller number at general availability. Timing table stays md-only. Docs rebuilt. Not deployed.
 - Told Ram: the md note says the timing went straight to Spanner and excludes the API server's own work.
 - Search latency paragraph: added that the office is on the US East Coast, close to the Google Cloud region that hosts the cloud service.
+
+## 2026-12-08 Search results recomputed (marked-agent judging rule): docs page and dependent pages
+- content/pages/docs/search-quality.md (Ram / cloud session) -> docsrc/search/search-quality.html: judging method bullets (judge marks every agent that could properly handle the request; faulty requests 0.3-2.4% left out), all result tables, sentences (not below 90%; at or below 1%; below 1% at every size; 89.8 -> 98.3 with tags; languages 95.0-96.6 vs 96.8, about 96, five to seven points, 92.4-95.2; at least 97 in 100; 5-11%; at most 1%), new section "Reranking two or three results" (Jev from typesafe.ai, table + 3 bullets). Extraction diff: page = md except the md-only tables (by size, timing, languages).
+- gen/figures.py SCALE_SERIES updated to the new by-size table.
+- Dependent figures: home search figure + aria + index.md (100 agents = retailer 97.2/89.0; 1,000 = 96.2/89.8; 10,000 = 90.7/76.5); search.html + md (96.2, 90.7); harness.html text, aria and figure + md (89.8, 96.2, 90.7); docs skill-integration/what-tactet-provides (89.8, 96.2, ranges 89.0-95.1 and 96.8-99.4, 90.7).
+- Docs rebuilt. Not deployed. Told Ram: home "100 agents" still the retailer (large corporation now has the lowest recall of the 100-agent catalogs, 96.8); the md note says the rerank options are not deployed yet while the page describes Jev.
