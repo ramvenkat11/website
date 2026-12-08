@@ -4632,3 +4632,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-07 Data privacy: unencrypted request
 - docsrc/security/data-privacy.html: "Search neither saves nor logs the unencrypted request." Docs rebuilt. Not deployed.
 - Open: Ram wants title examples to be a full line, not two words (docs search/describing-an-agent "The title"); interrupted before the change.
+
+## 2026-12-07 Descriptions are stored in plain form
+- Ram's decision: the cloud service will no longer encrypt agent descriptions (stored like agent definitions; allows full reindex, picking the winner by description, overlap reports).
+- docsrc/security/data-privacy.html: "Agent descriptions" row removed from the stored-encrypted table; plain-form section now says the cloud "indexes descriptions for search" and the Agent definitions row lists descriptions. docsrc/security/encryption.html lead no longer lists the stored copy of each description. Docs rebuilt. Not deployed.
