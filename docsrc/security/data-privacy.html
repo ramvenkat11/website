@@ -16,7 +16,7 @@
 <div class="tablewrap"><table class="fields data">
 <thead><tr><th>Data</th><th>What the cloud service does with the plain text</th><th>Who can read it</th><th>Kept for</th></tr></thead>
 <tbody>
-<tr><td>The user's request</td><td>Finds the matching agents. Search neither saves nor logs the request. The first 200 characters become the conversation title, which the agent server encrypts before it is sent.</td><td>Only the user who typed it</td><td>With the conversation</td></tr>
+<tr><td>The user's request</td><td>Finds the matching agents. Search neither saves nor logs the unencrypted request. The first 200 characters become the conversation title, which the agent server encrypts before it is sent.</td><td>Only the user who typed it</td><td>With the conversation</td></tr>
 <tr><td>Agent descriptions</td><td>Indexes the agent for search. The plain text is held in memory for that and never stored.</td><td>Developers and above</td><td>Life of the agent</td></tr>
 <tr><td>Long-term memories<br><small>written by agents with the memory command</small></td><td>Embeds the memory text for semantic search. The label is stored in plain form.</td><td>Agents run by the user the memory belongs to</td><td>A year after the memory was last used in a query, or until the agent that stored it is deleted</td></tr>
 </tbody></table></div>
