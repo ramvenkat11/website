@@ -4666,3 +4666,10 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Latency paragraph: Jev sentence now says "on top of this".
 - Jev table: columns "Wrong first made right" and "Right first made wrong" removed from the page (Ram); figures kept in an md note. Third bullet ("at most 1.6%") now rests on a column the page no longer shows; told Ram.
 - Jev section: bullet "Jev rarely makes things worse..." removed (Ram).
+
+## 2026-12-08 Jev reranking is on by default: first changes
+- Ram: Jev on by default; top-1 is what matters. Vendor site (typesafe.ai, read via fetch): Jev is "TypeSafe's first public System One Model", not called an LLM, "gives up string generation"; "level 1" is not their term; hosted API; data handling not stated; blog says not to call it a decision model.
+- Search quality page + md: columns "Right agent second" and "Right agent third" removed from Test results (figures kept in md note).
+- docsrc/security/data-privacy.html: request row and "Who else can see it" now say the request and the titles and descriptions of the two or three agents go to Jev (TypeSafe); turn off with "rerank": false in the search call. docsrc/rest-api/search.html: rerank and maxResults documented (from SearchModel in search2o tactet/api/exec.py: rerank default true, falls back to search order on timeout/failure, maxResults 1-3).
+- "no model call" -> "without calling an LLM": harness.html (2 places) + md, docs skill-integration/what-tactet-provides (2 places).
+- Open, told Ram: full rewrite of search-quality waits for his data; bullet "Overlap costs position..." refers to second/third place; "search costs no model tokens" (skill docs) and "Search uses no LLM" rest on Jev not being an LLM; UI/skill/bots have no rerank switch that I found; page calls Jev "a small decision model" (vendor objects to the term). Docs rebuilt. Not deployed.
