@@ -62,7 +62,7 @@ The platform has two parts: an agent server in your organization that runs the a
 
 ### Security & privacy
 
-Secrets live in your vault. Conversations and memories are encrypted, by default or, optionally, end to end. Data privacy lists how each kind of data is handled.
+Secrets live in your vault. Requests, conversations and memories are encrypted by default. End‑to‑end encryption is optional. See Data privacy.
 
 ### Identity & access
 
