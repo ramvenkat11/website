@@ -63,7 +63,7 @@ Every percentage is a share of all the requests sent to that catalog. Recall is 
 
 > NOTE, NOT ON THE PAGE. Section "What the results show" above.
 
-> NOTE, NOT ON THE PAGE. "Score like a catalog of 100": fifty business areas 95.7% in the result and 89.2% first; the three 100-agent catalogs run 94.8% to 97.8% and 87.2% to 91.5%.
+> NOTE, NOT ON THE PAGE. "Score like a catalog of 100": fifty business areas 95.7% in the result and 89.2% first; the three 100-agent catalogs run 95.9% to 97.8% and 87.2% to 91.5% (updated 2026-12-08).
 
 > NOTE, NOT ON THE PAGE. "Position before recall": from the university to the retailer, right agent first falls 6.6 points and recall 2.1. From the university to 10,000 agents, first falls 20.8 points and recall 9.9.
 
@@ -105,12 +105,12 @@ Search fails to find the right agent in a small percentage of cases, as the last
 | A general internet assistant | 0.1% | 1.2% | 0.9% | 9.7% | 11.9% |
 
 - Search almost never returns nothing for a request that has an agent.
-- A single wrong agent stays at about 1% to 2% of requests on every catalog, whatever the size.
+- A single wrong agent stays at or below 1.5% of requests on every catalog, whatever the size.
 - What grows with size and overlap is the miss with three agents returned. For those requests, search has already shown that it is unsure by returning a choice.
 
 > NOTE, NOT ON THE PAGE. Section "When search does not return the right agent" above.
 
-> NOTE, NOT ON THE PAGE. "About 1% to 2%": the column "One agent returned, wrong" runs 0.4% to 2.4%.
+> NOTE, NOT ON THE PAGE. "At or below 1.5%": the column "One agent returned, wrong" runs 0.4% to 1.5% (2026-12-08; was "about 1% to 2%", written when the column ran to 2.4%).
 
 > NOTE, NOT ON THE PAGE. The old bullet "most misses happen when search returns three agents" is true only for the two largest catalogs (3.5 of 4.3 and 9.7 of 11.9). On the university and the large corporation a single wrong agent is the larger share.
 
@@ -148,9 +148,11 @@ The figures behind the chart above. Every percentage is a share of all the reque
 | 9,000 | 26,964 | 88.6% | 73.6% | 1.2% |
 | 10,000 | 29,959 | 88.1% | 73.0% | 1.2% |
 
-> NOTE, NOT ON THE PAGE. Ram removed the section "How fast search is" from the docs page on 2026-12-03. The data is kept here.
+## Search latency
 
-We timed 100 requests on each catalog, one at a time, from a machine on our office network.
+We timed 100 requests on each catalog, one at a time, from a machine on our office network. The office is on the East Coast of the United States, close to the Google Cloud region that hosts the cloud service. We did not measure a search time greater than 0.7 seconds on any catalog, including the catalog of 10,000 agents. During the beta, we claim only that a search takes under a second. At general availability, we will claim a smaller number.
+
+> NOTE, NOT ON THE PAGE. Section "Search latency" added 2026-12-08 (Ram): one paragraph only. Ram removed the longer section "How fast search is" from the docs page on 2026-12-03. Its table and bullets are kept below and are not on the page. "0.7 seconds": the slowest request was 656 ms.
 
 | Catalog | Agents | Median | 95th percentile | Slowest |
 | --- | --- | --- | --- | --- |
@@ -222,7 +224,14 @@ A general internet assistant, 10,000 agents:
 
 ## Across languages
 
-We ran the large corporation catalog in five languages: Spanish, German, French, Mandarin and Japanese. An LLM translated every agent's title and description and every request. We also tried a few pairs of languages that are spoken side by side in the same region, in different parts of the world.
+We ran the large corporation catalog in five more languages: Spanish, German, French, Mandarin and Japanese. An LLM translated every agent's title and description and every request. We searched each catalog with requests in its own language. We also searched across languages, in both directions: English with Spanish, English with German, and pairs of languages that are spoken side by side in the same region, namely German and French, French and Spanish, and Mandarin and Japanese.
+
+- A catalog searched in its own language scores close to English. The right agent is in the result for 93.7% to 95.7% of requests, against 95.9% in English.
+- The language of the catalog matters more than the language of the request. An English catalog asked in Spanish or German has the right agent in the result for about 95% of requests, as often as a Spanish or German catalog asked in its own language. A Spanish or German catalog asked in English loses five to six points of recall.
+- Two languages other than English can be mixed. The right agent is in the result for 91.5% to 94.5% of requests. A catalog asked in a neighboring language loses up to three points of recall against the same catalog asked in its own language.
+- Unrelated requests get through more often when a catalog in a language other than English is asked in that language. Such a catalog refuses 68% to 90% of unrelated requests, against 98% in English.
+
+> NOTE, NOT ON THE PAGE. Ram removed the languages table from the docs page on 2026-12-08; the page gives a summary instead. The data is kept here.
 
 | Catalog language | Request language | Right agent in the result | Right agent first | Right agent second | Right agent third | Right agent not returned | Unrelated requests refused |
 |---|---|---|---|---|---|---|---|
@@ -243,14 +252,9 @@ We ran the large corporation catalog in five languages: Spanish, German, French,
 | Mandarin | Japanese | 93.5% | 84.7% | 6.6% | 2.2% | 6.5% | 100% |
 | Japanese | Mandarin | 94.5% | 86.6% | 6.2% | 1.7% | 5.5% | 97.6% |
 
-- A catalog searched in its own language scores close to English.
-- The language of the catalog matters more than the language of the request. An English catalog asked in Spanish or German does as well as a Spanish or German catalog asked in its own language. A Spanish or German catalog asked in English loses five to six points of recall.
-- Two languages other than English can be mixed. A catalog asked in a neighboring language loses up to three points of recall against the same catalog asked in its own language.
-- Unrelated requests get through more often when a catalog in a language other than English is asked in that language.
-
 > NOTE, NOT ON THE PAGE. Section "Across languages" above.
 
-> NOTE, NOT ON THE PAGE. The English row reuses the large corporation row of the first table (94.8%, 88.9%, 4.8%, 1.1%, 5.2%), by Ram's decision of 2026-12-02. The refused figure for English is 97.6% in the data of 2026-12-03 (41 requests). "Close to English": recall 93.7% to 95.7% against 94.8%.
+> NOTE, NOT ON THE PAGE. The English row reuses the large corporation row of the first table (94.8%, 88.9%, 4.8%, 1.1%, 5.2%), by Ram's decision of 2026-12-02. The refused figure for English is 97.6% in the data of 2026-12-03 (41 requests). "Close to English": recall 93.7% to 95.7% against 95.9% (English row re-measured; updated 2026-12-08). "About 95%": English catalog asked in Spanish 94.6%, in German 94.8%. "91.5% to 94.5%": the six rows of non-English pairs.
 
 > NOTE, NOT ON THE PAGE. Column "Recall" renamed "Right agent in the result" to match the first table. "Recall" is now defined once, under Test results.
 
@@ -269,7 +273,7 @@ When search returns one agent, that agent is right 96 to 99 times in 100 on ever
 So the search behavior (see Search settings) is the main control over how often a wrong agent runs:
 
 - **Run the best match** (the default) never asks the user to choose. It runs a wrong agent for 6% to 13% of requests on the business catalogs.
-- **Run only a lone match** runs a wrong agent for at most 2.4% of requests on every catalog, 10,000 agents included. The user chooses for 24% to 41% of requests on the business catalogs.
+- **Run only a lone match** runs a wrong agent for at most 1.5% of requests on every catalog, 10,000 agents included. The user chooses for 24% to 41% of requests on the business catalogs.
 
 Run only a lone match where a wrong run is costly, such as when the agent takes an action.
 
@@ -291,17 +295,17 @@ The language of the catalog matters more than the language of the request, so an
 
 > NOTE, NOT ON THE PAGE. Section "What the results mean for your agents" above.
 
-> NOTE, NOT ON THE PAGE. Single result right: 100 minus (one agent returned, wrong) divided by (one agent returned). University 98.4, clinic group 98.5, software company 98.7, large corporation 96.6, retailer 97.6, fifty business areas 99.3, 10,000 agents 96.2. So "96 to 99 times in 100 on every catalog".
+> NOTE, NOT ON THE PAGE. Single result right: 100 minus (one agent returned, wrong) divided by (one agent returned). University 98.4, clinic group 98.5, software company 98.6, large corporation 97.9, retailer 97.6, fifty business areas 99.3, 10,000 agents 96.2. So "96 to 99 times in 100 on every catalog".
 
-> NOTE, NOT ON THE PAGE. First of two or three is right: 71% to 79% on the business catalogs, 62% at 10,000 agents. Right agent among the two or three: 91% to 97% on the business catalogs, 84% at 10,000.
+> NOTE, NOT ON THE PAGE. First of two or three is right: 72% to 79% on the business catalogs, 62% at 10,000 agents. Right agent among the two or three: 91% to 97% on the business catalogs, 84% at 10,000.
 
-> NOTE, NOT ON THE PAGE. Run the best match runs a wrong agent: 6.2% to 12.7% on the business catalogs, 27% at 10,000. Run only a lone match: 0.4% to 2.4%. User chooses: 23.6% to 41.4%, and 68% at 10,000.
+> NOTE, NOT ON THE PAGE. Run the best match runs a wrong agent: 6.2% to 12.7% on the business catalogs, 27% at 10,000. Run only a lone match: 0.4% to 1.5% (was 2.4% before the configuration change of 2026-12-03; corrected 2026-12-08). User chooses: 23.6% to 41.4%, and 68% at 10,000.
 
 > NOTE, NOT ON THE PAGE. Removed the example "track promise-to-pay dates..." and "a mobile operator's collections agent chosen for a dental group's request": I found no source for either.
 
 > NOTE, NOT ON THE PAGE. Removed "name the subject in the title and in the first sentence of the description": not tested. The page now points to "Overlapping agents" in Describing an agent.
 
-> NOTE, NOT ON THE PAGE. Refusals: 98% to 100% on the business catalogs, 6.1% at 2,000 agents and 0.5% from 6,000 up on the general internet assistant (content/search_10000_and_three_results.md). The page has no table for these.
+> NOTE, NOT ON THE PAGE. Refusals of unrelated requests at 1536 (2026-12-03 data): university 72.8%, clinic group 72.0%, software company 98.0%, large corporation 100%, retailer 78.8%; general internet assistant 5.2% at 2,000 agents falling to 0.9% to 1.7% from 7,000 up (1.3% at 10,000). The page has no table for these.
 
 ## Future direction
 

@@ -114,7 +114,7 @@
 <tr><td>A university</td><td>50</td><td>Low</td><td>98.0%</td><td>93.8%</td><td>3.4%</td><td>0.8%</td><td>2.0%</td></tr>
 <tr><td>A clinic group</td><td>50</td><td>Medium</td><td>97.6%</td><td>91.8%</td><td>5.2%</td><td>0.6%</td><td>2.4%</td></tr>
 <tr><td>A software company</td><td>100</td><td>Medium</td><td>97.8%</td><td>91.5%</td><td>4.8%</td><td>1.5%</td><td>2.2%</td></tr>
-<tr><td>A large corporation</td><td>100</td><td>Medium</td><td>94.8%</td><td>88.9%</td><td>4.8%</td><td>1.1%</td><td>5.2%</td></tr>
+<tr><td>A large corporation</td><td>100</td><td>Medium</td><td>95.9%</td><td>89.5%</td><td>5.3%</td><td>1.1%</td><td>4.1%</td></tr>
 <tr><td>A retailer</td><td>100</td><td>High</td><td>95.9%</td><td>87.2%</td><td>7.6%</td><td>1.1%</td><td>4.1%</td></tr>
 <tr><td>Fifty business areas</td><td>1,000</td><td>High</td><td>95.7%</td><td>89.2%</td><td>5.2%</td><td>1.3%</td><td>4.3%</td></tr>
 <tr><td>A general internet assistant</td><td>10,000</td><td>Very high</td><td>88.1%</td><td>73.0%</td><td>11.0%</td><td>4.1%</td><td>11.9%</td></tr>
@@ -135,7 +135,7 @@
 <tr><td>A university</td><td>50</td><td>76.4%</td><td>10.2%</td><td>13.4%</td><td>0.0%</td></tr>
 <tr><td>A clinic group</td><td>50</td><td>65.4%</td><td>17.6%</td><td>17.0%</td><td>0.0%</td></tr>
 <tr><td>A software company</td><td>100</td><td>67.2%</td><td>13.3%</td><td>19.4%</td><td>0.1%</td></tr>
-<tr><td>A large corporation</td><td>100</td><td>71.2%</td><td>13.7%</td><td>14.5%</td><td>0.6%</td></tr>
+<tr><td>A large corporation</td><td>100</td><td>69.8%</td><td>14.1%</td><td>15.3%</td><td>0.8%</td></tr>
 <tr><td>A retailer</td><td>100</td><td>58.7%</td><td>20.3%</td><td>20.9%</td><td>0.1%</td></tr>
 <tr><td>Fifty business areas</td><td>1,000</td><td>58.6%</td><td>14.1%</td><td>27.3%</td><td>0.0%</td></tr>
 <tr><td>A general internet assistant</td><td>10,000</td><td>31.9%</td><td>15.2%</td><td>52.8%</td><td>0.1%</td></tr>
@@ -153,14 +153,14 @@
 <tr><td>A university</td><td>0.0%</td><td>1.2%</td><td>0.0%</td><td>0.8%</td><td>2.0%</td></tr>
 <tr><td>A clinic group</td><td>0.0%</td><td>1.0%</td><td>0.0%</td><td>1.4%</td><td>2.4%</td></tr>
 <tr><td>A software company</td><td>0.1%</td><td>0.9%</td><td>0.2%</td><td>1.0%</td><td>2.2%</td></tr>
-<tr><td>A large corporation</td><td>0.6%</td><td>2.4%</td><td>0.7%</td><td>1.5%</td><td>5.2%</td></tr>
+<tr><td>A large corporation</td><td>0.8%</td><td>1.5%</td><td>0.6%</td><td>1.2%</td><td>4.1%</td></tr>
 <tr><td>A retailer</td><td>0.1%</td><td>1.4%</td><td>0.2%</td><td>2.4%</td><td>4.1%</td></tr>
 <tr><td>Fifty business areas</td><td>0.0%</td><td>0.4%</td><td>0.4%</td><td>3.5%</td><td>4.3%</td></tr>
 <tr><td>A general internet assistant</td><td>0.1%</td><td>1.2%</td><td>0.9%</td><td>9.7%</td><td>11.9%</td></tr>
 </tbody></table></div>
 <ul>
   <li>Search almost never returns nothing for a request that has an agent.</li>
-  <li>A single wrong agent stays at about 1% to 2% of requests on every catalog, whatever the size.</li>
+  <li>A single wrong agent stays at or below 1.5% of requests on every catalog, whatever the size.</li>
   <li>What grows with size and overlap is the miss with three agents returned. For those requests, search has already shown that it is unsure by returning a choice.</li>
 </ul>
 
@@ -172,6 +172,9 @@
 <li>A larger catalog does not make a single wrong agent more common. It stays at about 1% of requests at every size.</li>
 <li>Size is only half of the story. At 2,000 agents this catalog is already well below the 1,000-agent business catalog. That difference is about half of the gap at 10,000, and it comes from the kind of catalog: the same jobs repeated on different subjects.</li>
 </ul>
+
+<h2 id="search-latency">Search latency</h2>
+<p>We timed 100 requests on each catalog, one at a time, from a machine on our office network. The office is on the East Coast of the United States, close to the Google Cloud region that hosts the cloud service. We did not measure a search time greater than 0.7 seconds on any catalog, including the catalog of 10,000 agents. During the beta, we claim only that a search takes under a second. At general availability, we will claim a smaller number.</p>
 
 <h2 id="search-within-a-tag">Search within a tag</h2>
 <p>A <a href="tags.html">tag</a> groups agents, and a search can be limited to one tag. We tested what that does to the results on the two largest catalogs.</p>
@@ -213,32 +216,12 @@
 </ul>
 
 <h2 id="across-languages">Across languages</h2>
-<p>We ran the large corporation catalog in five languages: Spanish, German, French, Mandarin and Japanese. An LLM translated every agent's title and description and every request. We also tried a few pairs of languages that are spoken side by side in the same region, in different parts of the world.</p>
-<div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog language</th><th>Request language</th><th>Right agent in the result</th><th>Right agent first</th><th>Right agent second</th><th>Right agent third</th><th>Right agent not returned</th><th>Unrelated requests refused</th></tr></thead>
-<tbody>
-<tr><td>English</td><td>English</td><td>94.8%</td><td>88.9%</td><td>4.8%</td><td>1.1%</td><td>5.2%</td><td>97.6%</td></tr>
-<tr><td>Spanish</td><td>Spanish</td><td>94.8%</td><td>85.5%</td><td>6.9%</td><td>2.4%</td><td>5.2%</td><td>90.2%</td></tr>
-<tr><td>German</td><td>German</td><td>93.7%</td><td>87.1%</td><td>4.8%</td><td>1.8%</td><td>6.3%</td><td>82.9%</td></tr>
-<tr><td>French</td><td>French</td><td>95.3%</td><td>87.2%</td><td>6.6%</td><td>1.5%</td><td>4.7%</td><td>68.3%</td></tr>
-<tr><td>Mandarin</td><td>Mandarin</td><td>95.7%</td><td>88.2%</td><td>6.1%</td><td>1.4%</td><td>4.3%</td><td>80.5%</td></tr>
-<tr><td>Japanese</td><td>Japanese</td><td>94.8%</td><td>86.2%</td><td>7.1%</td><td>1.5%</td><td>5.2%</td><td>73.2%</td></tr>
-<tr><td>English</td><td>Spanish</td><td>94.6%</td><td>86.0%</td><td>6.6%</td><td>2.0%</td><td>5.4%</td><td>100%</td></tr>
-<tr><td>Spanish</td><td>English</td><td>88.5%</td><td>81.0%</td><td>6.0%</td><td>1.5%</td><td>11.5%</td><td>100%</td></tr>
-<tr><td>English</td><td>German</td><td>94.8%</td><td>86.7%</td><td>6.1%</td><td>2.0%</td><td>5.2%</td><td>97.6%</td></tr>
-<tr><td>German</td><td>English</td><td>88.6%</td><td>81.3%</td><td>5.1%</td><td>2.2%</td><td>11.4%</td><td>100%</td></tr>
-<tr><td>German</td><td>French</td><td>91.5%</td><td>83.4%</td><td>5.8%</td><td>2.3%</td><td>8.5%</td><td>100%</td></tr>
-<tr><td>French</td><td>German</td><td>92.8%</td><td>84.3%</td><td>7.2%</td><td>1.3%</td><td>7.2%</td><td>97.6%</td></tr>
-<tr><td>French</td><td>Spanish</td><td>92.4%</td><td>83.4%</td><td>7.0%</td><td>2.0%</td><td>7.6%</td><td>100%</td></tr>
-<tr><td>Spanish</td><td>French</td><td>91.9%</td><td>84.9%</td><td>5.6%</td><td>1.4%</td><td>8.1%</td><td>97.6%</td></tr>
-<tr><td>Mandarin</td><td>Japanese</td><td>93.5%</td><td>84.7%</td><td>6.6%</td><td>2.2%</td><td>6.5%</td><td>100%</td></tr>
-<tr><td>Japanese</td><td>Mandarin</td><td>94.5%</td><td>86.6%</td><td>6.2%</td><td>1.7%</td><td>5.5%</td><td>97.6%</td></tr>
-</tbody></table></div>
+<p>We ran the large corporation catalog in five more languages: Spanish, German, French, Mandarin and Japanese. An LLM translated every agent's title and description and every request. We searched each catalog with requests in its own language. We also searched across languages, in both directions: English with Spanish, English with German, and pairs of languages that are spoken side by side in the same region, namely German and French, French and Spanish, and Mandarin and Japanese.</p>
 <ul>
-<li>A catalog searched in its own language scores close to English.</li>
-<li>The language of the catalog matters more than the language of the request. An English catalog asked in Spanish or German does as well as a Spanish or German catalog asked in its own language. A Spanish or German catalog asked in English loses five to six points of recall.</li>
-<li>Two languages other than English can be mixed. A catalog asked in a neighboring language loses up to three points of recall against the same catalog asked in its own language.</li>
-<li>Unrelated requests get through more often when a catalog in a language other than English is asked in that language.</li>
+<li>A catalog searched in its own language scores close to English. The right agent is in the result for 93.7% to 95.7% of requests, against 95.9% in English.</li>
+<li>The language of the catalog matters more than the language of the request. An English catalog asked in Spanish or German has the right agent in the result for about 95% of requests, as often as a Spanish or German catalog asked in its own language. A Spanish or German catalog asked in English loses five to six points of recall.</li>
+<li>Two languages other than English can be mixed. The right agent is in the result for 91.5% to 94.5% of requests. A catalog asked in a neighboring language loses up to three points of recall against the same catalog asked in its own language.</li>
+<li>Unrelated requests get through more often when a catalog in a language other than English is asked in that language. Such a catalog refuses 68% to 90% of unrelated requests, against 98% in English.</li>
 </ul>
 
 <h2 id="what-the-results-mean-for-your-agents">What the results mean for your agents</h2>
@@ -249,7 +232,7 @@
 <p>So the search behavior (see <a href="search-settings.html">Search settings</a>) is the main control over how often a wrong agent runs:</p>
 <ul>
   <li><strong>Run the best match</strong> (the default) never asks the user to choose. It runs a wrong agent for 6% to 13% of requests on the business catalogs.</li>
-  <li><strong>Run only a lone match</strong> runs a wrong agent for at most 2.4% of requests on every catalog, 10,000 agents included. The user chooses for 24% to 41% of requests on the business catalogs.</li>
+  <li><strong>Run only a lone match</strong> runs a wrong agent for at most 1.5% of requests on every catalog, 10,000 agents included. The user chooses for 24% to 41% of requests on the business catalogs.</li>
 </ul>
 <p>Run only a lone match where a wrong run is costly, such as when the agent takes an action.</p>
 
@@ -278,7 +261,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../search/search-settings.html'><small>Previous</small>Search settings</a><a class=next href='../development/index.html'><small>Next</small>Development process</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#why-keyword-search-does-not-work'>Why keyword search does not work</a></li><li class=l2><a href='#why-selection-by-an-llm-does-not-scale'>Why selection by an LLM does not scale</a></li><li class=l2><a href='#semantic-search'>Semantic search</a></li><li class=l2><a href='#how-we-test-search'>How we test search</a></li><li class=l2><a href='#test-results'>Test results</a></li><li class=l2><a href='#what-the-results-show'>What the results show</a></li><li class=l2><a href='#how-many-agents-search-returns'>How many agents search returns</a></li><li class=l2><a href='#when-search-does-not-return-the-right-agent'>When search does not return the right agent</a></li><li class=l2><a href='#how-search-scales-with-catalog-size'>How search scales with catalog size</a></li><li class=l2><a href='#search-within-a-tag'>Search within a tag</a></li><li class=l3><a href='#how-tags-help'>How tags help</a></li><li class=l2><a href='#across-languages'>Across languages</a></li><li class=l2><a href='#what-the-results-mean-for-your-agents'>What the results mean for your agents</a></li><li class=l3><a href='#the-number-of-results-is-search-s-confidence'>The number of results is search&rsquo;s confidence</a></li><li class=l3><a href='#one-agent-that-takes-the-subject-beats-many-look-alike-agents'>One agent that takes the subject beats many look-alike agents</a></li><li class=l3><a href='#tag-along-the-line-that-separates-users'>Tag along the line that separates users</a></li><li class=l3><a href='#let-agents-turn-away-requests-outside-their-job'>Let agents turn away requests outside their job</a></li><li class=l3><a href='#describe-agents-in-english-when-users-ask-in-several-languages'>Describe agents in English when users ask in several languages</a></li><li class=l2><a href='#future-direction'>Future direction</a></li><li class=l2><a href='#sources'>Sources</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#why-keyword-search-does-not-work'>Why keyword search does not work</a></li><li class=l2><a href='#why-selection-by-an-llm-does-not-scale'>Why selection by an LLM does not scale</a></li><li class=l2><a href='#semantic-search'>Semantic search</a></li><li class=l2><a href='#how-we-test-search'>How we test search</a></li><li class=l2><a href='#test-results'>Test results</a></li><li class=l2><a href='#what-the-results-show'>What the results show</a></li><li class=l2><a href='#how-many-agents-search-returns'>How many agents search returns</a></li><li class=l2><a href='#when-search-does-not-return-the-right-agent'>When search does not return the right agent</a></li><li class=l2><a href='#how-search-scales-with-catalog-size'>How search scales with catalog size</a></li><li class=l2><a href='#search-latency'>Search latency</a></li><li class=l2><a href='#search-within-a-tag'>Search within a tag</a></li><li class=l3><a href='#how-tags-help'>How tags help</a></li><li class=l2><a href='#across-languages'>Across languages</a></li><li class=l2><a href='#what-the-results-mean-for-your-agents'>What the results mean for your agents</a></li><li class=l3><a href='#the-number-of-results-is-search-s-confidence'>The number of results is search&rsquo;s confidence</a></li><li class=l3><a href='#one-agent-that-takes-the-subject-beats-many-look-alike-agents'>One agent that takes the subject beats many look-alike agents</a></li><li class=l3><a href='#tag-along-the-line-that-separates-users'>Tag along the line that separates users</a></li><li class=l3><a href='#let-agents-turn-away-requests-outside-their-job'>Let agents turn away requests outside their job</a></li><li class=l3><a href='#describe-agents-in-english-when-users-ask-in-several-languages'>Describe agents in English when users ask in several languages</a></li><li class=l2><a href='#future-direction'>Future direction</a></li><li class=l2><a href='#sources'>Sources</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">
