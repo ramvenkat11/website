@@ -4628,3 +4628,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-07 Founder line on pricing and getting started
 - html/pricing.html (+ md), section "Get started, no credit card needed": new second paragraph "Tactet is an early-stage company, and the founder works directly with customers. If you need help designing or building your agents, email ram@tactet.com." html/gettingstarted.html closing callout: same line replaces the feedback sentence, keeps "or send a message using the message icon in the UI". Rendered both blocks at 9 widths light and dark: no overflow. Not deployed.
+
+## 2026-12-07 Data privacy: unencrypted request
+- docsrc/security/data-privacy.html: "Search neither saves nor logs the unencrypted request." Docs rebuilt. Not deployed.
+- Open: Ram wants title examples to be a full line, not two words (docs search/describing-an-agent "The title"); interrupted before the change.
