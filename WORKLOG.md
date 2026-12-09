@@ -4763,3 +4763,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 How matching works: Reranking section
 - Ram: "How matching works must talk about reranking." New h2 "Reranking" after "What comes back" in docsrc/search/how-matching-works.html: what it does, effect on first place (94-98% vs 89-95% on business catalogs, from Search quality), off by default, 0.15 s, sends the request to another company, links to Search settings#reranking and Search quality. The one-line mention added earlier the same day is replaced by this section. Built. Not deployed.
+
+## 2026-12-09 Search settings: table of search keys
+- Ram: "Search settings table does not have rerank fields". docsrc/search/search-settings.html "The UI": new table of the five search.* keys with defaults (searchBehavior, followupBehavior, rerank false, maxResults 3, tag); the two value tables stay under it; the paragraphs on tag/rerank/maxResults reduced to one sentence on keys left out. Built. Not deployed.
