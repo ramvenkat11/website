@@ -1,6 +1,6 @@
-# Why search?
+# The selection problem
 
-Search has to find the right agent for each user request. There can be thousands of agents, because each Tactet agent is focused on a single task. This page first describes how Claude Code and other agent harnesses choose among many tools and skills, and why those methods fail as the number grows. It then explains why Tactet uses a semantic search index.
+Choosing the right tool, skill or subagent is the weak point of every agent harness, and the choice gets worse as their number grows. Harnesses such as Claude Code work around this in two ways: the model reads every description, or the model searches the descriptions by keyword. Neither holds up as the number grows. This page describes those methods, shows where they fail, and explains how Tactet's search solves the problem among thousands of agents.
 
 ## How agent harnesses choose today
 
@@ -47,3 +47,5 @@ Tactet builds an index on the meaning of each agent's description, and compares 
 > NOTE, NOT ON THE PAGE. Page created 2026-12-08 (Ram): first page of the docs Search section. The sections on keyword search and selection by an LLM, and the Sources, were moved here from Search quality unchanged. Claude's drafts: the last clause of the lead and the section "What Tactet uses". Links: How matching works -> how-matching-works.html; Search quality -> search-quality.html; tool search tool -> https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool; the three studies -> their arXiv pages.
 >
 > NOTE, NOT ON THE PAGE. Section "How agent harnesses choose today" added 2026-12-09 (Ram: establish the problems with the current approach first). Facts read that day from the vendors' documentation: tool search tool (regex and BM25; both search tool names, descriptions, argument names and argument descriptions; five results by default; "degrades once you exceed 30-50 available tools") -> https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool; Claude Code tool search on by default, "matches queries against tool names and descriptions" -> https://code.claude.com/docs/en/agent-sdk/tool-search; skills: "skill descriptions are loaded into context", listing text cut at 1,536 characters -> https://code.claude.com/docs/en/skills; Copilot CLI -> https://docs.github.com/en/copilot/concepts/agents/copilot-cli/tool-search; Kiro -> https://kiro.dev/docs/mcp/tool-search/. Copilot CLI and Kiro do not name their search method, so the page says only "a similar search over the names and descriptions". The payslips example and the paragraph on the model guessing words are Claude's drafts.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-09: page title changed from "Why search?" to "The selection problem" (Ram); the file name why-search.html is unchanged. The intro is a merge of two drafts Ram liked parts of; it opens with the selection problem in harnesses.

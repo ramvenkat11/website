@@ -65,7 +65,7 @@ TOC = [
         ("log", "log", "Instrumentation"),
     ]),
     ("search", "Search", [
-        ("why-search", "Why search?"),
+        ("why-search", "The selection problem"),
         ("describing-an-agent", "Describing an agent"),
         ("how-matching-works", "How matching works"),
         ("tags", "Tags"),

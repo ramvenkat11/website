@@ -1,4 +1,4 @@
-<p class="lead">Search has to find the right agent for each user request. There can be thousands of agents, because each Tactet agent is focused on a single task. This page first describes how Claude Code and other agent harnesses choose among many tools and skills, and why those methods fail as the number grows. It then explains why Tactet uses a semantic search index.</p>
+<p class="lead">Choosing the right tool, skill or subagent is the weak point of every agent harness, and the choice gets worse as their number grows. Harnesses such as Claude Code work around this in two ways: the model reads every description, or the model searches the descriptions by keyword. Neither holds up as the number grows. This page describes those methods, shows where they fail, and explains how Tactet's search solves the problem among thousands of agents.</p>
 
 <h2>How agent harnesses choose today</h2>
 <p>An agent harness, such as Claude Code, has the same task as Tactet: a user makes a request, and one of many tools or skills has to be chosen for it. Harnesses use two methods.</p>
