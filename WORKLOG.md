@@ -4728,3 +4728,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Home: Agent harness card, second rewrite
 - Ram found the first text flashy; direction: replace skills and subagents with focused agents; observable, cost-effective, safer, stable; model-neutral dropped (open-source harnesses already are); must ring a bell for Claude Code users. He chose: "Keep your harness for the thinking, and give the repeatable work to focused agents. They run the same steps every time, outside your context window. One skill reaches all of them, and credentials stay on the server." html/index.html + content/pages/index.md. Not deployed.
+
+## 2026-12-09 Home: third card of section 4
+- Brief from Ram: both framework users and application developers; sell "you own the experience"; keep search and execAgent; heading may change. He chose B: heading "Your own application"; text "Your application owns the interface and the flow. Tactet finds and runs the agents behind it, with two calls: search and execAgent. Use them from your product, or from the agent framework you already have." Link stays "Writing an orchestrator". html/index.html + content/pages/index.md. Not deployed.
