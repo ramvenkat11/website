@@ -16,13 +16,13 @@
 
 <h2>Reranking</h2>
 <p>Reranking is an option of the search call, and it is off by default. With reranking on, when a search finds two or three agents, a second model compares the request with the titles and descriptions of those agents and picks the best match. That agent moves to first place, and the others keep their order. A search that finds one agent or none is not reranked.</p>
-<p>The reranking model is Jev, from TypeSafe. <a href="search-quality.html#reranking-two-or-three-results">Search quality</a> shows how often the right agent comes first with and without it.</p>
+<p><a href="search-quality.html#reranking-two-or-three-results">Search quality</a> shows how often the right agent comes first with and without it.</p>
 <ul>
   <li><strong>In the UI</strong>, set <code>search.rerank</code> to <code>true</code> in <code>uiConfig</code>; see <a href="#the-ui">The UI</a> below.</li>
   <li><strong>In your own client</strong>, send <code>"rerank": true</code> in the <a href="../rest-api/search.html"><code>search</code></a> call.</li>
 </ul>
 <p>Reranking adds about 0.15 seconds to a typical search. If it takes too long or fails, the results come back in search order, so a search does not fail because of reranking.</p>
-<p>With reranking on, the request and the titles and descriptions of the two or three agents are sent to TypeSafe. See <a href="../security/data-privacy.html#who-else-can-see-it">Data privacy</a> before you turn it on.</p>
+<p>With reranking on, the request and the titles and descriptions of the two or three agents are sent to a reranking service that another company runs. <a href="../security/data-privacy.html#who-else-can-see-it">Data privacy</a> names the service; read it before you turn reranking on.</p>
 
 <h2>The UI</h2>
 <p>The UI reads its behavior from the <code>uiConfig</code> object of the <a href="../system-management/agent-servers.html#the-ui-s-settings">agent server configuration</a> it is served by, so each agent server in an account can behave differently. By default the best match runs at once, and a follow-up is searched again with the previous agent as the fallback. A change takes effect when the agent server restarts and each user reloads the UI.</p>

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Tactet and LangChain — Tactet docs</title>
-<meta name="description" content="LangChain&#x27;s frameworks are for building an agent, of any size. Tactet is for an enterprise running many small ones as one system: developers write them, and …">
+<meta name="description" content="LangChain&#x27;s frameworks are for building an agent, of any size. Tactet is for an enterprise running many focused ones as one system: developers write them, an…">
 <link rel="canonical" href="https://tactet.com/docs/comparisons/langchain.html">
 <meta property="og:title" content="Tactet and LangChain — Tactet docs">
-<meta property="og:description" content="LangChain&#x27;s frameworks are for building an agent, of any size. Tactet is for an enterprise running many small ones as one system: developers write them, and …">
+<meta property="og:description" content="LangChain&#x27;s frameworks are for building an agent, of any size. Tactet is for an enterprise running many focused ones as one system: developers write them, an…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/comparisons/langchain.html">
 <meta property="og:image" content="https://tactet.com/images/og15.png">
@@ -68,7 +68,7 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../comparisons/index.html'>Comparisons</a></div>
     <article class="docs-article">
       <h1>Tactet and LangChain</h1>
-      <p class="lead">LangChain's frameworks are for building an agent, of any size. Tactet is for an enterprise running many small ones as one system: developers write them, and everyone else runs them from one search box. The two overlap in places, which is why the question comes up, but they start from different problems.</p>
+      <p class="lead">LangChain's frameworks are for building an agent, of any size. Tactet is for an enterprise running many focused ones as one system: developers write them, and everyone else runs them from one search box. The two overlap in places, which is why the question comes up, but they start from different problems.</p>
 <p>A <a href="../introduction/tactet-agents.html">Tactet agent</a> is an independent unit built for a single task. Agents do not call other agents. Its limits are written down: which systems it may reach, <a href="../runtime/time-and-cost-bounds.html">how long it may run and how much it may spend</a> on LLM calls. It is built to run thousands of times, for different users, quickly and at low cost.</p>
 <p>"LangChain" is several products, and the difference is not the same for each:</p>
 <ul>
@@ -80,7 +80,7 @@
 <div class="tablewrap"><table class="fields compare">
 <thead><tr><th></th><th>Tactet</th><th>LangChain frameworks</th><th>LangSmith Fleet</th></tr></thead>
 <tbody>
-<tr><td>Starting point</td><td>An enterprise running many small agents as one system</td><td>A developer building an agent in code</td><td>Anyone creating an agent without code</td></tr>
+<tr><td>Starting point</td><td>An enterprise running many focused agents as one system</td><td>A developer building an agent in code</td><td>Anyone creating an agent without code</td></tr>
 <tr><td>What an agent is</td><td>One task, with a written boundary on systems, time and cost; state lives in the conversation</td><td>Code, of any size; the frameworks are built for long-running, stateful agents</td><td>Instructions, tools and its own memory</td></tr>
 <tr><td>Who writes agents</td><td>Developers</td><td>Developers</td><td>Anyone, by describing the task</td></tr>
 <tr><td>Who uses them</td><td>Everyone in the enterprise</td><td>Whoever the application was built for</td><td>The creator, and the colleagues it is shared with</td></tr>
@@ -96,13 +96,13 @@
 <p>With Fleet, an agent usually starts with the user who needs it. They describe a routine task in plain language and Fleet builds the agent. It can then be shared with colleagues, and a central team can publish one for the whole workspace to run (<a href="https://www.langchain.com/blog/introducing-langsmith-fleet" target="_blank" rel="noopener">launch post</a>).</p>
 
 <h2 id="how-a-request-reaches-the-right-agent">How a request reaches the right agent</h2>
-<p>In Tactet, search decides. Every published agent carries a plain-language description of its task and its boundaries; a request is matched against all of them, and the client runs the best match or lets the user choose. When nothing fits, search returns no agent instead of improvising an answer.</p>
+<p>In Tactet, search decides. Every agent that search can find carries a plain-language description of its task and its boundaries; a request is matched against all of them, and the client runs the best match or lets the user choose. When nothing fits, search returns no agent instead of improvising an answer.</p>
 <p>Agents written by different developers need no knowledge of each other. A follow-up in the same conversation can run a different agent, which reads what the previous one produced.</p>
 <p>In LangChain, a developer or a user decides. An application built with the frameworks has its own entry point, and its developer decides which agents it contains and how work moves between them. LangChain documents <a href="https://docs.langchain.com/oss/python/langchain/multi-agent" target="_blank" rel="noopener">patterns</a> for that, including subagents, handoffs and a router.</p>
 <p>In Fleet, each agent has a name and a user chooses it, in chat or by @mentioning its Slack handle.</p>
 
 <h2 id="what-an-agent-is">What an agent is</h2>
-<p>In Tactet, an agent is one task: one verb, one or two systems, a run measured in seconds. A vacation request, an invoice status lookup, a meeting-room booking. Its definition is an ordered list of named commands in JSONC, with Python expressions: call an API, query a database, call a model, ask the user a question. The command list decides what runs next; the model is one of the commands, not the thing choosing them.</p>
+<p>In Tactet, an agent is one task. A vacation request, an invoice status lookup, a meeting-room booking. Its definition is an ordered list of named commands in JSONC, with Python expressions: call an API, query a database, call a model, ask the user a question. The command list decides what runs next; the model is one of the commands, not the thing choosing them.</p>
 <p>The definition is also the boundary. It names the profiles the agent may reach, so it reaches nothing else. It runs inside the agent runtime with no arbitrary code, and it stops at its time and cost limits. Because it has a small number of specific paths rather than an open-ended set, it is validated before publishing by a real run with every step traced, and an agent takes the same path through its commands on every run, except where an <code>llm</code> step chooses which functions to call.</p>
 <p>Like a microservice, an agent holds nothing on the server between runs. Its state, its own and what it shares with other agents, lives in the conversation, saved when a run ends or pauses and restored for the next run. The state is per conversation: another conversation cannot see it, and a conversation belongs to one user, so another user cannot see it either.</p>
 <p>In LangChain's frameworks, an agent is code, with the whole language available, and nothing limits what one agent is. The frameworks are built for the large end: LangGraph for long-running, stateful agents that persist through failures and resume where they left off, Deep Agents for complex tasks, with planning, subagents, a virtual filesystem and context management. With <code>create_agent</code> and Deep Agents, a model works in a loop and chooses the next tool. With LangGraph, the developer lays out a graph and decides which steps are fixed code and which are left to the model.</p>
@@ -125,7 +125,7 @@
 <p>Fleet fits when the users who need an agent should create it themselves, without a developer.</p>
 <p>Tactet fits when:</p>
 <ul>
-  <li>the enterprise will have many small agents, written by different developers, and users should reach all of them from one place</li>
+  <li>the enterprise will have many focused agents, written by different developers, and users should reach all of them from one place</li>
   <li>each task has a boundary you can write down, which systems, how long, how much model spend, and should run the same way every time within it</li>
   <li>a task will run thousands of times for different users, and each run should be recorded and reported by agent and by user</li>
   <li>developers should spend their time writing agents, not building the routing, state, versioning and reporting around them</li>

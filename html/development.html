@@ -120,7 +120,7 @@
         <span class=key>&quot;llm&quot;</span>: {
           <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>,
           <span class="al" data-n="5"><span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;answer&quot;</span>,</span>
-<span class="al-note" style="margin-left:10ch"><span class="an">5</span>The <code>llm</code> command names a prompt. The prompt&rsquo;s text is kept outside the definition and reads <code>passages</code>. The answer is streamed to the user.</span>          <span class=key>&quot;streamOutput&quot;</span>: <span class=kw>true</span>
+<span class="al-note" style="margin-left:10ch"><span class="an">5</span>The <code>llm</code> command names a prompt. The prompt&rsquo;s text is kept outside the agent code and reads <code>passages</code>. The answer is streamed to the user.</span>          <span class=key>&quot;streamOutput&quot;</span>: <span class=kw>true</span>
         }
       }
     }
@@ -131,7 +131,7 @@
           <li data-n="2"><span class="an">2</span>The <code>api</code> command calls the API that the <code>knowledgeBase</code> profile names. The URL and the credentials are in the profile.</li>
           <li data-n="3"><span class="an">3</span>A string enclosed in braces is a Python expression. <code>sys.request</code> contains the user&rsquo;s request.</li>
           <li data-n="4"><span class="an">4</span><code>result</code> contains what the last command returned. This expression keeps the text of the first five hits in a variable named <code>passages</code>.</li>
-          <li data-n="5"><span class="an">5</span>The <code>llm</code> command names a prompt. The prompt&rsquo;s text is kept outside the definition and reads <code>passages</code>. The answer is streamed to the user.</li>
+          <li data-n="5"><span class="an">5</span>The <code>llm</code> command names a prompt. The prompt&rsquo;s text is kept outside the agent code and reads <code>passages</code>. The answer is streamed to the user.</li>
         </ol>
         <svg class="anno-svg" aria-hidden="true"></svg>
       </figure>
@@ -253,8 +253,8 @@
   <section class="fw-sec" id="outside-the-agent">
     <div class="container">
       <div class="section-head">
-        <h2>Systems and prompts are defined outside the agent</h2>
-        <p>An agent names the systems it calls and the prompts it sends. The connection details are in platform-wide <a href="docs/profiles/overview.html">profiles</a>, and the text of each <a href="docs/agent-definition/prompts.html">prompt</a> is kept with the agent, outside its definition. In Tactet, a prompt also keeps the message history of its exchange with the LLM. This agent lists a user&rsquo;s open IT tickets and has an LLM say where each one stands.</p>
+        <h2>Systems and prompts are defined outside the agent code</h2>
+        <p>An agent names the systems it calls and the prompts it sends. The connection details are in platform-wide <a href="docs/profiles/overview.html">profiles</a>, and the text of each <a href="docs/agent-definition/prompts.html">prompt</a> is kept with the agent, outside its code. In Tactet, a prompt also keeps the message history of its exchange with the LLM. This agent lists a user&rsquo;s open IT tickets and has an LLM say where each one stands.</p>
       </div>
       <div class="pl-wrap">
         <figure class="pl-fig" aria-label="A complete agent beside the three things it names. The file my_tickets.jsonc has one function, main, with four commands: an api command that lists the user&rsquo;s open tickets through the helpdesk profile, a var command that keeps the result as tickets, an llm command that names the openai_mini profile and the ticket_status prompt, and an output command. Three cards show what the names stand for: the helpdesk API profile with its URL, its key read from the secret vault and its connection pool; the openai_mini LLM profile with its vendor, model, key and prices; and the ticket_status prompt with its system text, its user text, which is a Python expression that reads the tickets variable, and its scope.">

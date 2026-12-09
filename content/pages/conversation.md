@@ -61,4 +61,4 @@ The Chat with agents demo runs in a live Tactet account with 200 agents, from hu
 
 ## Where to read more
 
-Conversation state covers what is saved and when. Agents building on each other covers who decides what runs next, and Prompts covers scope and the prompt name. In the REST API, running agents covers the call above and conversations covers listing, renaming, pinning and deleting.
+Conversation state covers what is saved and when. Agents building on each other covers who decides what runs next, and Prompts covers scope and the prompt name. In the REST API, running agents covers the `execAgent` call and conversations covers listing, renaming, pinning and deleting.

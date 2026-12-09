@@ -13,7 +13,7 @@
 <h2>Reranking</h2>
 <p>Search orders two or three agents by how close each description is to the request. Reranking is an option that looks at them a second time. A reranking model reads the request and the title and description of each agent, and picks the best match. That agent moves to first place, and the others keep their order. A search that returns one agent or none is not reranked.</p>
 <p>With reranking on, the right agent comes first more often, so a client can run the first result with more confidence, and a user or a harness rarely has to choose by title. On our business catalogs, the right agent came first for 94% to 98% of requests with reranking, against 89% to 95% for search alone; see <a href="search-quality.html#reranking-two-or-three-results">Search quality</a>.</p>
-<p>Reranking is off by default. It adds about 0.15 seconds to a typical search, and it sends the request to another company. <a href="search-settings.html#reranking">Search settings</a> says how to turn it on and what is sent.</p>
+<p>Reranking is off by default. It adds about 0.15 seconds to a typical search, and it sends the request, with the titles and descriptions of the agents found, to another company. <a href="search-settings.html#reranking">Search settings</a> says how to turn it on and what is sent.</p>
 
 <h2>What it matches on</h2>
 <p>Matching is semantic. A request does not have to share words with a description; search works from the meaning of the description. A description written in terms of what the user gets matches better than one written in terms of how the agent works.</p>

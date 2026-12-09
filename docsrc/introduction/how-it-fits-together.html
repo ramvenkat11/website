@@ -5,7 +5,7 @@
 <ol>
   <li>A developer creates a <a href="../development/drafts.html"><strong>draft</strong></a> in the UI and writes the agent definition in the <a href="../development/code-editor.html">agent editor</a> or with <a href="../development/build-with-ai.html">Build with AI</a>. A draft is private to the developer who created it.</li>
   <li>The developer <a href="../development/trace-and-validation.html"><strong>validates</strong></a> the draft. The cloud service checks the definition and every Python expression in it. The agent server then runs the draft against the developer's validation request with tracing on, so that every step is visible.</li>
-  <li>The developer <a href="../development/publishing.html"><strong>publishes</strong></a> the validated draft. Every developer can see the published agent. Once it is described, users can find it and run it. A publish that changes the definition creates a new version.</li>
+  <li>The developer <a href="../development/publishing.html"><strong>publishes</strong></a> the validated draft. Every developer can see the published agent. Once it is described, users can find it and run it. A publish that changes the agent code creates a new version.</li>
   <li>The developer writes a plain-language <a href="../search/describing-an-agent.html"><strong>description</strong></a> of the agent. The cloud service indexes the description in 15 to 30 seconds, and search can then find the agent.</li>
 </ol>
 <p>A change to a published agent follows the same steps, starting from a new draft.</p>
@@ -24,4 +24,4 @@
 <h2>Keeping agent servers current</h2>
 <!--figure:config-sync-->
 <p>Configuration, such as profiles, the allowlist and the runtime limits, is edited in the UI. The UI sends each change to the agent server, and the agent server stores it in the cloud service. Each time an agent run starts, the agent server reports the run to the cloud service, and the reply carries the time of the latest change. When the configuration has changed, the agent server fetches only what changed and rebuilds its runtime before the run.</p>
-<p>A change is live on the next run on every agent server, and two agent servers that start the same agent at the same moment run with the same configuration. A running agent keeps the runtime it started with. See <a href="../runtime/overview.html">Agent runtime</a>.</p>
+<p>A change is live on the next run on every agent server, and two agent servers that start the same agent at the same moment run with the same configuration. A running agent keeps the runtime it started with. Agent server settings and hooks are the exception: they take effect when the agent server restarts. See <a href="../runtime/overview.html">Runtime sync</a>.</p>

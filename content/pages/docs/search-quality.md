@@ -60,11 +60,11 @@ Every percentage is a share of the requests that remain once the faulty requests
 
 ## Reranking two or three results
 
-When search returns two or three agents, a small decision model, Jev from typesafe.ai, can pick the best one among them. Jev sees the request and the title and description of each agent search returned. The agent it picks moves to first place, and the others keep search's order. When search returns one agent or none, nothing changes. Reranking is an option, and it is off by default. Turn it on with rerank in the search options; see [Search settings].
+When search returns two or three agents, a reranking model can pick the best one among them. The model sees the request and the title and description of each agent search returned. The agent it picks moves to first place, and the others keep search's order. When search returns one agent or none, nothing changes. Reranking is an option, and it is off by default. Turn it on with rerank in the search options; see [Search settings].
 
-We sent the same requests to Jev and judged its pick with the same rule as search. Every percentage is a share of the requests that remain once the faulty requests are left out.
+We sent the same requests to the reranking model and judged its pick with the same rule as search. Every percentage is a share of the requests that remain once the faulty requests are left out.
 
-| Catalog | Right agent first, search alone | Right agent first, with Jev | Right agent second, with Jev | Right agent third, with Jev |
+| Catalog | Right agent first, search alone | Right agent first, with reranking | Right agent second, with reranking | Right agent third, with reranking |
 |---|---|---|---|---|
 | A university | 95.1% | 98.2% | 1.2% | 0.0% |
 | A clinic group | 93.3% | 96.6% | 1.4% | 0.2% |
@@ -74,14 +74,14 @@ We sent the same requests to Jev and judged its pick with the same rule as searc
 | Fifty business areas | 89.8% | 94.1% | 1.9% | 0.2% |
 | A general internet assistant | 76.5% | 87.7% | 2.2% | 0.7% |
 
-Jev only changes the order, so the right agent is in the result exactly as often as in the Test results table.
+Reranking only changes the order, so the right agent is in the result exactly as often as in the Test results table.
 
 > NOTE, NOT ON THE PAGE. 2026-12-08 (Ram): the columns "Wrong first made right" and "Right first made wrong" are removed from the page. Their figures, by catalog in table order: 4.1% and 1.0%; 4.5% and 1.2%; 5.1% and 1.6%; 4.9% and 0.6%; 7.9% and 0.7%; 5.8% and 1.5%; 12.8% and 1.5%.
 
-- With Jev, the right agent comes first for 94% to 98% of requests on the business catalogs, against 89% to 95% for search alone.
+- With reranking, the right agent comes first for 94% to 98% of requests on the business catalogs, against 89% to 95% for search alone.
 - The gain is largest where agents overlap most: 7.1 points on the retailer and 11.2 points at 10,000 agents.
-- With Jev, the right agent is rarely second or third: for 1.0% to 2.9% of requests together.
-- Jev helps at every catalog size, with tags and across languages. Its results are in those sections.
+- With reranking, the right agent is rarely second or third: for 1.0% to 2.9% of requests together.
+- Reranking helps at every catalog size, with tags and across languages. Its results are in those sections.
 
 > NOTE, NOT ON THE PAGE. Link: Search settings -> search-settings.html#reranking (the section "Reranking" of Search > Search settings, where the option is documented).
 
@@ -112,7 +112,7 @@ Search returns one agent when it is sure, and two or three when it is not. Every
 
 ## When search does not return the right agent
 
-Search fails to find the right agent in a small percentage of cases, as the last column of the previous table shows. This section expands on that column to show what search returns in those cases.
+Search fails to find the right agent in a small percentage of cases, as the last column of the Test results table shows. This section expands on that column to show what search returns in those cases.
 
 | Catalog | No agent returned | One agent returned, wrong | Two agents returned, both wrong | Three agents returned, all wrong | Total |
 |---|---|---|---|---|---|
@@ -138,12 +138,12 @@ Search fails to find the right agent in a small percentage of cases, as the last
 
 To see what size alone does, we cut the general internet assistant catalog down to 2,000, 3,000 and so on up to 9,000 agents. Each size was sent the requests of its own agents. The agents, the requests and the settings are the same at every size.
 
-[Figure: line chart, catalog size from 2,000 to 10,000 agents against percentage of requests. Four lines: Right agent in the result; Right agent first, with Jev; Right agent first; One agent returned, wrong.]
+[Figure: line chart, catalog size from 2,000 to 10,000 agents against percentage of requests. Four lines: Right agent in the result; Right agent first, with reranking; Right agent first; One agent returned, wrong.]
 
 - There is no cliff. The results fall smoothly as the catalog grows.
 - A larger catalog does not make a single wrong agent more common. It stays below 1% of requests at every size.
 - Size is only half of the story. At 2,000 agents this catalog is already well below the 1,000-agent business catalog. That difference is about half of the gap at 10,000, and it comes from the kind of catalog: the same jobs repeated on different subjects.
-- Reranking with Jev holds up as the catalog grows. It puts the right agent first for 91.9% of requests at 2,000 agents and 87.7% at 10,000, about 10 points above search alone at every size.
+- Reranking holds up as the catalog grows. It puts the right agent first for 91.9% of requests at 2,000 agents and 87.7% at 10,000, about 10 points above search alone at every size.
 
 > NOTE, NOT ON THE PAGE. Section "How search scales with catalog size" above.
 
@@ -157,7 +157,7 @@ To see what size alone does, we cut the general internet assistant catalog down 
 
 The figures behind the chart above. Every percentage is a share of the requests sent to that size that remain once the faulty requests are left out.
 
-| Agents | Requests | Right agent in the result | Right agent first | Right agent first, with Jev | One agent returned, wrong |
+| Agents | Requests | Right agent in the result | Right agent first | Right agent first, with reranking | One agent returned, wrong |
 |---|---|---|---|---|---|
 | 2,000 | 5,994 | 94.1% | 82.8% | 91.9% | 0.8% |
 | 3,000 | 8,989 | 93.5% | 81.1% | 91.3% | 0.8% |
@@ -175,7 +175,7 @@ The figures behind the chart above. Every percentage is a share of the requests 
 
 ## Search latency
 
-We timed 100 requests on each catalog, one at a time, from a machine on our office network. The office is on the East Coast of the United States, close to the Google Cloud region that hosts the cloud service. The 95th percentile was under 0.4 seconds on the catalogs of up to 100 agents, about 0.5 seconds at 1,000 agents and about 0.6 seconds at 10,000 agents. Reranking with Jev adds about 0.15 seconds in a typical search, and under 0.25 seconds at the 95th percentile, when search returns two or three agents. During the beta, we claim only that a search takes under a second.
+We timed 100 requests on each catalog, one at a time, from a machine on our office network. The office is on the East Coast of the United States, close to the Google Cloud region that hosts the cloud service. The 95th percentile was under 0.4 seconds on the catalogs of up to 100 agents, about 0.5 seconds at 1,000 agents and about 0.6 seconds at 10,000 agents. Reranking adds about 0.15 seconds in a typical search, and under 0.25 seconds at the 95th percentile, when search returns two or three agents. During the beta, we claim only that a search takes under a second.
 
 > NOTE, NOT ON THE PAGE. Section "Search latency" added 2026-12-08 (Ram): one paragraph only. Ram removed the longer section "How fast search is" from the docs page on 2026-12-03. Its table and bullets are kept below and are not on the page. 2026-12-08 (Ram): the paragraph reports the 95th percentile, not the slowest request: 342 to 394 ms up to 100 agents, 503 ms at 1,000, 613 ms at 10,000. The slowest request was 656 ms.
 
@@ -216,7 +216,7 @@ Fifty business areas, 1,000 agents:
 |---|---|---|
 | Right agent in the result | 96.2% | 99.8% |
 | Right agent first | 89.8% | 98.3% |
-| Right agent first, with Jev | 94.1% | 99.3% |
+| Right agent first, with reranking | 94.1% | 99.3% |
 | One agent returned | 58.6% | 87.1% |
 | Two agents returned | 14.1% | 8.3% |
 | Three agents returned | 27.3% | 4.6% |
@@ -228,7 +228,7 @@ A general internet assistant, 10,000 agents:
 |---|---|---|---|
 | Right agent in the result | 90.7% | 94.4% | 97.1% |
 | Right agent first | 76.5% | 81.9% | 88.6% |
-| Right agent first, with Jev | 87.7% | 92.0% | 95.8% |
+| Right agent first, with reranking | 87.7% | 92.0% | 95.8% |
 | One agent returned | 31.9% | 40.4% | 58.3% |
 | Two agents returned | 15.2% | 16.8% | 17.0% |
 | Three agents returned | 52.8% | 42.7% | 24.5% |
@@ -240,7 +240,7 @@ A general internet assistant, 10,000 agents:
 - Distinct agents matter more than a small tag. Both tests end with 20 agents in a tag. The 20 agents of one business do different jobs, and the tag removes nearly all the errors. The 20 agents of one internet domain do the same kinds of job on nearly identical material, and choosing between them stays hard.
 - A tag does not have to be small to help. A tag of about 400 agents recovers about half of what a tag of 20 agents recovers.
 - Within a tag, search is sure more often and wrong less often. It returns a single agent far more often, so fewer users are asked to choose, and a single wrong agent becomes rarer.
-- Tags and reranking with Jev add up. With both, the right agent comes first for 99.3% of requests with a tag per business, and 95.8% with a tag per internet domain.
+- Tags and reranking add up. With both, the right agent comes first for 99.3% of requests with a tag per business, and 95.8% with a tag per internet domain.
 
 > NOTE, NOT ON THE PAGE. Rows "Right agent first, with Jev" added 2026-12-08 (jev_more.py; page_figures_jev.json). The "Without tags" figures are the Jev figures of the first Jev table (fifty business areas 94.1%, 10,000 agents 87.7%). With a tag and Jev, right agent second / third: per business 0.5 / 0.0, per area 1.8 / 0.6, per domain 1.1 / 0.3.
 
@@ -263,12 +263,11 @@ We ran the large corporation catalog in five more languages: Spanish, German, Fr
 - A catalog searched in its own language scores close to English. The right agent is in the result for 95.0% to 96.6% of requests, against 96.8% in English.
 - The language of the catalog matters more than the language of the request. An English catalog asked in Spanish or German has the right agent in the result for about 96% of requests, as often as a Spanish or German catalog asked in its own language. A Spanish or German catalog asked in English loses five to seven points of recall.
 - Two languages other than English can be mixed. The right agent is in the result for 92.4% to 95.2% of requests. A catalog asked in a neighboring language loses up to three points of recall against the same catalog asked in its own language.
-- Reranking with Jev works across languages. It raises right agent first by 2.4 to 5.0 points for every pair of languages, against 4.3 points in English.
-- Unrelated requests get through more often when a catalog in a language other than English is asked in that language. Such a catalog refuses 68% to 90% of unrelated requests, against 98% in English.
+- Reranking works across languages. It raises right agent first by 2.4 to 5.0 points for every pair of languages, against 4.3 points in English.
 
 > NOTE, NOT ON THE PAGE. Ram removed the languages table from the docs page on 2026-12-08; the page gives a summary instead. The data is kept here.
 
-| Catalog language | Request language | Right agent in the result | Right agent first | Right agent second | Right agent third | Right agent not returned | Unrelated requests refused | Right agent first, with Jev |
+| Catalog language | Request language | Right agent in the result | Right agent first | Right agent second | Right agent third | Right agent not returned | Unrelated requests refused | Right agent first, with reranking |
 |---|---|---|---|---|---|---|---|---|
 | English | English | 96.8% | 91.2% | 4.4% | 1.2% | 3.2% | 97.6% | 95.5% |
 | Spanish | Spanish | 95.7% | 87.3% | 6.0% | 2.3% | 4.3% | 90.2% | 91.7% |
@@ -307,11 +306,11 @@ The sections above say what search does. This section says what to do about it w
 
 ### The number of results is search’s confidence
 
-When search returns one agent, that agent is right at least 97 times in 100 on every catalog, 10,000 agents included. When search returns two or three agents, the right agent is usually among them, but on the business catalogs it is first only about three times in four. With reranking by Jev, it is first about nine times in ten.
+When search returns one agent, that agent is right at least 97 times in 100 on every catalog, 10,000 agents included. When search returns two or three agents, the right agent is usually among them, but on the business catalogs it is first only about three times in four. With reranking, it is first about nine times in ten.
 
 So the search behavior (see Search settings) is the main control over how often a wrong agent runs:
 
-- **Run the best match** (the default) never asks the user to choose. It runs a wrong agent for 5% to 11% of requests on the business catalogs, and for 2% to 6% with reranking by Jev.
+- **Run the best match** (the default) never asks the user to choose. It runs a wrong agent for 5% to 11% of requests on the business catalogs, and for 2% to 6% with reranking.
 - **Run only a lone match** runs a wrong agent for at most 1% of requests on every catalog, 10,000 agents included. The user chooses for 24% to 41% of requests on the business catalogs.
 
 Run only a lone match where a wrong run is costly, such as when the agent takes an action.
@@ -323,10 +322,6 @@ Agents that do the same job on different subjects are the ones search confuses. 
 ### Tag along the line that separates users
 
 A tag pays most when it separates agents that do similar jobs for different users. When one account serves several businesses, business units or applications, give each its own tag, and have its UI, skill or client search that tag.
-
-### Let agents turn away requests outside their job
-
-A very large catalog of broad agents refuses almost none of the requests about something else entirely, and a catalog asked in its own language other than English refuses fewer than a catalog in English. For these catalogs, write each agent to recognize a request outside its job and say so.
 
 ### Describe agents in English when users ask in several languages
 

@@ -69,9 +69,9 @@ This agent answers questions about orders. Its function getOrder looks up one or
 [figure: An agent with a tool, with six notes]
 
 
-## Systems and prompts are defined outside the agent
+## Systems and prompts are defined outside the agent code
 
-An agent names the systems it calls and the prompts it sends. The connection details are in platform-wide profiles, and the text of each prompt is kept with the agent, outside its definition. In Tactet, a prompt also keeps the message history of its exchange with the LLM. This agent lists a user’s open IT tickets and has an LLM say where each one stands.
+An agent names the systems it calls and the prompts it sends. The connection details are in platform-wide profiles, and the text of each prompt is kept with the agent, outside its code. In Tactet, a prompt also keeps the message history of its exchange with the LLM. This agent lists a user’s open IT tickets and has an LLM say where each one stands.
 
 [figure: A complete agent beside the three things it names]
 

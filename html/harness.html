@@ -129,7 +129,7 @@
       <div class="fw-text">
         <p><b>What a subagent solves.</b> The steps and the intermediate results of the work stay out of the main context. A skill does not do this: its steps run in the main&nbsp;conversation.</p>
         <p><b>What stays the same as a skill.</b> A subagent is still a model that follows instructions, so the model decides the steps on every run. The harness model chooses a subagent by reading the descriptions of all of them, and those descriptions take up context. A subagent is a file that is installed with the harness: in a project, for a user, or through a plugin. It works with the tools and the permission rules of the user&rsquo;s session, and it can be given a different model, but only a Claude&nbsp;model.</p>
-        <p><b>A Tactet agent.</b> It also runs outside the harness context and returns only its result. Its steps are fixed and validated before it is published. Search chooses it, without a model call. It runs on the agent server, with credentials that stay there, and each of its LLM steps names its own model, from any&nbsp;vendor.</p>
+        <p><b>A Tactet agent.</b> It also runs outside the harness context and returns only its result. Its steps are fixed and validated before it is published. Search finds it, without a model call, and the harness picks among at most three agents by title. It runs on the agent server, with credentials that stay there, and each of its LLM steps names its own model, from any&nbsp;vendor.</p>
         <p>The sections below compare Tactet agents with skills. Each point applies to subagents as well, except where it concerns what fills the main&nbsp;context.</p>
       </div>
     </div>

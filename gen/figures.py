@@ -676,7 +676,7 @@ def _search_results():
 SCALE_SIZES = [2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000]
 SCALE_SERIES = [
     ("Right agent in the result", "var(--blue)", [94.1, 93.5, 92.8, 92.4, 91.9, 91.7, 91.3, 91.0, 90.7]),
-    ("Right agent first, with Jev", "#7c3aed", [91.9, 91.3, 90.4, 89.8, 89.3, 88.9, 88.5, 88.1, 87.7]),
+    ("Right agent first, with reranking", "#7c3aed", [91.9, 91.3, 90.4, 89.8, 89.3, 88.9, 88.5, 88.1, 87.7]),
     ("Right agent first", "var(--teal)", [82.8, 81.1, 79.9, 79.3, 78.8, 78.1, 77.4, 76.9, 76.5]),
     ("One agent returned, wrong", "#d97706", [0.8, 0.8, 0.9, 0.9, 0.8, 0.9, 0.9, 0.9, 0.9]),
 ]
@@ -737,7 +737,7 @@ def _expression_bounds():
     f.text(36, 50, "a Python expression in braces", size=12, weight=700, fill="ink")
     layers = [("allowlist", "the only names it can reach; public members of allowlisted objects; no import, no dunders"),
               ("compile rules", "each operator allowed, denied or rewritten to a function of your own"),
-              ("runtime limits", "time, loop iterations, database rows, definition size, LLM spend"),
+              ("runtime limits", "time, loop iterations, database rows, LLM spend"),
               ("scope", "earlier locals, agent./conv. variables, sys and command namespaces — nothing else")]
     y = 70
     for a, b in layers:

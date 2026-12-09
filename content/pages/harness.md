@@ -31,7 +31,7 @@ A subagent is the closest thing in a harness to a Tactet agent. In Claude Code, 
 
 **What stays the same as a skill.** A subagent is still a model that follows instructions, so the model decides the steps on every run. The harness model chooses a subagent by reading the descriptions of all of them, and those descriptions take up context. A subagent is a file that is installed with the harness: in a project, for a user, or through a plugin. It works with the tools and the permission rules of the user’s session, and it can be given a different model, but only a Claude model.
 
-**A Tactet agent.** It also runs outside the harness context and returns only its result. Its steps are fixed and validated before it is published. Search chooses it, without a model call. It runs on the agent server, with credentials that stay there, and each of its LLM steps names its own model, from any vendor.
+**A Tactet agent.** It also runs outside the harness context and returns only its result. Its steps are fixed and validated before it is published. Search finds it, without a model call, and the harness picks among at most three agents by title. It runs on the agent server, with credentials that stay there, and each of its LLM steps names its own model, from any vendor.
 
 The sections below compare Tactet agents with skills. Each point applies to subagents as well, except where it concerns what fills the main context.
 

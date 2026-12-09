@@ -13,7 +13,7 @@
 
 <h2>Error handling</h2>
 <p>When a command raises an error that the command's own <code>onError</code> does not handle, the function's <code>onError</code> block runs instead of the rest of the function. Inside the block, <code>exc</code> holds the exception. The block may <code>return</code> a value, which becomes the function's result. Without a <code>return</code> the function returns nothing, and the caller continues. See <a href="../agent-execution/error-handling.html">Error handling</a>.</p>
-<p>A function can fail before any of its commands has run. Its <code>onError</code> block sees the function's arguments, <code>exc</code>, and any variables the function set before the error. The <code>ask</code> command cannot be used in error handling.</p>
+<p>A function can fail before any of its commands has run. Its <code>onError</code> block therefore sees only the function's arguments, what the block itself sets, <code>exc</code> and <code>result</code>. The <code>ask</code> command cannot be used in error handling.</p>
 
 <x-code lang="jsonc" title="A tool function with an error handler">
 "lookupOrder": {

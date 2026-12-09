@@ -72,7 +72,7 @@ Four roles: users, developers, administrators and owners. Service accounts for b
 
 ### Change control
 
-Agents are versioned. An audit log records every change. Agent servers stay in sync. Profiles and prompts live outside the agent, so the same agent runs in dev and prod.
+Agents are versioned. An audit log records every change. Agent servers stay in sync. Profiles and prompts live outside the agent code, so the same agent runs in dev and prod.
 
 ### Model neutrality
 

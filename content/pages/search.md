@@ -1,12 +1,20 @@
 # Search
 
-Search in Tactet is semantic. Users say what they need in plain language, and search matches each request to the agent built to handle it, by meaning and not by keywords.
+Choosing the right agent is the weak point of every agent harness, and the choice gets worse as the number of agents grows. Tactet solves this problem with search. A request in plain language finds the agent built to handle it, even among thousands of focused agents, using the descriptions that developers write.
 
 ## What search returns
 
-Search returns up to three agents, with the best match first. A search takes under a second. A request and a description do not need to share any words, or even a language.
+Search returns up to three agents, with the best match first, in under a second. It matches by meaning: a request and a description do not need to share any words, or even a language.
 
-Search scales. It is tested with up to 10,000 agents. With 1,000 agents, the right agent is among those returned for 96.2% of requests. With 10,000 agents, it is among those returned for 90.7%. Search quality has the full results, and The selection problem explains why Tactet uses semantic search.
+Search is tested with up to 10,000 agents. With 1,000 agents, the right agent is among those returned for 96.2% of requests, and it comes first for 89.8%. With 10,000 agents, it is among those returned for 90.7%, and it comes first for 76.5%. Search quality has the full results, and The selection problem explains why the methods that agent harnesses use today do not reach these numbers.
+
+## Reranking puts the right agent first more often
+
+Reranking is an option, and it is off by default. When search returns two or three agents, a reranking model compares the request with the title and the description of each one, and moves the best match to first place.
+
+With reranking, the right agent comes first for 94.1% of requests with 1,000 agents, against 89.8% without it. With 10,000 agents, it comes first for 87.7%, against 76.5%. Reranking only changes the order, so the right agent is among those returned exactly as often as before.
+
+Reranking adds about 0.15 seconds to a typical search. It sends the request, with the titles and descriptions of the agents found, to another company; see Data privacy. Search settings shows how to turn it on.
 
 ## What a client does with the results
 
@@ -18,7 +26,7 @@ Search only finds the matching agents. The client decides what happens next:
 
 The search call is the same from the Tactet UI, a chat bot, an agent harness or a custom client. See Search settings.
 
-Search returns each agent with its title. A user or an agent harness chooses among the matches by title, so a developer writes each title to tell the agent apart from similar agents. See The title.
+Search returns each agent with its title. When a client shows the matches, a user or an agent harness chooses among them by title, so the title has to tell the agent apart from similar agents. When a client runs the best match with reranking on, the title matters less, because the reranking model also reads the description. See The title.
 
 ## The description is what search matches against
 
@@ -34,7 +42,7 @@ Tags divide an account's agents into pools, such as one for the help desk and an
 
 ## How it works
 
-Search builds a semantic index from the description of each agent. Each request is matched against that index. The selection problem explains why Tactet uses a semantic index.
+Search builds a semantic index from the description of each agent, and matches each request against that index. With reranking on, a second model then orders the two or three agents found. How matching works has the details.
 
 ## Ask for something, in your own words
 
@@ -55,3 +63,5 @@ The search section of the documentation covers how matching works, describing an
 > NOTE, NOT ON THE PAGE. The top of the page now has no picture. The Travel desk description card is the first figure.
 >
 > NOTE, NOT ON THE PAGE. Links intended: Search quality (docs/search/search-quality.html), Search settings (docs/search/search-settings.html); existing links on the kept text stay.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-09 (Ram: "search page must include reranking section… rewrite this page"): new lead that starts from the selection problem; top-1 figures added to "What search returns"; new section "Reranking puts the right agent first more often" (figures from Search quality: 94.1/89.8 at 1,000, 87.7/76.5 at 10,000; 0.15 s); the title paragraph says the title matters less with reranking; "How it works" mentions the second model. The description section, the demo and "Where to read more" are unchanged. Jev is not named (only Data privacy names it).

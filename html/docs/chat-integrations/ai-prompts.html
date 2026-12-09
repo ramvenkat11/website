@@ -112,6 +112,7 @@ CONNECTING A PERSON  (run once per person, no password is ever handled by the bo
 FINDING AN AGENT
   POST BASE/api/exec/search
     in : { &quot;request&quot;: &quot;the person&#x27;s question&quot; }        at least 8 characters
+         optional: &quot;tag&quot;: &quot;...&quot;, &quot;rerank&quot;: true, &quot;maxResults&quot;: 1 to 3
     out: { &quot;success&quot;: true,
            &quot;searchResults&quot;: [ { &quot;agentName&quot;: &quot;...&quot;, &quot;agentTitle&quot;: &quot;...&quot; } ] }
   Up to three results, best first. You decide what to do with them: run the first
@@ -197,8 +198,10 @@ RULES YOU MUST FOLLOW
   - An ask cannot open a modal directly. A modal needs a trigger_id, and a message event
     does not carry one. Post a message with an Answer button, and open the modal from the
     button click.
-  - Map the input types to Slack blocks: str to plain text, password to plain text, text to
+  - Map the input types to Slack blocks: str to plain text, text to
     a multiline input, chooseOne to a static select, chooseMany to a multi select.
+  - Slack has no masked input. When an agent asks for a password, do not collect it in a
+    Slack form: tell the person to answer in the Tactet UI.
   - Show search results as buttons in a message, one per agent, and update that message once
     somebody chooses.
   - Convert markdown to Slack mrkdwn. Bold is *text*, links are &lt;url|label&gt;.

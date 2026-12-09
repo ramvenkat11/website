@@ -45,7 +45,7 @@ Every control has a version, so two people cannot silently overwrite each other.
 
 ## What leaves the agent server
 
-The cloud service receives the search request in plain form, and search neither saves nor logs it. The conversation state is encrypted before it leaves the agent server. API, database, MCP and LLM traffic goes to the destinations specified by the profiles. What an agent handles during a run (API responses, database rows, credentials, variables) is not sent to the cloud service. Data privacy lists what the cloud service stores.
+The cloud service receives the search request in plain form, and search neither saves nor logs the unencrypted request. The conversation state is encrypted before it leaves the agent server. API, database, MCP and LLM traffic goes to the destinations specified by the profiles. What an agent handles during a run (API responses, database rows, credentials, variables) is not sent to the cloud service. Data privacy lists what the cloud service stores.
 
 ## Where to read more
 

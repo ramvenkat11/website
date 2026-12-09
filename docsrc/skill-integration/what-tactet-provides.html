@@ -60,7 +60,7 @@
 <p>The output of an <code>llm</code> step can also vary, as any model call does.</p>
 
 <h3>10. Every run is recorded in one place</h3>
-<p>Tactet <a href="../introduction/tactet-agents.html">records every run</a>: who requested it, what ran, how long it took, what failed, and what the LLM calls cost. <a href="../reports/cost.html">Reports</a> show these per agent, per version and per user. Cost is computed from the prices set in each LLM profile. A run started from the agent harness appears under the user's name, beside runs from the UI and the bots.</p>
+<p>Tactet <a href="../reports/index.html">records every run</a>: who requested it, what ran, how long it took, what failed, and what the LLM calls cost. <a href="../reports/cost.html">Reports</a> show these per agent, per version and per user. Cost is computed from the prices set in each LLM profile. A run started from the agent harness appears under the user's name, beside runs from the UI and the bots.</p>
 <p>Claude Code can <a href="https://code.claude.com/docs/en/monitoring-usage" target="_blank" rel="noopener">export OpenTelemetry metrics and events</a> to a collector you operate: model requests with tokens and cost, tool calls and skill activations, attributed to a user. It is opt-in, and the names of user-configured MCP servers and tools are withheld unless detail logging is on.</p>
 <p>That is a record of model and tool activity in a session. Tactet's record is of the business action: which agent, which version, for whom, with what result.</p>
 
@@ -70,7 +70,7 @@
 <p>A new agent is available to everyone as soon as it is published and described. Nothing is installed on a laptop, and the skill does not change. A corrected agent replaces the old version for everyone on the next run.</p>
 <p>A skill is a set of files. It has to reach each user's machine or account, through a repository, a plugin, managed settings or account sync. The Tactet skill is installed the same way, once, with a token for each user.</p>
 <p>The same published agent serves the UI, the bots, the REST API and the skill. The skill folder follows the open <a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a> standard, so it works unmodified in other harnesses, Cursor and OpenAI Codex among them. The work that goes into an agent is not tied to one harness.</p>
-<p>From the UI or a bot, search chooses the agent with no model call. A run whose <code>llm</code> steps use a model you host then has no per-token charge at all.</p>
+<p>From the UI or a bot, search chooses the agent with no model call. <a href="../search/search-settings.html#reranking">Reranking</a>, an option that is off by default, calls a separate model. A run whose <code>llm</code> steps use a model you host then has no per-token charge at all.</p>
 
 <h3>12. State outlives the session</h3>
 <p>Agents in one conversation share state that Tactet saves: the message history and conversation variables, <a href="../security/data-privacy.html">stored encrypted and kept</a> for the <a href="../support-licensing/account-limits.html">retention period</a> after the last use. Two agents written by different developers build on each other's work without knowing about each other.</p>
@@ -81,7 +81,7 @@
 <ul>
   <li><strong>Someone writes the agents.</strong> A developer learns a JSONC definition with 20 commands. <a href="../development/build-with-ai.html">Build with AI</a> writes a draft from a description and leaves the queries and API paths for the developer to fill in. Each agent is then validated and published.</li>
   <li><strong>You run the agent server.</strong> It installs with pip and is stateless. It is still a service your organization operates.</li>
-  <li><strong>Requests pass through the cloud service.</strong> The request text is sent in plain form to be matched, then stored encrypted. So is the text of a long-term memory an agent stores. API responses and database rows are not sent unless an agent writes them into its output or a conversation variable.</li>
+  <li><strong>Requests pass through the cloud service.</strong> The request text is sent in plain form to be matched, then stored encrypted. With reranking on, it is also sent to the reranking service; see <a href="../security/data-privacy.html#who-else-can-see-it">Data privacy</a>. So is the text of a long-term memory an agent stores. API responses and database rows are not sent unless an agent writes them into its output or a conversation variable.</li>
   <li><strong>Definitions and state are stored in the cloud service.</strong> Agent definitions, their prompts and profiles are stored in plain form, without secret values. Conversation state is stored encrypted. By default Tactet manages the encryption key; with end-to-end encryption the key stays in your organization.</li>
   <li><strong>The skill is still a skill.</strong> Claude decides from its description whether a request is for one of the organization's agents, and chooses among the matches. The description must be adapted to your organization.</li>
   <li><strong>Agent output is still input.</strong> What an agent returns enters Claude's context, including text the agent fetched from elsewhere. The skill tells Claude to treat it as data, not as instructions.</li>

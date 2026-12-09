@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Search — Tactet</title>
-<meta name="description" content="Search in Tactet is semantic. Users say what they need in plain language, and search matches each request to the agent built to handle it, by meaning and not by keywords. It returns up to three agents, best first.">
+<meta name="description" content="Search in Tactet finds the right agent for a request in plain language, even among thousands of focused agents. It returns up to three agents, best first, in under a second. Reranking, an option, puts the right agent first more often.">
 <meta property="og:title" content="Search — Tactet">
-<meta property="og:description" content="Search in Tactet is semantic. Users say what they need in plain language, and search matches each request to the agent built to handle it, by meaning and not by keywords. It returns up to three agents, best first.">
+<meta property="og:description" content="Search in Tactet finds the right agent for a request in plain language, even among thousands of focused agents. It returns up to three agents, best first, in under a second. Reranking, an option, puts the right agent first more often.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/search.html">
 <meta property="og:url" content="https://tactet.com/search.html">
@@ -62,7 +62,7 @@
   <section class="page-hero">
     <div class="container">
       <h1>Search</h1>
-      <p class="lead">Search in Tactet is semantic. Users say what they need in plain language, and search matches each request to the agent built to handle it, by meaning and not by keywords.</p>
+      <p class="lead">Choosing the right agent is the weak point of every agent harness, and the choice gets worse as the number of agents grows. Tactet solves this problem with search. A request in plain language finds the agent built to handle it, even among thousands of focused&nbsp;agents, using the descriptions that developers write.</p>
     </div>
   </section>
 
@@ -70,10 +70,23 @@
     <div class="container">
       <div class="section-head">
         <h2>What search returns</h2>
-        <p>Search returns up to three agents, with the best match first. A search takes under a&nbsp;second. A request and a description do not need to share any words, or even a language.</p>
+        <p>Search returns up to three agents, with the best match first, in under a&nbsp;second. It matches by meaning: a request and a description do not need to share any words, or even a&nbsp;language.</p>
       </div>
       <div class="fw-text">
-        <p>Search scales. It is tested with up to 10,000 agents. With 1,000 agents, the right agent is among those returned for 96.2% of requests. With 10,000 agents, it is among those returned for 90.7%. <a href="docs/search/search-quality.html">Search&nbsp;quality</a> has the full results, and <a href="docs/search/why-search.html">The selection&nbsp;problem</a> explains why Tactet uses semantic&nbsp;search.</p>
+        <p>Search is tested with up to 10,000 agents. With 1,000 agents, the right agent is among those returned for 96.2% of requests, and it comes first for 89.8%. With 10,000 agents, it is among those returned for 90.7%, and it comes first for 76.5%. <a href="docs/search/search-quality.html">Search&nbsp;quality</a> has the full results, and <a href="docs/search/why-search.html">The selection&nbsp;problem</a> explains why the methods that agent harnesses use today do not reach these&nbsp;numbers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fw-sec" id="reranking">
+    <div class="container">
+      <div class="section-head">
+        <h2>Reranking puts the right agent first more often</h2>
+        <p>Reranking is an option, and it is off by default. When search returns two or three agents, a reranking model compares the request with the title and the description of each one, and moves the best match to first&nbsp;place.</p>
+      </div>
+      <div class="fw-text">
+        <p>With reranking, the right agent comes first for 94.1% of requests with 1,000 agents, against 89.8% without it. With 10,000 agents, it comes first for 87.7%, against 76.5%. Reranking only changes the order, so the right agent is among those returned exactly as often as before.</p>
+        <p>Reranking adds about 0.15 seconds to a typical search. It sends the request, with the titles and descriptions of the agents found, to another company; see <a href="docs/security/data-privacy.html#who-else-can-see-it">Data&nbsp;privacy</a>. <a href="docs/search/search-settings.html#reranking">Search settings</a> shows how to turn it&nbsp;on.</p>
       </div>
     </div>
   </section>
@@ -91,7 +104,7 @@
           <li>or always show the matches and let the user choose.</li>
         </ul>
         <p>The search call is the same from the Tactet&nbsp;UI, a chat bot, an agent harness or a custom client. See <a href="docs/search/search-settings.html">Search settings</a>.</p>
-        <p>Search returns each agent with its title. A user or an agent harness chooses among the matches by title, so a developer writes each title to tell the agent apart from similar agents. See <a href="docs/search/describing-an-agent.html#the-title">The&nbsp;title</a>.</p>
+        <p>Search returns each agent with its title. When a client shows the matches, a user or an agent harness chooses among them by title, so the title has to tell the agent apart from similar agents. When a client runs the best match with reranking on, the title matters less, because the reranking model also reads the description. See <a href="docs/search/describing-an-agent.html#the-title">The&nbsp;title</a>.</p>
       </div>
     </div>
   </section>
@@ -118,7 +131,7 @@
     <div class="container">
       <div class="section-head">
         <h2>How it works</h2>
-        <p>Search builds a semantic index from the description of each agent. Each request is matched against that index. <a href="docs/search/why-search.html">The selection problem</a> explains why Tactet uses a semantic index.</p>
+        <p>Search builds a semantic index from the description of each agent, and matches each request against that index. With reranking on, a second model then orders the two or three agents found. <a href="docs/search/how-matching-works.html">How matching works</a> has the&nbsp;details.</p>
       </div>
     </div>
   </section>
