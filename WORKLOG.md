@@ -4817,3 +4817,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Why Tactet: vendor pair
 - Ram wrote the pair (built around one vendor vs not tied to one vendor) and asked for more professional wording. Now: vendor's builder "your organization has standardized on one vendor, and that vendor provides every tool you need." / Tactet "your systems and models come from several vendors, and no single vendor covers everything you need." html + md. Not deployed.
+
+## 2026-12-09 Why Tactet: Ram's edits + neutral skills intro
+- Applied from md: LangChain intro shortened, h3 "Choose LangChain or other Python frameworks when", skills Together (tactet-skill, purchase orders example), vendor Together (searched and run from the vendor's tools, Tactet REST API). Skills intro rewritten neutrally (Ram: the page does not talk about how bad competition is): "Skills and subagents extend an agent harness on a user's machine… Tactet agents run centrally… Focused agents vs skills compares the two in detail." The duplicate link in the Choose-Tactet card removed. No "selection problem" link left on the page. Not deployed.
