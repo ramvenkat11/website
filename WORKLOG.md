@@ -4857,3 +4857,8 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Dedicated cloud: pricing figure + parts-of-the-system figure "Shared; dedicated planned" (aria-labels too); docs sentences say "will be offered in the future". Home figure (A2) untouched.
 - md synced: runtime.md, harness.md, conversation.md, docs/search-quality.md. Build 150 pages. Rendered 3 changed figures 9 widths light+dark, no overflow.
 - Open: 8 "after a check" items, 14 "needs Ram" items. Nothing deployed.
+
+## 2026-12-09 Site review: the 8 code-check items
+- Read-only checks in s2oserver, search2o/tactet, ui1. Fixed: B9 functions.html onError scope (compiler: only args + what onError sets); B10 audit log lead (check_developer; UI canSeeDevActions); B11 account-limits "do not expire" removed (integrationTokenMaxAgeDays default 365); B13 definition length moved to compile rules wording (agentMaxLength is in CompileOptions); B15 structure.html meta list without tag (save draft takes no tag; updateTag separate); B16 hooks index (no conversation-state hook in HooksModel).
+- No change: B7 (agent server Encryptor encrypts in both key modes), D3 (searchQueryChars=200 is real).
+- Open: the 14 "needs Ram" items. Nothing deployed.
