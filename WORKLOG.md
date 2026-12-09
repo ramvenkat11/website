@@ -4751,3 +4751,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Search quality intro corrected
 - Ram objected to "Tactet has the same problem at a larger size". Now: "Tactet has to choose among far more: there can be thousands of agents, … This page explains how search in Tactet does that, how we test it, and what the tests show with up to 10,000 agents." Why search?: "has the same problem as Tactet" -> "has the same task as Tactet". Never write that Tactet "has a problem". Built. Not deployed.
+
+## 2026-12-09 Search quality intro: "solves"
+- Ram: "Tactet *solves* that problem". Lead now: "… Tactet solves that problem with search, even among thousands of agents. There can be thousands, because each Tactet agent is focused on a single task. This page explains how search works in Tactet, how we test it, and what the tests show with up to 10,000 agents." Built. Not deployed.
