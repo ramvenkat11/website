@@ -4722,3 +4722,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Home section 4 heading (Ram's edit)
 - Ram edited the md heading to "Agents work together in chat, a harness or your own application"; applied to html/index.html. Not deployed.
+
+## 2026-12-09 Home: Create your own card text (Ram's edit)
+- "You can use Tactet agents from your own agentic applications with just two calls: search to find the agent, and execAgent to run it." Applied from the md to html/index.html; "tactet" capitalised in both. Not deployed.
