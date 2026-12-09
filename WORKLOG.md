@@ -4885,3 +4885,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Second pass: Ram's answers applied
 - Build with AI inputs settled (memory). development.html:78 rewritten to the list (+md). "agent code" on runtime.html (schema; decides what runs), development.html (validation), focused-agents.html + docs tactet-agents ("fixed in its code"), controlled-execution, what-is-tactet (+md copies). asking-the-docs "To reach Tactet support". compile-rules: "A changed limit…" sentence removed (limits are runtime; compile rules apply at validation). publishing: "A publish that changes only the meta keeps the version". how-it-fits link -> controlled-execution "controlled runtime". Home arch aria-label "users and developers". No change: harness.html access paragraph, why.html "access rules", runtime.html "what leaves". Open: encryption.html:15 "The page". Not deployed.
+
+## 2026-12-09 Build with AI: profile docs, not profiles
+- development.html:78 (+md): "the documentation of each profile that the draft uses (not the profile itself)" (Ram). Memory updated. Not deployed.
