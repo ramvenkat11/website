@@ -4731,3 +4731,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Home: third card of section 4
 - Brief from Ram: both framework users and application developers; sell "you own the experience"; keep search and execAgent; heading may change. He chose B: heading "Your own application"; text "Your application owns the interface and the flow. Tactet finds and runs the agents behind it, with two calls: search and execAgent. Use them from your product, or from the agent framework you already have." Link stays "Writing an orchestrator". html/index.html + content/pages/index.md. Not deployed.
+
+## 2026-12-09 Home section 4: backbone concept, full proposal offered
+- Ram confirmed the angle: Tactet is a simple agent backbone of the enterprise (not heavy like Palantir). Researched competitor wording (control plane, operating system). Offered a full section: heading "A simple agent backbone for your enterprise", subtitle on agents in one place and thin layers on top, three parts opening "built in / one skill / two calls", and the trade-off of moving the section under the hero. Nothing applied; waiting for Ram's choice.
