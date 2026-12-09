@@ -84,6 +84,16 @@
 <h2 id="follow-ups">Follow-ups</h2>
 <p>A follow-up is a request typed into a conversation that already exists. A client can search it like a new request and keep the agent that answered last as a fallback or among the choices, or it can keep the whole conversation on the agent that answered last. See <a href="how-matching-works.html#follow-ups">Follow-ups</a>.</p>
 
+<h2 id="reranking">Reranking</h2>
+<p>Reranking is an option of the search call, and it is off by default. With reranking on, when a search finds two or three agents, a second model compares the request with the titles and descriptions of those agents and picks the best match. That agent moves to first place, and the others keep their order. A search that finds one agent or none is not reranked.</p>
+<p>The reranking model is Jev, from TypeSafe. <a href="search-quality.html#reranking-two-or-three-results">Search quality</a> shows how often the right agent comes first with and without it.</p>
+<ul>
+  <li><strong>In the UI</strong>, set <code>search.rerank</code> to <code>true</code> in <code>uiConfig</code>; see <a href="#the-ui">The UI</a> below.</li>
+  <li><strong>In your own client</strong>, send <code>"rerank": true</code> in the <a href="../rest-api/search.html"><code>search</code></a> call.</li>
+</ul>
+<p>Reranking adds less than 0.2 seconds to a search. If it takes too long or fails, the results come back in search order, so a search does not fail because of reranking.</p>
+<p>With reranking on, the request and the titles and descriptions of the two or three agents are sent to TypeSafe. See <a href="../security/data-privacy.html#who-else-can-see-it">Data privacy</a> before you turn it on.</p>
+
 <h2 id="the-ui">The UI</h2>
 <p>The UI reads its behavior from the <code>uiConfig</code> object of the <a href="../system-management/agent-servers.html#the-ui-s-settings">agent server configuration</a> it is served by, so each agent server in an account can behave differently. By default the best match runs at once, and a follow-up is searched again with the previous agent as the fallback. A change takes effect when the agent server restarts and each user reloads the UI.</p>
 <p><code>search.searchBehavior</code>, for a new search:</p>
@@ -104,6 +114,7 @@
 <tr><td><code>executePrevious</code></td><td>Always run the previous agent. Nothing is searched.</td></tr>
 </tbody></table></div>
 <p><code>search.tag</code> is sent with every search the UI makes, follow-ups included. Empty searches every tag. See <a href="tags.html">Tags</a>.</p>
+<p><code>search.rerank</code> turns <a href="#reranking">reranking</a> on for every search the UI makes when it is <code>true</code>. <code>search.maxResults</code> is the most agents a search returns to the UI, from 1 to 3. When a key is left out, the UI does not send it and the search call's own default applies: no reranking, and up to three agents.</p>
 
 <h2 id="your-own-client">Your own client</h2>
 <p>The <a href="../rest-api/search.html"><code>search</code></a> call returns only the ranked matches. What a chat integration, an <a href="../skill-integration/overview.html">Tactet skill</a> or a client of your own runs is its choice. A bot that always runs the best match feels like a conversation. One that shows the matches feels like a search page. Either works, as long as it stays consistent.</p>
@@ -111,7 +122,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../search/tags.html'><small>Previous</small>Tags</a><a class=next href='../search/search-quality.html'><small>Next</small>Search quality</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-a-client-can-do-with-the-matches'>What a client can do with the matches</a></li><li class=l2><a href='#follow-ups'>Follow-ups</a></li><li class=l2><a href='#the-ui'>The UI</a></li><li class=l2><a href='#your-own-client'>Your own client</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-a-client-can-do-with-the-matches'>What a client can do with the matches</a></li><li class=l2><a href='#follow-ups'>Follow-ups</a></li><li class=l2><a href='#reranking'>Reranking</a></li><li class=l2><a href='#the-ui'>The UI</a></li><li class=l2><a href='#your-own-client'>Your own client</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

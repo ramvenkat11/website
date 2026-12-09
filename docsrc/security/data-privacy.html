@@ -16,7 +16,7 @@
 <div class="tablewrap"><table class="fields data">
 <thead><tr><th>Data</th><th>What the cloud service does with the plain text</th><th>Who can read it</th><th>Kept for</th></tr></thead>
 <tbody>
-<tr><td>The user's request</td><td>Finds the matching agents. Search neither saves nor logs the unencrypted request. The first 200 characters become the conversation title, which the agent server encrypts before it is sent.</td><td>Only the user who typed it</td><td>With the conversation</td></tr>
+<tr><td>The user's request</td><td>Finds the matching agents. When reranking is turned on, it also sends the request to the reranking model; see <a href="#who-else-can-see-it">Who else can see it</a>. Search neither saves nor logs the unencrypted request. The first 200 characters become the conversation title, which the agent server encrypts before it is sent.</td><td>Only the user who typed it</td><td>With the conversation</td></tr>
 <tr><td>Long-term memories<br><small>written by agents with the memory command</small></td><td>Embeds the memory text for semantic search. The label is stored in plain form.</td><td>Agents run by the user the memory belongs to</td><td>A year after the memory was last used in a query, or until the agent that stored it is deleted</td></tr>
 </tbody></table></div>
 
@@ -37,3 +37,4 @@
 
 <h2>Who else can see it</h2>
 <p>The cloud service runs on Google Cloud Platform. Tactet staff, and Google as the provider of the underlying infrastructure, can in principle see the data stored in plain form. With the default setting the account's key is managed by Tactet, so Tactet and Google can in principle read the encrypted data as well. With end-to-end encryption the key never leaves your organization, and neither Tactet nor Google can read what is stored encrypted. The <a href="../../legal/privacy.html">privacy policy</a> is authoritative.</p>
+<p><a href="../search/search-settings.html#reranking">Reranking</a> is an option of search, and it is off by default. It uses Jev, a model run by TypeSafe. With reranking on, when a search returns two or three agents, the cloud service sends the request and the titles and descriptions of those agents to Jev.</p>

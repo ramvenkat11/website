@@ -72,6 +72,7 @@
 
 <h2 id="the-request">The request</h2>
 <p><code>request</code> is the user's text, at least 8 characters. <code>tag</code> is optional: leave it out, or send an empty string, to search every tag, or name a tag to search only that tag. See <a href="../search/tags.html">Tags</a>.</p>
+<p><code>rerank</code> is optional and is <code>false</code> when it is left out. Send <code>"rerank": true</code> to rerank: when a search finds two or three agents, a reranking model compares the request with their titles and descriptions and puts the best match first. If reranking takes too long or fails, the results come back in search order. Reranking sends the request to another company; see <a href="../security/data-privacy.html#who-else-can-see-it">Data privacy</a>. <code>maxResults</code> is optional: the most agents to return, from 1 to 3.</p>
 <figure class=code data-lang=bash><pre><code><span class=ps1>$ </span>curl -s -X POST http://127.0.0.1:9020/api/exec/search \
     -H <span class=str>&quot;Authorization: Bearer $TACTET_SERVICE_KEY&quot;</span> -H <span class=str>&quot;Content-Type: application/json&quot;</span> \
     -d <span class=str>&#x27;{&quot;request&quot;: &quot;how many vacation days do I have left&quot;}&#x27;</span>

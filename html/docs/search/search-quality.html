@@ -110,15 +110,15 @@
 <h2 id="test-results">Test results</h2>
 <p>Every percentage is a share of the requests that remain once the faulty requests are left out. Recall is the share of requests with the right agent in the result.</p>
 <div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>Agents</th><th>How much the agents overlap</th><th>Right agent in the result</th><th>Right agent first</th><th>Right agent second</th><th>Right agent third</th><th>Right agent not returned</th></tr></thead>
+<thead><tr><th>Catalog</th><th>Agents</th><th>How much the agents overlap</th><th>Right agent in the result</th><th>Right agent first</th><th>Right agent not returned</th></tr></thead>
 <tbody>
-<tr><td>A university</td><td>50</td><td>Low</td><td>99.4%</td><td>95.1%</td><td>3.5%</td><td>0.8%</td><td>0.6%</td></tr>
-<tr><td>A clinic group</td><td>50</td><td>Medium</td><td>98.2%</td><td>93.3%</td><td>4.3%</td><td>0.6%</td><td>1.8%</td></tr>
-<tr><td>A software company</td><td>100</td><td>Medium</td><td>98.6%</td><td>92.4%</td><td>4.5%</td><td>1.7%</td><td>1.4%</td></tr>
-<tr><td>A large corporation</td><td>100</td><td>Medium</td><td>96.8%</td><td>91.2%</td><td>4.4%</td><td>1.2%</td><td>3.2%</td></tr>
-<tr><td>A retailer</td><td>100</td><td>High</td><td>97.2%</td><td>89.0%</td><td>6.9%</td><td>1.3%</td><td>2.8%</td></tr>
-<tr><td>Fifty business areas</td><td>1,000</td><td>High</td><td>96.2%</td><td>89.8%</td><td>5.0%</td><td>1.4%</td><td>3.8%</td></tr>
-<tr><td>A general internet assistant</td><td>10,000</td><td>Very high</td><td>90.7%</td><td>76.5%</td><td>10.2%</td><td>4.0%</td><td>9.3%</td></tr>
+<tr><td>A university</td><td>50</td><td>Low</td><td>99.4%</td><td>95.1%</td><td>0.6%</td></tr>
+<tr><td>A clinic group</td><td>50</td><td>Medium</td><td>98.2%</td><td>93.3%</td><td>1.8%</td></tr>
+<tr><td>A software company</td><td>100</td><td>Medium</td><td>98.6%</td><td>92.4%</td><td>1.4%</td></tr>
+<tr><td>A large corporation</td><td>100</td><td>Medium</td><td>96.8%</td><td>91.2%</td><td>3.2%</td></tr>
+<tr><td>A retailer</td><td>100</td><td>High</td><td>97.2%</td><td>89.0%</td><td>2.8%</td></tr>
+<tr><td>Fifty business areas</td><td>1,000</td><td>High</td><td>96.2%</td><td>89.8%</td><td>3.8%</td></tr>
+<tr><td>A general internet assistant</td><td>10,000</td><td>Very high</td><td>90.7%</td><td>76.5%</td><td>9.3%</td></tr>
 </tbody></table></div>
 
 <h2 id="what-the-results-show">What the results show</h2>
@@ -126,6 +126,25 @@
   <li>How much the agents overlap decides the results, not how many agents there are. The 1,000 agents of fifty unrelated businesses score like a catalog of 100.</li>
   <li>Recall degrades only marginally: it does not go below 90% even at 10,000 agents. This is the primary difference between selection by an LLM and our search.</li>
   <li>Overlap costs position before it costs recall. As agents overlap more, the right agent moves to second or third place more often than it drops out of the result.</li>
+</ul>
+
+<h2 id="reranking-two-or-three-results">Reranking two or three results</h2>
+<p>When search returns two or three agents, a small decision model, Jev from typesafe.ai, can pick the best one among them. Jev sees the request and the title and description of each agent search returned. The agent it picks moves to first place, and the others keep search's order. When search returns one agent or none, nothing changes. Reranking is an option, and it is off by default. Turn it on with <code>rerank</code> in the search options; see <a href="search-settings.html#reranking">Search settings</a>.</p>
+<p>We sent the same requests to Jev and judged its pick with the same rule as search. Every percentage is a share of the requests that remain once the faulty requests are left out.</p>
+<div class="tablewrap"><table class="fields nums">
+<thead><tr><th>Catalog</th><th>Right agent first, search alone</th><th>Right agent first, with Jev</th></tr></thead>
+<tbody>
+<tr><td>A university</td><td>95.1%</td><td>98.2%</td></tr>
+<tr><td>A clinic group</td><td>93.3%</td><td>96.6%</td></tr>
+<tr><td>A software company</td><td>92.4%</td><td>95.8%</td></tr>
+<tr><td>A large corporation</td><td>91.2%</td><td>95.5%</td></tr>
+<tr><td>A retailer</td><td>89.0%</td><td>96.1%</td></tr>
+<tr><td>Fifty business areas</td><td>89.8%</td><td>94.1%</td></tr>
+<tr><td>A general internet assistant</td><td>76.5%</td><td>87.7%</td></tr>
+</tbody></table></div>
+<ul>
+<li>With Jev, the right agent comes first for 94% to 98% of requests on the business catalogs, against 89% to 95% for search alone.</li>
+<li>The gain is largest where agents overlap most: 7.1 points on the retailer and 11.2 points at 10,000 agents.</li>
 </ul>
 
 <h2 id="how-many-agents-search-returns">How many agents search returns</h2>
@@ -225,25 +244,6 @@
 <li>Unrelated requests get through more often when a catalog in a language other than English is asked in that language. Such a catalog refuses 68% to 90% of unrelated requests, against 98% in English.</li>
 </ul>
 
-<h2 id="reranking-two-or-three-results">Reranking two or three results</h2>
-<p>When search returns two or three agents, a small decision model, Jev from typesafe.ai, can pick the best one among them. Jev sees the request and the title and description of each agent search returned. The agent it picks moves to first place, and the others keep search's order. When search returns one agent or none, nothing changes.</p>
-<p>We sent the same requests to Jev and judged its pick with the same rule as search. Every percentage is a share of the requests that remain once the faulty requests are left out.</p>
-<div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>Right agent first, search alone</th><th>Right agent first, with Jev</th></tr></thead>
-<tbody>
-<tr><td>A university</td><td>95.1%</td><td>98.2%</td></tr>
-<tr><td>A clinic group</td><td>93.3%</td><td>96.6%</td></tr>
-<tr><td>A software company</td><td>92.4%</td><td>95.8%</td></tr>
-<tr><td>A large corporation</td><td>91.2%</td><td>95.5%</td></tr>
-<tr><td>A retailer</td><td>89.0%</td><td>96.1%</td></tr>
-<tr><td>Fifty business areas</td><td>89.8%</td><td>94.1%</td></tr>
-<tr><td>A general internet assistant</td><td>76.5%</td><td>87.7%</td></tr>
-</tbody></table></div>
-<ul>
-<li>With Jev, the right agent comes first for 94% to 98% of requests on the business catalogs, against 89% to 95% for search alone.</li>
-<li>The gain is largest where agents overlap most: 7.1 points on the retailer and 11.2 points at 10,000 agents.</li>
-</ul>
-
 <h2 id="what-the-results-mean-for-your-agents">What the results mean for your agents</h2>
 <p>The sections above say what search does. This section says what to do about it when you build a catalog of agents and decide how users reach them.</p>
 
@@ -281,7 +281,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../search/search-settings.html'><small>Previous</small>Search settings</a><a class=next href='../development/index.html'><small>Next</small>Development process</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#why-keyword-search-does-not-work'>Why keyword search does not work</a></li><li class=l2><a href='#why-selection-by-an-llm-does-not-scale'>Why selection by an LLM does not scale</a></li><li class=l2><a href='#semantic-search'>Semantic search</a></li><li class=l2><a href='#how-we-test-search'>How we test search</a></li><li class=l2><a href='#test-results'>Test results</a></li><li class=l2><a href='#what-the-results-show'>What the results show</a></li><li class=l2><a href='#how-many-agents-search-returns'>How many agents search returns</a></li><li class=l2><a href='#when-search-does-not-return-the-right-agent'>When search does not return the right agent</a></li><li class=l2><a href='#how-search-scales-with-catalog-size'>How search scales with catalog size</a></li><li class=l2><a href='#search-latency'>Search latency</a></li><li class=l2><a href='#search-within-a-tag'>Search within a tag</a></li><li class=l3><a href='#how-tags-help'>How tags help</a></li><li class=l2><a href='#across-languages'>Across languages</a></li><li class=l2><a href='#reranking-two-or-three-results'>Reranking two or three results</a></li><li class=l2><a href='#what-the-results-mean-for-your-agents'>What the results mean for your agents</a></li><li class=l3><a href='#the-number-of-results-is-search-s-confidence'>The number of results is search&rsquo;s confidence</a></li><li class=l3><a href='#one-agent-that-takes-the-subject-beats-many-look-alike-agents'>One agent that takes the subject beats many look-alike agents</a></li><li class=l3><a href='#tag-along-the-line-that-separates-users'>Tag along the line that separates users</a></li><li class=l3><a href='#let-agents-turn-away-requests-outside-their-job'>Let agents turn away requests outside their job</a></li><li class=l3><a href='#describe-agents-in-english-when-users-ask-in-several-languages'>Describe agents in English when users ask in several languages</a></li><li class=l2><a href='#future-direction'>Future direction</a></li><li class=l2><a href='#sources'>Sources</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#why-keyword-search-does-not-work'>Why keyword search does not work</a></li><li class=l2><a href='#why-selection-by-an-llm-does-not-scale'>Why selection by an LLM does not scale</a></li><li class=l2><a href='#semantic-search'>Semantic search</a></li><li class=l2><a href='#how-we-test-search'>How we test search</a></li><li class=l2><a href='#test-results'>Test results</a></li><li class=l2><a href='#what-the-results-show'>What the results show</a></li><li class=l2><a href='#reranking-two-or-three-results'>Reranking two or three results</a></li><li class=l2><a href='#how-many-agents-search-returns'>How many agents search returns</a></li><li class=l2><a href='#when-search-does-not-return-the-right-agent'>When search does not return the right agent</a></li><li class=l2><a href='#how-search-scales-with-catalog-size'>How search scales with catalog size</a></li><li class=l2><a href='#search-latency'>Search latency</a></li><li class=l2><a href='#search-within-a-tag'>Search within a tag</a></li><li class=l3><a href='#how-tags-help'>How tags help</a></li><li class=l2><a href='#across-languages'>Across languages</a></li><li class=l2><a href='#what-the-results-mean-for-your-agents'>What the results mean for your agents</a></li><li class=l3><a href='#the-number-of-results-is-search-s-confidence'>The number of results is search&rsquo;s confidence</a></li><li class=l3><a href='#one-agent-that-takes-the-subject-beats-many-look-alike-agents'>One agent that takes the subject beats many look-alike agents</a></li><li class=l3><a href='#tag-along-the-line-that-separates-users'>Tag along the line that separates users</a></li><li class=l3><a href='#let-agents-turn-away-requests-outside-their-job'>Let agents turn away requests outside their job</a></li><li class=l3><a href='#describe-agents-in-english-when-users-ask-in-several-languages'>Describe agents in English when users ask in several languages</a></li><li class=l2><a href='#future-direction'>Future direction</a></li><li class=l2><a href='#sources'>Sources</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

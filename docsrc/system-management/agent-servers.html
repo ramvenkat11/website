@@ -50,7 +50,9 @@
   "search": {
     "tag": "",
     "searchBehavior": "executeTopMatch",
-    "followupBehavior": "executeTopMatch"
+    "followupBehavior": "executeTopMatch",
+    "rerank": false,
+    "maxResults": 3
   }
 }
 </x-code>
@@ -62,6 +64,8 @@
 <tr><td><code>search.tag</code></td><td>The <a href="../search/tags.html">tag</a> the UI sends with every search, follow-ups included. Empty searches every tag.</td><td><code>""</code></td></tr>
 <tr><td><code>search.searchBehavior</code></td><td>What the UI does with the matches of a new search; see <a href="../search/search-settings.html#the-ui">Search settings</a>.</td><td><code>executeTopMatch</code></td></tr>
 <tr><td><code>search.followupBehavior</code></td><td>What the UI does with the matches of a follow-up in a conversation.</td><td><code>executeTopMatch</code></td></tr>
+<tr><td><code>search.rerank</code></td><td>Whether the UI asks for <a href="../search/search-settings.html#reranking">reranking</a> with every search.</td><td><code>false</code></td></tr>
+<tr><td><code>search.maxResults</code></td><td>The most agents a search returns to the UI, from 1 to 3.</td><td><code>3</code></td></tr>
 </tbody></table></div>
 
 <h2>Startup errors</h2>

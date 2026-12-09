@@ -46,15 +46,17 @@ We built seven catalogs of agents. Each agent has a title and a description of t
 
 Every percentage is a share of the requests that remain once the faulty requests are left out. Recall is the share of requests with the right agent in the result.
 
-| Catalog | Agents | How much the agents overlap | Right agent in the result | Right agent first | Right agent second | Right agent third | Right agent not returned |
-|---|---|---|---|---|---|---|---|
-| A university | 50 | Low | 99.4% | 95.1% | 3.5% | 0.8% | 0.6% |
-| A clinic group | 50 | Medium | 98.2% | 93.3% | 4.3% | 0.6% | 1.8% |
-| A software company | 100 | Medium | 98.6% | 92.4% | 4.5% | 1.7% | 1.4% |
-| A large corporation | 100 | Medium | 96.8% | 91.2% | 4.4% | 1.2% | 3.2% |
-| A retailer | 100 | High | 97.2% | 89.0% | 6.9% | 1.3% | 2.8% |
-| Fifty business areas | 1,000 | High | 96.2% | 89.8% | 5.0% | 1.4% | 3.8% |
-| A general internet assistant | 10,000 | Very high | 90.7% | 76.5% | 10.2% | 4.0% | 9.3% |
+| Catalog | Agents | How much the agents overlap | Right agent in the result | Right agent first | Right agent not returned |
+|---|---|---|---|---|---|
+| A university | 50 | Low | 99.4% | 95.1% | 0.6% |
+| A clinic group | 50 | Medium | 98.2% | 93.3% | 1.8% |
+| A software company | 100 | Medium | 98.6% | 92.4% | 1.4% |
+| A large corporation | 100 | Medium | 96.8% | 91.2% | 3.2% |
+| A retailer | 100 | High | 97.2% | 89.0% | 2.8% |
+| Fifty business areas | 1,000 | High | 96.2% | 89.8% | 3.8% |
+| A general internet assistant | 10,000 | Very high | 90.7% | 76.5% | 9.3% |
+
+> NOTE, NOT ON THE PAGE. 2026-12-08 (Ram): the columns "Right agent second" and "Right agent third" are removed from the page ("Top 1 is what matters"). Their figures, search alone: A university 3.5% and 0.8%; A clinic group 4.3% and 0.6%; A software company 4.5% and 1.7%; A large corporation 4.4% and 1.2%; A retailer 6.9% and 1.3%; Fifty business areas 5.0% and 1.4%; A general internet assistant 10.2% and 4.0%.
 
 > NOTE, NOT ON THE PAGE. Table above recomputed 2026-12-08 (Ram): "right" = an agent the judge marked as able to properly handle the request (blind judge Claude Opus 5.5; the requests were written by ChatGPT; one vote per set of agents, Ram's choice for quota). Source: s2oserver docs/searchtests/harness/judge_marks.py, output docs/searchtests/results/page_figures_marks.json. Requests left out (the judge marked no agent, not even the one the request was written for): university 12 (2.4%), clinic group 7 (1.4%), software company 36 (1.8%), large corporation 3 (0.3%), retailer 13 (1.3%), fifty business areas 59 (0.6%), 10,000 agents 349 (1.2%). Earlier the same day the table used the judge's one best pick (majority of three), first / in the result: university 93.2 / 99.0, clinic group 89.2 / 97.4, software company 90.2 / 97.9, large corporation 88.2 / 96.0, retailer 84.4 / 96.5, fifty business areas 86.0 / 95.2, 10,000 agents 68.5 / 87.0. Before that (tie counted for search's first): 93.8 / 98.0, 91.8 / 97.6, 91.5 / 97.8, 89.5 / 95.9, 87.2 / 95.9, 89.2 / 95.7, 73.0 / 88.1.
 
@@ -71,6 +73,37 @@ Every percentage is a share of the requests that remain once the faulty requests
 > NOTE, NOT ON THE PAGE. "Position before recall": from the university to the retailer, right agent first falls 6.1 points and recall 2.2. From the university to 10,000 agents, first falls 18.6 points and recall 8.7.
 
 > NOTE, NOT ON THE PAGE. Removed "In the vast majority of cases, the right agent comes first": it does not hold at 10,000 agents (76.5%).
+
+## Reranking two or three results
+
+When search returns two or three agents, a small decision model, Jev from typesafe.ai, can pick the best one among them. Jev sees the request and the title and description of each agent search returned. The agent it picks moves to first place, and the others keep search's order. When search returns one agent or none, nothing changes. Reranking is an option, and it is off by default. Turn it on with rerank in the search options; see [Search settings].
+
+We sent the same requests to Jev and judged its pick with the same rule as search. Every percentage is a share of the requests that remain once the faulty requests are left out.
+
+| Catalog | Right agent first, search alone | Right agent first, with Jev | Right agent second, with Jev | Right agent third, with Jev |
+|---|---|---|---|---|
+| A university | 95.1% | 98.2% | 1.2% | 0.0% |
+| A clinic group | 93.3% | 96.6% | 1.4% | 0.2% |
+| A software company | 92.4% | 95.8% | 2.4% | 0.4% |
+| A large corporation | 91.2% | 95.5% | 1.0% | 0.3% |
+| A retailer | 89.0% | 96.1% | 0.9% | 0.1% |
+| Fifty business areas | 89.8% | 94.1% | 1.9% | 0.2% |
+| A general internet assistant | 76.5% | 87.7% | 2.2% | 0.7% |
+
+Jev only changes the order, so the right agent is in the result exactly as often as in the Test results table.
+
+> NOTE, NOT ON THE PAGE. 2026-12-08 (Ram): the columns "Wrong first made right" and "Right first made wrong" are removed from the page. Their figures, by catalog in table order: 4.1% and 1.0%; 4.5% and 1.2%; 5.1% and 1.6%; 4.9% and 0.6%; 7.9% and 0.7%; 5.8% and 1.5%; 12.8% and 1.5%.
+
+- With Jev, the right agent comes first for 94% to 98% of requests on the business catalogs, against 89% to 95% for search alone.
+- The gain is largest where agents overlap most: 7.1 points on the retailer and 11.2 points at 10,000 agents.
+- With Jev, the right agent is rarely second or third: for 1.0% to 2.9% of requests together.
+- Jev helps at every catalog size, with tags and across languages. Its results are in those sections.
+
+> NOTE, NOT ON THE PAGE. Link: Search settings -> search-settings.html#reranking (the section "Reranking" of Search > Search settings, where the option is documented).
+
+> NOTE, NOT ON THE PAGE. Section "Reranking two or three results" (Ram, 2026-12-08: "Jev is applied to 2 or 3"). Jev (jev-latest) picks among ALL the agents search returned, two or three; options are the titles, criteria the descriptions. Sources: s2oserver docs/searchtests/harness/jev_fair_two.py (two results) and jev_three.py (three results, tests/searchruns/redo/jev_pick_three_1536.jsonl, 19,453 picks, 0 failed); scored against the marked-agent rule (judge_marks.py, vote 1, faulty requests left out). "Wrong first made right": search's first not marked, Jev's pick marked; "right first made wrong": the reverse. Jev on the first two only (not used on the page): 97.5, 96.3, 94.7, 94.5, 94.9, 93.1, 84.6. Sizes 2,000 to 9,000, tags and languages added 2026-12-08: s2oserver docs/searchtests/harness/jev_more.py (29,791 more Jev calls, 0 failed; tests/searchruns/redo/jev_pick_more_1536.jsonl), all Jev figures in docs/searchtests/results/page_figures_jev.json. "Second or third together, 1.0% to 2.9%": 1.2, 1.6, 2.8, 1.3, 1.0, 2.1, 2.9 by catalog in table order.
+
+> NOTE, NOT ON THE PAGE. The search call has the options in s2oserver code (rerank, rerankModel "jev", maxResults 1 to 3), not yet deployed; the page does not name them until they are.
 
 ## How many agents search returns
 
@@ -121,11 +154,12 @@ Search fails to find the right agent in a small percentage of cases, as the last
 
 To see what size alone does, we cut the general internet assistant catalog down to 2,000, 3,000 and so on up to 9,000 agents. Each size was sent the requests of its own agents. The agents, the requests and the settings are the same at every size.
 
-[Figure: line chart, catalog size from 2,000 to 10,000 agents against percentage of requests. Three lines: Right agent in the result; Right agent first; One agent returned, wrong.]
+[Figure: line chart, catalog size from 2,000 to 10,000 agents against percentage of requests. Four lines: Right agent in the result; Right agent first, with Jev; Right agent first; One agent returned, wrong.]
 
 - There is no cliff. The results fall smoothly as the catalog grows.
 - A larger catalog does not make a single wrong agent more common. It stays below 1% of requests at every size.
 - Size is only half of the story. At 2,000 agents this catalog is already well below the 1,000-agent business catalog. That difference is about half of the gap at 10,000, and it comes from the kind of catalog: the same jobs repeated on different subjects.
+- Reranking with Jev holds up as the catalog grows. It puts the right agent first for 91.9% of requests at 2,000 agents and 87.7% at 10,000, about 10 points above search alone at every size.
 
 > NOTE, NOT ON THE PAGE. Section "How search scales with catalog size" above.
 
@@ -139,25 +173,29 @@ To see what size alone does, we cut the general internet assistant catalog down 
 
 The figures behind the chart above. Every percentage is a share of the requests sent to that size that remain once the faulty requests are left out.
 
-| Agents | Requests | Right agent in the result | Right agent first | One agent returned, wrong |
-|---|---|---|---|---|
-| 2,000 | 5,994 | 94.1% | 82.8% | 0.8% |
-| 3,000 | 8,989 | 93.5% | 81.1% | 0.8% |
-| 4,000 | 11,984 | 92.8% | 79.9% | 0.9% |
-| 5,000 | 14,981 | 92.4% | 79.3% | 0.9% |
-| 6,000 | 17,979 | 91.9% | 78.8% | 0.8% |
-| 7,000 | 20,974 | 91.7% | 78.1% | 0.9% |
-| 8,000 | 23,970 | 91.3% | 77.4% | 0.9% |
-| 9,000 | 26,964 | 91.0% | 76.9% | 0.9% |
-| 10,000 | 29,959 | 90.7% | 76.5% | 0.9% |
+| Agents | Requests | Right agent in the result | Right agent first | Right agent first, with Jev | One agent returned, wrong |
+|---|---|---|---|---|---|
+| 2,000 | 5,994 | 94.1% | 82.8% | 91.9% | 0.8% |
+| 3,000 | 8,989 | 93.5% | 81.1% | 91.3% | 0.8% |
+| 4,000 | 11,984 | 92.8% | 79.9% | 90.4% | 0.9% |
+| 5,000 | 14,981 | 92.4% | 79.3% | 89.8% | 0.9% |
+| 6,000 | 17,979 | 91.9% | 78.8% | 89.3% | 0.8% |
+| 7,000 | 20,974 | 91.7% | 78.1% | 88.9% | 0.9% |
+| 8,000 | 23,970 | 91.3% | 77.4% | 88.5% | 0.9% |
+| 9,000 | 26,964 | 91.0% | 76.9% | 88.1% | 0.9% |
+| 10,000 | 29,959 | 90.7% | 76.5% | 87.7% | 0.9% |
+
+> NOTE, NOT ON THE PAGE. Column "Right agent first, with Jev" added 2026-12-08 (jev_more.py; page_figures_jev.json). Gain over search alone: 9.1, 10.2, 10.5, 10.5, 10.5, 10.8, 11.1, 11.2, 11.2 points ("about 10 points"). With Jev, wrong first made right 10.2% to 12.8%, right first made wrong 1.0% to 1.5%. Right agent second / third with Jev: 1.6 / 0.6 at 2,000 up to 2.2 / 0.7 at 10,000.
 
 > NOTE, NOT ON THE PAGE. Table above recomputed 2026-12-08 with the marked-agent rule, as the first table (s2oserver docs/searchtests/harness/judge_marks.py); percentages are shares of the requests that remain. Left out at each size: 65, 101, 131, 179, 210, 222, 261, 314, 349 (1.1% to 1.2%). Earlier the same day (one-pick majority), in the result / first: 2,000 92.6 / 78.5 ... 10,000 87.0 / 68.5; before that 93.0 / 81.0 ... 88.1 / 73.0.
 
 ## Search latency
 
-We timed 100 requests on each catalog, one at a time, from a machine on our office network. The office is on the East Coast of the United States, close to the Google Cloud region that hosts the cloud service. The 95th percentile was under 0.4 seconds on the catalogs of up to 100 agents, about 0.5 seconds at 1,000 agents and about 0.6 seconds at 10,000 agents. Reranking with Jev adds less than 0.2 seconds on top of this when search returns two or three agents. During the beta, we claim only that a search takes under a second.
+We timed 100 requests on each catalog, one at a time, from a machine on our office network. The office is on the East Coast of the United States, close to the Google Cloud region that hosts the cloud service. The 95th percentile was under 0.4 seconds on the catalogs of up to 100 agents, about 0.5 seconds at 1,000 agents and about 0.6 seconds at 10,000 agents. Reranking with Jev adds about 0.15 seconds in a typical search, and under 0.25 seconds at the 95th percentile, when search returns two or three agents. During the beta, we claim only that a search takes under a second.
 
 > NOTE, NOT ON THE PAGE. Section "Search latency" added 2026-12-08 (Ram): one paragraph only. Ram removed the longer section "How fast search is" from the docs page on 2026-12-03. Its table and bullets are kept below and are not on the page. 2026-12-08 (Ram): the paragraph reports the 95th percentile, not the slowest request: 342 to 394 ms up to 100 agents, 503 ms at 1,000, 613 ms at 10,000. The slowest request was 656 ms.
+
+> NOTE, NOT ON THE PAGE. Jev time per call (2026-12-08; corrected from "less than 0.2 seconds", which held only for the median): median 123 to 166 ms, 95th percentile 218 to 244 ms, 99th percentile 294 to 409 ms, across the four Jev runs (s2oserver tests/searchruns/redo/jev_pick_three_1536, jev_pick_two_web10000_1536, jev_pick_two_1536, jev_pick_more_1536; 69,725 calls). Measured from the office with 30 calls in flight, so a single call is likely no slower. Not included: the read of the agents' descriptions that the rerank does before calling Jev (one database read, not timed). The service gives up on Jev after 500 ms (rerankTimeoutMs) and returns search's own order.
 
 | Catalog | Agents | Median | 95th percentile | Slowest |
 | --- | --- | --- | --- | --- |
@@ -194,6 +232,7 @@ Fifty business areas, 1,000 agents:
 |---|---|---|
 | Right agent in the result | 96.2% | 99.8% |
 | Right agent first | 89.8% | 98.3% |
+| Right agent first, with Jev | 94.1% | 99.3% |
 | One agent returned | 58.6% | 87.1% |
 | Two agents returned | 14.1% | 8.3% |
 | Three agents returned | 27.3% | 4.6% |
@@ -205,6 +244,7 @@ A general internet assistant, 10,000 agents:
 |---|---|---|---|
 | Right agent in the result | 90.7% | 94.4% | 97.1% |
 | Right agent first | 76.5% | 81.9% | 88.6% |
+| Right agent first, with Jev | 87.7% | 92.0% | 95.8% |
 | One agent returned | 31.9% | 40.4% | 58.3% |
 | Two agents returned | 15.2% | 16.8% | 17.0% |
 | Three agents returned | 52.8% | 42.7% | 24.5% |
@@ -216,6 +256,9 @@ A general internet assistant, 10,000 agents:
 - Distinct agents matter more than a small tag. Both tests end with 20 agents in a tag. The 20 agents of one business do different jobs, and the tag removes nearly all the errors. The 20 agents of one internet domain do the same kinds of job on nearly identical material, and choosing between them stays hard.
 - A tag does not have to be small to help. A tag of about 400 agents recovers about half of what a tag of 20 agents recovers.
 - Within a tag, search is sure more often and wrong less often. It returns a single agent far more often, so fewer users are asked to choose, and a single wrong agent becomes rarer.
+- Tags and reranking with Jev add up. With both, the right agent comes first for 99.3% of requests with a tag per business, and 95.8% with a tag per internet domain.
+
+> NOTE, NOT ON THE PAGE. Rows "Right agent first, with Jev" added 2026-12-08 (jev_more.py; page_figures_jev.json). The "Without tags" figures are the Jev figures of the first Jev table (fifty business areas 94.1%, 10,000 agents 87.7%). With a tag and Jev, right agent second / third: per business 0.5 / 0.0, per area 1.8 / 0.6, per domain 1.1 / 0.3.
 
 > NOTE, NOT ON THE PAGE. Section "How tags help" above.
 
@@ -236,28 +279,31 @@ We ran the large corporation catalog in five more languages: Spanish, German, Fr
 - A catalog searched in its own language scores close to English. The right agent is in the result for 95.0% to 96.6% of requests, against 96.8% in English.
 - The language of the catalog matters more than the language of the request. An English catalog asked in Spanish or German has the right agent in the result for about 96% of requests, as often as a Spanish or German catalog asked in its own language. A Spanish or German catalog asked in English loses five to seven points of recall.
 - Two languages other than English can be mixed. The right agent is in the result for 92.4% to 95.2% of requests. A catalog asked in a neighboring language loses up to three points of recall against the same catalog asked in its own language.
+- Reranking with Jev works across languages. It raises right agent first by 2.4 to 5.0 points for every pair of languages, against 4.3 points in English.
 - Unrelated requests get through more often when a catalog in a language other than English is asked in that language. Such a catalog refuses 68% to 90% of unrelated requests, against 98% in English.
 
 > NOTE, NOT ON THE PAGE. Ram removed the languages table from the docs page on 2026-12-08; the page gives a summary instead. The data is kept here.
 
-| Catalog language | Request language | Right agent in the result | Right agent first | Right agent second | Right agent third | Right agent not returned | Unrelated requests refused |
-|---|---|---|---|---|---|---|---|
-| English | English | 96.8% | 91.2% | 4.4% | 1.2% | 3.2% | 97.6% |
-| Spanish | Spanish | 95.7% | 87.3% | 6.0% | 2.3% | 4.3% | 90.2% |
-| German | German | 95.0% | 89.3% | 4.0% | 1.7% | 5.0% | 82.9% |
-| French | French | 95.9% | 89.2% | 5.2% | 1.5% | 4.1% | 68.3% |
-| Mandarin | Mandarin | 96.6% | 89.4% | 5.7% | 1.5% | 3.4% | 80.5% |
-| Japanese | Japanese | 95.7% | 87.7% | 6.6% | 1.4% | 4.3% | 73.2% |
-| English | Spanish | 95.5% | 87.7% | 5.7% | 2.1% | 4.5% | 100% |
-| Spanish | English | 88.9% | 82.8% | 4.4% | 1.7% | 11.1% | 100% |
-| English | German | 95.8% | 88.5% | 5.2% | 2.1% | 4.2% | 97.6% |
-| German | English | 89.6% | 83.1% | 4.3% | 2.2% | 10.4% | 100% |
-| German | French | 92.4% | 85.4% | 5.0% | 2.0% | 7.6% | 100% |
-| French | German | 93.5% | 86.4% | 5.8% | 1.3% | 6.5% | 97.6% |
-| French | Spanish | 93.1% | 85.4% | 5.5% | 2.2% | 6.9% | 100% |
-| Spanish | French | 92.7% | 86.3% | 5.2% | 1.2% | 7.3% | 97.6% |
-| Mandarin | Japanese | 94.7% | 85.9% | 6.5% | 2.3% | 5.3% | 100% |
-| Japanese | Mandarin | 95.2% | 87.7% | 5.5% | 2.0% | 4.8% | 97.6% |
+| Catalog language | Request language | Right agent in the result | Right agent first | Right agent second | Right agent third | Right agent not returned | Unrelated requests refused | Right agent first, with Jev |
+|---|---|---|---|---|---|---|---|---|
+| English | English | 96.8% | 91.2% | 4.4% | 1.2% | 3.2% | 97.6% | 95.5% |
+| Spanish | Spanish | 95.7% | 87.3% | 6.0% | 2.3% | 4.3% | 90.2% | 91.7% |
+| German | German | 95.0% | 89.3% | 4.0% | 1.7% | 5.0% | 82.9% | 92.1% |
+| French | French | 95.9% | 89.2% | 5.2% | 1.5% | 4.1% | 68.3% | 92.9% |
+| Mandarin | Mandarin | 96.6% | 89.4% | 5.7% | 1.5% | 3.4% | 80.5% | 93.9% |
+| Japanese | Japanese | 95.7% | 87.7% | 6.6% | 1.4% | 4.3% | 73.2% | 92.4% |
+| English | Spanish | 95.5% | 87.7% | 5.7% | 2.1% | 4.5% | 100% | 92.6% |
+| Spanish | English | 88.9% | 82.8% | 4.4% | 1.7% | 11.1% | 100% | 86.4% |
+| English | German | 95.8% | 88.5% | 5.2% | 2.1% | 4.2% | 97.6% | 92.3% |
+| German | English | 89.6% | 83.1% | 4.3% | 2.2% | 10.4% | 100% | 87.0% |
+| German | French | 92.4% | 85.4% | 5.0% | 2.0% | 7.6% | 100% | 88.6% |
+| French | German | 93.5% | 86.4% | 5.8% | 1.3% | 6.5% | 97.6% | 90.2% |
+| French | Spanish | 93.1% | 85.4% | 5.5% | 2.2% | 6.9% | 100% | 88.8% |
+| Spanish | French | 92.7% | 86.3% | 5.2% | 1.2% | 7.3% | 97.6% | 88.7% |
+| Mandarin | Japanese | 94.7% | 85.9% | 6.5% | 2.3% | 5.3% | 100% | 90.9% |
+| Japanese | Mandarin | 95.2% | 87.7% | 5.5% | 2.0% | 4.8% | 97.6% | 91.2% |
+
+> NOTE, NOT ON THE PAGE. Column "Right agent first, with Jev" added 2026-12-08 (jev_more.py; page_figures_jev.json). Jev saw each request in its own language and the titles and descriptions in the catalog's language (multilang2/bigcorp_<lang>.json). Gain over search alone 2.4 (Spanish catalog asked in French) to 5.0 (Mandarin catalog asked in Japanese) points; English 4.3 (the large corporation row). Jev puts a wrong agent first more often than in English: right first made wrong 1.5% to 2.9% per pair, against 0.6% in English.
 
 > NOTE, NOT ON THE PAGE. Table above recomputed 2026-12-08 with the marked-agent rule (s2oserver docs/searchtests/harness/judge_marks.py); 1 to 4 requests left out per pair (at most 0.4%). Earlier the same day it used the one-pick majority (judge_more.py). Which agent is right does not depend on the language, so the judge saw the English original of each request and the English titles and descriptions; a set of agents already judged for the large corporation catalog reuses that verdict. English row = the large corporation row of the first table. Refused column does not depend on the judge and is unchanged.
 
@@ -271,42 +317,17 @@ We ran the large corporation catalog in five more languages: Spanish, German, Fr
 
 > NOTE, NOT ON THE PAGE. Unrelated requests: 68.3% to 90.2% refused against 97.6% in English. Only 41 requests, so each one is 2.4 points.
 
-## Reranking two or three results
-
-When search returns two or three agents, a small decision model, Jev from typesafe.ai, can pick the best one among them. Jev sees the request and the title and description of each agent search returned. The agent it picks moves to first place, and the others keep search's order. When search returns one agent or none, nothing changes.
-
-We sent the same requests to Jev and judged its pick with the same rule as search. Every percentage is a share of the requests that remain once the faulty requests are left out.
-
-| Catalog | Right agent first, search alone | Right agent first, with Jev |
-|---|---|---|
-| A university | 95.1% | 98.2% |
-| A clinic group | 93.3% | 96.6% |
-| A software company | 92.4% | 95.8% |
-| A large corporation | 91.2% | 95.5% |
-| A retailer | 89.0% | 96.1% |
-| Fifty business areas | 89.8% | 94.1% |
-| A general internet assistant | 76.5% | 87.7% |
-
-> NOTE, NOT ON THE PAGE. 2026-12-08 (Ram): the columns "Wrong first made right" and "Right first made wrong" are removed from the page. Their figures, by catalog in table order: 4.1% and 1.0%; 4.5% and 1.2%; 5.1% and 1.6%; 4.9% and 0.6%; 7.9% and 0.7%; 5.8% and 1.5%; 12.8% and 1.5%.
-
-- With Jev, the right agent comes first for 94% to 98% of requests on the business catalogs, against 89% to 95% for search alone.
-- The gain is largest where agents overlap most: 7.1 points on the retailer and 11.2 points at 10,000 agents.
-
-> NOTE, NOT ON THE PAGE. Section "Reranking two or three results" (Ram, 2026-12-08: "Jev is applied to 2 or 3"). Jev (jev-latest) picks among ALL the agents search returned, two or three; options are the titles, criteria the descriptions. Sources: s2oserver docs/searchtests/harness/jev_fair_two.py (two results) and jev_three.py (three results, tests/searchruns/redo/jev_pick_three_1536.jsonl, 19,453 picks, 0 failed); scored against the marked-agent rule (judge_marks.py, vote 1, faulty requests left out). "Wrong first made right": search's first not marked, Jev's pick marked; "right first made wrong": the reverse. Jev on the first two only (not used on the page): 97.5, 96.3, 94.7, 94.5, 94.9, 93.1, 84.6. Not measured here: the language catalogs, tags and catalog sizes 2,000 to 9,000; Jev's latency.
-
-> NOTE, NOT ON THE PAGE. The search call has the options in s2oserver code (rerank, rerankModel "jev", maxResults 1 to 3), not yet deployed; the page does not name them until they are.
-
 ## What the results mean for your agents
 
 The sections above say what search does. This section says what to do about it when you build a catalog of agents and decide how users reach them.
 
 ### The number of results is search’s confidence
 
-When search returns one agent, that agent is right at least 97 times in 100 on every catalog, 10,000 agents included. When search returns two or three agents, the right agent is usually among them, but on the business catalogs it is first only about three times in four.
+When search returns one agent, that agent is right at least 97 times in 100 on every catalog, 10,000 agents included. When search returns two or three agents, the right agent is usually among them, but on the business catalogs it is first only about three times in four. With reranking by Jev, it is first about nine times in ten.
 
 So the search behavior (see Search settings) is the main control over how often a wrong agent runs:
 
-- **Run the best match** (the default) never asks the user to choose. It runs a wrong agent for 5% to 11% of requests on the business catalogs.
+- **Run the best match** (the default) never asks the user to choose. It runs a wrong agent for 5% to 11% of requests on the business catalogs, and for 2% to 6% with reranking by Jev.
 - **Run only a lone match** runs a wrong agent for at most 1% of requests on every catalog, 10,000 agents included. The user chooses for 24% to 41% of requests on the business catalogs.
 
 Run only a lone match where a wrong run is costly, such as when the agent takes an action.
@@ -331,7 +352,7 @@ The language of the catalog matters more than the language of the request, so an
 
 > NOTE, NOT ON THE PAGE. Single result right: 100 minus (one agent returned, wrong) divided by (one agent returned). Marked-agent rule (2026-12-08), shares of the requests that remain: university 99.7, clinic group 99.1, software company 99.2, large corporation 98.6, retailer 99.1, fifty business areas 99.5, 10,000 agents 97.3. So "at least 97 times in 100" (one-pick majority gave "at least 96").
 
-> NOTE, NOT ON THE PAGE. First of two or three is right: 74.2% to 81.9% on the business catalogs, 66.6% at 10,000 agents, so "about three times in four" (one-pick majority gave 63.8% to 72.9%, "two times in three"). Right agent among the two or three: 91.5% to 98.1% on the business catalogs, 87.6% at 10,000.
+> NOTE, NOT ON THE PAGE. First of two or three is right: 74.2% to 81.9% on the business catalogs, 66.6% at 10,000 agents, so "about three times in four" (one-pick majority gave 63.8% to 72.9%, "two times in three"). Right agent among the two or three: 91.5% to 98.1% on the business catalogs, 87.6% at 10,000. With Jev (jev_more.py, 2026-12-08): 86.3% to 92.6% on the business catalogs, 83.3% at 10,000 agents, so "about nine times in ten". Run the best match with Jev runs a wrong agent (100 minus right agent first with Jev): 1.8% to 5.9% on the business catalogs, 12.3% at 10,000 agents.
 
 > NOTE, NOT ON THE PAGE. Run the best match runs a wrong agent (100 minus right agent first): 4.9% to 11.0% on the business catalogs, 23.5% at 10,000 (one-pick majority 6.8% to 15.6%). Run only a lone match: 0.2% to 1.0% (one-pick majority 0.4% to 1.7%). User chooses: 23.6% to 41.4%, and 68% at 10,000 (shares of all requests; does not depend on the judge).
 

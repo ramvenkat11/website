@@ -40,15 +40,15 @@
 <h2>Test results</h2>
 <p>Every percentage is a share of the requests that remain once the faulty requests are left out. Recall is the share of requests with the right agent in the result.</p>
 <div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>Agents</th><th>How much the agents overlap</th><th>Right agent in the result</th><th>Right agent first</th><th>Right agent second</th><th>Right agent third</th><th>Right agent not returned</th></tr></thead>
+<thead><tr><th>Catalog</th><th>Agents</th><th>How much the agents overlap</th><th>Right agent in the result</th><th>Right agent first</th><th>Right agent not returned</th></tr></thead>
 <tbody>
-<tr><td>A university</td><td>50</td><td>Low</td><td>99.4%</td><td>95.1%</td><td>3.5%</td><td>0.8%</td><td>0.6%</td></tr>
-<tr><td>A clinic group</td><td>50</td><td>Medium</td><td>98.2%</td><td>93.3%</td><td>4.3%</td><td>0.6%</td><td>1.8%</td></tr>
-<tr><td>A software company</td><td>100</td><td>Medium</td><td>98.6%</td><td>92.4%</td><td>4.5%</td><td>1.7%</td><td>1.4%</td></tr>
-<tr><td>A large corporation</td><td>100</td><td>Medium</td><td>96.8%</td><td>91.2%</td><td>4.4%</td><td>1.2%</td><td>3.2%</td></tr>
-<tr><td>A retailer</td><td>100</td><td>High</td><td>97.2%</td><td>89.0%</td><td>6.9%</td><td>1.3%</td><td>2.8%</td></tr>
-<tr><td>Fifty business areas</td><td>1,000</td><td>High</td><td>96.2%</td><td>89.8%</td><td>5.0%</td><td>1.4%</td><td>3.8%</td></tr>
-<tr><td>A general internet assistant</td><td>10,000</td><td>Very high</td><td>90.7%</td><td>76.5%</td><td>10.2%</td><td>4.0%</td><td>9.3%</td></tr>
+<tr><td>A university</td><td>50</td><td>Low</td><td>99.4%</td><td>95.1%</td><td>0.6%</td></tr>
+<tr><td>A clinic group</td><td>50</td><td>Medium</td><td>98.2%</td><td>93.3%</td><td>1.8%</td></tr>
+<tr><td>A software company</td><td>100</td><td>Medium</td><td>98.6%</td><td>92.4%</td><td>1.4%</td></tr>
+<tr><td>A large corporation</td><td>100</td><td>Medium</td><td>96.8%</td><td>91.2%</td><td>3.2%</td></tr>
+<tr><td>A retailer</td><td>100</td><td>High</td><td>97.2%</td><td>89.0%</td><td>2.8%</td></tr>
+<tr><td>Fifty business areas</td><td>1,000</td><td>High</td><td>96.2%</td><td>89.8%</td><td>3.8%</td></tr>
+<tr><td>A general internet assistant</td><td>10,000</td><td>Very high</td><td>90.7%</td><td>76.5%</td><td>9.3%</td></tr>
 </tbody></table></div>
 
 <h2>What the results show</h2>
@@ -56,6 +56,25 @@
   <li>How much the agents overlap decides the results, not how many agents there are. The 1,000 agents of fifty unrelated businesses score like a catalog of 100.</li>
   <li>Recall degrades only marginally: it does not go below 90% even at 10,000 agents. This is the primary difference between selection by an LLM and our search.</li>
   <li>Overlap costs position before it costs recall. As agents overlap more, the right agent moves to second or third place more often than it drops out of the result.</li>
+</ul>
+
+<h2>Reranking two or three results</h2>
+<p>When search returns two or three agents, a small decision model, Jev from typesafe.ai, can pick the best one among them. Jev sees the request and the title and description of each agent search returned. The agent it picks moves to first place, and the others keep search's order. When search returns one agent or none, nothing changes. Reranking is an option, and it is off by default. Turn it on with <code>rerank</code> in the search options; see <a href="search-settings.html#reranking">Search settings</a>.</p>
+<p>We sent the same requests to Jev and judged its pick with the same rule as search. Every percentage is a share of the requests that remain once the faulty requests are left out.</p>
+<div class="tablewrap"><table class="fields nums">
+<thead><tr><th>Catalog</th><th>Right agent first, search alone</th><th>Right agent first, with Jev</th></tr></thead>
+<tbody>
+<tr><td>A university</td><td>95.1%</td><td>98.2%</td></tr>
+<tr><td>A clinic group</td><td>93.3%</td><td>96.6%</td></tr>
+<tr><td>A software company</td><td>92.4%</td><td>95.8%</td></tr>
+<tr><td>A large corporation</td><td>91.2%</td><td>95.5%</td></tr>
+<tr><td>A retailer</td><td>89.0%</td><td>96.1%</td></tr>
+<tr><td>Fifty business areas</td><td>89.8%</td><td>94.1%</td></tr>
+<tr><td>A general internet assistant</td><td>76.5%</td><td>87.7%</td></tr>
+</tbody></table></div>
+<ul>
+<li>With Jev, the right agent comes first for 94% to 98% of requests on the business catalogs, against 89% to 95% for search alone.</li>
+<li>The gain is largest where agents overlap most: 7.1 points on the retailer and 11.2 points at 10,000 agents.</li>
 </ul>
 
 <h2>How many agents search returns</h2>
@@ -153,25 +172,6 @@
 <li>The language of the catalog matters more than the language of the request. An English catalog asked in Spanish or German has the right agent in the result for about 96% of requests, as often as a Spanish or German catalog asked in its own language. A Spanish or German catalog asked in English loses five to seven points of recall.</li>
 <li>Two languages other than English can be mixed. The right agent is in the result for 92.4% to 95.2% of requests. A catalog asked in a neighboring language loses up to three points of recall against the same catalog asked in its own language.</li>
 <li>Unrelated requests get through more often when a catalog in a language other than English is asked in that language. Such a catalog refuses 68% to 90% of unrelated requests, against 98% in English.</li>
-</ul>
-
-<h2>Reranking two or three results</h2>
-<p>When search returns two or three agents, a small decision model, Jev from typesafe.ai, can pick the best one among them. Jev sees the request and the title and description of each agent search returned. The agent it picks moves to first place, and the others keep search's order. When search returns one agent or none, nothing changes.</p>
-<p>We sent the same requests to Jev and judged its pick with the same rule as search. Every percentage is a share of the requests that remain once the faulty requests are left out.</p>
-<div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>Right agent first, search alone</th><th>Right agent first, with Jev</th></tr></thead>
-<tbody>
-<tr><td>A university</td><td>95.1%</td><td>98.2%</td></tr>
-<tr><td>A clinic group</td><td>93.3%</td><td>96.6%</td></tr>
-<tr><td>A software company</td><td>92.4%</td><td>95.8%</td></tr>
-<tr><td>A large corporation</td><td>91.2%</td><td>95.5%</td></tr>
-<tr><td>A retailer</td><td>89.0%</td><td>96.1%</td></tr>
-<tr><td>Fifty business areas</td><td>89.8%</td><td>94.1%</td></tr>
-<tr><td>A general internet assistant</td><td>76.5%</td><td>87.7%</td></tr>
-</tbody></table></div>
-<ul>
-<li>With Jev, the right agent comes first for 94% to 98% of requests on the business catalogs, against 89% to 95% for search alone.</li>
-<li>The gain is largest where agents overlap most: 7.1 points on the retailer and 11.2 points at 10,000 agents.</li>
 </ul>
 
 <h2>What the results mean for your agents</h2>
