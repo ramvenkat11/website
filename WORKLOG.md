@@ -4793,3 +4793,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Why Tactet lead shortened
 - Ram removed "The reasons to choose it follow from one idea: …" ("No reason to bottle ourselves"). Lead is now only "Tactet is a platform for focused AI agents, and an agent backbone for your enterprise." html + md. Not deployed.
+
+## 2026-12-09 Why Tactet opening: reasons, not features
+- Ram: the page must not explain what Tactet is again or list features; only why to choose or not choose. Opening replaced by a one-line lead and six reasons headed by the reader's situation (same way every time; more workflows than a model can choose among; different clients; work reaches enterprise systems; independent of one vendor; little to operate). Meta/og description rewritten. html/why.html + content/pages/why.md. Text only, same markup, not re-rendered. Not deployed.
