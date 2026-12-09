@@ -8,7 +8,7 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 Create a few focused agents today.
 Scale to thousands later, with search.
-They work together in chat or a harness.
+Agents work together in chat or a harness.
 
 [the heading is the title; the three lines under it are smaller, one per line]
 
