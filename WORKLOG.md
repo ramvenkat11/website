@@ -4679,3 +4679,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Kept: second/third columns removed from Test results; both first-place numbers stay in the reranking table; home page keeps search-alone figures.
 - Told Ram: search2o tactet/api/exec.py SearchModel still has rerank default True; the docs now say false.
 - Docs rebuilt. Not deployed.
+- Search quality: section "Reranking two or three results" moved up, after "What the results show" and before "How many agents search returns" (page + md).
