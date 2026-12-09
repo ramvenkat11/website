@@ -4829,3 +4829,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 About: no "division"
 - Ram: do not repeat his word "division"; he is not portraying a big company. Consulting opens "Tactet also delivers turnkey solutions on the platform." Meta/og: "Consulting for turnkey solutions, with direct access to the founder." Not deployed.
+
+## 2026-12-09 About: Ram's two edits applied
+- Discovery: "We meet with you, and together we agree on the tasks…"; "Your systems stay under your control": credentials clause removed. html + md match. Not deployed.
