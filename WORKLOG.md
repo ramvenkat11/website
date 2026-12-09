@@ -4740,3 +4740,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Home backbone section: Ram's edits applied
 - Heading "An agent backbone for your enterprise" (lean dropped); subtitle "Your agents run in one central place, in your organization. Whatever your people use to reach them is a thin layer on top." (no link). Conversation: "Conversations are already built into the platform, and a chat window only displays them. Each request in a conversation finds its own agent, and the agents build on each other using shared message history and variables, within that conversation. The agents are written separately, and the conversation connects them." (Ram: make the thin-layer and not-prewired points without negatives.) Own application: "Two calls connect your agentic application to every agent in the backbone: search and execAgent. Your application owns the interface and the flow, and Tactet finds and runs the agents behind it." (Ram: everyone thinks they build an agentic application; frameworks are obvious.) Meta/og: "It is an agent backbone for your enterprise: …". Not rendered (text only). Not deployed.
+
+## 2026-12-09 Home backbone subtitle
+- Ram's edit applied to html/index.html: "Whatever you use to reach them is a thin layer on top." (was "your people use"). Not deployed.
