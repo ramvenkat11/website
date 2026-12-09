@@ -4775,3 +4775,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Home search subtitle redone
 - Ram chose B: "A request finds the right agent in under a second, even among thousands, using the descriptions you write. This solves the [selection problem] that limits every agent harness. See [Search quality]." html/index.html + content/pages/index.md. Not deployed.
+
+## 2026-12-09 Home search subtitle redone
+- Ram chose B: "A request finds the right agent in under a second, even among thousands, using the descriptions you write. This solves the [selection problem] that limits every agent harness. See [Search quality]." The existing link to search.html moved from "matched to the right agent" to "finds the right agent". html/index.html + content/pages/index.md. Not deployed.
