@@ -4868,3 +4868,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - SSO available to every account (single-sign-on.html; section removed from account-limits). Agent server sizing: "50 runs per second / 25 / 100-150" replaced by the 80-runs test with a link to How the platform scales. Search quality: unrelated-requests bullet and "Let agents turn away…" section removed (html+md). Reports link (C5). Home search aria-label: count dropped. Model names verified against product code.
 - html/search.html rewritten at the top: new lead (selection problem), top-1 figures, new section #reranking, title paragraph, How it works; meta+og description updated; search.md synced. Rendered #reranking and hero 9 widths light+dark, no overflow.
 - Open: A2 home figure "shared or dedicated"; B1 Google Chat; home line "Profiles and prompts live outside the agent". Nothing deployed.
+
+## 2026-12-09 Review follow-ups
+- Home change-control card: "Profiles and prompts live outside the agent code" (Ram). Conversation web page: Google Chat dropped (supported, but only the docs name it; Ram). Home architecture figure "shared or dedicated" stays (Ram). Not deployed.
