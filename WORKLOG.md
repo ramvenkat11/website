@@ -4680,3 +4680,8 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Told Ram: search2o tactet/api/exec.py SearchModel still has rerank default True; the docs now say false.
 - Docs rebuilt. Not deployed.
 - Search quality: section "Reranking two or three results" moved up, after "What the results show" and before "How many agents search returns" (page + md).
+
+## 2026-12-08 Reranking documented
+- Main place: docsrc/search/search-settings.html, new section "Reranking" (what it does, Jev from TypeSafe, how to turn on in the UI via uiConfig search.rerank and in a client via "rerank": true, under 0.2 s, falls back to search order, what is sent) + UI keys search.rerank and search.maxResults. agent-servers.html uiConfig sample and table: two new keys (defaults false, 3). search-quality (page + md) and data-privacy link to it. Source: ui1 src/shared/searchOptions.ts (keys left out are not sent), s2oserver api.py (cloud default rerank False), search.py (fallback).
+- Told Ram: agent server SearchModel in search2o tactet/api/exec.py defaults rerank True, so a UI without the key would still get reranking today.
+- Docs rebuilt. Not deployed.
