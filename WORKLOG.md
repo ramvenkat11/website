@@ -4699,3 +4699,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Told Ram: home line "An LLM cannot do this at scale. See Search quality." still links to Search quality (home is hand-written; not changed).
 - Home: "An LLM cannot do this at scale. See Why search?" now links to docs/search/why-search.html (html + md).
 - Home (Ram): two links in that sentence: "cannot do this" -> docs/search/why-search.html; "Search quality" -> docs/search/search-quality.html.
+
+## 2026-12-08 Home search figure: third row
+- html/index.html figure .fa-stats: new row "Top-1 with reranking" 96.1% / 94.1% / 87.7% (retailer, fifty business areas, 10,000 agents; from the Jev table), aria-label and index.md updated. Rendered .fa-foot at 9 widths light+dark, no overflow; looked at 1280, 700, 375 dark, 320. No link in the row (figure is role="img"). Offered Ram other layouts (arrow in one row, small secondary figure, rows reordered with recall last). Not deployed.
