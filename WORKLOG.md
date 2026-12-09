@@ -4686,3 +4686,9 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Told Ram: agent server SearchModel in search2o tactet/api/exec.py defaults rerank True, so a UI without the key would still get reranking today.
 - Docs rebuilt. Not deployed.
 - search-quality.md: the link from the reranking section to Search settings#reranking is now marked in the md (it was already on the page).
+
+## 2026-12-08 Search quality: with-Jev data everywhere (from the md)
+- docsrc/search/search-quality.html synced to content/pages/docs/search-quality.md (committed by Ram): test-method bullets trimmed; Jev table gains "second, with Jev" and "third, with Jev" + sentence and two bullets; scaling bullet on Jev; latency "about 0.15 s typical, under 0.25 s at the 95th percentile"; "Right agent first, with Jev" rows in both tag tables + bullet; languages bullet; "nine times in ten" and "2% to 6% with reranking". Extraction diff clean (md-only tables aside).
+- gen/figures.py search-scaling: fourth line "Right agent first, with Jev" (91.9 ... 87.7, purple), legend in two rows, label offsets so 94.1/91.9 and 90.7/87.7 do not collide. Rendered 9 widths light+dark, no overflow; looked at 1280 light, 375 dark.
+- search-settings.html: reranking latency wording follows ("about 0.15 seconds to a typical search").
+- Docs rebuilt. Not deployed.
