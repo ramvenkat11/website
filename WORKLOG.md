@@ -4760,3 +4760,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Title's role with reranking
 - Ram: with reranking, the role of a title is somewhat diminished. docsrc/search/describing-an-agent.html "The title": opening claim "The title decides which agent runs" removed; new paragraph "With reranking on, the title matters less…"; example titles are now full lines (Ram's pending "the title has to be a line"): "Request vacation days and follow the approval", "Check remaining vacation days". docsrc/search/how-matching-works.html: one sentence added. Other mentions (rest-api/search, drafts, publishing, gui/agents, tactet-agents, your-first-agent, skill-integration, web pages search/conversation/development/harness) say only that a user or harness chooses by title; left as they are and reported. Built. Not deployed.
+
+## 2026-12-09 How matching works: Reranking section
+- Ram: "How matching works must talk about reranking." New h2 "Reranking" after "What comes back" in docsrc/search/how-matching-works.html: what it does, effect on first place (94-98% vs 89-95% on business catalogs, from Search quality), off by default, 0.15 s, sends the request to another company, links to Search settings#reranking and Search quality. The one-line mention added earlier the same day is replaced by this section. Built. Not deployed.
