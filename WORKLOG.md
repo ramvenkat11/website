@@ -4743,3 +4743,8 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Home backbone subtitle
 - Ram's edit applied to html/index.html: "Whatever you use to reach them is a thin layer on top." (was "your people use"). Not deployed.
+
+## 2026-12-09 Why search? expanded; Search quality intro
+- docsrc/search/why-search.html (+ content/pages/docs/why-search.md): new first section "How agent harnesses choose today" (model reads every skill description, cut at 1,536 chars; keyword tool search, regex and BM25, five results by default; Claude Code on by default; Copilot CLI and Kiro "a similar search", method not named by them; Anthropic's "30 to 50 tools"). Keyword section: the "built into Claude" paragraph replaced by a payslips example and "the model has to guess the words". Sources gain the vendor docs. Facts fetched 2026-12-09 from the vendors' docs (see md note).
+- docsrc/search/search-quality.html lead (+ md), from Ram's edit: "Why search? explains why the methods that Claude Code and other agent harnesses use to choose a tool fail as the number of tools grows. Tactet has the same problem at a larger size: there can be thousands of agents, because each Tactet agent is focused on a single task. This page explains how search works in Tactet, how we test it, and what the tests show with up to 10,000 agents."
+- Built, 150 pages. Not deployed. Open for Ram: quoting Anthropic's own 30-50 figure; Copilot/Kiro wording.
