@@ -4814,3 +4814,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Why Tactet: Ram's contrast edits applied
 - From his md: LangChain "a large problem … like a research assistant or a support agent for one product" vs Tactet "many focused agents that each solve a specific task"; Together "You can write an agent using LangChain that offloads many repeatable tasks to Tactet."; skills: Tactet "reaches enterprise systems and should be run centrally"; Together "give the enterprise work to focused agents". html/why.html matches md word for word. Noted for Ram: the vendors pair mixes two axes. Not deployed.
+
+## 2026-12-09 Why Tactet: vendor pair
+- Ram wrote the pair (built around one vendor vs not tied to one vendor) and asked for more professional wording. Now: vendor's builder "your organization has standardized on one vendor, and that vendor provides every tool you need." / Tactet "your systems and models come from several vendors, and no single vendor covers everything you need." html + md. Not deployed.
