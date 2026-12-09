@@ -4673,3 +4673,9 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - docsrc/security/data-privacy.html: request row and "Who else can see it" now say the request and the titles and descriptions of the two or three agents go to Jev (TypeSafe); turn off with "rerank": false in the search call. docsrc/rest-api/search.html: rerank and maxResults documented (from SearchModel in search2o tactet/api/exec.py: rerank default true, falls back to search order on timeout/failure, maxResults 1-3).
 - "no model call" -> "without calling an LLM": harness.html (2 places) + md, docs skill-integration/what-tactet-provides (2 places).
 - Open, told Ram: full rewrite of search-quality waits for his data; bullet "Overlap costs position..." refers to second/third place; "search costs no model tokens" (skill docs) and "Search uses no LLM" rest on Jev not being an LLM; UI/skill/bots have no rerank switch that I found; page calls Jev "a small decision model" (vendor objects to the term). Docs rebuilt. Not deployed.
+
+## 2026-12-08 Jev reranking is an option, off by default (Ram's decision)
+- Reverted the default-on wording: Data privacy (request row + "Who else can see it" now say reranking is an option, off unless a search call asks for it), REST API > Search (rerank false when left out; send true to rerank), "no model call" wordings restored on harness.html + md and skill docs. Search quality reranking section: added "Reranking is an option, and it is off unless a search asks for it."
+- Kept: second/third columns removed from Test results; both first-place numbers stay in the reranking table; home page keeps search-alone figures.
+- Told Ram: search2o tactet/api/exec.py SearchModel still has rerank default True; the docs now say false.
+- Docs rebuilt. Not deployed.
