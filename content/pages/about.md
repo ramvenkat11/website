@@ -1,38 +1,37 @@
 # About
 
-Tactet is a platform for focused AI agents, where you build, run and use them in one place. Developers build, validate and publish agents on it using the built-in development environment. The platform runs each agent in a controlled runtime. Users across the organization use the agents from a browser, a chat app, an agent harness, or through other custom applications and orchestrators built on the platform.
-
-Agent definition. An agent is a simple JSON structure with Python expressions. Build with AI writes it, and developers refine, validate and publish it, versioned. Each focused agent handles a single task, which developers describe in plain language.
-
-Runtime. Agents execute in a controlled runtime on the agent server.
-
-Search matches the meaning of a request to the agents built to handle it. The client then runs one of them. Users do not pick an agent from a catalog. They make a request. This is what lets thousands of independent agents work as one system, with no routing to wire by hand.
-
-Conversations. Follow-up requests continue in the same conversation, where the user can bring in other agents that build on earlier results. The user, or the client acting on its settings, decides the combination. Nothing is prewired.
-
-Clients. The same agents can be reached from several places. Users search and hold conversations in the UI or from chat apps. Agent harnesses such as Claude Code can search for and run Tactet agents as part of their own work. A REST API opens the agents to other frameworks and custom applications.
-
-Observability. Every agent run is recorded and shows up in the reports: who asked, what ran, how long it took, any errors and the LLM cost. Developers also get a trace of a run when building and debugging an agent.
-
-Administration. Administrators manage the account and its users, with single sign-on and an audit log.
-
-Deployment. The platform has two parts: an agent server and a cloud service. Administrators run only stateless agent servers, which also serve the UI, in their own environment. The cloud service provides state, search and reporting. Customers can turn on end-to-end encryption by supplying their own encryption key, which stays on their agent servers. The cloud service can be shared or dedicated.
+Tactet is a platform for focused AI agents. Developers build, validate and publish agents on it using the built-in development environment. The platform runs each agent in a controlled runtime. Users across the organization use the agents from a browser, a chat app, an agent harness, or through other custom applications and orchestrators built on the platform.
 
 
 ## Company
 
-Tactet was founded by Ram Venkat and is built on decades of experience designing and operating enterprise search and cloud systems.
+Tactet was founded by Ram Venkat and is built on decades of experience designing and operating enterprise search and cloud systems. It is an early-stage company, and the founder works directly with customers.
 
 The company is based in Northern Virginia, USA.
 
 
 ## Consulting
 
-Tactet also delivers turnkey solutions. You describe the tasks your users need done, and we design, build, validate and publish the agents for those tasks.
+Tactet also delivers turnkey solutions on the platform. You describe the tasks your users need done, and we deliver a working system of agents for those tasks, in your own environment.
 
-We set up everything around the agents as well: the agent servers in your environment, the connections to your LLMs, APIs and databases, the guardrails, user access, and the clients your users work in, such as the browser, Slack or Claude Code. When the project ends, your team will have a working system and the knowledge to maintain and extend it.
 
-Ram Venkat is directly available to you throughout the project, as needed. To discuss a project, please contact us.
+### How an engagement proceeds
+
+1. Discovery. We meet with you and together we agree on the tasks that agents should perform first, the systems each task reaches, and how the result will be judged.
+2. Design. Each task becomes a focused agent with a defined outcome, defined access to your systems, and limits on time and cost. You review the design before we build.
+3. Build and validation. We build the agents and validate each one against your systems. Your team can follow every step of every run in the trace.
+4. Deployment. We set up everything around the agents: the agent servers in your environment, the connections to your LLMs, APIs and databases, the guardrails, user access, and the clients your users work in, such as the browser, Slack or Claude Code.
+5. Handover. We train your developers and administrators. When the project ends, your team has a working system and the knowledge to maintain and extend it.
+
+
+### What you can expect
+
+- Direct access to the founder. Ram Venkat is available to you throughout the project, as needed.
+- Your systems stay under your control. The agents run on agent servers in your environment.
+- Work that your team can own. Each agent is a readable definition that your developers can review, change and publish themselves.
+- Candid advice. Where a task is better served by another tool, we will say so.
+
+To discuss a project, please [contact us]. We are glad to start with a short conversation about the tasks you have in mind.
 
 
 ## Contact
@@ -40,3 +39,5 @@ Ram Venkat is directly available to you throughout the project, as needed. To di
 Please contact us by email. If you already use Tactet, the message icon in the UI reaches us too, and the docs icon answers product questions.
 
 info@tactet.com
+
+> NOTE, NOT ON THE PAGE. Rewritten 2026-12-09 (Ram: the About page need not repeat the product; write it as if Tactet is a consulting company; formal and respectful). Ram removed the product paragraphs himself. The lead is Ram's paragraph, kept as he wrote it (Ram: it is a product company that also consults; never write "division" or anything that makes the company sound large). Claude's first draft: the early-stage sentence under Company (from the founder line on Pricing), "How an engagement proceeds", "What you can expect" and the closing sentence. The two original Consulting paragraphs are Ram's and are kept inside the new text. No durations, prices, team size or customer names are stated, because none are known. Links: Ram Venkat -> LinkedIn; contact us -> #contact.
