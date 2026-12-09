@@ -93,7 +93,7 @@ A focused agent does not call another agent. Work that spans several tasks is co
 
 ## Where to read more
 
-Why not just use skills? A skill, or a subagent in Claude Code, is also typically focused on a single task, and [Focused agents vs skills] compares them with Tactet agents. [Tactet agents] in the docs defines a focused agent, and [Why Tactet] covers when another tool fits better. To write a focused agent, try the [Build with AI demo].
+Why not just use skills? A skill, or a subagent in Claude Code, is also typically focused on a single task, and [Focused agents vs skills] compares them with Tactet agents. [Focused agents] in the docs defines a focused agent, and [Why Tactet] covers when another tool fits better. To write a focused agent, try the [Build with AI demo].
 
 
 > NOTE, NOT ON THE PAGE. Links: Focused agents vs skills -> harness.html; Search -> search.html; Controlled runtime -> runtime.html; Reports -> docs/reports/index.html; Agent development -> development.html; Conversation -> conversation.html; REST API -> docs/rest-api/overview.html; Tactet agents -> docs/introduction/tactet-agents.html; Why Tactet -> why.html; Build with AI demo -> demo-build.html.
