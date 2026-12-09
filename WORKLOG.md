@@ -4832,3 +4832,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 About: Ram's two edits applied
 - Discovery: "We meet with you, and together we agree on the tasks…"; "Your systems stay under your control": credentials clause removed. html + md match. Not deployed.
+
+## 2026-12-09 About: three review points applied
+- Bullet "Your systems stay under your control" removed (Ram: not needed). Design and Handover steps made concrete (Ram: "shallow"): Design = written list of each agent (task, what it leaves to others, systems, limits), reviewed and approved; Handover = developers change and publish an agent themselves with us beside them, administrators take over users, access and agent servers. Candid advice links "Why Tactet" -> why.html#what-we-do-not-solve. html + md. Not deployed.
