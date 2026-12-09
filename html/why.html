@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why Tactet</title>
-<meta name="description" content="Tactet is a complete agent platform, built for production. How it fits beside LangChain, skills and the agent builders from Microsoft, Salesforce and OpenAI.">
+<meta name="description" content="The problems that Tactet solves and the ones it does not: agents that many people use from one central place, consistent like a program, and model-neutral. How Tactet compares with LangChain, skills and subagents, and the agent builders from Microsoft, Salesforce and OpenAI.">
 <meta property="og:title" content="Why Tactet">
-<meta property="og:description" content="Tactet is a complete agent platform, built for production. How it fits beside LangChain, skills and the agent builders from Microsoft, Salesforce and OpenAI.">
+<meta property="og:description" content="The problems that Tactet solves and the ones it does not: agents that many people use from one central place, consistent like a program, and model-neutral. How Tactet compares with LangChain, skills and subagents, and the agent builders from Microsoft, Salesforce and OpenAI.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/why.html">
 <meta property="og:url" content="https://tactet.com/why.html">
@@ -65,60 +65,58 @@
 
   <section class="page-body why">
     <div class="container">
+      <h2 id="what-we-solve" class="why-first">What problems do we solve?</h2>
       <div class="why-intro">
-        <p>Tactet is a complete agent platform, built for&nbsp;production.</p>
-        <p><strong>Development environment.</strong> Build with AI writes an agent in minutes. Developers refine, validate and publish it from one place.</p>
-        <p><strong>Semantic search and conversations.</strong> Users do not need to know which agents exist. They ask for what they need, and each request reaches the right agent. Conversations let multiple agents build on each&nbsp;other.</p>
-        <p><strong>Controlled runtime.</strong> An agent reaches only the systems its profiles allow and stops at its time and cost limits. The platform restricts Python expressions to an allowlist.</p>
-        <p><strong>Observability.</strong> Every run is recorded, with who requested it, what ran and what it&nbsp;cost.</p>
-        <p><strong>Enterprise ready.</strong> Single sign&#8209;on, users and roles, and an audit log are built in. Agent servers are designed to run in a load&#8209;balanced cluster.</p>
-        <p><strong>Maintenance.</strong> Your organization runs only stateless agent servers, which also serve the UI. There is no dependency on other systems such as databases. The cloud service provides state, search and reporting.</p>
+        <p><strong>Agents that many people use, from one central place.</strong> Agents run on agent servers in your organization. A developer publishes an agent once, and every user reaches the same&nbsp;version.</p>
+        <p><strong>Agents that are consistent, like a program.</strong> The steps of an agent are fixed and validated before it is published, so it runs the same way every&nbsp;time.</p>
+        <p><strong>Agents with what an enterprise needs around them.</strong> The platform provides these for every&nbsp;agent:</p>
+        <ul class="why-not">
+          <li><strong>Model&#8209;neutral.</strong> Each LLM step names its own model, from any vendor, including open models that you&nbsp;host.</li>
+          <li><strong>Central control.</strong> Credentials, access rules and a record of every run stay in one&nbsp;place.</li>
+          <li><strong>Found by search.</strong> Users ask for what they need, and the right agent&nbsp;runs.</li>
+          <li><strong>Open to every client.</strong> Chat, an agent harness and your own applications use the same&nbsp;agents.</li>
+          <li><strong>Low cost.</strong> Tokens are spent only in the steps that need a&nbsp;model.</li>
+        </ul>
       </div>
 
-      <h2 id="which-one-fits">Which one fits</h2>
-      <table class="why-fit">
-        <thead>
-          <tr><th scope="col">What you want</th><th scope="col">Use</th></tr>
-        </thead>
-        <tbody>
-          <tr class="is-s2o"><td>One platform to build, run and use agents</td><td>Tactet</td></tr>
-          <tr><td>Build a general purpose agent application in Python</td><td>LangChain / LangGraph, CrewAI, LlamaIndex</td></tr>
-          <tr><td>Give users an agent to run on their own machine</td><td>Skills</td></tr>
-          <tr><td>Build agents inside one vendor&rsquo;s products</td><td>That vendor&rsquo;s builder: Copilot Studio, Agentforce, OpenAI Frontier</td></tr>
-        </tbody>
-      </table>
+      <h2 id="what-we-do-not-solve">What problems do we not solve?</h2>
+      <div class="why-intro">
+        <p><strong>A standalone agent.</strong> An agent that is a program of its own, which you start from a command line. Tactet agents run only inside the Tactet agent&nbsp;server.</p>
+        <p><strong>Long&#8209;running agents that talk to each other directly.</strong> Agents that work on their own for hours or days and exchange messages with each other, as with the A2A protocol. A Tactet agent performs one task and finishes within its time limit. Tactet agents do not call each other; they build on each other through a&nbsp;conversation.</p>
+        <p><strong>An agent that exists as a single instance.</strong> A Tactet agent runs as many instances, one for each user&rsquo;s&nbsp;request.</p>
+      </div>
 
       <h2 id="langchain">Tactet and LangChain</h2>
-      <p>LangChain and LangGraph are tools for building a general purpose agent application in Python or TypeScript. The team that uses them to build an agent also builds everything around it: how requests reach it, where it runs, who can use it, how it is updated, and how it is tracked. The same goes for other Python frameworks such as CrewAI and LlamaIndex.</p>
+      <p>LangChain and LangGraph are tools for building a general purpose agent application in Python. The same goes for frameworks such as CrewAI and LlamaIndex.</p>
       <div class="why-choose">
         <div class="why-opt">
-          <h3>Choose LangChain when</h3>
-          <p>you are building one application and want full control in code, or when the agent has to work on its own for a long time.</p>
+          <h3>Choose LangChain or other Python frameworks when</h3>
+          <p>you are building an application to solve a large problem in an organization, like a research assistant or a support agent for one product.</p>
         </div>
         <div class="why-opt is-s2o">
           <h3>Choose Tactet when</h3>
-          <p>users should simply say what they need, without knowing which agent handles it.</p>
+          <p>you want to build many focused agents that each solve a specific task.</p>
         </div>
         <div class="why-opt is-both">
           <h3>Together</h3>
-          <p>A LangGraph application can call Tactet to find and run a published agent, and a Tactet agent can call what you have deployed elsewhere. <a href="docs/comparisons/langchain.html">More detail</a></p>
+          <p>You can write an agent using LangChain that offloads many repeatable tasks to Tactet. <a href="docs/comparisons/langchain.html">More detail</a></p>
         </div>
       </div>
 
-      <h2 id="skills">Tactet and skills</h2>
-      <p>A skill puts a copy of the agent with every user. It runs on their machine, with their credentials and their model, at whatever version they last pulled.</p>
+      <h2 id="skills">Tactet, skills and subagents</h2>
+      <p>Skills and subagents extend an agent harness on a user&rsquo;s machine, and work with that user&rsquo;s files, tools and credentials. Tactet agents run centrally, on the agent server. <a href="harness.html">Focused agents vs skills</a> compares the two in&nbsp;detail.</p>
       <div class="why-choose">
         <div class="why-opt">
-          <h3>Choose skills when</h3>
-          <p>the work belongs on the user&rsquo;s machine: their files, their spreadsheets, their code.</p>
+          <h3>Choose skills and subagents when</h3>
+          <p>the work belongs exclusively on the user&rsquo;s machine: their files, their spreadsheets, their code.</p>
         </div>
         <div class="why-opt is-s2o">
           <h3>Choose Tactet when</h3>
-          <p>the work reaches enterprise systems. See <a href="harness.html">Focused agents vs skills</a> for why.</p>
+          <p>the work reaches enterprise systems and should be run centrally.</p>
         </div>
         <div class="why-opt is-both">
           <h3>Together</h3>
-          <p><a href="docs/skill-integration/index.html">The Tactet&nbsp;skill</a> lets Claude Code find and run published agents. A Tactet agent returns inventory data as a CSV, and a local skill loads it into Excel and analyzes it, in one request.</p>
+          <p>Keep the harness for the thinking, and give the enterprise work to focused agents using <a href="docs/skill-integration/index.html">tactet&#8209;skill</a>. For example, a Tactet agent returns inventory data as a CSV, a local skill analyzes it in Excel, and the harness decides which purchase orders to place using another&nbsp;agent.</p>
         </div>
       </div>
 
@@ -127,34 +125,16 @@
       <div class="why-choose">
         <div class="why-opt">
           <h3>Choose the vendor&rsquo;s builder when</h3>
-          <p>the work lives inside that vendor&rsquo;s products. Each might have tools built for its own products, which you may need.</p>
+          <p>your organization has standardized on one vendor, and that vendor provides every tool you need.</p>
         </div>
         <div class="why-opt is-s2o">
           <h3>Choose Tactet when</h3>
-          <p>the work crosses systems, or when you want to decide where agents run and which model they use.</p>
+          <p>your systems and models come from several vendors, and no single vendor covers everything you need.</p>
         </div>
         <div class="why-opt is-both">
           <h3>Together</h3>
-          <p>Nothing has to be replaced. Tactet agents can call those platforms through their APIs.</p>
+          <p>Tactet agents can be searched and run from the vendor&rsquo;s tools, using the Tactet REST&nbsp;API.</p>
         </div>
-      </div>
-
-      <h2 id="not-the-right-choice">When Tactet is not the right choice</h2>
-      <ul class="why-not">
-        <li>You are building an agent only for yourself to run on your own machine.</li>
-        <li>You want to give people the agent code itself (Python or a <a href="#skills">skill</a>), to read, change, and run locally.</li>
-        <li>You want a general purpose ReAct agent: one agent that runs in a loop and orchestrates many other agents to handle any request.</li>
-        <li>You need agents that work on their own for hours or days.</li>
-        <li>You want non-developers to build agents without code.</li>
-      </ul>
-      <p><a href="docs/introduction/tactet-agents.html">What a Tactet agent is, and is not</a></p>
-
-      <h2 id="try-it">Try it for free</h2>
-      <p>The agent server is free and source available. The cloud service is currently free. A paid service is expected in early 2027.</p>
-      <div class="why-try">
-        <a class="why-go" href="demo-search.html"><b>Chat with published agents</b><span>No sign-up.</span></a>
-        <a class="why-go" href="gettingstarted.html"><b>Get started</b><span>Free account and <code>pip install tactet</code>.</span></a>
-        <a class="why-go" href="about.html#contact"><b>Talk to us</b><span>Tell us what you want to publish. We will help you build the first agents.</span></a>
       </div>
     </div>
   </section>
