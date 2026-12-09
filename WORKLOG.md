@@ -4784,3 +4784,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Home search subtitle: "in under a second" removed
 - Ram: the figure already says it. Now "A request finds the right agent, even among thousands, using the descriptions you write. This solves the selection problem that limits every agent harness. See Search quality." html + md. Hero third line still "Agents work together in chat or a harness." (alternatives offered, none chosen). Not deployed.
+
+## 2026-12-09 Why Tactet page: md checked, review given
+- content/pages/why.md already carries the page text word for word (extraction compare); nothing written. Review points given to Ram (not applied): lead lacks "focused agents"/backbone; six points lack harness and own application, model neutrality, the selection problem; skills section lacks subagents and names only Claude Code; "in minutes" unsourced; Talk to us vs founder line on pricing; "source available" vs "Source-available". Waiting for his choices.
