@@ -4796,3 +4796,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Why Tactet opening: reasons, not features
 - Ram: the page must not explain what Tactet is again or list features; only why to choose or not choose. Opening replaced by a one-line lead and six reasons headed by the reader's situation (same way every time; more workflows than a model can choose among; different clients; work reaches enterprise systems; independent of one vendor; little to operate). Meta/og description rewritten. html/why.html + content/pages/why.md. Text only, same markup, not re-rendered. Not deployed.
+
+## 2026-12-09 Why Tactet opening: problems it solves
+- Ram: "dangerous" to tell readers what their problems are; new product; say what problems Tactet solves. Six headings now name problems (agents that do not run the same way twice; the selection problem; agents tied to one client; credentials and access spread over every machine; dependence on one vendor; a platform that is heavy to operate), no "you/your" in the opening. Lead + meta/og description changed to match. html/why.html + md. Not deployed.
