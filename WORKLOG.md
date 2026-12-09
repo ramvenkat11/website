@@ -4808,3 +4808,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Why Tactet: link removed
 - Ram removed the link "What a Tactet agent is, and is not" under the second list. html + md. Not deployed.
+
+## 2026-12-09 Why Tactet: "Try it for free" removed
+- Ram removed the closing section (free/paid line and the three cards, incl. the founder line in "Talk to us"). html/why.html + md. The page now ends with the vendors comparison. .why-try/.why-go CSS left in styles.css, unused. Not deployed.
