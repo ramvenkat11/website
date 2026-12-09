@@ -4835,3 +4835,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 About: three review points applied
 - Bullet "Your systems stay under your control" removed (Ram: not needed). Design and Handover steps made concrete (Ram: "shallow"): Design = written list of each agent (task, what it leaves to others, systems, limits), reviewed and approved; Handover = developers change and publish an agent themselves with us beside them, administrators take over users, access and agent servers. Candid advice links "Why Tactet" -> why.html#what-we-do-not-solve. html + md. Not deployed.
+
+## 2026-12-09 About: Design and Handover adjusted
+- Ram does not want to commit to writing things down: Design now "We agree with you on each agent before we build it: the task it performs, what it leaves to other agents, the systems it may reach, and its limits on time and cost." Handover gains "If your organization has no developers of its own, we stay engaged for as little or as long as you need, and maintain the system for you." html + md. Not deployed.
