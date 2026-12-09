@@ -4769,3 +4769,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Docs page renamed: The selection problem
 - Ram chose title 1. gen/toc.py title "Why search?" -> "The selection problem" (file why-search.html unchanged); link texts updated in docsrc/search/search-quality.html, html/search.html (2) and their md. New lead (merge of drafts A and B): "Choosing the right tool, skill or subagent is the weak point of every agent harness, and the choice gets worse as their number grows. Harnesses such as Claude Code work around this in two ways: … Neither holds up as the number grows. This page describes those methods, shows where they fail, and explains how Tactet's search solves the problem among thousands of agents." Built. Not deployed.
+
+## 2026-12-09 Home search subtitle
+- Ram: "An LLM cannot do this at scale due to the [selection problem]." Link text moved from "cannot do this" to "selection problem" (same target, docs/search/why-search.html). "See Search quality." kept. html/index.html + content/pages/index.md. Not deployed.
