@@ -4698,3 +4698,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - html/search.html + md: two sentences now send the "why" to Why search?. Docs rebuilt (150 pages), sitemap has the page, 0 broken links. Not deployed.
 - Told Ram: home line "An LLM cannot do this at scale. See Search quality." still links to Search quality (home is hand-written; not changed).
 - Home: "An LLM cannot do this at scale. See Why search?" now links to docs/search/why-search.html (html + md).
+- Home (Ram): two links in that sentence: "cannot do this" -> docs/search/why-search.html; "Search quality" -> docs/search/search-quality.html.
