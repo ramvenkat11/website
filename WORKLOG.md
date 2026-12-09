@@ -4754,3 +4754,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Search quality intro: "solves"
 - Ram: "Tactet *solves* that problem". Lead now: "… Tactet solves that problem with search, even among thousands of agents. There can be thousands, because each Tactet agent is focused on a single task. This page explains how search works in Tactet, how we test it, and what the tests show with up to 10,000 agents." Built. Not deployed.
+
+## 2026-12-09 Search quality intro: sentence removed
+- Ram removed "There can be thousands, because each Tactet agent is focused on a single task." from the lead. Built. Not deployed.
