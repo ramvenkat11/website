@@ -4719,3 +4719,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Home: Agent harness card text
 - Ram's brief: summarise the Focused agents vs skills page, no names, three short sentences, sales only ("No definitions on the homepage - only sales"), keep the link under the card. He chose draft B: "Replace hundreds of skills with one. Your harness gets every agent, picked by search with published accuracy. Workflows run on your agent server, and they do not change when the harness model changes." html/index.html + content/pages/index.md. The inline tactet-skill GitHub link is gone from the card. Not deployed.
+
+## 2026-12-09 Home section 4 heading (Ram's edit)
+- Ram edited the md heading to "Agents work together in chat, a harness or your own application"; applied to html/index.html. Not deployed.
