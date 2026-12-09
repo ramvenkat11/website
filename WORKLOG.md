@@ -4888,3 +4888,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Build with AI: profile docs, not profiles
 - development.html:78 (+md): "the documentation of each profile that the draft uses (not the profile itself)" (Ram). Memory updated. Not deployed.
+
+## 2026-12-09 Encryption page reference
+- docsrc/security/encryption.html: "The Secrets & encryption page refuses to save client…" (Ram). Second-pass items all closed. Not deployed.
