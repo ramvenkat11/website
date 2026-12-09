@@ -4811,3 +4811,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Why Tactet: "Try it for free" removed
 - Ram removed the closing section (free/paid line and the three cards, incl. the founder line in "Talk to us"). html/why.html + md. The page now ends with the vendors comparison. .why-try/.why-go CSS left in styles.css, unused. Not deployed.
+
+## 2026-12-09 Why Tactet: Ram's contrast edits applied
+- From his md: LangChain "a large problem … like a research assistant or a support agent for one product" vs Tactet "many focused agents that each solve a specific task"; Together "You can write an agent using LangChain that offloads many repeatable tasks to Tactet."; skills: Tactet "reaches enterprise systems and should be run centrally"; Together "give the enterprise work to focused agents". html/why.html matches md word for word. Noted for Ram: the vendors pair mixes two axes. Not deployed.
