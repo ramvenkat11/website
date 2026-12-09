@@ -4725,3 +4725,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Home: Create your own card text (Ram's edit)
 - "You can use Tactet agents from your own agentic applications with just two calls: search to find the agent, and execAgent to run it." Applied from the md to html/index.html; "tactet" capitalised in both. Not deployed.
+
+## 2026-12-09 Home: Agent harness card, second rewrite
+- Ram found the first text flashy; direction: replace skills and subagents with focused agents; observable, cost-effective, safer, stable; model-neutral dropped (open-source harnesses already are); must ring a bell for Claude Code users. He chose: "Keep your harness for the thinking, and give the repeatable work to focused agents. They run the same steps every time, outside your context window. One skill reaches all of them, and credentials stay on the server." html/index.html + content/pages/index.md. Not deployed.
