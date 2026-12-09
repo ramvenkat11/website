@@ -96,7 +96,16 @@
 
 <h2 id="the-ui">The UI</h2>
 <p>The UI reads its behavior from the <code>uiConfig</code> object of the <a href="../system-management/agent-servers.html#the-ui-s-settings">agent server configuration</a> it is served by, so each agent server in an account can behave differently. By default the best match runs at once, and a follow-up is searched again with the previous agent as the fallback. A change takes effect when the agent server restarts and each user reloads the UI.</p>
-<p><code>search.searchBehavior</code>, for a new search:</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Key</th><th>What it sets</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td><code>search.searchBehavior</code></td><td>What the UI does with the matches of a new search.</td><td><code>executeTopMatch</code></td></tr>
+<tr><td><code>search.followupBehavior</code></td><td>What the UI does with the matches of a follow-up in a conversation.</td><td><code>executeTopMatch</code></td></tr>
+<tr><td><code>search.rerank</code></td><td>Whether the UI asks for <a href="#reranking">reranking</a> with every search.</td><td><code>false</code></td></tr>
+<tr><td><code>search.maxResults</code></td><td>The most agents a search returns to the UI, from 1 to 3.</td><td><code>3</code></td></tr>
+<tr><td><code>search.tag</code></td><td>The <a href="tags.html">tag</a> the UI sends with every search, follow-ups included. Empty searches every tag.</td><td><code>""</code></td></tr>
+</tbody></table></div>
+<p>The values of <code>search.searchBehavior</code>, for a new search:</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Value</th><th>What happens</th></tr></thead>
 <tbody>
@@ -104,7 +113,7 @@
 <tr><td><code>executeOnlyMatch</code></td><td>Run only a lone match.</td></tr>
 <tr><td><code>showResults</code></td><td>Show the matches, even when only one matched.</td></tr>
 </tbody></table></div>
-<p><code>search.followupBehavior</code>, for a follow-up in a conversation. The previous agent is the one that answered last:</p>
+<p>The values of <code>search.followupBehavior</code>, for a follow-up in a conversation. The previous agent is the one that answered last:</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Value</th><th>What happens</th></tr></thead>
 <tbody>
@@ -113,8 +122,7 @@
 <tr><td><code>showResults</code></td><td>Show the matches, with the previous agent offered alongside them. The user chooses.</td></tr>
 <tr><td><code>executePrevious</code></td><td>Always run the previous agent. Nothing is searched.</td></tr>
 </tbody></table></div>
-<p><code>search.tag</code> is sent with every search the UI makes, follow-ups included. Empty searches every tag. See <a href="tags.html">Tags</a>.</p>
-<p><code>search.rerank</code> turns <a href="#reranking">reranking</a> on for every search the UI makes when it is <code>true</code>. <code>search.maxResults</code> is the most agents a search returns to the UI, from 1 to 3. When a key is left out, the UI does not send it and the search call's own default applies: no reranking, and up to three agents.</p>
+<p><code>search.rerank</code> and <code>search.maxResults</code> are sent with the search call only when they are set. When one is left out, the search call's own default applies: no reranking, and up to three agents.</p>
 
 <h2 id="your-own-client">Your own client</h2>
 <p>The <a href="../rest-api/search.html"><code>search</code></a> call returns only the ranked matches. What a chat integration, an <a href="../skill-integration/overview.html">Tactet skill</a> or a client of your own runs is its choice. A bot that always runs the best match feels like a conversation. One that shows the matches feels like a search page. Either works, as long as it stays consistent.</p>

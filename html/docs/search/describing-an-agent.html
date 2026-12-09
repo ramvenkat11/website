@@ -96,8 +96,9 @@ approve requests or modify HR records.</code></pre></figure>
 <p>When two agents cover overlapping ground, a request in that territory returns both. With the default <a href="search-settings.html">search behavior</a> the higher-ranked agent runs; with a behavior that offers choices, the user chooses. The overlap may be intended. If it is accidental, sharpen the descriptions: say what each agent is <em>for</em> and what each leaves to the other.</p>
 
 <h2 id="the-title">The title</h2>
-<p>The title decides which agent runs when search returns more than one. Search returns each matching agent with its name and its title, not its description. A user who is offered the matches reads the titles and chooses one. An agent harness reads the titles and chooses for the user.</p>
-<p>Please write the title so that <strong>a user or a harness can choose between agents by title alone</strong>. Name the task in the words a user would use. <em>Vacation request</em> and <em>Vacation balance</em> can be told apart. <em>HR agent</em> and <em>HR assistant</em> cannot.</p>
+<p>Search returns each matching agent with its name and its title, not its description. When search returns more than one agent, a user who is offered the matches reads the titles and chooses one. An agent harness reads the titles and chooses for the user.</p>
+<p>With <a href="search-settings.html#reranking">reranking</a> on, the title matters less. A reranking model reads the request and the title and description of each match, and puts the best match first. A user or a harness then rarely has to choose by title.</p>
+<p>Please write the title as a line that <strong>names the task in the words a user would use</strong>, so that a user or a harness can choose between agents by title alone. <em>Request vacation days and follow the approval</em> and <em>Check remaining vacation days</em> can be told apart. <em>HR agent</em> and <em>HR assistant</em> cannot.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../search/why-search.html'><small>Previous</small>Why search?</a><a class=next href='../search/how-matching-works.html'><small>Next</small>How matching works</a></nav>
