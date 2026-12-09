@@ -4826,3 +4826,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 About page: product company with a consulting division
 - Ram: keep his first paragraph as he had it; it is a product company with a consulting division. Lead restored to his paragraph ("Tactet is a platform for focused AI agents. Developers build, …"). Consulting opens "Tactet also has a consulting division, which delivers turnkey solutions on the platform. …". Meta/og: "Tactet is a platform for focused AI agents. Its consulting division delivers turnkey solutions, with direct access to the founder. Based in Northern Virginia." html + md. Not deployed.
+
+## 2026-12-09 About: no "division"
+- Ram: do not repeat his word "division"; he is not portraying a big company. Consulting opens "Tactet also delivers turnkey solutions on the platform." Meta/og: "Consulting for turnkey solutions, with direct access to the founder." Not deployed.
