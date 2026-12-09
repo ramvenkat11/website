@@ -4710,3 +4710,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Home search figure: three rows again
 - Ram: "Just do a 3rd row". html/index.html .fa-stats: Recall / Top-1 accuracy 89.0, 89.8, 76.5 / Top-1 with reranking 96.1, 94.1, 87.7; small print and .fa-note CSS removed; aria-label and content/pages/index.md updated. Rendered .fa-foot at 9 widths light+dark, no overflow; looked at 1280 light, 700 dark, 375 dark, 320 light. Not deployed.
+
+## 2026-12-09 Hero third line
+- Ram chose "They work together in chat or a harness." (was "Use them from chat or a harness."). html/index.html + content/pages/index.md. Measured in the hero: one line at 375 and wider, wraps at 360 and 320. Rejected words: Compose ("people know compose music"), Chain, Combine, Stack. Not deployed.
