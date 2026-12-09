@@ -4757,3 +4757,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Search quality intro: sentence removed
 - Ram removed "There can be thousands, because each Tactet agent is focused on a single task." from the lead. Built. Not deployed.
+
+## 2026-12-09 Title's role with reranking
+- Ram: with reranking, the role of a title is somewhat diminished. docsrc/search/describing-an-agent.html "The title": opening claim "The title decides which agent runs" removed; new paragraph "With reranking on, the title matters less…"; example titles are now full lines (Ram's pending "the title has to be a line"): "Request vacation days and follow the approval", "Check remaining vacation days". docsrc/search/how-matching-works.html: one sentence added. Other mentions (rest-api/search, drafts, publishing, gui/agents, tactet-agents, your-first-agent, skill-integration, web pages search/conversation/development/harness) say only that a user or harness chooses by title; left as they are and reported. Built. Not deployed.
