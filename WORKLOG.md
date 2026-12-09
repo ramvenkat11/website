@@ -4716,3 +4716,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Home section 4 heading and card text
 - Heading "Use agents from a conversation, a harness or your own code" -> "Agents work together in chat or a harness" (Ram: match the hero's third line). The two cards (.u23 .pcard: Agent harness, Create your own) now use the Conversation text format: h3 19px ink, p 16px/500 body colour, links ink 650. html/index.html, styles.css, content/pages/index.md. Rendered #use at 9 widths light+dark, no overflow; looked at 1280 light, 1000 dark, 375 dark. Open: heading no longer names "your own code" though the third card is still there; meta description still says "Use agents in a chat, from a harness or from your own code". Not deployed.
+
+## 2026-12-09 Home: Agent harness card text
+- Ram's brief: summarise the Focused agents vs skills page, no names, three short sentences, sales only ("No definitions on the homepage - only sales"), keep the link under the card. He chose draft B: "Replace hundreds of skills with one. Your harness gets every agent, picked by search with published accuracy. Workflows run on your agent server, and they do not change when the harness model changes." html/index.html + content/pages/index.md. The inline tactet-skill GitHub link is gone from the card. Not deployed.
