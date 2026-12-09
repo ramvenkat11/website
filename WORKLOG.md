@@ -4778,3 +4778,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Home search subtitle redone
 - Ram chose B: "A request finds the right agent in under a second, even among thousands, using the descriptions you write. This solves the [selection problem] that limits every agent harness. See [Search quality]." The existing link to search.html moved from "matched to the right agent" to "finds the right agent". html/index.html + content/pages/index.md. Not deployed.
+
+## 2026-12-09 Hero third line: "Agents work together in chat or a harness."
+- Applied (html/index.html + md). Measured in the hero: one line at 1280 down to 412 and at 393/390; wraps to two lines at 402, 384, 375, 360; at 320 every hero line wraps. Reported to Ram; no CSS change made. Not deployed.
