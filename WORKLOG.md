@@ -4874,3 +4874,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Google Chat restored on Conversation page
 - Ram: Google Chat stays on html/conversation.html (+md); it only need not be on the home page. Not deployed.
+
+## 2026-12-09 "Definition" -> "agent code" sweep; second full pass started
+- 51 JSON-only uses of "definition" changed to "agent code" across docs (const, python-expressions, syntax, api, memory, langchain, build-with-ai, code-editor [h2 "Reading the agent code"], drafts, publishing, trace-and-validation, your-first-agent, gui/agents, guardrails, how-it-fits-together, compile-rules, runtime-limits, controlled-execution, runtime/overview, secret-vault, what-tactet-provides) and web (demo-build, demo-trace, runtime) + md. Left: UI labels ("Agent definition" heading, "Definition" tab), section name, loose uses, Ram's focused-agents sentences.
+- Second pass: mechanical checks clean (171 pages, 0 broken links/anchors, no comments, Jev only on data-privacy, apiUrl ok); md drift fixed in runtime.md and docs/writing-an-orchestrator.md; fact sheet extended with today's decisions; three read-only review agents launched.
