@@ -8,7 +8,7 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 Create a few focused agents today.
 Scale to thousands later, with search.
-Use them from chat or a harness.
+They work together in chat or a harness.
 
 [the heading is the title; the three lines under it are smaller, one per line]
 
@@ -28,13 +28,15 @@ A development environment is built into the platform. Explain the agentic workfl
 
 A request is matched to the right agent in under a second, using the descriptions you write, even among thousands of agents. An LLM [cannot do this] at scale. See [Search quality].
 
-[figure: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 97.2%, 96.2%, 90.7%. Row "Top-1 accuracy": 96.1%, 94.1%, 87.7%. Small print under the table: "Top-1 accuracy with optional reranking. Without it: 89.0%, 89.8% and 76.5%." At the right end, separated by a line, its own block: "< 1 second", "Latency".]
+[figure: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 97.2%, 96.2%, 90.7%. Row "Top-1 accuracy": 89.0%, 89.8%, 76.5%. Row "Top-1 with reranking": 96.1%, 94.1%, 87.7%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
-## Use agents from a conversation, a harness or your own code
+## An agent backbone for your enterprise
+
+Your agents run in one central place, in your organization. Whatever you use to reach them is a thin layer on top.
 
 ### Conversation
 
-Conversations are built into the platform. Each request finds its own agent, and the agents build on each other using shared message history and variables. Nothing is prewired.
+Conversations are already built into the platform, and a chat window only displays them. Each request in a conversation finds its own agent, and the agents build on each other using shared message history and variables, within that conversation. The agents are written separately, and the conversation connects them.
 
 [two small cards: Browser chat. Tactet UI, or build your own with AI. Link: Demo: Chat with agents. | Chat apps. Slack or Microsoft Teams, through a bot. Link: Chat integrations]
 
@@ -42,13 +44,13 @@ Conversations are built into the platform. Each request finds its own agent, and
 
 ### Agent harness
 
-An agent harness can work well only with a small number of tools or skills. One tactet-skill gives the harness thousands of agents, and the harness can combine it with other skills.
+One skill connects your harness to every agent. Keep the harness for the thinking, and give the repeatable work to focused agents: they run the same steps every time, outside your context window. Credentials stay on the server.
 
 Link: Focused agents vs skills
 
-### Create your own
+### Your own application
 
-You can create your own orchestrator with just two calls: search to find the agent, and execAgent to run it. Use it from another agent framework or an application of your own.
+Two calls connect your agentic application to every agent in the backbone: search and execAgent. Your application owns the interface and the flow, and Tactet finds and runs the agents behind it.
 
 Link: Writing an orchestrator
 
@@ -142,7 +144,7 @@ Integrate at three levels: from Python expressions inside an agent, through the 
 
 > NOTE, NOT ON THE PAGE. Hero, last sentence "Agents work together in a conversation." is Ram's (2026-12-03); "conversation" links to conversation.html. It repeats the heading of the first part of section 5 on purpose.
 
-> NOTE, NOT ON THE PAGE. Agent harness part (2026-12-04): heading and text from Ram's draft in content/newhome.txt, paraphrase option 2 chosen by Ram. "tactet-skill" links to https://github.com/tactet-ai/tactet-skill. The four links into harness.html are removed from the text; the "Focused agents vs skills" link under the card stays.
+> NOTE, NOT ON THE PAGE. Agent harness part: text rewritten on 2026-12-09 for people who use a harness such as Claude Code (draft B of the last round, chosen by Ram). The text has no links; the "Focused agents vs skills" link under the card stays.
 
 > NOTE, NOT ON THE PAGE. Section 5 heading "Orchestrate agents from a conversation, an agent harness or your own code" chosen by Ram on 2026-12-04 (was "Use agents from a chat, an agent harness or your own code"). The harness card heading is "Agent harness" again.
 
@@ -157,3 +159,5 @@ Integrate at three levels: from Python expressions inside an agent, through the 
 > NOTE, NOT ON THE PAGE. Section 5 cards, 2026-12-04 (later): the harness card text and the third card ("Create your own", link text "Writing an orchestrator") are Ram's wording from content/newhome.txt; "cam" corrected to "can". The harness card link is unchanged.
 
 > NOTE, NOT ON THE PAGE. 2026-12-04: hero example is Inventory then Purchase orders again (Ram approved). Rule now: the right agent must be the first match, several matches are fine, and a request shares no keyword with the agent's title or description. Live demo: "How many 7731s does Berlin have on the shelf?" -> inventory first of three (17 of 17 runs); "Buy more from Acme." -> purchase_orders first of four (3 of 3), and the PO took item 7731 and Berlin from the conversation. Descriptions and answers are Claude's drafts, approved by Ram. The note of 2026-12-03 above describes the replaced Onboarding example.
+>
+> NOTE, NOT ON THE PAGE. Section "An agent backbone for your enterprise" (2026-12-09): the concept is Ram's (Tactet is the backbone; everything that reaches it is thin). Heading, subtitle and the own-application text are Ram's edits; the subtitle has no link. Conversation: "and a chat window only displays them" and "The agents are written separately, and the conversation connects them" are Claude's, written without negatives as Ram asked. The section stays in its place, after search.

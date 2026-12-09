@@ -1,6 +1,6 @@
 # Search quality
 
-Search has to find the right agent for each user request. There can be thousands of agents, because each Tactet agent is focused on a single task. [Why search?] explains why Tactet uses a semantic search index to do that. This page explains how we test the search and what the tests show.
+[Why search?] explains why the methods that Claude Code and other agent harnesses use to choose a tool fail as the number of tools grows. Tactet solves that problem with search, even among thousands of agents. This page explains how search works in Tactet, how we test it, and what the tests show with up to 10,000 agents.
 
 ## Semantic search
 

@@ -2082,7 +2082,6 @@ a.arch-lbl { color: var(--blue-ink); }
 .fa-stats strong em { font-style: normal; }
 .fa-stats span { color: var(--muted); font-size: 13.500px; line-height: 1.3; text-align: left; }
 .fa-stats b { color: var(--ink); font-size: 20px; font-weight: 750; letter-spacing: -.02em; text-align: center; font-variant-numeric: tabular-nums; }
-.fa-stats .fa-note { grid-column: 1 / -1; width: 0; min-width: 100%; margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.4; text-align: center; text-wrap: balance; }
 @media (max-width: 560px) { .fa-stats { grid-template-columns: minmax(0, max-content) repeat(3, minmax(0, 1fr)); gap: 8px 8px; } .fa-stats b { font-size: 16px; } .fa-stats strong em { display: block; } }
 @media (max-width: 400px) { .fa-stats { grid-template-columns: 74px repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 340px) { .fa-stats { grid-template-columns: 62px repeat(3, minmax(0, 1fr)); gap: 8px 6px; } .fa-stats b { font-size: 14.500px; } .fa-stats span, .fa-stats strong { font-size: 12.500px; } }
@@ -2117,8 +2116,8 @@ a.arch-lbl { color: var(--blue-ink); }
 @media (max-width: 760px) { .safe3 { grid-template-columns: minmax(0, 1fr); max-width: 440px; } }
 @media (max-width: 420px) { .s3-code li { grid-template-columns: minmax(0, 1fr) auto; } .s3-code span { grid-column: 1 / -1; grid-row: 2; } .s3-code span:empty { display: none; } .s3-rt b, .s3-rj b { white-space: normal; } .s3-rt span { display: none; } .s3-rj em code { font-size: 12px; } }
 #search .section-head h2, #run-safely .section-head h2, #use .section-head h2 { font-size: 24px; }
-#search .section-head p, #framework-runtime .section-head p, #run-safely .section-head p, #user-interfaces .section-head p, #use .u1-text > p { color: var(--body); font-size: 16px; font-weight: 500; line-height: 1.55; }
-#search .section-head p a, #framework-runtime .section-head p a, #run-safely .section-head p a, #user-interfaces .section-head p a, #use .u1-text > p a { color: var(--ink); font-weight: 650; }
+#search .section-head p, #framework-runtime .section-head p, #run-safely .section-head p, #user-interfaces .section-head p, #use .section-head p, #use .u1-text > p, #use .u23 .pcard p { color: var(--body); font-size: 16px; font-weight: 500; line-height: 1.55; }
+#search .section-head p a, #framework-runtime .section-head p a, #run-safely .section-head p a, #user-interfaces .section-head p a, #use .section-head p a, #use .u1-text > p a, #use .u23 .pcard p a { color: var(--ink); font-weight: 650; }
 #search .section-head p, #run-safely .section-head p { text-wrap: balance; }
 #use .section-head { margin-bottom: 36px; }
 .u1 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; max-width: 1040px; margin: 0 auto; }
@@ -2137,6 +2136,7 @@ a.arch-lbl { color: var(--blue-ink); }
 .u23 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 1040px; margin: 48px auto 0; }
 .u23 .pcard .way-link { flex: 1 1 100%; }
 .u23 .pcard:hover { transform: none; }
+.u23 .pcard h3 { font-size: 19px; color: var(--ink); }
 @media (max-width: 900px) {
   .u1 { grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 520px; }
   .u23 { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-top: 28px; }

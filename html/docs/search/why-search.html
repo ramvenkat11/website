@@ -68,11 +68,21 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../search/index.html'>Search</a></div>
     <article class="docs-article">
       <h1>Why search?</h1>
-      <p class="lead">Search has to find the right agent for each user request. There can be thousands of agents, because each Tactet agent is focused on a single task. This page explains why Tactet uses a semantic search index to do that, and not keyword search or selection by an LLM.</p>
+      <p class="lead">Search has to find the right agent for each user request. There can be thousands of agents, because each Tactet agent is focused on a single task. This page first describes how Claude Code and other agent harnesses choose among many tools and skills, and why those methods fail as the number grows. It then explains why Tactet uses a semantic search index.</p>
+
+<h2 id="how-agent-harnesses-choose-today">How agent harnesses choose today</h2>
+<p>An agent harness, such as Claude Code, has the same task as Tactet: a user makes a request, and one of many tools or skills has to be chosen for it. Harnesses use two methods.</p>
+<ul>
+  <li><strong>The model reads every description.</strong> Claude Code loads the description of every <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">skill</a> into the model's context, and the model decides which skill applies. To keep the list small, Claude Code cuts each description at 1,536 characters.</li>
+  <li><strong>The model searches by keyword.</strong> When there are too many tools to load into the context, the harness holds the tool definitions back, and the model searches for the tool it needs. Claude's <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool" target="_blank" rel="noopener">tool search tool</a> has two forms: regex, where the model writes a pattern, and BM25, where the model writes a query in natural language. Both match the words in the names, descriptions and arguments of the tools, and a search returns five tools unless the model asks for more. <a href="https://code.claude.com/docs/en/agent-sdk/tool-search" target="_blank" rel="noopener">Claude Code</a> turns tool search on by default. <a href="https://docs.github.com/en/copilot/concepts/agents/copilot-cli/tool-search" target="_blank" rel="noopener">GitHub Copilot CLI</a> and <a href="https://kiro.dev/docs/mcp/tool-search/" target="_blank" rel="noopener">Kiro</a> document a similar search over the names and descriptions of tools.</li>
+</ul>
+<p>Anthropic's documentation gives the reason for tool search: Claude's ability to pick the right tool degrades once there are more than 30 to 50 tools.</p>
+<p>Both methods fail as the number of tools, skills or agents grows. The next two sections explain why.</p>
 
 <h2 id="why-keyword-search-does-not-work">Why keyword search does not work</h2>
 <p>Keyword search matches words rather than interpreting meaning, context, or intent. It can miss relevant results that use synonyms, paraphrases, or related concepts, and return irrelevant results when a word has multiple meanings. For conceptual or natural-language queries, it often has lower recall than semantic search.</p>
-<p>Keyword search is built into Claude. Claude's <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool" target="_blank" rel="noopener">tool search tool</a> uses regex or BM25 to find a tool when there are too many tools to load into the model's context.</p>
+<p>A request and a description are both short, and they often share no words. A user asks "Why did I get less money in March?", and the agent that answers is described as showing payslips and deductions. A search on words finds nothing in common between the two.</p>
+<p>In a harness, the model writes the pattern or the query. The model has to guess the words that the author of each tool used. When it guesses differently, the tool is not found, and the model does not learn that the tool exists.</p>
 
 <h2 id="why-selection-by-an-llm-does-not-scale">Why selection by an LLM does not scale</h2>
 <p>A platform can give a model every agent's description and let the model choose. A model understands meaning, but it cannot scale beyond a small number of agents. Independent studies have measured the drop on lists of tools, which a model selects in the same way as agents.</p>
@@ -88,6 +98,9 @@
 
 <h2 id="sources">Sources</h2>
 <ul>
+  <li>Anthropic, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool" target="_blank" rel="noopener">Tool search tool</a>. Describes the regex and BM25 forms of tool search, what they match and how many tools a search returns.</li>
+  <li>Anthropic, <a href="https://code.claude.com/docs/en/agent-sdk/tool-search" target="_blank" rel="noopener">Tool search in Claude Code</a> and <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills</a>. Describe when tool search is on and how skill descriptions are loaded.</li>
+  <li>GitHub, <a href="https://docs.github.com/en/copilot/concepts/agents/copilot-cli/tool-search" target="_blank" rel="noopener">Tool search in Copilot CLI</a>, and Kiro, <a href="https://kiro.dev/docs/mcp/tool-search/" target="_blank" rel="noopener">Tool Search</a>. Describe a search over the names and descriptions of tools.</li>
   <li>"RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation", <a href="https://arxiv.org/abs/2505.03275" target="_blank" rel="noopener">arXiv 2505.03275</a>, 2025. Measures how a model's tool selection falls when the model is given every tool description.</li>
   <li>"LongFuncEval: Measuring the effectiveness of long context models for function calling", <a href="https://arxiv.org/abs/2505.10570" target="_blank" rel="noopener">arXiv 2505.10570</a>, 2025. Measures the drop in function calling as the number of tools increases.</li>
   <li>"MTU-Bench: A Multi-granularity Tool-Use Benchmark for Large Language Models", <a href="https://arxiv.org/abs/2410.11710" target="_blank" rel="noopener">arXiv 2410.11710</a>, 2024. Reports declines in tool use as the number of tools increases.</li>
@@ -96,7 +109,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../search/index.html'><small>Previous</small>Search</a><a class=next href='../search/describing-an-agent.html'><small>Next</small>Describing an agent</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#why-keyword-search-does-not-work'>Why keyword search does not work</a></li><li class=l2><a href='#why-selection-by-an-llm-does-not-scale'>Why selection by an LLM does not scale</a></li><li class=l2><a href='#what-tactet-uses'>What Tactet uses</a></li><li class=l2><a href='#sources'>Sources</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#how-agent-harnesses-choose-today'>How agent harnesses choose today</a></li><li class=l2><a href='#why-keyword-search-does-not-work'>Why keyword search does not work</a></li><li class=l2><a href='#why-selection-by-an-llm-does-not-scale'>Why selection by an LLM does not scale</a></li><li class=l2><a href='#what-tactet-uses'>What Tactet uses</a></li><li class=l2><a href='#sources'>Sources</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">
