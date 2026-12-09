@@ -4703,3 +4703,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-08 Home search figure: third row
 - html/index.html figure .fa-stats: new row "Top-1 with reranking" 96.1% / 94.1% / 87.7% (retailer, fifty business areas, 10,000 agents; from the Jev table), aria-label and index.md updated. Rendered .fa-foot at 9 widths light+dark, no overflow; looked at 1280, 700, 375 dark, 320. No link in the row (figure is role="img"). Offered Ram other layouts (arrow in one row, small secondary figure, rows reordered with recall last). Not deployed.
 - Tried option 2 (one top-1 row "89.0% -> 96.1%" with caption): Ram: "this looks bad". Reverted to the three-row figure; CSS additions removed (styles.css back to committed state).
+
+## 2026-12-08 Home search figure: reranked top-1 with small print
+- html/index.html .fa-stats: two rows again; "Top-1 accuracy" shows the reranked figures 96.1 / 94.1 / 87.7; small print under the table (p.fa-note): "Top-1 accuracy with optional reranking. Without it: 89.0%, 89.8% and 76.5%." aria-label + index.md updated. styles.css: .fa-stats .fa-note (spans the grid, width:0/min-width:100% so it does not widen the first column, text-wrap balance).
+- Rendered .fa-foot at 9 widths light+dark, no overflow; looked at 1280 light, 1000 dark, 700 light, 375 dark. Not deployed.
