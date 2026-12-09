@@ -4871,3 +4871,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Review follow-ups
 - Home change-control card: "Profiles and prompts live outside the agent code" (Ram). Conversation web page: Google Chat dropped (supported, but only the docs name it; Ram). Home architecture figure "shared or dedicated" stays (Ram). Not deployed.
+
+## 2026-12-09 Google Chat restored on Conversation page
+- Ram: Google Chat stays on html/conversation.html (+md); it only need not be on the home page. Not deployed.
