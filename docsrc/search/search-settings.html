@@ -21,7 +21,7 @@
   <li><strong>In the UI</strong>, set <code>search.rerank</code> to <code>true</code> in <code>uiConfig</code>; see <a href="#the-ui">The UI</a> below.</li>
   <li><strong>In your own client</strong>, send <code>"rerank": true</code> in the <a href="../rest-api/search.html"><code>search</code></a> call.</li>
 </ul>
-<p>Reranking adds less than 0.2 seconds to a search. If it takes too long or fails, the results come back in search order, so a search does not fail because of reranking.</p>
+<p>Reranking adds about 0.15 seconds to a typical search. If it takes too long or fails, the results come back in search order, so a search does not fail because of reranking.</p>
 <p>With reranking on, the request and the titles and descriptions of the two or three agents are sent to TypeSafe. See <a href="../security/data-privacy.html#who-else-can-see-it">Data privacy</a> before you turn it on.</p>
 
 <h2>The UI</h2>

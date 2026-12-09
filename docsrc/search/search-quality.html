@@ -30,9 +30,9 @@
 <tr><td>A general internet assistant</td><td>25 areas of everyday life, 500 domains, 20 agents each</td><td>10,000</td><td>29,959</td></tr>
 </tbody></table></div>
 <ul>
-  <li>A first LLM writes the agents: name, title and description. It also writes a set number of requests for each agent, as an end user would ask them. Many are made hard on purpose: they mention something that belongs to one agent while asking for what another agent does.</li>
+  <li>A first LLM writes the agents: name, title and description. It also writes a set number of requests for each agent, as an end user would ask them.</li>
   <li>Every request is sent to the live search service, with the code and the settings we ship. Search returns zero, one, two or three agents for a request.</li>
-  <li>For every request, a second frontier LLM from a different vendor decides which answers are right. It sees the request and every agent in play: the agents search returned, plus the agent the request was written for. It sees only their titles and descriptions, in random order, with nothing showing where each came from. It marks every agent that could properly handle the request. An agent that would only partly help, or that does a neighbouring job, is not marked. Search's answer counts as right when the agent it returned was marked. A request where search returned only the agent it was written for needs no judgement.</li>
+  <li>For every request, a second frontier LLM from a different vendor decides which answers are right. It sees the request and every agent in play: the agents search returned, plus the agent the request was written for. It sees only their titles and descriptions, in random order, with nothing showing where each came from. It marks every agent that could properly handle the request. An agent that would only partly help, or that does a neighbouring job, is not marked. Search's answer counts as right when the agent it returned was marked.</li>
   <li>Requests that the judge found no agent could handle, including the agent they were written for, are left out of the results. Such a request does not fit even the agent it was written for, so the first LLM wrote it wrongly. These were 0.3% to 2.4% of the requests, depending on the catalog.</li>
   <li>We report each catalog separately. The catalogs differ on purpose in how much their agents overlap, so we do not add them into one figure.</li>
 </ul>
@@ -62,19 +62,22 @@
 <p>When search returns two or three agents, a small decision model, Jev from typesafe.ai, can pick the best one among them. Jev sees the request and the title and description of each agent search returned. The agent it picks moves to first place, and the others keep search's order. When search returns one agent or none, nothing changes. Reranking is an option, and it is off by default. Turn it on with <code>rerank</code> in the search options; see <a href="search-settings.html#reranking">Search settings</a>.</p>
 <p>We sent the same requests to Jev and judged its pick with the same rule as search. Every percentage is a share of the requests that remain once the faulty requests are left out.</p>
 <div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>Right agent first, search alone</th><th>Right agent first, with Jev</th></tr></thead>
+<thead><tr><th>Catalog</th><th>Right agent first, search alone</th><th>Right agent first, with Jev</th><th>Right agent second, with Jev</th><th>Right agent third, with Jev</th></tr></thead>
 <tbody>
-<tr><td>A university</td><td>95.1%</td><td>98.2%</td></tr>
-<tr><td>A clinic group</td><td>93.3%</td><td>96.6%</td></tr>
-<tr><td>A software company</td><td>92.4%</td><td>95.8%</td></tr>
-<tr><td>A large corporation</td><td>91.2%</td><td>95.5%</td></tr>
-<tr><td>A retailer</td><td>89.0%</td><td>96.1%</td></tr>
-<tr><td>Fifty business areas</td><td>89.8%</td><td>94.1%</td></tr>
-<tr><td>A general internet assistant</td><td>76.5%</td><td>87.7%</td></tr>
+<tr><td>A university</td><td>95.1%</td><td>98.2%</td><td>1.2%</td><td>0.0%</td></tr>
+<tr><td>A clinic group</td><td>93.3%</td><td>96.6%</td><td>1.4%</td><td>0.2%</td></tr>
+<tr><td>A software company</td><td>92.4%</td><td>95.8%</td><td>2.4%</td><td>0.4%</td></tr>
+<tr><td>A large corporation</td><td>91.2%</td><td>95.5%</td><td>1.0%</td><td>0.3%</td></tr>
+<tr><td>A retailer</td><td>89.0%</td><td>96.1%</td><td>0.9%</td><td>0.1%</td></tr>
+<tr><td>Fifty business areas</td><td>89.8%</td><td>94.1%</td><td>1.9%</td><td>0.2%</td></tr>
+<tr><td>A general internet assistant</td><td>76.5%</td><td>87.7%</td><td>2.2%</td><td>0.7%</td></tr>
 </tbody></table></div>
+<p>Jev only changes the order, so the right agent is in the result exactly as often as in the Test results table.</p>
 <ul>
 <li>With Jev, the right agent comes first for 94% to 98% of requests on the business catalogs, against 89% to 95% for search alone.</li>
 <li>The gain is largest where agents overlap most: 7.1 points on the retailer and 11.2 points at 10,000 agents.</li>
+<li>With Jev, the right agent is rarely second or third: for 1.0% to 2.9% of requests together.</li>
+<li>Jev helps at every catalog size, with tags and across languages. Its results are in those sections.</li>
 </ul>
 
 <h2>How many agents search returns</h2>
@@ -121,10 +124,11 @@
 <li>There is no cliff. The results fall smoothly as the catalog grows.</li>
 <li>A larger catalog does not make a single wrong agent more common. It stays below 1% of requests at every size.</li>
 <li>Size is only half of the story. At 2,000 agents this catalog is already well below the 1,000-agent business catalog. That difference is about half of the gap at 10,000, and it comes from the kind of catalog: the same jobs repeated on different subjects.</li>
+  <li>Reranking with Jev holds up as the catalog grows. It puts the right agent first for 91.9% of requests at 2,000 agents and 87.7% at 10,000, about 10 points above search alone at every size.</li>
 </ul>
 
 <h2>Search latency</h2>
-<p>We timed 100 requests on each catalog, one at a time, from a machine on our office network. The office is on the East Coast of the United States, close to the Google Cloud region that hosts the cloud service. The 95th percentile was under 0.4 seconds on the catalogs of up to 100 agents, about 0.5 seconds at 1,000 agents and about 0.6 seconds at 10,000 agents. <a href="#reranking-two-or-three-results">Reranking</a> with Jev adds less than 0.2 seconds on top of this when search returns two or three agents. During the beta, we claim only that a search takes under a second.</p>
+<p>We timed 100 requests on each catalog, one at a time, from a machine on our office network. The office is on the East Coast of the United States, close to the Google Cloud region that hosts the cloud service. The 95th percentile was under 0.4 seconds on the catalogs of up to 100 agents, about 0.5 seconds at 1,000 agents and about 0.6 seconds at 10,000 agents. <a href="#reranking-two-or-three-results">Reranking</a> with Jev adds about 0.15 seconds in a typical search, and under 0.25 seconds at the 95th percentile, when search returns two or three agents. During the beta, we claim only that a search takes under a second.</p>
 
 <h2>Search within a tag</h2>
 <p>A <a href="tags.html">tag</a> groups agents, and a search can be limited to one tag. We tested what that does to the results on the two largest catalogs.</p>
@@ -139,6 +143,7 @@
 <tbody>
 <tr><td>Right agent in the result</td><td>96.2%</td><td>99.8%</td></tr>
 <tr><td>Right agent first</td><td>89.8%</td><td>98.3%</td></tr>
+<tr><td>Right agent first, with Jev</td><td>94.1%</td><td>99.3%</td></tr>
 <tr><td>One agent returned</td><td>58.6%</td><td>87.1%</td></tr>
 <tr><td>Two agents returned</td><td>14.1%</td><td>8.3%</td></tr>
 <tr><td>Three agents returned</td><td>27.3%</td><td>4.6%</td></tr>
@@ -151,6 +156,7 @@
 <tbody>
 <tr><td>Right agent in the result</td><td>90.7%</td><td>94.4%</td><td>97.1%</td></tr>
 <tr><td>Right agent first</td><td>76.5%</td><td>81.9%</td><td>88.6%</td></tr>
+<tr><td>Right agent first, with Jev</td><td>87.7%</td><td>92.0%</td><td>95.8%</td></tr>
 <tr><td>One agent returned</td><td>31.9%</td><td>40.4%</td><td>58.3%</td></tr>
 <tr><td>Two agents returned</td><td>15.2%</td><td>16.8%</td><td>17.0%</td></tr>
 <tr><td>Three agents returned</td><td>52.8%</td><td>42.7%</td><td>24.5%</td></tr>
@@ -163,6 +169,7 @@
 <li>Distinct agents matter more than a small tag. Both tests end with 20 agents in a tag. The 20 agents of one business do different jobs, and the tag removes nearly all the errors. The 20 agents of one internet domain do the same kinds of job on nearly identical material, and choosing between them stays hard.</li>
 <li>A tag does not have to be small to help. A tag of about 400 agents recovers about half of what a tag of 20 agents recovers.</li>
 <li>Within a tag, search is sure more often and wrong less often. It returns a single agent far more often, so fewer users are asked to choose, and a single wrong agent becomes rarer.</li>
+<li>Tags and reranking with Jev add up. With both, the right agent comes first for 99.3% of requests with a tag per business, and 95.8% with a tag per internet domain.</li>
 </ul>
 
 <h2>Across languages</h2>
@@ -171,6 +178,7 @@
 <li>A catalog searched in its own language scores close to English. The right agent is in the result for 95.0% to 96.6% of requests, against 96.8% in English.</li>
 <li>The language of the catalog matters more than the language of the request. An English catalog asked in Spanish or German has the right agent in the result for about 96% of requests, as often as a Spanish or German catalog asked in its own language. A Spanish or German catalog asked in English loses five to seven points of recall.</li>
 <li>Two languages other than English can be mixed. The right agent is in the result for 92.4% to 95.2% of requests. A catalog asked in a neighboring language loses up to three points of recall against the same catalog asked in its own language.</li>
+<li>Reranking with Jev works across languages. It raises right agent first by 2.4 to 5.0 points for every pair of languages, against 4.3 points in English.</li>
 <li>Unrelated requests get through more often when a catalog in a language other than English is asked in that language. Such a catalog refuses 68% to 90% of unrelated requests, against 98% in English.</li>
 </ul>
 
@@ -178,10 +186,10 @@
 <p>The sections above say what search does. This section says what to do about it when you build a catalog of agents and decide how users reach them.</p>
 
 <h3>The number of results is search&rsquo;s confidence</h3>
-<p>When search returns one agent, that agent is right at least 97 times in 100 on every catalog, 10,000 agents included. When search returns two or three agents, the right agent is usually among them, but on the business catalogs it is first only about three times in four.</p>
+<p>When search returns one agent, that agent is right at least 97 times in 100 on every catalog, 10,000 agents included. When search returns two or three agents, the right agent is usually among them, but on the business catalogs it is first only about three times in four. With reranking by Jev, it is first about nine times in ten.</p>
 <p>So the search behavior (see <a href="search-settings.html">Search settings</a>) is the main control over how often a wrong agent runs:</p>
 <ul>
-  <li><strong>Run the best match</strong> (the default) never asks the user to choose. It runs a wrong agent for 5% to 11% of requests on the business catalogs.</li>
+  <li><strong>Run the best match</strong> (the default) never asks the user to choose. It runs a wrong agent for 5% to 11% of requests on the business catalogs, and for 2% to 6% with reranking by Jev.</li>
   <li><strong>Run only a lone match</strong> runs a wrong agent for at most 1% of requests on every catalog, 10,000 agents included. The user chooses for 24% to 41% of requests on the business catalogs.</li>
 </ul>
 <p>Run only a lone match where a wrong run is costly, such as when the agent takes an action.</p>

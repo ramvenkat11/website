@@ -676,6 +676,7 @@ def _search_results():
 SCALE_SIZES = [2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000]
 SCALE_SERIES = [
     ("Right agent in the result", "var(--blue)", [94.1, 93.5, 92.8, 92.4, 91.9, 91.7, 91.3, 91.0, 90.7]),
+    ("Right agent first, with Jev", "#7c3aed", [91.9, 91.3, 90.4, 89.8, 89.3, 88.9, 88.5, 88.1, 87.7]),
     ("Right agent first", "var(--teal)", [82.8, 81.1, 79.9, 79.3, 78.8, 78.1, 77.4, 76.9, 76.5]),
     ("One agent returned, wrong", "#d97706", [0.8, 0.8, 0.9, 0.9, 0.8, 0.9, 0.9, 0.9, 0.9]),
 ]
@@ -684,9 +685,9 @@ SCALE_PLOT_RIGHT = 648
 SCALE_PLOT_TOP = 64
 SCALE_PLOT_BOTTOM = 344
 SCALE_Y_TICKS = [0, 20, 40, 60, 80, 100]
-SCALE_LEGEND_Y = 24
-SCALE_LEGEND_X = [64, 290, 470]
-SCALE_FIRST_LABEL_DY = [-14, 15, -13]
+SCALE_LEGEND_XY = [(64, 16), (290, 16), (64, 38), (290, 38)]
+SCALE_FIRST_LABEL = [(0, -14, "middle"), (-10, 4, "end"), (0, 15, "middle"), (0, -13, "middle")]
+SCALE_LAST_LABEL_DY = [-5, 5, 0, 0]
 SCALE_FIRST_POINT_INSET = 40
 
 
@@ -714,17 +715,18 @@ def _search_scaling():
         f.text(px(n), SCALE_PLOT_BOTTOM + 18, f"{n:,}", size=12, anchor="middle")
     f.text((first_x + SCALE_PLOT_RIGHT) / 2, SCALE_PLOT_BOTTOM + 40, "Agents in the catalog", size=12.5, anchor="middle", weight=600)
 
-    for (name, color, vals), lx, first_dy in zip(SCALE_SERIES, SCALE_LEGEND_X, SCALE_FIRST_LABEL_DY):
-        f.parts.append(f'<path d="M{lx},{SCALE_LEGEND_Y} h22" fill="none" stroke="{color}" stroke-width="2.5" stroke-linecap="round"/>')
-        f.parts.append(f'<circle cx="{lx + 11}" cy="{SCALE_LEGEND_Y}" r="4" fill="{color}"/>')
-        f.text(lx + 30, SCALE_LEGEND_Y, name, size=12.5, fill="ink", weight=600)
+    for (name, color, vals), (lx, ly), (first_dx, first_dy, first_anchor), last_dy in zip(
+            SCALE_SERIES, SCALE_LEGEND_XY, SCALE_FIRST_LABEL, SCALE_LAST_LABEL_DY):
+        f.parts.append(f'<path d="M{lx},{ly} h22" fill="none" stroke="{color}" stroke-width="2.5" stroke-linecap="round"/>')
+        f.parts.append(f'<circle cx="{lx + 11}" cy="{ly}" r="4" fill="{color}"/>')
+        f.text(lx + 30, ly, name, size=12.5, fill="ink", weight=600)
         pts = [(px(n), py(v)) for n, v in zip(SCALE_SIZES, vals)]
         solid = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
         f.parts.append(f'<polyline points="{solid}" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
         for x, y in pts:
             f.parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{color}"/>')
-        f.text(pts[0][0], pts[0][1] + first_dy, f"{vals[0]}%", size=12, fill="ink", anchor="middle", weight=600)
-        f.text(pts[-1][0] + 12, pts[-1][1], f"{vals[-1]}%", size=12, fill="ink", weight=600)
+        f.text(pts[0][0] + first_dx, pts[0][1] + first_dy, f"{vals[0]}%", size=12, fill="ink", anchor=first_anchor, weight=600)
+        f.text(pts[-1][0] + 12, pts[-1][1] + last_dy, f"{vals[-1]}%", size=12, fill="ink", weight=600)
     return f.render()
 
 
