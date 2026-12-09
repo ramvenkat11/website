@@ -6,7 +6,7 @@ Search in Tactet is semantic. Users say what they need in plain language, and se
 
 Search returns up to three agents, with the best match first. A search takes under a second. A request and a description do not need to share any words, or even a language.
 
-Search scales. It is tested with up to 10,000 agents. With 1,000 agents, the right agent is among those returned for 96.2% of requests. With 10,000 agents, it is among those returned for 90.7%. Search quality has the full results and explains why Tactet uses semantic search.
+Search scales. It is tested with up to 10,000 agents. With 1,000 agents, the right agent is among those returned for 96.2% of requests. With 10,000 agents, it is among those returned for 90.7%. Search quality has the full results, and Why search? explains why Tactet uses semantic search.
 
 ## What a client does with the results
 
@@ -34,7 +34,7 @@ Tags divide an account's agents into pools, such as one for the help desk and an
 
 ## How it works
 
-Search builds a semantic index from the description of each agent. Each request is matched against that index. Search quality explains why Tactet uses a semantic index.
+Search builds a semantic index from the description of each agent. Each request is matched against that index. Why search? explains why Tactet uses a semantic index.
 
 ## Ask for something, in your own words
 

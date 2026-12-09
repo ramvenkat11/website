@@ -1,22 +1,6 @@
 # Search quality
 
-Search has to find the right agent for each user request. There can be thousands of agents, because each Tactet agent is focused on a single task. This page explains why Tactet uses a semantic search index to do that, how we test the search, and what the tests show.
-
-## Why keyword search does not work
-
-Keyword search matches words rather than interpreting meaning, context, or intent. It can miss relevant results that use synonyms, paraphrases, or related concepts, and return irrelevant results when a word has multiple meanings. For conceptual or natural-language queries, it often has lower recall than semantic search.
-
-Keyword search is built into Claude. Claude's tool search tool uses regex or BM25 to find a tool when there are too many tools to load into the model's context.
-
-## Why selection by an LLM does not scale
-
-A platform can give a model every agent's description and let the model choose. A model understands meaning, but it cannot scale beyond a small number of agents. Independent studies have measured the drop on lists of tools, which a model selects in the same way as agents.
-
-- The LongFuncEval study found that performance drops by up to 85%: "we observe a performance drop of 7% to 85% as the number of tools increases."
-- The RAG-MCP study gave the model every tool description, and the model selected the right tool 13.62% of the time.
-- The MTU-Bench study reports the same decline as the number of tools increases.
-
-Even for a small set of agents, selection by an LLM spends tokens on the whole list for every request, and typically takes several seconds.
+Search has to find the right agent for each user request. There can be thousands of agents, because each Tactet agent is focused on a single task. [Why search?] explains why Tactet uses a semantic search index to do that. This page explains how we test the search and what the tests show.
 
 ## Semantic search
 
@@ -365,12 +349,6 @@ The language of the catalog matters more than the language of the request, so an
 ## Future direction
 
 We will keep improving our indexing and search techniques, for both search results and speed, and we will update this page with new results. We will also add search parameters that let users balance precision against recall.
-
-## Sources
-
-- "RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation", arXiv 2505.03275, 2025. Measures how a model's tool selection falls when the model is given every tool description.
-- "LongFuncEval: Measuring the effectiveness of long context models for function calling", arXiv 2505.10570, 2025. Measures the drop in function calling as the number of tools increases.
-- "MTU-Bench: A Multi-granularity Tool-Use Benchmark for Large Language Models", arXiv 2410.11710, 2024. Reports declines in tool use as the number of tools increases.
 
 > NOTE, NOT ON THE PAGE. 2026-12-03: the search configuration changed on the server for throughput and every table on this page was measured again (data from the cloud session). Sentences changed to follow the new data: two agents "10% to 20%" and three agents "53%"; a single wrong agent "between 0.4% and 2.4%"; languages "within about one point", "five to six points", "up to three points"; a single agent right "97 to 99 times in 100"; lone match "at most 2.4%" and user chooses "24% to 41%"; speed "about a quarter of a second longer" at 10,000 agents. Checked and left as they were: "does not go below 88%", "about 59%", "13% on the easiest catalog", "score like a catalog of 100", "about three times in four", "6% to 13%", "98% to 100%" refused, "about half" for tags, "96 times in 100 at 10,000 agents".
 

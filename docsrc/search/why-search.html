@@ -1,0 +1,24 @@
+<p class="lead">Search has to find the right agent for each user request. There can be thousands of agents, because each Tactet agent is focused on a single task. This page explains why Tactet uses a semantic search index to do that, and not keyword search or selection by an LLM.</p>
+
+<h2>Why keyword search does not work</h2>
+<p>Keyword search matches words rather than interpreting meaning, context, or intent. It can miss relevant results that use synonyms, paraphrases, or related concepts, and return irrelevant results when a word has multiple meanings. For conceptual or natural-language queries, it often has lower recall than semantic search.</p>
+<p>Keyword search is built into Claude. Claude's <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool" target="_blank" rel="noopener">tool search tool</a> uses regex or BM25 to find a tool when there are too many tools to load into the model's context.</p>
+
+<h2>Why selection by an LLM does not scale</h2>
+<p>A platform can give a model every agent's description and let the model choose. A model understands meaning, but it cannot scale beyond a small number of agents. Independent studies have measured the drop on lists of tools, which a model selects in the same way as agents.</p>
+<ul>
+  <li>The <a href="https://arxiv.org/abs/2505.10570" target="_blank" rel="noopener">LongFuncEval</a> study found that performance drops by up to 85%: "we observe a performance drop of 7% to 85% as the number of tools increases."</li>
+  <li>The <a href="https://arxiv.org/abs/2505.03275" target="_blank" rel="noopener">RAG-MCP</a> study gave the model every tool description, and the model selected the right tool 13.62% of the time.</li>
+  <li>The <a href="https://arxiv.org/abs/2410.11710" target="_blank" rel="noopener">MTU-Bench</a> study reports the same decline as the number of tools increases.</li>
+</ul>
+<p>Even for a small set of agents, selection by an LLM spends tokens on the whole list for every request, and typically takes several seconds.</p>
+
+<h2>What Tactet uses</h2>
+<p>Tactet builds an index on the meaning of each agent's description, and compares each request against this index. <a href="how-matching-works.html">How matching works</a> describes what a search returns. <a href="search-quality.html">Search quality</a> shows how we test the search and what the tests show.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li>"RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation", <a href="https://arxiv.org/abs/2505.03275" target="_blank" rel="noopener">arXiv 2505.03275</a>, 2025. Measures how a model's tool selection falls when the model is given every tool description.</li>
+  <li>"LongFuncEval: Measuring the effectiveness of long context models for function calling", <a href="https://arxiv.org/abs/2505.10570" target="_blank" rel="noopener">arXiv 2505.10570</a>, 2025. Measures the drop in function calling as the number of tools increases.</li>
+  <li>"MTU-Bench: A Multi-granularity Tool-Use Benchmark for Large Language Models", <a href="https://arxiv.org/abs/2410.11710" target="_blank" rel="noopener">arXiv 2410.11710</a>, 2024. Reports declines in tool use as the number of tools increases.</li>
+</ul>
