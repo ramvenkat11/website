@@ -4841,3 +4841,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 About: handover sentence rewritten
 - Ram: I had pasted his phrasing; he gives the principle and I must write it well. Sentence now: "Where an organization has no development team, our work does not end at delivery: we continue to look after the agents, for a short transition or as a lasting arrangement, as suits you." html + md. Not deployed.
+
+## 2026-12-09 About: tightened in Ram's manner
+- Ram edited the steps (trimmed Build, simplified Handover, added a step on bringing in other consultants with prior approval) and asked for less fluff, written like him. Steps rewritten short and plain; "Other work" (5) now before "Handover" (6); "What you can expect" tightened ("Agents your team can own"); closing reduced to "To discuss a project, please contact us." html + md match by extraction. Not deployed.
