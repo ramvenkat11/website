@@ -4851,3 +4851,9 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Site review written to a file
 - content/site-review-2026-12-09.md: all findings of the full pass with file:line, the fix, and whether Claude can fix alone (27), after reading other projects' code (8), or needs Ram (14). Nothing on the site changed. Next: Ram says which to fix.
+
+## 2026-12-09 Site review: the 27 fixes applied
+- Fixed A1, A3-A7, A9-A11, B4-B6, B8, B12, B14, B17-B19, C1-C4, C6, D5-D7, D10 from content/site-review-2026-12-09.md (status line added there). Ram's rule: Jev/TypeSafe named ONLY on docs Data privacy ("Our current reranking service is Jev, which TypeSafe runs"); Search quality (html+md, tables, chart legend in gen/figures.py), Search settings now say "reranking"/"a reranking service that another company runs".
+- Dedicated cloud: pricing figure + parts-of-the-system figure "Shared; dedicated planned" (aria-labels too); docs sentences say "will be offered in the future". Home figure (A2) untouched.
+- md synced: runtime.md, harness.md, conversation.md, docs/search-quality.md. Build 150 pages. Rendered 3 changed figures 9 widths light+dark, no overflow.
+- Open: 8 "after a check" items, 14 "needs Ram" items. Nothing deployed.
