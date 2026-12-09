@@ -4838,3 +4838,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 About: Design and Handover adjusted
 - Ram does not want to commit to writing things down: Design now "We agree with you on each agent before we build it: the task it performs, what it leaves to other agents, the systems it may reach, and its limits on time and cost." Handover gains "If your organization has no developers of its own, we stay engaged for as little or as long as you need, and maintain the system for you." html + md. Not deployed.
+
+## 2026-12-09 About: handover sentence rewritten
+- Ram: I had pasted his phrasing; he gives the principle and I must write it well. Sentence now: "Where an organization has no development team, our work does not end at delivery: we continue to look after the agents, for a short transition or as a lasting arrangement, as suits you." html + md. Not deployed.
