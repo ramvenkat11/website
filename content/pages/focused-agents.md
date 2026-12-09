@@ -11,7 +11,7 @@ Every Tactet agent is a focused agent.
 
 Focus makes an agent behave like a program: it is dependable and repeatable.
 
-**Behavior is known before publication.** The steps of an agent are fixed in its definition, validated with a real run, and versioned. See [Agent development].
+**Behavior is known before publication.** The steps of an agent are fixed in its code, validated with a real run, and versioned. See [Agent development].
 
 **Agents are dependable.** Every run follows the same definition, so an agent performs in production as it did in development.
 

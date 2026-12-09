@@ -1,4 +1,4 @@
-<p class="lead">How many agent servers to run and how to configure them. The figures come from our own load tests on an Intel i9 at 2.40 GHz. A faster processor does proportionally more, so treat them as a conservative starting point.</p>
+<p class="lead">How many agent servers to run and how to configure them. Most figures come from our own load tests on an Intel i9 at 2.40 GHz. A faster processor does proportionally more, so treat them as a conservative starting point. The figure of 80 runs at the same time comes from a separate test on a Google Cloud machine.</p>
 
 <h2>Running one agent server for every processor core</h2>
 <p>An agent server is a single Python process. Python holds a global interpreter lock, so one process uses one core however many threads it has. A larger machine does nothing for a single agent server; capacity comes from running more of them.</p>

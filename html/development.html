@@ -75,7 +75,7 @@
       <div class="numbered">
         <div class="step-sec">
           <h2>Build with AI</h2>
-          <p><a href="docs/development/build-with-ai.html">Build with AI</a> writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use, and it knows the profiles and prompts of the account. It never sees the organization&rsquo;s APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.</p>
+          <p><a href="docs/development/build-with-ai.html">Build with AI</a> writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use. It receives your request, the draft with its prompts, the documentation of each profile that the draft uses (not the profile itself), and the account&rsquo;s allowlist, compile rules and system variables. It never sees the organization&rsquo;s APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.</p>
           <p>Try the <a href="demo-build.html">Build with AI demo</a> with a description of an agent or one of the examples.</p>
         </div>
         <div class="step-sec">
@@ -84,7 +84,7 @@
         </div>
         <div class="step-sec">
           <h2>Validate</h2>
-          <p>Validation checks the definition against the schema and the security rules. It also confirms that everything the agent names exists in the account. The agent server then runs the draft against a sample request, the validation request, and shows the <a href="docs/development/trace-and-validation.html">trace</a>: every command that ran, the values it received, and what it returned. A draft cannot be published until it validates.</p>
+          <p>Validation checks the agent code against the schema and the security rules. It also confirms that everything the agent names exists in the account. The agent server then runs the draft against a sample request, the validation request, and shows the <a href="docs/development/trace-and-validation.html">trace</a>: every command that ran, the values it received, and what it returned. A draft cannot be published until it validates.</p>
           <p>The <a href="demo-trace.html">Trace an agent run demo</a> shows a trace of a running agent.</p>
         </div>
         <div class="step-sec">

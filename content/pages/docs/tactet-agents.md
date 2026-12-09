@@ -45,7 +45,7 @@ Agents are divided by task, not by subject. One invoice status agent serves ever
 
 - **Search can tell agents apart.** Each agent has one task, so descriptions overlap little, and an organization can publish thousands of agents. See Search quality.
 - **Every run is bounded.** A single task has a predictable duration and cost, so every agent is published with a time limit and an LLM cost limit. See Time and cost limits.
-- **Behavior is known before publication.** The steps of an agent are fixed in its definition, validated with a real run, and versioned. Hence, one can be confident that an agent will perform the same way in production as it did in development. See Trace and validation.
+- **Behavior is known before publication.** The steps of an agent are fixed in its code, validated with a real run, and versioned. Hence, one can be confident that an agent will perform the same way in production as it did in development. See Trace and validation.
 
 ## Requests with several parts
 

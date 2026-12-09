@@ -90,7 +90,7 @@
       </div>
       <div class="fw-text rt-points">
         <h3>Compilation</h3>
-        <p><b>The definition must match the schema.</b> Every command and field in an agent must be one that the agent schema allows.</p>
+        <p><b>The agent code must match the schema.</b> Every command and field in an agent must be one that the agent schema allows.</p>
         <p><b>Unsafe Python is refused.</b> Each Python expression is compiled and checked for errors. An expression that breaks a rule is refused. See <a href="docs/agent-definition/python-expressions.html">Python expressions</a>.</p>
         <p><b>Operators can be turned off or replaced.</b> Each arithmetic operator can be allowed, refused, or replaced with a function that the organization names. This is how the load that one expression can put on memory and the processor is controlled. See <a href="docs/runtime/compile-rules.html">Compile rules</a>.</p>
         <p><b>Code written by an LLM is never run.</b> An LLM acts only through tool calls. It chooses among the functions that the agent provides and supplies their arguments. See <a href="docs/llm/code-from-llm.html">Executing code from an LLM</a>.</p>
@@ -99,7 +99,7 @@
         <p><b>Credentials stay in the vault.</b> A definition shows which secrets an agent uses, never their values. Every secret that an agent names must exist. The agent server reads each secret from the <a href="docs/security/secret-vault.html">secret vault</a> at run time.</p>
         <h3>Run with a validation request</h3>
         <p><b>The agent is run for real.</b> The agent server runs the draft once against a validation request and shows the <a href="docs/development/trace-and-validation.html">trace</a>: every command that ran, the values it received, and what it returned. The run is held to the agent&rsquo;s <a href="docs/runtime/time-and-cost-bounds.html">time limit and LLM cost limit</a>.</p>
-        <p><b>Only a validated agent is published.</b> A draft cannot be published until it validates. Publishing gives the agent a version, and the agent is kept unchanged while it runs. A user, a bot or an agent harness chooses which agent runs. The definition decides what runs.</p>
+        <p><b>Only a validated agent is published.</b> A draft cannot be published until it validates. Publishing gives the agent a version, and the agent is kept unchanged while it runs. A user, a bot or an agent harness chooses which agent runs. The agent code decides what runs.</p>
       </div>
     </div>
   </section>

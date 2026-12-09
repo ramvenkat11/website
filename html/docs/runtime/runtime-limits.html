@@ -83,7 +83,7 @@
   <li><code>For loop iterations greater than the max configured: N. Set maxIterations to process only the first items.</code></li>
   <li><code>While loop iterations greater than the max configured: N</code></li>
 </ul>
-<p>How long an agent definition may be is a <a href="compile-rules.html#agent-length">compile rule</a>.</p>
+<p>How long the agent code may be is a <a href="compile-rules.html#agent-length">compile rule</a>.</p>
 
 <div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>maxIterationLoops</code></td><td class=ty>integer</td><td class=dflt>1000000</td><td>The most iterations a &#x27;while&#x27; or &#x27;for&#x27; may run. A loop inside a loop is counted separately.</td></tr><tr><td><code>yieldLoopsAfter</code></td><td class=ty>integer</td><td class=dflt>1000</td><td>How many iterations a loop runs before yielding, so the agent&#x27;s time limit can be checked.</td></tr><tr><td><code>dbMaxRows</code></td><td class=ty>integer</td><td class=dflt>10000</td><td>The most rows a single db command may return.</td></tr><tr><td><code>streamHeartbeat</code></td><td class=ty>integer</td><td class=dflt>15</td><td>How often a noop is sent on an idle output stream, in seconds, so browsers and proxies do not close it while the agent works.</td></tr></tbody></table></div>
 

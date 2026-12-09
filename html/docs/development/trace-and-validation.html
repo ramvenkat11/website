@@ -73,7 +73,7 @@
 <h2 id="what-validation-checks">What validation checks</h2>
 <p>Validation has three stages. Problems from the first two are reported together, and the agent runs only if neither finds any.</p>
 <ol>
-  <li><strong>Definition and security checks.</strong> The definition is checked again from scratch, with the account's current settings. Every command and field must be one the agent schema allows. Every Python expression must pass the checks listed under <a href="../agent-definition/python-expressions.html#what-the-cloud-service-refuses">Python expressions</a>, including the account's <a href="../runtime/compile-rules.html">compile rules</a>. The agent may read only the <code>sys</code> variables the account makes available, and every profile the agent names must exist. The prompts are checked with the definition: a prompt cannot read <code>result</code>, or a variable the agent never sets.</li>
+  <li><strong>Definition and security checks.</strong> The agent code is checked again from scratch, with the account's current settings. Every command and field must be one the agent schema allows. Every Python expression must pass the checks listed under <a href="../agent-definition/python-expressions.html#what-the-cloud-service-refuses">Python expressions</a>, including the account's <a href="../runtime/compile-rules.html">compile rules</a>. The agent may read only the <code>sys</code> variables the account makes available, and every profile the agent names must exist. The prompts are checked with the agent code: a prompt cannot read <code>result</code>, or a variable the agent never sets.</li>
   <li><strong>What the agent server can find.</strong> Every name an expression calls must be on the account's <a href="../runtime/allowlist.html">allowlist</a>, and every secret the agent reads must exist.</li>
   <li><strong>A real run.</strong> The agent runs against the draft's validation request, exactly as it would for a user, with tracing on, so that every step is visible.</li>
 </ol>
@@ -121,7 +121,7 @@
 <h3 id="validation-errors">Validation errors</h3>
 <p>When the checks find problems, they are listed under <strong>Validation errors</strong>, definition errors first. Each one says what is wrong, and where.</p>
 <ul>
-  <li><strong>at <code>main.commands.llm</code></strong>: select the location to jump to that command in the editor, with the whole command selected. A location that no longer exists, because you have edited the definition since, says so.</li>
+  <li><strong>at <code>main.commands.llm</code></strong>: select the location to jump to that command in the editor, with the whole command selected. A location that no longer exists, because you have edited the agent code since, says so.</li>
   <li><strong>Allowlist item</strong>: the agent calls something that is not on the account's allowlist. Select <strong>Open Allowlist</strong> to add it, or change the expression.</li>
   <li><strong>Secret</strong>: the agent reads a secret the account does not have. Add it where your secrets are kept: the environment, the secret files, or the vault (see <a href="../security/secret-vault.html">Secret vault</a>).</li>
 </ul>
@@ -166,11 +166,11 @@
 <h2 id="why-validation-errors-are-not-fixed-by-ai">Why validation errors are not fixed by AI</h2>
 <p>The agent editor has Build with AI, which can write and edit the agent. A button that sends a failed validation to the AI would be easy to add. We have deliberately left it out.</p>
 <p>A validation run is a real run against your own systems. Its output, trace and runtime errors carry whatever those systems returned: rows from your databases and bodies from your APIs; what your LLMs said, and the text that was sent to them; the validation request, and values such as the user's email address or cookies when the agent reads them; error messages, which often quote the value that caused them.</p>
-<p>Tactet does not send your agent's output to an LLM. Build with AI receives the draft's definition, your request, the profiles the draft uses with their notes, the names and docs of the prompts, and the account's allowlist, disallowed operators and available <code>sys</code> variables. Nothing produced by running the agent is included: no output, no trace, no runtime error, and no validation request. An automatic fix would have to break that, so it is not offered. Instead:</p>
+<p>Tactet does not send your agent's output to an LLM. Build with AI receives the draft's agent code, your request, the profiles the draft uses with their notes, the names and docs of the prompts, and the account's allowlist, disallowed operators and available <code>sys</code> variables. Nothing produced by running the agent is included: no output, no trace, no runtime error, and no validation request. An automatic fix would have to break that, so it is not offered. Instead:</p>
 <ul>
   <li><strong>Fix it in the editor.</strong> Validation errors point at the command they are about.</li>
   <li><strong>Describe the problem to Build with AI yourself</strong>, for example "the <code>for</code> loop contains an <code>ask</code>, which is not allowed". Definition errors describe the definition, not your data, so repeating one in your request is safe. Anything you type into the request is sent, so keep output and trace lines out of it.</li>
-  <li><strong>Keep credentials out of the definition.</strong> The definition itself is sent to Build with AI. Connection strings, API keys and URLs that carry credentials belong in profiles and secrets, not inline in the agent.</li>
+  <li><strong>Keep credentials out of the agent code.</strong> The agent code itself is sent to Build with AI. Connection strings, API keys and URLs that carry credentials belong in profiles and secrets, not inline in the agent.</li>
 </ul>
 
     </article>

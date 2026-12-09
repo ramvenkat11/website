@@ -10,7 +10,7 @@ An agent must be validated before it can be published. Validation has two parts:
 
 ### Compilation
 
-- **The definition must match the schema.** Every command and field in an agent must be one that the agent schema allows.
+- **The agent code must match the schema.** Every command and field in an agent must be one that the agent schema allows.
 - **Unsafe Python is refused.** Each Python expression is compiled and checked for errors. An expression that breaks a rule is refused. See Python expressions.
 - **Operators can be turned off or replaced.** Each arithmetic operator can be allowed, refused, or replaced with a function that the organization names. This is how the load that one expression can put on memory and the processor is controlled. See Compile rules.
 - **Code written by an LLM is never run.** An LLM acts only through tool calls. It chooses among the functions that the agent provides and supplies their arguments. See Executing code from an LLM.
@@ -21,13 +21,13 @@ An agent must be validated before it can be published. Validation has two parts:
 ### Run with a validation request
 
 - **The agent is run for real.** The agent server runs the draft once against a validation request and shows the trace: every command that ran, the values it received, and what it returned. The run is held to the agent's time limit and LLM cost limit.
-- **Only a validated agent is published.** A draft cannot be published until it validates. Publishing gives the agent a version, and the agent is kept unchanged while it runs. A user, a bot or an agent harness chooses which agent runs. The definition decides what runs.
+- **Only a validated agent is published.** A draft cannot be published until it validates. Publishing gives the agent a version, and the agent is kept unchanged while it runs. A user, a bot or an agent harness chooses which agent runs. The agent code decides what runs.
 
 ## At run time
 
 - **Time.** A run that passes its time limit is stopped, and a call in progress is canceled. The user reads: "This request took longer than this agent's time limit allows."
 - **LLM cost.** After every LLM call, the agent server adds the cost of the call to the run's total. When the total passes the limit, the run stops and the user is told why.
-- **Loops and database rows.** Account-wide limits cap how many times a loop may iterate and how many rows a database call may return. A run that passes either one fails.
+- **Loops and database rows.** Account-wide runtime limits cap how many times a loop may iterate and how many rows a database call may return. A run that passes either one fails.
 - **Connections.** Every HTTP call goes through a connection pool that administrators size.
 - **Separation between agents.** An agent does not call another agent, and its variables belong to it. The conversation is the only channel between agents.
 - **Approval by the user.** Where a developer requires it, an agent pauses, asks the user, and continues only after the answer.

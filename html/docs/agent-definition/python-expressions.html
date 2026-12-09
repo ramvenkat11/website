@@ -138,7 +138,7 @@
 
 <h3 id="rules-for-sys">Rules for sys</h3>
 <p><code>sys</code> holds what the runtime provides, and can only be used as <code>sys.&lt;member&gt;</code>. An expression cannot pass <code>sys</code> to a function or store it in a variable.</p>
-<p>A secret can only be read as <code>sys.secret['NAME']</code>, with the name written out. A key held in a variable is refused, and so is <code>sys.secret</code> on its own. The name of every secret an agent uses is therefore visible in the definition; the values never are.</p>
+<p>A secret can only be read as <code>sys.secret['NAME']</code>, with the name written out. A key held in a variable is refused, and so is <code>sys.secret</code> on its own. The name of every secret an agent uses is therefore visible in its definition; the values never are.</p>
 <p>A member of <code>sys</code> that does not exist is refused. <code>sys.inputs</code>, <code>sys.request</code>, <code>sys.secret</code> and <code>sys.exists</code> are always present. <code>sys.userEmail</code>, <code>sys.userSession</code>, <code>sys.serverIp</code> and <code>sys.cookies</code> are present only when a developer enables them. See <a href="../runtime/system-variables.html">System variables</a>.</p>
 <p>Inside a command, <code>command.&lt;field&gt;</code> reads a field that the same command has already set. A field the command does not have is refused.</p>
 

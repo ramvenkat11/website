@@ -4,7 +4,7 @@ An orchestrator takes a user request, splits it into parts if needed, runs an ag
 
 [figure: a sequence diagram between four parties: User, Your orchestrator, LLM (any vendor), Tactet (REST API). Seven arrows. 1. Request (user to orchestrator). 2. Split into parts (orchestrator to LLM). 3. search, once for each part (orchestrator to Tactet). 4. execAgent, part 1, new conversation and then 4. execAgent, part 2, same conversation (orchestrator to Tactet, one after the other). 5. Combine the results (orchestrator to LLM). 6. One answer (orchestrator to user). Caption: "An orchestrator: an LLM splits and combines, Tactet finds and runs the agents".]
 
-An agent harness with the Tactet skill already works this way; see Finding and running an agent. Write an orchestrator to do the same in an application of your own.
+An agent harness with the Tactet skill already works this way; see What the skill does. Write an orchestrator to do the same in an application of your own.
 
 
 ## The steps

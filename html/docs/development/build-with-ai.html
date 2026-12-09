@@ -102,22 +102,22 @@
 <p>Before anything is sent, the draft is saved if it has unsaved changes. The AI works from the saved draft, so the AI receives exactly what the editor shows. If the save fails, nothing is sent. While the AI is writing, the button reads <strong>Writing&hellip;</strong> and the switch to <strong>Validate</strong> is locked, so the result is always in view.</p>
 
 <h2 id="what-comes-back">What comes back</h2>
-<p>The answer replaces the definition in the editor, and the draft is saved with it. Comments mark what is left for you: a query to write, a path to fill in. Each comment sits above the line it is about. Fill them in, delete the comments you have dealt with, and save. A request that can be completed without gaps comes back finished, with no comments. A request too vague to start from changes nothing; the AI says in a sentence or two what it would need to know.</p>
+<p>The answer replaces the agent code in the editor, and the draft is saved with it. Comments mark what is left for you: a query to write, a path to fill in. Each comment sits above the line it is about. Fill them in, delete the comments you have dealt with, and save. A request that can be completed without gaps comes back finished, with no comments. A request too vague to start from changes nothing; the AI says in a sentence or two what it would need to know.</p>
 <p>Validate what comes back before you publish, and check that the agent does what you meant. The AI works within the rules above; validation is what proves that an agent runs.</p>
 
 <h2 id="undo">Undo</h2>
 <p>Each AI edit can be undone. Select <strong>Undo AI edit</strong> beside the <strong>Agent definition</strong> heading. The number in the button is how many edits you can step back through, up to ten.</p>
 <ul>
-  <li>Undo puts back the definition as it was before that AI edit, and saves it.</li>
-  <li>If you have typed changes into the definition since the AI edit and not saved them, you are asked first. <strong>Keep my changes</strong> leaves everything as it is; <strong>Undo</strong> discards those changes and goes back.</li>
-  <li>When you edit the definition yourself and save it, the undo history is cleared. From then on, the editor's own undo (Ctrl+Z) is the way back.</li>
+  <li>Undo puts back the agent code as it was before that AI edit, and saves it.</li>
+  <li>If you have typed changes into the agent code since the AI edit and not saved them, you are asked first. <strong>Keep my changes</strong> leaves everything as it is; <strong>Undo</strong> discards those changes and goes back.</li>
+  <li>When you edit the agent code yourself and save it, the undo history is cleared. From then on, the editor's own undo (Ctrl+Z) is the way back.</li>
 </ul>
 
 <h2 id="tips">Tips</h2>
 <ul>
   <li><strong>Ask for one change at a time.</strong> "Add an ask for the order number before the lookup" is easier to check than a whole agent rewritten at once.</li>
   <li><strong>Tick the profiles first, and keep their notes useful.</strong> A profile's notes are what the AI knows about your system. "Orders database: orders, order_lines, customers" leads to a better draft than an empty note.</li>
-  <li><strong>If something is refused at validation,</strong> say what the error was in your next request, or fix it in the editor. A validation error names the place in the definition it is about.</li>
+  <li><strong>If something is refused at validation,</strong> say what the error was in your next request, or fix it in the editor. A validation error names the place in the agent code it is about.</li>
 </ul>
 
     </article>

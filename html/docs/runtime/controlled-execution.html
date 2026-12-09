@@ -71,7 +71,7 @@
       <p class="lead">The agent runtime is the environment the agent server builds from the account's configuration and runs every agent in. It limits every agent in time and cost, and it decides what an agent can reach and where its data may go. This page is the summary; each control has its own page.</p>
 
 <h2 id="the-agent-is-fixed">The agent is fixed</h2>
-<p>An agent is a definition: written by a developer, validated by a real run before it is <a href="../development/publishing.html">published</a>, versioned, and unchanged while it runs. A user, a bot or an agent harness chooses which agent runs. The definition decides what runs.</p>
+<p>An agent's code is written by a developer, validated by a real run before it is <a href="../development/publishing.html">published</a>, versioned, and unchanged while it runs. A user, a bot or an agent harness chooses which agent runs. The agent code decides what runs.</p>
 
 <h2 id="what-an-expression-can-reach">What an expression can reach</h2>
 <p>The Python expressions in a definition run with the account's <a href="../runtime/allowlist.html">allowlist</a> in place of Python's builtins. A function, class or module is available only when the allowlist names it, and a module comes without the modules it imports. Besides the allowlist, an expression sees the variables of its own function, the agent's variables and constants, the conversation's variables, and the <code>sys</code>, <code>command</code>, <code>result</code> and <code>exc</code> names. See <a href="../agent-definition/python-expressions.html">Python expressions</a>.</p>

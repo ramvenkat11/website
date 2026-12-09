@@ -21,7 +21,7 @@ Build with AI creates an agent interactively from your description.
 ## Keep in mind
 
 - This demo stops at the draft. The agent cannot be run here.
-- The AI does not write the prompts. The prompts are edited with the draft, on its Prompts tab, and the definition refers to them by name.
+- The AI does not write the prompts. The prompts are edited with the draft, on its Prompts tab, and the agent code refers to them by name.
 
 Tactet agents follow a defined schema, so the AI produces a fully formed agent. In the product, Build with AI is part of the agent editor.
 

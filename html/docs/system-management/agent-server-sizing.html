@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Agent server sizing — Tactet docs</title>
-<meta name="description" content="How many agent servers to run and how to configure them. The figures come from our own load tests on an Intel i9 at 2.40 GHz. A faster processor does proport…">
+<meta name="description" content="How many agent servers to run and how to configure them. Most figures come from our own load tests on an Intel i9 at 2.40 GHz. A faster processor does propor…">
 <link rel="canonical" href="https://tactet.com/docs/system-management/agent-server-sizing.html">
 <meta property="og:title" content="Agent server sizing — Tactet docs">
-<meta property="og:description" content="How many agent servers to run and how to configure them. The figures come from our own load tests on an Intel i9 at 2.40 GHz. A faster processor does proport…">
+<meta property="og:description" content="How many agent servers to run and how to configure them. Most figures come from our own load tests on an Intel i9 at 2.40 GHz. A faster processor does propor…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/system-management/agent-server-sizing.html">
 <meta property="og:image" content="https://tactet.com/images/og15.png">
@@ -68,7 +68,7 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../system-management/index.html'>System management</a></div>
     <article class="docs-article">
       <h1>Agent server sizing</h1>
-      <p class="lead">How many agent servers to run and how to configure them. The figures come from our own load tests on an Intel i9 at 2.40 GHz. A faster processor does proportionally more, so treat them as a conservative starting point.</p>
+      <p class="lead">How many agent servers to run and how to configure them. Most figures come from our own load tests on an Intel i9 at 2.40 GHz. A faster processor does proportionally more, so treat them as a conservative starting point. The figure of 80 runs at the same time comes from a separate test on a Google Cloud machine.</p>
 
 <h2 id="running-one-agent-server-for-every-processor-core">Running one agent server for every processor core</h2>
 <p>An agent server is a single Python process. Python holds a global interpreter lock, so one process uses one core however many threads it has. A larger machine does nothing for a single agent server; capacity comes from running more of them.</p>

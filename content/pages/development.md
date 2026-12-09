@@ -11,7 +11,7 @@ The UI includes a complete development environment for agents. An agent goes thr
 
 ## Build with AI
 
-Build with AI writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use, and it knows the profiles and prompts of the account. It never sees the organization’s APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.
+Build with AI writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use. It receives your request, the draft with its prompts, the documentation of each profile that the draft uses (not the profile itself), and the account's allowlist, compile rules and system variables. It never sees the organization’s APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.
 
 Try the Build with AI demo with a description of an agent or one of the examples.
 
@@ -23,7 +23,7 @@ A draft is private to the developer who created it. The schema‑aware agent edi
 
 ## Validate
 
-Validation checks the definition against the schema and the security rules. It also confirms that everything the agent names exists in the account. The agent server then runs the draft against a sample request, the validation request, and shows the trace: every command that ran, the values it received, and what it returned. A draft cannot be published until it validates.
+Validation checks the agent code against the schema and the security rules. It also confirms that everything the agent names exists in the account. The agent server then runs the draft against a sample request, the validation request, and shows the trace: every command that ran, the values it received, and what it returned. A draft cannot be published until it validates.
 
 The Trace an agent run demo shows a trace of a running agent.
 
