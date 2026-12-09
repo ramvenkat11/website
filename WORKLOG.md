@@ -4805,3 +4805,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Why Tactet: features merged into one point
 - Ram: the four candidates + model-neutral are features, not the product; merge. Third point of "What problems do we solve?" is now "Agents with what an enterprise needs around them." with a list of five (model-neutral, central control, found by search, open to every client, low cost). html/why.html + md. Rendered .why-intro at 9 widths light+dark, no overflow; looked at 1280 light, 375 dark. Not deployed.
+
+## 2026-12-09 Why Tactet: link removed
+- Ram removed the link "What a Tactet agent is, and is not" under the second list. html + md. Not deployed.
