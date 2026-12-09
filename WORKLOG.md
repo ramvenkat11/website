@@ -4692,3 +4692,8 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - gen/figures.py search-scaling: fourth line "Right agent first, with Jev" (91.9 ... 87.7, purple), legend in two rows, label offsets so 94.1/91.9 and 90.7/87.7 do not collide. Rendered 9 widths light+dark, no overflow; looked at 1280 light, 375 dark.
 - search-settings.html: reranking latency wording follows ("about 0.15 seconds to a typical search").
 - Docs rebuilt. Not deployed.
+
+## 2026-12-08 Docs: new first Search page "Why search?"
+- docsrc/search/why-search.html (toc first in Search; md content/pages/docs/why-search.md): lead, "Why keyword search does not work" and "Why selection by an LLM does not scale" moved unchanged from Search quality, short "What Tactet uses", Sources moved. Search quality lead now points to it; "Semantic search" section stays there.
+- html/search.html + md: two sentences now send the "why" to Why search?. Docs rebuilt (150 pages), sitemap has the page, 0 broken links. Not deployed.
+- Told Ram: home line "An LLM cannot do this at scale. See Search quality." still links to Search quality (home is hand-written; not changed).
