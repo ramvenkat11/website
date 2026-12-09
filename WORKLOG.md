@@ -4713,3 +4713,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-09 Hero third line
 - Ram chose "They work together in chat or a harness." (was "Use them from chat or a harness."). html/index.html + content/pages/index.md. Measured in the hero: one line at 375 and wider, wraps at 360 and 320. Rejected words: Compose ("people know compose music"), Chain, Combine, Stack. Not deployed.
+
+## 2026-12-09 Home section 4 heading and card text
+- Heading "Use agents from a conversation, a harness or your own code" -> "Agents work together in chat or a harness" (Ram: match the hero's third line). The two cards (.u23 .pcard: Agent harness, Create your own) now use the Conversation text format: h3 19px ink, p 16px/500 body colour, links ink 650. html/index.html, styles.css, content/pages/index.md. Rendered #use at 9 widths light+dark, no overflow; looked at 1280 light, 1000 dark, 375 dark. Open: heading no longer names "your own code" though the third card is still there; meta description still says "Use agents in a chat, from a harness or from your own code". Not deployed.
