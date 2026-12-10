@@ -1,7 +1,7 @@
 <p class="lead">The license key connects an agent server to the account. Every request an agent server makes to the cloud service carries the key, and an agent server without a valid key cannot start. An administrator can replace the key without downtime, unless a previous rotation's old key is still in its grace period.</p>
 
 <h2>When to rotate</h2>
-<p>Rotate the key when it may have been exposed, or on the schedule your security policy sets. The key is a credential like any other: keep it in your secret store, pass it to agent servers through <code>TACTET_LICENSE_KEY</code>, and never write it into a script or an agent. See <a href="../getting-started/license-key.html">License key</a> for the two ways an agent server receives it.</p>
+<p>Rotate the key when it may have been exposed, or on the schedule your security policy sets. With <a href="encryption.html">built-in encryption</a>, anyone who obtains the license key can also get the account's encryption key and read the encrypted data. <a href="end-to-end-encryption.html">End-to-end encryption</a> removes that exposure, and we recommend it. The key is a credential like any other: keep it in your secret store, pass it to agent servers through <code>TACTET_LICENSE_KEY</code>, and never write it into a script or an agent. See <a href="../getting-started/license-key.html">License key</a> for the two ways an agent server receives it.</p>
 
 <h2>How a rotation works</h2>
 <ol>
