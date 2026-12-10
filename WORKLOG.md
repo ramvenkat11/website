@@ -4925,3 +4925,9 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-10 License key exposure reworded
 - Ram: "anyone who obtains the license key can read the encrypted data" confuses; a user cannot get another user's conversations. Now on License key rotation, Encryption and End-to-end encryption: an attacker who steals the license key can get the account's key, and can decrypt the stored data if they also obtain it; the license key is held by agent servers, never by users, and a user reads only their own conversations in both modes. Table header "Who can decrypt the stored data", row "An attacker with a stolen license key and the stored data".
 - Docs rebuilt (151). Not deployed.
+
+## 2026-12-10 Stolen license key removed from the encryption pages
+- Ram: encryption exists so Tactet does not see conversations; account credentials protect users from each other; do not talk about a stolen license key anywhere.
+- Removed from License key rotation (the added line), Encryption (built-in and end-to-end sections) and End-to-end encryption (lead, "Why it protects better", table row). "Why it protects better" now argues from who holds the key: Tactet and Google can in principle read under built-in, nobody outside the organization under end-to-end.
+- Left: Encryption > Key rotation "Rotation does not protect data already written under a stolen key" (older text, about the encryption key).
+- Docs rebuilt (151). Not deployed.
