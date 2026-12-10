@@ -74,10 +74,10 @@
 
 <h2 id="built-in-encryption-a-key-managed-by-tactet">Built-in encryption: a key managed by Tactet</h2>
 <p>With <code>encryptionSource</code> set to <code>cloud</code>, Tactet keeps one key per account in a key management service. An agent server fetches the key over TLS when it needs it and keeps it in memory. The agent server encrypts and decrypts; the cloud service stores ciphertext and never decrypts your state. Nothing has to be set up, which is why this is the default.</p>
-<p>Tactet holds the key, so Tactet, and Google as the infrastructure provider, can in principle read what the key protects. An agent server gets the key with the <a href="license-rotation.html">license key</a> alone, so anyone who obtains the license key can get the account's key as well, and read the encrypted data. Guard the license key as you guard the data.</p>
+<p>Tactet holds the key, so Tactet, and Google as the infrastructure provider, can in principle read what the key protects.</p>
 
 <h2 id="end-to-end-encryption-a-key-you-hold">End-to-end encryption: a key you hold</h2>
-<p>With <code>encryptionSource</code> set to <code>client</code>, the key comes from a hook on your agent servers and never leaves your organization. The cloud service cannot hand out a key that it does not hold, so a stolen license key does not expose the stored data. <a href="end-to-end-encryption.html">End-to-end encryption</a> describes what it protects, its limits and how to set it up.</p>
+<p>With <code>encryptionSource</code> set to <code>client</code>, the key comes from a hook on your agent servers and never leaves your organization. Neither Tactet nor Google can read what the key protects. <a href="end-to-end-encryption.html">End-to-end encryption</a> describes what it protects, its limits and how to set it up.</p>
 
 <h2 id="key-rotation">Key rotation</h2>
 <p>An administrator rotates the Tactet-managed key from the License page. Rotation issues a new key for the account, and everything already encrypted stays readable; nothing is re-encrypted. An agent server begins using the new key only when it is restarted. Rotation does not protect data already written under a stolen key; it limits future exposure. Rotation is available at most once every 90 days. If a key is known to be exposed, contact <a href="../support-licensing/support.html">support</a>. With end-to-end encryption, you rotate <a href="end-to-end-encryption.html#key-rotation">your own keys</a>.</p>

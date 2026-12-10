@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>End-to-end encryption — Tactet docs</title>
-<meta name="description" content="With end-to-end encryption, the key that encrypts an account&#x27;s data comes from your organization and never reaches Tactet. Nobody outside your organization c…">
+<meta name="description" content="With end-to-end encryption, the key that encrypts an account&#x27;s data comes from your organization and never reaches Tactet. Nobody outside your organization, …">
 <link rel="canonical" href="https://tactet.com/docs/security/end-to-end-encryption.html">
 <meta property="og:title" content="End-to-end encryption — Tactet docs">
-<meta property="og:description" content="With end-to-end encryption, the key that encrypts an account&#x27;s data comes from your organization and never reaches Tactet. Nobody outside your organization c…">
+<meta property="og:description" content="With end-to-end encryption, the key that encrypts an account&#x27;s data comes from your organization and never reaches Tactet. Nobody outside your organization, …">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/security/end-to-end-encryption.html">
 <meta property="og:image" content="https://tactet.com/images/og16.png">
@@ -68,17 +68,16 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../security/index.html'>Security and privacy</a></div>
     <article class="docs-article">
       <h1>End-to-end encryption</h1>
-      <p class="lead">With end-to-end encryption, the key that encrypts an account's data comes from your organization and never reaches Tactet. Nobody outside your organization can read the conversations, memories and const that the cloud service stores, even with a stolen license key. We recommend end-to-end encryption for every account whose conversations and memories are sensitive.</p>
+      <p class="lead">With end-to-end encryption, the key that encrypts an account's data comes from your organization and never reaches Tactet. Nobody outside your organization, Tactet included, can read the conversations, memories and const that the cloud service stores. We recommend end-to-end encryption for every account whose conversations and memories are sensitive.</p>
 
 <h2 id="why-it-protects-better">Why it protects better</h2>
-<p>With <a href="encryption.html">built-in encryption</a>, Tactet keeps the account's key, and an agent server gets it from the cloud service with the <a href="license-rotation.html">license key</a> alone, without a user signing in. Anyone who obtains the license key can therefore get the account's key as well, and read the encrypted data.</p>
-<p>With end-to-end encryption, the key comes from a hook of your own that runs on your agent servers. The cloud service never holds the key and cannot hand it out. A stolen license key cannot obtain it, and the stored data stays unreadable even to someone who also obtains the ciphertext.</p>
+<p>Encryption exists so that the cloud service stores your conversations without being able to read them. With <a href="encryption.html">built-in encryption</a>, Tactet keeps the account's key and gives it to your agent servers. The cloud service never decrypts your data, but Tactet holds the key, so Tactet, and Google as the infrastructure provider, can in principle read what the key protects.</p>
+<p>With end-to-end encryption, the key comes from a hook of your own that runs on your agent servers. The cloud service never holds the key and cannot hand it out, so the stored data is unreadable to everyone outside your organization.</p>
 <div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Who can read the encrypted data</th><th>Built&#8209;in</th><th>End&#8209;to&#8209;end</th></tr></thead>
+<thead><tr><th>Who can decrypt the stored data</th><th>Built&#8209;in</th><th>End&#8209;to&#8209;end</th></tr></thead>
 <tbody>
 <tr><td>Your agent servers</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Tactet, and Google as the infrastructure provider</td><td>In principle</td><td>No</td></tr>
-<tr><td>Someone who holds a stolen license key</td><td>Yes</td><td>No</td></tr>
 <tr><td>Someone who controls an agent server host</td><td>Yes</td><td>Yes</td></tr>
 </tbody></table></div>
 
