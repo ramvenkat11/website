@@ -4917,3 +4917,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Links repointed: hooks/secrets-and-encryption, const, what-is-tactet, gui/operations, data-privacy, conversation-state, html/index.html (old anchor #end-to-end-a-key-you-hold).
 - Built 151 pages; 172 pages, 0 broken links/anchors. Rendered figure, page and table at 9 widths light and dark.
 - Not deployed. Open for Ram: "Tactet cannot recover data whose key is lost" is my deduction; License key rotation page does not yet mention the exposure.
+
+## 2026-12-10 End-to-end encryption: Ram's three answers
+- "Tactet cannot recover data whose key is lost." now bold. Hook key source: key management service only, no other methods named (step 1 and the limits bullet). License key rotation page: line on the exposure under built-in encryption, with links and the recommendation.
+- Docs rebuilt (151). Not deployed.
