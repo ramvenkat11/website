@@ -4921,3 +4921,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-10 End-to-end encryption: Ram's three answers
 - "Tactet cannot recover data whose key is lost." now bold. Hook key source: key management service only, no other methods named (step 1 and the limits bullet). License key rotation page: line on the exposure under built-in encryption, with links and the recommendation.
 - Docs rebuilt (151). Not deployed.
+
+## 2026-12-10 License key exposure reworded
+- Ram: "anyone who obtains the license key can read the encrypted data" confuses; a user cannot get another user's conversations. Now on License key rotation, Encryption and End-to-end encryption: an attacker who steals the license key can get the account's key, and can decrypt the stored data if they also obtain it; the license key is held by agent servers, never by users, and a user reads only their own conversations in both modes. Table header "Who can decrypt the stored data", row "An attacker with a stolen license key and the stored data".
+- Docs rebuilt (151). Not deployed.
