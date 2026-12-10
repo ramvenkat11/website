@@ -4895,3 +4895,9 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-09 Third full pass ("don't nitpick")
 - Mechanical checks clean. Three review agents with a high bar: web pages 1 finding, docs A clean, docs B 2 findings. Fixed: focused-agents.html link text "Tactet agents" -> "Focused agents" (+md); "Every HTTP call goes through a connection pool" on controlled-execution and runtime/index -> LLM calls and api commands (MCP uses no pool); trace-and-validation "the notes of the profiles the draft uses".
 - Verified in cloud service code (draftwriter.py): Build with AI gets each prompt's name, scope and doc, never its text; docs are right; memory updated. Web line "the draft with its prompts" left as Ram's wording. Not deployed.
+
+## 2026-12-10 Tagline: "A complete platform for focused AI agents"
+- Ram asked to see it. Changed: home hero h1, home title and og:title, footer line on all 20 web pages, content/pages/index.md.
+- Left as is: og:image:alt on every page (describes og15.png, which still carries the old line), gen/ogcard.py, the "Tactet is a platform for focused AI agents" sentences (home and About descriptions, About first paragraph).
+- Rendered hero and footer at 9 widths, light and dark. Hero heading is one line from 700 up, two balanced lines at 320 to 412. No overflow.
+- Not deployed. Next: Ram decides whether to keep it, and whether the og image and the "Tactet is a platform…" sentences follow.
