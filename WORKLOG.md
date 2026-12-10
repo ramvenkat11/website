@@ -4901,3 +4901,10 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Left as is: og:image:alt on every page (describes og15.png, which still carries the old line), gen/ogcard.py, the "Tactet is a platform for focused AI agents" sentences (home and About descriptions, About first paragraph).
 - Rendered hero and footer at 9 widths, light and dark. Hero heading is one line from 700 up, two balanced lines at 320 to 412. No overflow.
 - Not deployed. Next: Ram decides whether to keep it, and whether the og image and the "Tactet is a platform…" sentences follow.
+
+## 2026-12-10 "complete" carried through the sentence, the og card and the alt text
+- Ram: change all of them; og card may be two lines, back at its earlier size.
+- "Tactet is a complete platform for focused AI agents": home meta description and og:description, About meta description, og:description and first paragraph, content/pages/about.md, docsrc/introduction/what-is-tactet.html lead.
+- New card html/images/og16.png from gen/ogcard.py: "A complete platform / for focused AI agents", two lines at 72px (widest 735 of 1006). Looked at it. og15.png left in place, unreferenced.
+- og:image -> og16.png and og:image:alt "Tactet, a complete platform for focused AI agents." on the 20 web pages and in gen/build.py; docs rebuilt (150 pages). 170 pages reference og16.png; no old wording left.
+- Not deployed. og16.png must be uploaded together with the pages.
