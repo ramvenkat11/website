@@ -122,6 +122,7 @@ TOC = [
         ("license-rotation", "License key rotation"),
         ("secret-vault", "Secret vault"),
         ("encryption", "Encryption"),
+        ("end-to-end-encryption", "End-to-end encryption"),
         ("data-privacy", "Data privacy"),
         ("multiple-environments", "Running multiple environments"),
     ]),

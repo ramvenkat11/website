@@ -1,6 +1,6 @@
 # About
 
-Tactet is a platform for focused AI agents. Developers build, validate and publish agents on it using the built-in development environment. The platform runs each agent in a controlled runtime. Users across the organization use the agents from a browser, a chat app, an agent harness, or through other custom applications and orchestrators built on the platform.
+Tactet is a complete platform for focused AI agents. Developers build, validate and publish agents on it using the built-in development environment. The platform runs each agent in a controlled runtime. Users across the organization use the agents from a browser, a chat app, an agent harness, or through other custom applications and orchestrators built on the platform.
 
 
 ## Company

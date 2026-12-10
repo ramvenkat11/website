@@ -1,25 +1,16 @@
-<p class="lead">Tactet encrypts the const, the conversation state, the conversation title and the long-term memories before they are stored; see <a href="data-privacy.html">Data privacy</a>. You can switch to end-to-end encryption, where only your organization holds the key.</p>
+<p class="lead">Tactet encrypts the const, the conversation state, the conversation title and the long-term memories before they are stored; see <a href="data-privacy.html">Data privacy</a>. Built-in encryption works without setup, with a key that Tactet manages. With <a href="end-to-end-encryption.html">end-to-end encryption</a>, only your organization holds the key, and we recommend it for every account whose conversations and memories are sensitive.</p>
 <!--figure:encryption-->
 
 
-<h2>Default: a key managed by Tactet</h2>
-<p>With <code>encryptionSource</code> set to <code>cloud</code>, Tactet keeps one key per account in a key management service. An agent server fetches the key over TLS when it needs it and keeps it in memory. The agent server encrypts and decrypts; the cloud service stores ciphertext and never decrypts your state. Nothing has to be set up, which is why this is the default. Tactet holds the key, so Tactet, and Google as the infrastructure provider, can in principle read what the key protects.</p>
+<h2>Built-in encryption: a key managed by Tactet</h2>
+<p>With <code>encryptionSource</code> set to <code>cloud</code>, Tactet keeps one key per account in a key management service. An agent server fetches the key over TLS when it needs it and keeps it in memory. The agent server encrypts and decrypts; the cloud service stores ciphertext and never decrypts your state. Nothing has to be set up, which is why this is the default.</p>
+<p>Tactet holds the key, so Tactet, and Google as the infrastructure provider, can in principle read what the key protects. An agent server gets the key with the <a href="license-rotation.html">license key</a> alone, so anyone who obtains the license key can get the account's key as well, and read the encrypted data. Guard the license key as you guard the data.</p>
 
-<h2>End-to-end: a key you hold</h2>
-<p>With <code>encryptionSource</code> set to <code>client</code>, the key never leaves your organization, and nobody outside it can read the state.</p>
-<ol>
-  <li>Write an async Python function that takes a key name and returns the key for that name, as 16, 24 or 32 bytes. The function may read a file, an environment variable or a key management service; anything reachable from the agent server works.</li>
-  <li>Name the function as the <code>encryptionKey</code> <a href="../hooks/secrets-and-encryption.html">hook</a>, by its dotted path, for example <code>mycompany.keys.get_key</code>. Install it on every agent server. Each agent server imports it at startup and refuses to run agents until a failed import is fixed.</li>
-  <li>List the keys in <code>keys</code>, each with a name and a creation time. The <strong>last</strong> key in the list is the current key. A name may contain letters, digits and <code>_ - . : /</code>, and must start and end with a letter or digit, so an AWS key ARN or alias and a GCP KMS key path are valid names.</li>
-</ol>
-<p>The Secrets &amp; encryption page refuses to save <code>client</code> until the hook is set, and saving calls the hook once with the current key's name. The save is refused when the hook fails or returns anything but a key of those sizes. From then on the agent server calls your function for every key it needs. The settings are listed below.</p>
+<h2>End-to-end encryption: a key you hold</h2>
+<p>With <code>encryptionSource</code> set to <code>client</code>, the key comes from a hook on your agent servers and never leaves your organization. The cloud service cannot hand out a key that it does not hold, so a stolen license key does not expose the stored data. <a href="end-to-end-encryption.html">End-to-end encryption</a> describes what it protects, its limits and how to set it up.</p>
 
 <h2>Key rotation</h2>
-<p>Every encrypted value records the name of the key that encrypted it, so several keys can be in use at once. With client-held keys, rotation is adding a new key at the end of the list. The new key encrypts everything from then on. The older keys stay in the list, so that state encrypted under them can still be read; nothing already stored is re-encrypted. An old key is needed for as long as anything encrypted under it is still alive: the <a href="../support-licensing/account-limits.html">retention period</a> of a conversation (a pinned conversation is kept indefinitely), and a year after its last use in a query for a long-term memory (or until the agent that stored it is deleted).</p>
-<p>With the default setting, an administrator rotates the Tactet-managed key from the License page. Rotation issues a new key for the account, and everything already encrypted stays readable; nothing is re-encrypted. An agent server begins using the new key only when it is restarted. Rotation does not protect data already written under a stolen key; it limits future exposure. Rotation is available at most once every 90 days. If a key is known to be exposed, contact <a href="../support-licensing/support.html">support</a>.</p>
-
-<h2>Switching to end-to-end encryption</h2>
-<p>Switch before the account holds important data. State encrypted under the Tactet-managed key stays readable after the switch, and new state is encrypted under your key.</p>
+<p>An administrator rotates the Tactet-managed key from the License page. Rotation issues a new key for the account, and everything already encrypted stays readable; nothing is re-encrypted. An agent server begins using the new key only when it is restarted. Rotation does not protect data already written under a stolen key; it limits future exposure. Rotation is available at most once every 90 days. If a key is known to be exposed, contact <a href="../support-licensing/support.html">support</a>. With end-to-end encryption, you rotate <a href="end-to-end-encryption.html#key-rotation">your own keys</a>.</p>
 
 <h2>What is encrypted</h2>
 <p>See <a href="data-privacy.html">Data privacy</a> for the full list. The cipher is AES-GCM, and transport between the agent server and the cloud service is always TLS.</p>

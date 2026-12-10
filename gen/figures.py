@@ -640,7 +640,7 @@ def _roles():
 @figure("encryption")
 def _encryption():
     f = Fig("encryption", 250, "Two ways to hold the encryption key")
-    f.group(20, 20, 330, 210, "CLOUD-MANAGED (DEFAULT)")
+    f.group(20, 20, 330, 210, "BUILT-IN (DEFAULT)")
     f.box(40, 60, 130, 50, "agent server", kind="dark", size=12)
     f.box(210, 60, 120, 50, "cloud service", "key per account", kind="accent")
     f.arrow(170, 78, 210, 78, both=True)
@@ -648,7 +648,7 @@ def _encryption():
     f.arrow(105, 110, 105, 150)
     f.box(40, 150, 130, 50, "AES-GCM", "encrypts state", kind="card", size=12)
     f.arrow(170, 175, 270, 120, "ciphertext only", dashed=True)
-    f.group(370, 20, 330, 210, "END-TO-END (CLIENT)")
+    f.group(370, 20, 330, 210, "END-TO-END")
     f.box(390, 60, 130, 50, "agent server", kind="dark", size=12)
     f.box(560, 60, 120, 50, "encryptionKey", "hook", kind="card", size=12)
     f.arrow(520, 78, 560, 78, both=True)

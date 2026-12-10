@@ -1,0 +1,37 @@
+<p class="lead">With end-to-end encryption, the key that encrypts an account's data comes from your organization and never reaches Tactet. Nobody outside your organization can read the conversations, memories and const that the cloud service stores, even with a stolen license key. We recommend end-to-end encryption for every account whose conversations and memories are sensitive.</p>
+
+<h2>Why it protects better</h2>
+<p>With <a href="encryption.html">built-in encryption</a>, Tactet keeps the account's key, and an agent server gets it from the cloud service with the <a href="license-rotation.html">license key</a> alone, without a user signing in. Anyone who obtains the license key can therefore get the account's key as well, and read the encrypted data.</p>
+<p>With end-to-end encryption, the key comes from a hook of your own that runs on your agent servers. The cloud service never holds the key and cannot hand it out. A stolen license key cannot obtain it, and the stored data stays unreadable even to someone who also obtains the ciphertext.</p>
+<div class="tablewrap"><table class="fields nums">
+<thead><tr><th>Who can read the encrypted data</th><th>Built&#8209;in</th><th>End&#8209;to&#8209;end</th></tr></thead>
+<tbody>
+<tr><td>Your agent servers</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Tactet, and Google as the infrastructure provider</td><td>In principle</td><td>No</td></tr>
+<tr><td>Someone who holds a stolen license key</td><td>Yes</td><td>No</td></tr>
+<tr><td>Someone who controls an agent server host</td><td>Yes</td><td>Yes</td></tr>
+</tbody></table></div>
+
+<h2>What it covers</h2>
+<p>End-to-end encryption covers the same data as built-in encryption: the conversation state, the conversation title, the long-term memories and the const. Agent code, prompts, agent titles and descriptions, and profiles are stored in plain form in both modes, so anyone who can read the cloud service's storage can see which agents an account has and what they do. Text that must stay private belongs in the <a href="../agent-definition/const.html">const</a>. <a href="data-privacy.html">Data privacy</a> lists where every kind of data goes.</p>
+
+<h2>Limits to understand</h2>
+<ul>
+  <li><strong>The agent server host.</strong> End-to-end encryption keeps the key out of the cloud service. Whoever controls a machine where the hook runs can still reach the key, so protect your agent servers as you protect the data.</li>
+  <li><strong>Where the hook gets the key.</strong> The protection is as strong as the place the key comes from. Read the key from your organization's key management service or hardware security module. A key read from a file or an environment variable on the agent server is protected only as well as that machine.</li>
+  <li><strong>Data written earlier.</strong> Your key protects what is written after the switch. Data written under built-in encryption stays under the Tactet-managed key.</li>
+</ul>
+
+<h2>Setting it up</h2>
+<ol>
+  <li>Write an async Python function that takes a key name and returns the key for that name, as 16, 24 or 32 bytes.</li>
+  <li>Name the function as the <code>encryptionKey</code> <a href="../hooks/secrets-and-encryption.html">hook</a>, by its dotted path, for example <code>mycompany.keys.get_key</code>. Install it on every agent server. Each agent server imports it at startup and refuses to run agents until a failed import is fixed.</li>
+  <li>In the UI under Operations &gt; Secrets &amp; encryption, set <code>encryptionSource</code> to <code>client</code> and list the keys in <code>keys</code>, each with a name and a creation time. The <strong>last</strong> key in the list is the current key. A name may contain letters, digits and <code>_ - . : /</code>, and must start and end with a letter or digit, so an AWS key ARN or alias and a GCP KMS key path are valid names.</li>
+</ol>
+<p>The Secrets &amp; encryption page refuses to save <code>client</code> until the hook is set, and saving calls the hook once with the current key's name. The save is refused when the hook fails or returns anything but a key of those sizes. From then on the agent server calls your function for every key it needs. <a href="encryption.html#settings">Encryption</a> lists the settings.</p>
+
+<h2>Switching from built-in encryption</h2>
+<p>Switch before the account holds sensitive data. State encrypted under the Tactet-managed key stays readable after the switch, and new state is encrypted under your key.</p>
+
+<h2>Key rotation</h2>
+<p>Every encrypted value records the name of the key that encrypted it, so several keys can be in use at once. Rotation is adding a new key at the end of the list. The new key encrypts everything from then on. The older keys stay in the list, so that state encrypted under them can still be read; nothing already stored is re-encrypted. An old key is needed for as long as anything encrypted under it is still alive: the <a href="../support-licensing/account-limits.html">retention period</a> of a conversation (a pinned conversation is kept indefinitely), and a year after its last use in a query for a long-term memory (or until the agent that stored it is deleted). Keep every listed key available to the hook for that long, because Tactet cannot recover data whose key is lost.</p>
