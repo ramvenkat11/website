@@ -4908,3 +4908,12 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - New card html/images/og16.png from gen/ogcard.py: "A complete platform / for focused AI agents", two lines at 72px (widest 735 of 1006). Looked at it. og15.png left in place, unreferenced.
 - og:image -> og16.png and og:image:alt "Tactet, a complete platform for focused AI agents." on the 20 web pages and in gen/build.py; docs rebuilt (150 pages). 170 pages reference og16.png; no old wording left.
 - Not deployed. og16.png must be uploaded together with the pages.
+
+## 2026-12-10 New docs page: End-to-end encryption
+- Ram: separate topic for end-to-end encryption, moved out of Encryption; the default mode is called "built-in"; say why e2e protects better and recommend it. Facts from the agent server session (license key alone obtains the account key in cloud mode; limits: host compromise, hook key source, plain-form agent code, only data written after the switch).
+- New docsrc/security/end-to-end-encryption.html (toc after Encryption): why it protects better (+ who-can-read table), what it covers, limits, setup, switching, key rotation.
+- docsrc/security/encryption.html now covers built-in encryption, a short e2e section with the recommendation, Tactet-managed key rotation (#key-rotation kept), what is encrypted, settings.
+- Figure "encryption": group labels now "BUILT-IN (DEFAULT)" and "END-TO-END".
+- Links repointed: hooks/secrets-and-encryption, const, what-is-tactet, gui/operations, data-privacy, conversation-state, html/index.html (old anchor #end-to-end-a-key-you-hold).
+- Built 151 pages; 172 pages, 0 broken links/anchors. Rendered figure, page and table at 9 widths light and dark.
+- Not deployed. Open for Ram: "Tactet cannot recover data whose key is lost" is my deduction; License key rotation page does not yet mention the exposure.
