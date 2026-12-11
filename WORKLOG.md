@@ -5001,3 +5001,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-11 — Home copy edits by Ram applied
 - Ram edited content/pages/index.md (AI writes; "Search matches" heading; Conversation card; How the platform works: stateless server, a few hundred users / thousands; Observability; Integration order). Fixed two usage points in the md ("through shared", comma before "or from Python expressions") and applied the same text to html/index.html, plus meta/og description ("Search matches").
 - State: local only, not deployed. Other pages still say "Search routes" where they did before (not touched).
+- Observability card last line is now "Drill down to the version and the command that failed." (html/index.html and content/pages/index.md). Local only.
