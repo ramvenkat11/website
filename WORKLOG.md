@@ -4975,3 +4975,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-10 Home Change control card
 - Ram: removed ", so the same agent runs in dev and prod." The card ends "Profiles and prompts live outside the agent code." html/index.html and content/pages/index.md. Not deployed.
+
+## 2026-12-10 Home Access control card: Ram's order
+- Ram gave the order: "Built-in authentication and single sign-on. Service accounts for bots and scripts. Five roles, from user to owner. Groups decide which agents each user can find and run." (service accounts "if space permits": it does, 4 lines at 1280, never taller than the tallest card at any width). html/index.html, content/pages/index.md, content/home_links.md. Not deployed.
