@@ -9,7 +9,7 @@ Agents that are consistent, like a program. The steps of an agent are fixed and 
 Agents with what an enterprise needs around them. The platform provides these for every agent:
 
 - Model-neutral. Each LLM step names its own model, from any vendor, including open models that you host.
-- Central control. Credentials, access rules and a record of every run stay in one place.
+- Central access to systems. Agents reach your enterprise systems from one central place, not from each person's laptop.
 - Access by group. Each user finds and runs only the agents that their groups allow.
 - Found by search. Users ask for what they need, and the right agent runs.
 - Open to every client. Chat, an agent harness and your own applications use the same agents.

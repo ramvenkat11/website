@@ -28,7 +28,7 @@ An agent must be validated before it can be published. Validation has two parts:
 - **Time.** A run that passes its time limit is stopped, and a call in progress is canceled. The user reads: "This request took longer than this agent's time limit allows."
 - **LLM cost.** After every LLM call, the agent server adds the cost of the call to the run's total. When the total passes the limit, the run stops and the user is told why.
 - **Loops and database rows.** Account-wide runtime limits cap how many times a loop may iterate and how many rows a database call may return. A run that passes either one fails.
-- **Connections.** Every HTTP call goes through a connection pool that development leads size.
+- **Connections.** Every LLM call and every `api` command goes through a connection pool that development leads size.
 - **Separation between agents.** An agent does not call another agent, and its variables belong to it. The conversation is the only channel between agents.
 - **Approval by the user.** Where a developer requires it, an agent pauses, asks the user, and continues only after the answer.
 

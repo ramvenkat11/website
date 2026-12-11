@@ -76,7 +76,7 @@
 <p>Capacity grows by adding agent servers behind a load balancer. The agent servers keep themselves in sync: each one picks up a change to the configuration or to a profile before its next agent run; see <a href="../runtime/overview.html">Runtime sync</a>. A load balancer checks an agent server with <a href="../system-management/agent-servers.html#health"><code>GET /health</code></a>, which the agent server answers by itself, without sign-in. See <a href="../system-management/agent-servers.html#running-many-agent-servers">Running many agent servers</a>.</p>
 
 <h2 id="what-one-agent-server-carries">What one agent server carries</h2>
-<p>In a load test, one agent server ran on a Google Cloud machine with 2 vCPUs, and the number of agents running on it at the same time was raised step by step. The agent server used one core, and the second vCPU was left to the operating system. The load was 10 published agents that call an LLM, run by 30 users in three-turn conversations against the cloud service.</p>
+<p>In a load test, one agent server ran on a Google Cloud machine with 2 vCPUs, and the number of agents running on it at the same time was raised step by step. The agent server used one core, and the second vCPU was left to the operating system. The load was 10 published agents that call an LLM, run against the cloud service by 30 users. Each user ran a few agents at a time, in three-turn conversations.</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Agents at once</th><th>Runs per second</th><th>Median time added</th><th>Failed runs</th></tr></thead>
 <tbody>
@@ -84,6 +84,7 @@
 <tr><td>25</td><td>7.5</td><td>0.28 s</td><td>0</td></tr>
 <tr><td>50</td><td>14.7</td><td>0.31 s</td><td>0</td></tr>
 <tr><td>80</td><td>23.8</td><td>0.32 s</td><td>0</td></tr>
+<tr><td>90</td><td>26.1</td><td>0.35 s</td><td>0</td></tr>
 <tr><td>100</td><td>26.2</td><td>0.60 s</td><td>0</td></tr>
 </tbody></table></div>
 <p>The time added is what Tactet added to each run: everything except the LLM's own time to answer. It includes the agent server's work and its calls to the cloud service.</p>

@@ -92,8 +92,8 @@
 <tr><td><code>src/shared/orvalFetcher.ts</code></td><td>The fetcher: the single function every generated call goes through.</td></tr>
 </tbody></table></div>
 <p>A function has the name of the last part of its path. <code>/api/exec/search</code> is <code>search()</code>, and <code>getSearchUrl()</code> returns the path. A function takes the request model of its endpoint and returns the response model, so the compiler rejects a field the endpoint does not declare.</p>
-<figure class=code data-lang=ts><div class=bar><span>Search, then run the best match</span></div><pre><code>import { search, execAgent } from &quot;./api/tactet&quot;;
-import type { ExecuteAgentModel } from &quot;./api/tactet.schemas&quot;;
+<figure class=code data-lang=ts><div class=bar><span>Search, then run the best match</span></div><pre><code>import { search, execAgent } from &quot;./orval/tactet&quot;;
+import type { ExecuteAgentModel } from &quot;./orval/tactet.schemas&quot;;
 
 async function ask(request: string, convid?: string) {
   const found = await search({ request });
@@ -117,7 +117,7 @@ async function ask(request: string, convid?: string) {
 <p>There are two ways to get the generated client.</p>
 <ul>
   <li><strong>Copy it.</strong> Take <code>src/orval/tactet.ts</code> and <code>src/orval/tactet.schemas.ts</code> from the UI repository. The first lines of <code>tactet.ts</code> name the schema version they were generated from. Use this when that version is the version of your agent server.</li>
-  <li><strong>Generate it.</strong> Run Orval on the schema of your own agent server. The UI repository holds the generated files but not the Orval configuration, so add the two files below.</li>
+  <li><strong>Generate it.</strong> Run Orval on the schema of your own agent server. The UI repository holds the generated files but not the Orval configuration, so add the two files below. They write the client to <code>src/api/</code> in your project.</li>
 </ul>
 <figure class=code data-lang=bash><pre><code><span class=ps1>$ </span>npm install --save-dev orval
 <span class=ps1>$ </span>curl http://127.0.0.1:9020/openapi.json &gt; openapi.json

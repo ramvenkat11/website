@@ -25,8 +25,8 @@ $ git clone https://github.com/tactet-ai/ui.git
 </tbody></table></div>
 <p>A function has the name of the last part of its path. <code>/api/exec/search</code> is <code>search()</code>, and <code>getSearchUrl()</code> returns the path. A function takes the request model of its endpoint and returns the response model, so the compiler rejects a field the endpoint does not declare.</p>
 <x-code lang="ts" title="Search, then run the best match">
-import { search, execAgent } from "./api/tactet";
-import type { ExecuteAgentModel } from "./api/tactet.schemas";
+import { search, execAgent } from "./orval/tactet";
+import type { ExecuteAgentModel } from "./orval/tactet.schemas";
 
 async function ask(request: string, convid?: string) {
   const found = await search({ request });
@@ -51,7 +51,7 @@ async function ask(request: string, convid?: string) {
 <p>There are two ways to get the generated client.</p>
 <ul>
   <li><strong>Copy it.</strong> Take <code>src/orval/tactet.ts</code> and <code>src/orval/tactet.schemas.ts</code> from the UI repository. The first lines of <code>tactet.ts</code> name the schema version they were generated from. Use this when that version is the version of your agent server.</li>
-  <li><strong>Generate it.</strong> Run Orval on the schema of your own agent server. The UI repository holds the generated files but not the Orval configuration, so add the two files below.</li>
+  <li><strong>Generate it.</strong> Run Orval on the schema of your own agent server. The UI repository holds the generated files but not the Orval configuration, so add the two files below. They write the client to <code>src/api/</code> in your project.</li>
 </ul>
 <x-code lang="bash">
 $ npm install --save-dev orval

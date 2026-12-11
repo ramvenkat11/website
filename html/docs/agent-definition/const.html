@@ -113,37 +113,25 @@
 <p>Like the prompts, the const belongs to the draft: make a draft from the agent, change the const, validate and publish. A publish that changes only the const keeps the agent's version, and the agent's next run uses the new values. See <a href="../development/publishing.html">Publishing</a>.</p>
 
 <h2 id="a-complete-example">A complete example</h2>
-<p>A support agent that answers in the customer's language, about the right product, with or without a photo of the device. The photo, when there is one, arrives as a base64 input named <code>photo</code> alongside the request.</p>
+<p>A support agent that answers in the customer's language, about the right product.</p>
 <figure class=code data-lang=jsonc><div class=bar><span>Agent code</span></div><pre><code>{
   <span class=key>&quot;functions&quot;</span>: {
     <span class=key>&quot;main&quot;</span>: {
       <span class=key>&quot;commands&quot;</span>: {
-        <span class=key>&quot;if&quot;</span>: {
-          <span class=key>&quot;condition&quot;</span>: <span class=str>&quot;{ &#x27;photo&#x27; in sys.inputs }&quot;</span>,
-          <span class=key>&quot;then&quot;</span>: { <span class=key>&quot;llm&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;anthropic_mini&quot;</span>, <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;with_photo&quot;</span> } },
-          <span class=key>&quot;else&quot;</span>: { <span class=key>&quot;llm&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;anthropic_mini&quot;</span>, <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;chat&quot;</span> } }
-        },
+        <span class=key>&quot;llm&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;anthropic_mini&quot;</span>, <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;chat&quot;</span> },
         <span class=key>&quot;output&quot;</span>: <span class=str>&quot;{ result }&quot;</span>
       }
     }
   }
 }</code></pre></figure>
-<h3 id="prompts">Prompts</h3>
+<h3 id="prompt">Prompt</h3>
 <div class="tablewrap"><table class="fields">
 <tbody>
 <tr><td>Name</td><td><code>chat</code></td></tr>
 <tr><td>System</td><td><code>{ 'You support ' + const.product + '. Reply in ' + const.language + ', in at most ' + str(const.maxItems) + ' sentences.' }</code></td></tr>
 <tr><td>User</td><td><code>{ sys.request }</code></td></tr>
 <tr><td>Scope</td><td><code>agent</code></td></tr>
-<tr><td>Doc</td><td>Text questions from the customer.</td></tr>
-</tbody></table></div>
-<div class="tablewrap"><table class="fields">
-<tbody>
-<tr><td>Name</td><td><code>with_photo</code></td></tr>
-<tr><td>System</td><td><code>{ 'You support ' + const.product + '. Describe what you see, then answer. Reply in ' + const.language + '.' }</code></td></tr>
-<tr><td>User</td><td><code>{ [sys.request, {'contentType': 'image', 'data': sys.inputs['photo'], 'mimeType': 'image/jpeg'}] }</code></td></tr>
-<tr><td>Scope</td><td><code>agent</code></td></tr>
-<tr><td>Doc</td><td>Questions that come with a photo of the device.</td></tr>
+<tr><td>Doc</td><td>Questions from the customer.</td></tr>
 </tbody></table></div>
 <figure class=code data-lang=jsonc><div class=bar><span>Const</span></div><pre><code>{
   <span class=key>&quot;product&quot;</span>: <span class=str>&quot;Acme Router X2&quot;</span>,
@@ -152,14 +140,14 @@
 }</code></pre></figure>
 <ul>
   <li>Validation checks that <code>const.product</code>, <code>const.language</code> and <code>const.maxItems</code> exist.</li>
-  <li>Both prompts use the <code>agent</code> scope, so this agent remembers its own conversation with the customer, and other agents in the conversation keep theirs.</li>
+  <li>The prompt uses the <code>agent</code> scope, so this agent remembers its own conversation with the customer, and other agents in the conversation keep theirs.</li>
   <li>Changing the product or the language later is a const-only publish: the agent's logic stays as it is, and the next run uses the new values.</li>
 </ul>
 
     </article>
     <nav class=prevnext><a class=prev href='../agent-definition/prompts.html'><small>Previous</small>Prompts</a><a class=next href='../agent-definition/variables.html'><small>Next</small>Variables</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#where-the-const-can-be-used'>Where the const can be used</a></li><li class=l2><a href='#read-only-and-fresh-for-every-run'>Read-only, and fresh for every run</a></li><li class=l2><a href='#encrypted'>Encrypted</a></li><li class=l2><a href='#validation'>Validation</a></li><li class=l2><a href='#size'>Size</a></li><li class=l2><a href='#changing-the-const-of-a-published-agent'>Changing the const of a published agent</a></li><li class=l2><a href='#a-complete-example'>A complete example</a></li><li class=l3><a href='#prompts'>Prompts</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#where-the-const-can-be-used'>Where the const can be used</a></li><li class=l2><a href='#read-only-and-fresh-for-every-run'>Read-only, and fresh for every run</a></li><li class=l2><a href='#encrypted'>Encrypted</a></li><li class=l2><a href='#validation'>Validation</a></li><li class=l2><a href='#size'>Size</a></li><li class=l2><a href='#changing-the-const-of-a-published-agent'>Changing the const of a published agent</a></li><li class=l2><a href='#a-complete-example'>A complete example</a></li><li class=l3><a href='#prompt'>Prompt</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

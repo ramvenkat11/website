@@ -113,7 +113,7 @@
         <p><b>Time.</b> A run that passes its time limit is stopped, and a call in progress is canceled. The user reads: &ldquo;This request took longer than this agent&rsquo;s time limit allows.&rdquo;</p>
         <p><b>LLM cost.</b> After every LLM call, the agent server adds the cost of the call to the run&rsquo;s total. When the total passes the limit, the run stops and the user is told why.</p>
         <p><b>Loops and database rows.</b> Account-wide <a href="docs/runtime/runtime-limits.html">runtime limits</a> cap how many times a loop may iterate and how many rows a database call may return. A run that passes either one fails.</p>
-        <p><b>Connections.</b> Every HTTP call goes through a <a href="docs/runtime/connection-pools.html">connection pool</a> that development leads size.</p>
+        <p><b>Connections.</b> Every LLM call and every <code>api</code> command goes through a <a href="docs/runtime/connection-pools.html">connection pool</a> that development leads size.</p>
         <p><b>Separation between agents.</b> An agent does not call another agent, and its variables belong to it. The conversation is the only channel between agents.</p>
         <p><b>Approval by the user.</b> Where a developer requires it, an agent pauses, <a href="docs/commands/ask.html">asks the user</a>, and continues only after the answer.</p>
         <p>The time limit and the LLM cost limit cannot be caught or bypassed by the agent&rsquo;s own error handling.</p>

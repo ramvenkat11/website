@@ -130,21 +130,21 @@
 <p>The output of an <code>llm</code> step can also vary, as any model call does.</p>
 
 <h3 id="10-every-run-is-recorded-in-one-place">10. Every run is recorded in one place</h3>
-<p>Tactet <a href="../reports/index.html">records every run</a>: who requested it, what ran, how long it took, what failed, and what the LLM calls cost. <a href="../reports/cost.html">Reports</a> show these per agent, per version and per user. Cost is computed from the prices set in each LLM profile. A run started from the agent harness appears under the user's name, beside runs from the UI and the bots.</p>
+<p>Tactet <a href="../reports/index.html">records every run</a>: who requested it, what ran, how long it took, what failed, and what the LLM calls cost. The reports show these per agent, per version and per user. Cost is computed from the prices set in each LLM profile. A run started from the agent harness appears under the user's name, beside runs from the UI and the bots.</p>
 <p>Claude Code can <a href="https://code.claude.com/docs/en/monitoring-usage" target="_blank" rel="noopener">export OpenTelemetry metrics and events</a> to a collector you operate: model requests with tokens and cost, tool calls and skill activations, attributed to a user. It is opt-in, and the names of user-configured MCP servers and tools are withheld unless detail logging is on.</p>
 <p>That is a record of model and tool activity in a session. Tactet's record is of the business action: which agent, which version, for whom, with what result.</p>
 
 <h2 id="reach">Reach</h2>
 
 <h3 id="11-publish-once-for-every-user-and-harness">11. Publish once, for every user and harness</h3>
-<p>A new agent is available to every user its groups allow as soon as it is published and described. Nothing is installed on a laptop, and the skill does not change. A corrected agent replaces the old version for everyone on the next run.</p>
+<p>A new agent is available to everyone as soon as it is published and described. Nothing is installed on a laptop, and the skill does not change. A corrected agent replaces the old version for everyone on the next run.</p>
 <p>A skill is a set of files. It has to reach each user's machine or account, through a repository, a plugin, managed settings or account sync. The Tactet skill is installed the same way, once, with a token for each user.</p>
 <p>The same published agent serves the UI, the bots, the REST API and the skill. The skill folder follows the open <a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills</a> standard, so it works unmodified in other harnesses, Cursor and OpenAI Codex among them. The work that goes into an agent is not tied to one harness.</p>
 <p>From the UI or a bot, search chooses the agent with no model call. A run whose <code>llm</code> steps use a model you host then has no per-token charge at all. <a href="../search/search-settings.html#reranking">Reranking</a>, an option that is off by default, calls a separate model.</p>
 
 <h3 id="12-state-outlives-the-session">12. State outlives the session</h3>
 <p>Agents in one conversation share state that Tactet saves: the message history and conversation variables, <a href="../security/data-privacy.html">stored encrypted and kept</a> for the <a href="../support-licensing/account-limits.html">retention period</a> after the last use. Two agents written by different developers build on each other's work without knowing about each other.</p>
-<p>An agent can pause to ask the user a question and continue when the answer arrives. A password is <a href="finding-and-running-an-agent.html">never typed into the chat</a>; the harness gives the user a link to the conversation in the UI instead.</p>
+<p>An agent can pause to ask the user a question and continue when the answer arrives. A password is <a href="finding-and-running-an-agent.html">never typed into the chat</a>: when an agent asks for one, the harness tells the user that the request cannot be completed in the chat.</p>
 <p>That state does not depend on Claude's context. If the session is compacted or closed, the conversation is still there, under the user's account.</p>
 
 <h2 id="what-it-costs">What it costs</h2>

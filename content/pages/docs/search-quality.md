@@ -1,6 +1,6 @@
 # Search quality
 
-[The selection problem] explains why the methods that Claude Code and other agent harnesses use to choose a tool fail as the number of tools grows. Tactet solves that problem with search, even among thousands of agents. This page explains how search works in Tactet, how we test it, and what the tests show with up to 10,000 agents.
+[The selection problem] explains why the methods that Claude Code and other agent harnesses use to choose a tool fail as the number of tools grows. Tactet solves that problem with search, even among thousands of focused agents. This page explains how search works in Tactet, how we test it, and what the tests show with up to 10,000 agents.
 
 ## Semantic search
 

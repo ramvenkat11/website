@@ -81,8 +81,7 @@
 <figure class=code data-lang=jsonc><div class=bar><span>Look up the caller&#x27;s location, then the hourly forecast</span></div><pre><code><span class=key>&quot;api&quot;</span>: {
   <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;ip2location&quot;</span>,
   <span class=key>&quot;queryParams&quot;</span>: {
-    <span class=key>&quot;ip&quot;</span>: <span class=str>&quot;{ result }&quot;</span>,
-    <span class=key>&quot;key&quot;</span>: <span class=str>&quot;{ sys.secret[&#x27;IP2LOCATION_KEY&#x27;] }&quot;</span>
+    <span class=key>&quot;ip&quot;</span>: <span class=str>&quot;{ result }&quot;</span>
   }
 },
 <span class=key>&quot;var&quot;</span>: {
@@ -96,7 +95,7 @@
 <h2 id="rules">Rules</h2>
 <ul>
   <li>Only <code>GET</code>, <code>POST</code>, <code>PUT</code> and <code>DELETE</code> are supported.</li>
-  <li>Keep credentials out of the agent code. Read them with <code>sys.secret[...]</code> in a header, or put them in the API profile.</li>
+  <li>Keep credentials out of the agent code. Put them in the API profile, as the <code>ip2location</code> profile in the example does with its key. Developers do not have access to secrets, so only a development lead can read one in the agent code with <code>sys.secret[...]</code>. See <a href="../security/secrets-in-agent-code.html">Secrets in agent code</a>.</li>
   <li>Timeouts default to the connection pool's settings. <code>timeout</code> overrides the default for this call.</li>
 </ul>
 

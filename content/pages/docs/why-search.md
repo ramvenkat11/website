@@ -1,6 +1,6 @@
 # The selection problem
 
-Choosing the right tool, skill or subagent is the weak point of every agent harness, and the choice gets worse as their number grows. Harnesses such as Claude Code work around this in two ways: the model reads every description, or the model searches the descriptions by keyword. Neither holds up as the number grows. This page describes those methods, shows where they fail, and explains how Tactet's search solves the problem among thousands of agents.
+Choosing the right tool, skill or subagent is the weak point of every agent harness, and the choice gets worse as their number grows. Harnesses such as Claude Code work around this in two ways: the model reads every description, or the model searches the descriptions by keyword. Neither holds up as the number grows. This page describes those methods, shows where they fail, and explains how Tactet's search solves the problem among thousands of focused agents.
 
 ## How agent harnesses choose today
 

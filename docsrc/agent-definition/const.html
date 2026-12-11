@@ -47,39 +47,27 @@
 <p>Like the prompts, the const belongs to the draft: make a draft from the agent, change the const, validate and publish. A publish that changes only the const keeps the agent's version, and the agent's next run uses the new values. See <a href="../development/publishing.html">Publishing</a>.</p>
 
 <h2>A complete example</h2>
-<p>A support agent that answers in the customer's language, about the right product, with or without a photo of the device. The photo, when there is one, arrives as a base64 input named <code>photo</code> alongside the request.</p>
+<p>A support agent that answers in the customer's language, about the right product.</p>
 <x-code lang="jsonc" title="Agent code">
 {
   "functions": {
     "main": {
       "commands": {
-        "if": {
-          "condition": "{ 'photo' in sys.inputs }",
-          "then": { "llm": { "profile": "anthropic_mini", "prompt": "with_photo" } },
-          "else": { "llm": { "profile": "anthropic_mini", "prompt": "chat" } }
-        },
+        "llm": { "profile": "anthropic_mini", "prompt": "chat" },
         "output": "{ result }"
       }
     }
   }
 }
 </x-code>
-<h3>Prompts</h3>
+<h3>Prompt</h3>
 <div class="tablewrap"><table class="fields">
 <tbody>
 <tr><td>Name</td><td><code>chat</code></td></tr>
 <tr><td>System</td><td><code>{ 'You support ' + const.product + '. Reply in ' + const.language + ', in at most ' + str(const.maxItems) + ' sentences.' }</code></td></tr>
 <tr><td>User</td><td><code>{ sys.request }</code></td></tr>
 <tr><td>Scope</td><td><code>agent</code></td></tr>
-<tr><td>Doc</td><td>Text questions from the customer.</td></tr>
-</tbody></table></div>
-<div class="tablewrap"><table class="fields">
-<tbody>
-<tr><td>Name</td><td><code>with_photo</code></td></tr>
-<tr><td>System</td><td><code>{ 'You support ' + const.product + '. Describe what you see, then answer. Reply in ' + const.language + '.' }</code></td></tr>
-<tr><td>User</td><td><code>{ [sys.request, {'contentType': 'image', 'data': sys.inputs['photo'], 'mimeType': 'image/jpeg'}] }</code></td></tr>
-<tr><td>Scope</td><td><code>agent</code></td></tr>
-<tr><td>Doc</td><td>Questions that come with a photo of the device.</td></tr>
+<tr><td>Doc</td><td>Questions from the customer.</td></tr>
 </tbody></table></div>
 <x-code lang="jsonc" nocheck title="Const">
 {
@@ -90,6 +78,6 @@
 </x-code>
 <ul>
   <li>Validation checks that <code>const.product</code>, <code>const.language</code> and <code>const.maxItems</code> exist.</li>
-  <li>Both prompts use the <code>agent</code> scope, so this agent remembers its own conversation with the customer, and other agents in the conversation keep theirs.</li>
+  <li>The prompt uses the <code>agent</code> scope, so this agent remembers its own conversation with the customer, and other agents in the conversation keep theirs.</li>
   <li>Changing the product or the language later is a const-only publish: the agent's logic stays as it is, and the next run uses the new values.</li>
 </ul>
