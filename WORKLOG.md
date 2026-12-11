@@ -4960,3 +4960,9 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-10 Home page: Identity & access card
 - Ram approved option 1: "Groups decide which agents each user can find and run. Five roles, from user to owner. Service accounts for bots and scripts. Built-in authentication as well as single sign-on." Applied to html/index.html (Groups link added; non-breaking hyphen in "Built-in"), content/pages/index.md, content/home_links.md.
 - Measured line counts before applying: never taller than the tallest card in its row. Rendered #platform at 9 widths light and dark. Not deployed.
+
+## 2026-12-10 Home page: Security & privacy and Access control cards
+- Ram: Security needs no Data privacy link; move something there; card title "Access control"; both cards at most 5 lines.
+- html/index.html: Security & privacy drops "See Data privacy." and gains "Built-in authentication as well as single sign-on."; the second card is titled "Access control" and reads "Groups decide which agents each user can find and run. Five roles, from user to owner. Service accounts for bots and scripts." content/pages/index.md and content/home_links.md updated.
+- At 1280: Security 5 lines, Access control 3, Change control 5. Rendered #platform at 9 widths light and dark. Not deployed.
+- Open: docs section is still "Identity and access" (asked Ram whether it should also be "Access control").
