@@ -71,7 +71,7 @@
       <p class="lead">Agents build on each other through the conversation. An agent runs, answers and ends; it cannot run another agent. Every agent in a conversation starts from what the earlier agents left there, and the client decides which agent runs next. A request with several parts is split by an agent harness or by <a href="../rest-api/writing-an-orchestrator.html">an orchestrator of your own</a>.</p>
 
 <h2 id="what-a-later-agent-inherits">What a later agent inherits</h2>
-<p>When an agent ends or pauses, its <a href="conversation-state.html">conversation state</a> is saved. The next agent in the conversation, whichever it is, starts with two things from the agents before it.</p>
+<p>When an agent ends successfully or pauses, its <a href="conversation-state.html">conversation state</a> is saved. The next agent in the conversation, whichever it is, starts with two things from the agents before it.</p>
 <ul>
   <li>The <strong>conversation variables</strong>, <code>conv.</code>, which any agent in the conversation sets and reads. An agent puts what later agents will need there: the trip it booked, the order it looked up, the customer it identified.</li>
   <li>The <strong>message history</strong>: the user turns and the model's answers so far, when the agents' prompts share a name and the <code>conversation</code> scope. The account's developers agree on a standard prompt name, and an agent that uses it continues the exchange where the last agent left it. See <a href="../agent-definition/prompts.html#sharing-a-history-between-agents">Sharing a history between agents</a>.</li>

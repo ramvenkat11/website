@@ -46,7 +46,7 @@ Below is a complete agent, written in JSONC (JSON with comments). It searches a 
 
 [figure: A complete agent with five notes]
 
-Every value keeps its JSON meaning, with one extension: a string enclosed in braces is a Python expression, evaluated when the agent runs. Any other string is plain text. Most strings are allowed to be a Python expression. The exceptions are names that validation checks, such as function, prompt, profile, variable and MCP tool names, and a few fixed texts such as an ask input's label and options. An expression can read variables, the result of the last command, and what the runtime provides, such as the user’s request. Each expression is compiled and validated. It can use only the objects and functions on an allowlist that developers create, and it cannot use unsafe Python. It runs in a controlled runtime.
+Every value keeps its JSON meaning, with one extension: a string enclosed in braces is a Python expression, evaluated when the agent runs. Any other string is plain text. Most strings are allowed to be a Python expression. The exceptions are names that validation checks, such as function, prompt, profile, variable and MCP tool names, and a few fixed texts such as an ask input's label and options. An expression can read variables, the result of the last command, and what the runtime provides, such as the user’s request. Each expression is compiled and validated. It can use only the objects and functions on an allowlist that development leads maintain, and it cannot use unsafe Python. It runs in a controlled runtime.
 
 
 ## Every agent has the same structure

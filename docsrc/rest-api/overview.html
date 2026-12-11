@@ -7,9 +7,9 @@
 <tr><td><code>/api/auth/</code></td><td>Sign-in, password reset, the account name, the UI&rsquo;s configuration, the connect flow for integrations</td><td>Anyone</td></tr>
 <tr><td><code>/api/exec/</code></td><td>Search and run an agent</td><td>Any signed-in user</td></tr>
 <tr><td><code>/api/user/</code></td><td>The caller's profile, password, conversations and integration tokens</td><td>Any signed-in user</td></tr>
-<tr><td><code>/api/dev/</code></td><td>Drafts and draft validation, agents, descriptions, profiles, the audit log, messages to Tactet</td><td>Developers and above. Saving or deleting a profile needs a development lead.</td></tr>
-<tr><td><code>/api/admin/</code></td><td>Users, roles, groups, service accounts, configuration, the license, freezing the account</td><td>Administrators and the owner. Changing configuration needs a development lead, and reading it needs a developer.</td></tr>
-<tr><td><code>/api/reports/</code></td><td>The four reports and their detail views</td><td>Developers; the User usage report needs an administrator</td></tr>
+<tr><td><code>/api/dev/</code></td><td>Drafts and draft validation, agents, descriptions, the list of profiles, the audit log, messages to Tactet</td><td>Developers and above</td></tr>
+<tr><td><code>/api/admin/</code></td><td>Users, roles, groups, service accounts, the license, freezing the account; profiles and configuration</td><td>Administrators and the owner for users, roles, groups, service accounts, the license and freezing. Developers and above read profiles and configuration; development leads and above change them.</td></tr>
+<tr><td><code>/api/reports/</code></td><td>The four reports and their detail views</td><td>Developers and above; the User usage report needs an administrator</td></tr>
 <tr><td><code>/api/owner/</code></td><td>The account, invoices, the paid service, deleting the account</td><td>The owner</td></tr>
 </tbody></table></div>
 <p>Each call needs the role the UI needs for the same action; see <a href="../access-control/users-and-roles.html">Users and roles</a>. The cloud service checks the role on every call.</p>

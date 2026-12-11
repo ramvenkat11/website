@@ -28,7 +28,7 @@
 <tr><td>Agent definitions<br><small>with titles, descriptions, tags, prompts and past versions</small></td><td>Developers and above</td><td>Life of the agent; past versions for the retention period</td></tr>
 <tr><td>Drafts</td><td>The developer who owns the draft</td><td>Until published or deleted</td></tr>
 <tr><td>Execution records<br><small>agent name and version, result code, error message, command path, duration, LLM cost</small></td><td>Developers, in the reports; administrators, in the User usage report</td><td>The retention period</td></tr>
-<tr><td>Configuration<br><small>agent servers, allowlist, limits, authentication</small></td><td>Developers or administrators, by part</td><td>Life of the account</td></tr>
+<tr><td>Configuration<br><small>agent servers, allowlist, limits, authentication</small></td><td>Developers and above</td><td>Life of the account</td></tr>
 <tr><td>Profiles<br><small>LLMs, APIs, databases and MCP servers; a secret in a profile is a sys.secret reference, not the value</small></td><td>Developers and above</td><td>Life of the account</td></tr>
 <tr><td>Users<br><small>email address, name, role, groups, UI preferences</small></td><td>Administrators and the owner</td><td>Until the user is deleted</td></tr>
 <tr><td>Audit log<br><small>what changed and who changed it, as field names, never values</small></td><td>Developers and above, in the UI and through the API</td><td>The retention period</td></tr>
@@ -36,5 +36,5 @@
 </tbody></table></div>
 
 <h2>Who else can see it</h2>
-<p>The cloud service runs on Google Cloud Platform. Tactet staff, and Google as the provider of the underlying infrastructure, can in principle see the data stored in plain form. With the default setting the account's key is managed by Tactet, so Tactet and Google can in principle read the encrypted data as well. With <a href="end-to-end-encryption.html">end-to-end encryption</a> the key never leaves your organization, and neither Tactet nor Google can read what is stored encrypted. The <a href="../../legal/privacy.html">privacy policy</a> is authoritative.</p>
+<p>The cloud service runs on Google Cloud Platform. Tactet staff, and Google as the provider of the underlying infrastructure, can in principle see the data stored in plain form. With built-in encryption, Tactet manages the account's key, so Tactet and Google can in principle read the encrypted data as well. With <a href="end-to-end-encryption.html">end-to-end encryption</a> the key never leaves your organization, and neither Tactet nor Google can read what is stored encrypted. The <a href="../../legal/privacy.html">privacy policy</a> is authoritative.</p>
 <p><a href="../search/search-settings.html#reranking">Reranking</a> is an option of search, and it is off by default. Our current reranking service is Jev, which TypeSafe runs. With reranking on, when a search returns two or three agents, the cloud service sends the request and the titles and descriptions of those agents to that service.</p>

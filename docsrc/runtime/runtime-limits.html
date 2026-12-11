@@ -1,7 +1,7 @@
 <p class="lead">The runtime limits are account-wide: how many times a loop may iterate and how many rows a database call may return. Development leads edit them in the UI under Guardrails, and they apply to every agent in the account. How long a run may take and how much it may spend on LLM calls are set for each agent; see <a href="time-and-cost-bounds.html">Time and cost limits</a>.</p>
 
 <h2>How the limits are checked</h2>
-<p>The limits are checked while the agent runs. The table also holds two runtime settings: <em>yield loops after</em> and the stream heartbeat.</p>
+<p>The limits are checked while the agent runs. The settings table below also holds two runtime settings: <em>yield loops after</em> and the stream heartbeat.</p>
 <ul>
   <li><strong>Loop iterations.</strong> <em>Max loop iterations</em> is the most iterations a <code>for</code> or <code>while</code> loop may run when the loop does not set its own <code>maxIterations</code>. The default is 1,000,000. A loop that goes over the limit stops the agent with an error. A <code>for</code> loop with its own <code>maxIterations</code> processes only the first that many items.</li>
   <li><strong>Yield loops after.</strong> A loop pauses after this many iterations to check whether the agent has exceeded its maximum runtime. The agent's <a href="time-and-cost-bounds.html">time limit</a> is the main guard against a long loop, and the iteration limit is a backstop.</li>

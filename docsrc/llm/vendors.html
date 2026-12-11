@@ -31,7 +31,7 @@ $ export GEMINI_API_KEY=...        # Gemini
 <thead><tr><th>Field</th><th>What to set</th></tr></thead>
 <tbody>
 <tr><td><code>adapter</code></td><td><code>openai</code>, <code>anthropic</code> or <code>gemini</code>, matching the protocol the endpoint speaks, whoever serves it: a private deployment, a gateway, or another vendor's compatible API. <code>ollama</code>, <code>vllm</code> or <code>sglang</code> for a model served by one of those. For a protocol none of them speaks, see <a href="llm-adapters.html">Connecting to other LLMs</a>.</td></tr>
-<tr><td><code>url</code></td><td>The endpoint, for example <code>https://api.openai.com</code>.</td></tr>
+<tr><td><code>url</code></td><td>The full endpoint, for example <code>https://api.openai.com/v1/responses</code>.</td></tr>
 <tr><td><code>headers</code></td><td>Authorization and any other headers the vendor requires. The values are dynamic strings, evaluated at each call: <code>{ f"Bearer {sys.secret['OPENAI_API_KEY']}" }</code>.</td></tr>
 <tr><td><code>model</code></td><td>The model name as the vendor writes it.</td></tr>
 <tr><td><code>pricing</code></td><td>The prices per million tokens.</td></tr>

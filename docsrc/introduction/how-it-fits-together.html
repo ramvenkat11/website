@@ -1,4 +1,4 @@
-<p class="lead">How the <a href="parts-of-the-system.html">parts of the platform</a> work together when a developer builds an agent, when a user makes a request, and when an administrator changes the configuration.</p>
+<p class="lead">How the <a href="parts-of-the-system.html">parts of the platform</a> work together when a developer builds an agent, when a user makes a request, and when a development lead changes the configuration.</p>
 
 <h2>Building an agent</h2>
 <!--figure:build-pipeline-->
@@ -17,7 +17,7 @@
   <li>The agent server sends the request to the cloud service. <a href="../search/how-matching-works.html">Search</a> <strong>matches</strong> the meaning of the request to the agent descriptions in under a second. It returns one agent, two or three when the request is ambiguous, or none when no agent fits.</li>
   <li>The agent server <strong>runs</strong> the matched agent in a <a href="../runtime/controlled-execution.html">controlled runtime</a>. The agent calls LLMs and your systems, and can pause to ask the user for input.</li>
   <li>The agent server streams the <strong>output</strong> to the user as the agent runs.</li>
-  <li>When the agent ends or pauses, the agent server encrypts the <a href="../agent-execution/conversation-state.html">conversation state</a> and <strong>saves</strong> it in the cloud service.</li>
+  <li>When the agent ends successfully or pauses, the agent server encrypts the <a href="../agent-execution/conversation-state.html">conversation state</a> and <strong>saves</strong> it in the cloud service.</li>
 </ol>
 <p>A follow-up request repeats these steps in the same conversation. The state is restored, and the same agent or a different one runs with it. This is how agents <a href="../agent-execution/building-on-each-other.html">build on each other's work</a>.</p>
 

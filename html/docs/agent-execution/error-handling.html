@@ -81,7 +81,7 @@
   <li><strong>Hooks.</strong> A <a href="../hooks/overview.html">hook</a> that raises.</li>
 </ul>
 <p><a href="../development/trace-and-validation.html">Validation</a> catches many of these before the agent runs: a variable nothing sets, a prompt the agent does not have, a const key the const does not have, a function that is not on the allowlist. What remains depends on the data the agent meets at run time.</p>
-<p>Three commands end a run on purpose and are not errors: <code>ask</code> pauses the run, <code>end</code> finishes it, and <a href="../commands/fail.html"><code>fail</code></a> fails it with a message of the agent's own. None of them can be caught.</p>
+<p>Three commands stop a run on purpose and are not errors: <code>ask</code> pauses the run, <code>end</code> finishes it, and <a href="../commands/fail.html"><code>fail</code></a> fails it with a message of the agent's own. None of them can be caught.</p>
 
 <h2 id="onerror-on-a-command">onError on a command</h2>
 <p><code>api</code>, <code>db</code> and <code>llm</code> accept an <code>onError</code> block. When the command raises, <code>exc</code> is set to the exception, the block's commands run, and the function continues with the command after the failed one. The failed command produced no result, so the block sets a variable the rest of the function can rely on:</p>

@@ -32,7 +32,7 @@ An agent must be validated before it can be published. Validation has two parts:
 - **Separation between agents.** An agent does not call another agent, and its variables belong to it. The conversation is the only channel between agents.
 - **Approval by the user.** Where a developer requires it, an agent pauses, asks the user, and continues only after the answer.
 
-Neither limit can be caught or bypassed by the agent's own error handling.
+The time limit and the LLM cost limit cannot be caught or bypassed by the agent's own error handling.
 
 ## Who sets the controls
 

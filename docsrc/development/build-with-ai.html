@@ -1,7 +1,7 @@
 <p class="lead">Build with AI writes and edits an agent inside the draft you are working on. Describe the agent you want, or the change you want made to this one. The AI returns the whole draft with that change made, and the editor shows the result. Build with AI is not a chatbot and not the documentation. For questions about how Tactet works, use the <strong>Docs</strong> icon at the top of the page.</p>
 
 <h2>What it knows</h2>
-<p>Every request carries four things, and the AI works within all of them.</p>
+<p>Every request carries the following, and the AI works within all of it.</p>
 <p><strong>How an agent is built.</strong> The AI works from the same command schema the editor and validation use: every command, the fields each command takes, how blocks run in order, and how to use a command twice (<code>var</code>, then <code>var.1</code>). It also knows the rules validation enforces, so it avoids writing what would be refused:</p>
 <ul>
   <li><code>ask</code> cannot go inside a <code>for</code> loop or an <code>onError</code> block. The AI uses a <code>while</code> loop, or has the handler set a variable and asks afterwards.</li>

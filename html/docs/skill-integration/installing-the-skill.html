@@ -82,8 +82,8 @@
 <p>Each user creates a token from their profile in the UI, as described in <a href="../chat-integrations/connecting-a-person.html">Connecting a user</a>. The token is never stored in the skill's files. Revoke a token when it is no longer needed, and revoke any token that has been pasted into a chat.</p>
 
 <h2 id="installing">Installing</h2>
-<p>Copy the <code>tactet</code> folder into the harness's skills directory. For Claude Code:</p>
-<figure class=code data-lang=text><pre><code>cp -R tactet ~/.claude/skills/</code></pre></figure>
+<p>Copy the <code>skills/tactet</code> folder of the repository into the harness's skills directory. For Claude Code:</p>
+<figure class=code data-lang=text><pre><code>cp -R skills/tactet ~/.claude/skills/</code></pre></figure>
 <p>Then give the script the agent server's address and the token, either as environment variables:</p>
 <figure class=code data-lang=text><pre><code>export TACTET_SERVER=https://tactet.example.com
 export TACTET_TOKEN=&lt;the integration token&gt;</code></pre></figure>
@@ -94,8 +94,8 @@ echo -n &lt;the integration token&gt; &gt; ~/.tactet/token
 chmod 600 ~/.tactet/token</code></pre></figure>
 
 <h2 id="testing-the-skill">Testing the skill</h2>
-<figure class=code data-lang=text><pre><code>python3 tactet/scripts/tactet.py search &#x27;{&quot;request&quot;: &quot;where is order 4182&quot;}&#x27;
-python3 tactet/scripts/tactet.py execAgent &#x27;{&quot;agentName&quot;: &quot;order_status&quot;, &quot;inputs&quot;: {&quot;request&quot;: &quot;where is order 4182&quot;}}&#x27;</code></pre></figure>
+<figure class=code data-lang=text><pre><code>python3 skills/tactet/scripts/tactet.py search &#x27;{&quot;request&quot;: &quot;where is order 4182&quot;}&#x27;
+python3 skills/tactet/scripts/tactet.py execAgent &#x27;{&quot;agentName&quot;: &quot;order_status&quot;, &quot;inputs&quot;: {&quot;request&quot;: &quot;where is order 4182&quot;}}&#x27;</code></pre></figure>
 <p>Each call prints one JSON object. A failed call prints a message and exits with a non-zero status, so the harness sees what went wrong: a refused token, a server it cannot reach, or a call the token may not make.</p>
 
 <h2 id="supported-harnesses">Supported harnesses</h2>
@@ -109,7 +109,7 @@ python3 tactet/scripts/tactet.py execAgent &#x27;{&quot;agentName&quot;: &quot;o
 <h3 id="tag-scoping">Tag scoping</h3>
 <p><code>search</code> accepts a <a href="../search/tags.html">tag</a> and returns only the agents that carry it. An organization that wants narrower triggers can install two copies of the skill, one for support agents and one for finance agents, each with its own name, its own description, and instructions that pass its tag to <code>search</code>.</p>
 <h3 id="long-running-agents">Long-running agents</h3>
-<p>The script waits up to 600 seconds for an agent to finish. Each agent has its own <a href="../runtime/time-and-cost-bounds.html">time limit</a>, set with the draft. If an agent's limit is longer than 600 seconds, raise <code>TIMEOUT</code> in the script to match.</p>
+<p>The script waits up to 60 minutes for an agent to finish. To change that, set the number of seconds in <code>TACTET_TIMEOUT</code> or in <code>~/.tactet/timeout</code>. Each agent has its own <a href="../runtime/time-and-cost-bounds.html">time limit</a>, set with the draft.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../skill-integration/finding-and-running-an-agent.html'><small>Previous</small>What the skill does</a><a class=next href='../comparisons/index.html'><small>Next</small>Comparisons</a></nav>

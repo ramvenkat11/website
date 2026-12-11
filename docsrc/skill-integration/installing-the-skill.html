@@ -14,9 +14,9 @@ tactet/
 <p>Each user creates a token from their profile in the UI, as described in <a href="../chat-integrations/connecting-a-person.html">Connecting a user</a>. The token is never stored in the skill's files. Revoke a token when it is no longer needed, and revoke any token that has been pasted into a chat.</p>
 
 <h2>Installing</h2>
-<p>Copy the <code>tactet</code> folder into the harness's skills directory. For Claude Code:</p>
+<p>Copy the <code>skills/tactet</code> folder of the repository into the harness's skills directory. For Claude Code:</p>
 <x-code lang="text">
-cp -R tactet ~/.claude/skills/
+cp -R skills/tactet ~/.claude/skills/
 </x-code>
 <p>Then give the script the agent server's address and the token, either as environment variables:</p>
 <x-code lang="text">
@@ -33,8 +33,8 @@ chmod 600 ~/.tactet/token
 
 <h2>Testing the skill</h2>
 <x-code lang="text">
-python3 tactet/scripts/tactet.py search '{"request": "where is order 4182"}'
-python3 tactet/scripts/tactet.py execAgent '{"agentName": "order_status", "inputs": {"request": "where is order 4182"}}'
+python3 skills/tactet/scripts/tactet.py search '{"request": "where is order 4182"}'
+python3 skills/tactet/scripts/tactet.py execAgent '{"agentName": "order_status", "inputs": {"request": "where is order 4182"}}'
 </x-code>
 <p>Each call prints one JSON object. A failed call prints a message and exits with a non-zero status, so the harness sees what went wrong: a refused token, a server it cannot reach, or a call the token may not make.</p>
 
@@ -49,4 +49,4 @@ python3 tactet/scripts/tactet.py execAgent '{"agentName": "order_status", "input
 <h3>Tag scoping</h3>
 <p><code>search</code> accepts a <a href="../search/tags.html">tag</a> and returns only the agents that carry it. An organization that wants narrower triggers can install two copies of the skill, one for support agents and one for finance agents, each with its own name, its own description, and instructions that pass its tag to <code>search</code>.</p>
 <h3>Long-running agents</h3>
-<p>The script waits up to 600 seconds for an agent to finish. Each agent has its own <a href="../runtime/time-and-cost-bounds.html">time limit</a>, set with the draft. If an agent's limit is longer than 600 seconds, raise <code>TIMEOUT</code> in the script to match.</p>
+<p>The script waits up to 60 minutes for an agent to finish. To change that, set the number of seconds in <code>TACTET_TIMEOUT</code> or in <code>~/.tactet/timeout</code>. Each agent has its own <a href="../runtime/time-and-cost-bounds.html">time limit</a>, set with the draft.</p>

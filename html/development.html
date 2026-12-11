@@ -136,7 +136,7 @@
         <svg class="anno-svg" aria-hidden="true"></svg>
       </figure>
       <div class="fw-text">
-        <p>Every value keeps its JSON meaning, with one extension: a string enclosed in braces is a <a href="docs/agent-definition/python-expressions.html">Python expression</a>, evaluated when the agent runs. Any other string is plain text. Most strings are allowed to be a Python expression. The exceptions are names that validation checks, such as function, prompt, profile, variable and MCP tool names, and a few fixed texts such as an ask input's label and options. An expression can read variables, the result of the last command, and what the runtime provides, such as the user&rsquo;s request. Each expression is compiled and validated. It can use only the objects and functions on an <a href="docs/runtime/allowlist.html">allowlist</a> that developers create, and it cannot use <a href="docs/runtime/allowlist.html#how-expressions-are-contained">unsafe Python</a>. It runs in a <a href="docs/runtime/controlled-execution.html">controlled runtime</a>.</p>
+        <p>Every value keeps its JSON meaning, with one extension: a string enclosed in braces is a <a href="docs/agent-definition/python-expressions.html">Python expression</a>, evaluated when the agent runs. Any other string is plain text. Most strings are allowed to be a Python expression. The exceptions are names that validation checks, such as function, prompt, profile, variable and MCP tool names, and a few fixed texts such as an ask input's label and options. An expression can read variables, the result of the last command, and what the runtime provides, such as the user&rsquo;s request. Each expression is compiled and validated. It can use only the objects and functions on an <a href="docs/runtime/allowlist.html">allowlist</a> that development leads maintain, and it cannot use <a href="docs/runtime/allowlist.html#how-expressions-are-contained">unsafe Python</a>. It runs in a <a href="docs/runtime/controlled-execution.html">controlled runtime</a>.</p>
       </div>
     </div>
   </section>
@@ -316,7 +316,7 @@
       </div>
       <div class="fw-text">
         <p>A profile is shared by every agent that names it. A secret is read from the vault by name, so its value appears in neither the profile nor the agent. Developers reach secrets through profiles; reading a secret <a href="docs/security/secrets-in-agent-code.html">directly in an agent</a> needs a development lead. A prompt&rsquo;s system and user text are written like any other string: plain text, or a Python expression that reads the agent&rsquo;s variables.</p>
-        <p>The <a href="docs/runtime/controlled-execution.html">agent runtime</a> handles everything the agent does not specify: credentials, connections to enterprise systems, streaming, conversation state, pauses for a user&rsquo;s answer, and the time and cost <a href="docs/runtime/time-and-cost-bounds.html">limits</a> for every run.</p>
+        <p>The <a href="docs/runtime/index.html">agent runtime</a> handles everything the agent does not specify: credentials, connections to enterprise systems, streaming, conversation state, pauses for a user&rsquo;s answer, and the time and cost <a href="docs/runtime/time-and-cost-bounds.html">limits</a> for every run.</p>
       </div>
     </div>
   </section>

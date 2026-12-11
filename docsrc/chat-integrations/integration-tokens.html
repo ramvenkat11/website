@@ -18,7 +18,7 @@
 <p>Three points to plan for. The connect flow is the only route for users who never open the UI, so prefer it. A password reset no longer applies, because passwords live with the identity provider, so a token ends when it expires, when the user revokes it, or when the user is deleted. Disabling a user at the identity provider does not end their Tactet tokens; remove the user in Tactet as well.</p>
 
 <h2>The API</h2>
-<p>A signed-in user manages their own tokens through the <a href="../rest-api/overview.html">REST API</a>. An integration that asks a user for a token uses the calls on <a href="connecting-a-person.html">Connecting a person</a>.</p>
+<p>A signed-in user manages their own tokens through the <a href="../rest-api/overview.html">REST API</a>. An integration that asks a user for a token uses the calls on <a href="connecting-a-person.html">Connecting a user</a>.</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
 <tbody>
