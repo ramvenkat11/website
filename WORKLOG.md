@@ -4941,3 +4941,11 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Decisions: "development lead" lower case; no mention of tests; no advice on keeping developers apart; UI detail kept short; API calls named on the Groups page ("The API" section), as Service accounts does.
 - 174 pages, 0 broken links/anchors, no comments. Rendered roles figure, permissions table, both new pages, runtime "who" section and the harness card at 9 widths light and dark.
 - Not deployed. Open: home page pass for groups/roles; runtime.html still says "Every HTTP call goes through a connection pool" (docs say LLM calls and api commands).
+
+## 2026-12-10 New docs section: Access control
+- Ram: Groups does not belong in System management; new section "Access control", placed before System management, holding Users and roles, Groups, Service accounts (only what a signed-in person may do; Authentication and Single sign-on stay; Secrets in agent code stays next to Secret vault). Old addresses stop existing, no redirects.
+- Moved docsrc/system-management/{users-and-roles,groups,service-accounts}.html to docsrc/access-control/, new index.html there, toc.py section added, System management lead trimmed. All links repointed in docsrc, the web pages (index, harness, search, runtime: link targets only) and content/home_links.md. Old built pages moved out of html/docs/system-management to the scratchpad folder moved-out.
+- 154 docs pages, 175 pages, 0 broken links/anchors.
+- Not deployed. On deploy the three old pages remain in the bucket unless removed there (Ram's call; deleting from the bucket cannot be undone).
+- Later task agreed with Ram: remove the section index pages from every section (docs home cards and breadcrumbs then point elsewhere). Not started.
+- For s2oserver (not ours): docs summaries under maintenance/data/docs_summaries are keyed by the old paths (system-management__service-accounts.json etc.).
