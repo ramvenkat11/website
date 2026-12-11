@@ -4988,3 +4988,12 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Built 154 pages, 0 broken links. Not deployed.
 - Noted for Ram: the route description of deleteGroup in the agent server says it removes the group from everything; the source notes and the UI section say the delete is refused while in use. Docs follow the notes.
 - Next (waiting for Ram): remove section index pages; reported what changes in navigation first.
+
+## 2026-12-10 Groups as a selling point; Why page headings
+- Ram chose four places and heading option 2.
+- why.html (+md): headings "Where Tactet fits" / "Where it does not" (ids unchanged; about.html links to #what-we-do-not-solve); new list line "Access by group. Each user finds and runs only the agents that their groups allow."; meta and og description updated.
+- harness.html (+md): comparison table row "Access: Anyone with the skill can run it / Groups decide who can run each agent".
+- conversation.html (+md): "Each request is matched only to agents that the user's groups allow."
+- docs skill-integration/what-tactet-provides: the token "finds and runs only the agents that the user's groups allow."
+- Rendered Why top section, the comparison table and the Conversation section at 9 widths; looked at Why 1280, table 1280 and 375. Docs rebuilt (154). Not deployed.
+- Noted: the "Central control" line on Why still says "access rules", which now overlaps the new line.
