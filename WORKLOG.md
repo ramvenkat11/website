@@ -4966,3 +4966,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - html/index.html: Security & privacy drops "See Data privacy." and gains "Built-in authentication as well as single sign-on."; the second card is titled "Access control" and reads "Groups decide which agents each user can find and run. Five roles, from user to owner. Service accounts for bots and scripts." content/pages/index.md and content/home_links.md updated.
 - At 1280: Security 5 lines, Access control 3, Change control 5. Rendered #platform at 9 widths light and dark. Not deployed.
 - Open: docs section is still "Identity and access" (asked Ram whether it should also be "Access control").
+
+## 2026-12-10 Home cards: sign-in back in Access control, Data privacy link back
+- Ram reversed the move. Security & privacy is as it was before today ("… End-to-end encryption is optional. See Data privacy."). Access control: "Groups decide which agents each user can find and run. Five roles, from user to owner. Service accounts for bots and scripts. Built-in authentication as well as single sign-on." md copy and home_links.md match. Not deployed.
