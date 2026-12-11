@@ -5010,3 +5010,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Checked and left: all other docs SVG figures (endpoint check script scratchpad arrowcheck.py), home hero figure, home architecture, home "use" section, development anno/pl-fig/fr-map, conversation, runtime rt-fig5 and harness hn-flow (short separator arrows that float between cards by design — asked Ram).
 - Docs rebuilt (154 pages). Local only, not deployed.
 - Pricing figure: "encrypted" pill removed (html/pricing.html), aria-label now "The agent server connects to the cloud service"; phone arrow shortened (st-link 47px). Runtime and harness separator arrows stay as they are (Ram). Local only.
+- Pricing figure: "Open source" links to github.com/tactet-ai/ui, "Source-available" to github.com/tactet-ai/agent-server (new tab). Local only.
