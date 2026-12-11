@@ -4956,3 +4956,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 ## 2026-12-10 Section renamed: Identity and access
 - Ram: the section mixed authentication and authorization; chose one section with a name that covers both. Name "Identity and access" (my pick of the two offered; slug identity-and-access), order: Authentication, Single sign-on, Users and roles, Groups, Service accounts. Links repointed everywhere; docs rebuilt (154), 0 broken links. Not deployed.
 - Next: last section of the home page (#platform) needs to mention groups; discuss with Ram first.
+
+## 2026-12-10 Home page: Identity & access card
+- Ram approved option 1: "Groups decide which agents each user can find and run. Five roles, from user to owner. Service accounts for bots and scripts. Built-in authentication as well as single sign-on." Applied to html/index.html (Groups link added; non-breaking hyphen in "Built-in"), content/pages/index.md, content/home_links.md.
+- Measured line counts before applying: never taller than the tallest card in its row. Rendered #platform at 9 widths light and dark. Not deployed.
