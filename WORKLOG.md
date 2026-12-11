@@ -5028,3 +5028,5 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Closed without change: groups in the cached-agent list (groups are enforced in the cloud), skill install routes.
 - Open (content/site-review-2026-12-11.md, 6 rows): harness "LLM choice" wording (proposal given), search request length issue kept, s2o rename low priority, UI section is Ram's separate task, bucket old addresses at next deploy, rm of 4 txt + 3 og images blocked by permission (command given to Ram).
 - Docs rebuilt, 175 pages, 0 bad links. Local only.
+- Harness page "A model for each step" (html+md): "a skill runs on the harness's model. Claude Code can give a subagent a different model, but only a Claude model, and other harnesses may not have subagents." Checked on code.claude.com/docs (skills, sub-agents) 2026-12-11: when Claude runs a skill the session keeps its model; a skill's `model` field applies only when the user runs it with /name or with context: fork; subagent model = Claude aliases/IDs or inherit. Table row unchanged.
+- rm of the 4 txt and 3 og images still denied in this session; Ram's "! rm" arrived as a message, not as a run command.
