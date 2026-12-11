@@ -4978,3 +4978,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-10 Home Access control card: Ram's order
 - Ram gave the order: "Built-in authentication and single sign-on. Service accounts for bots and scripts. Five roles, from user to owner. Groups decide which agents each user can find and run." (service accounts "if space permits": it does, 4 lines at 1280, never taller than the tallest card at any width). html/index.html, content/pages/index.md, content/home_links.md. Not deployed.
+
+## 2026-12-10 Docs section is "Access control", in the home card's order
+- Ram: same order in the docs as the home card, and call the section Access control. Section slug access-control (was identity-and-access for a few hours, never deployed), order: Authentication, Single sign-on, Service accounts, Users and roles, Groups. Section lead reordered. Links repointed in docsrc, web pages and content/home_links.md. 154 docs pages, 0 broken links. Not deployed.
