@@ -58,3 +58,14 @@ https://tactet.example.com/ui
 
 <h2>What Tactet stores, and where the secret lives</h2>
 <p>For each user, Tactet stores the identity provider's permanent id for that user together with the issuer, so the same email address can never be quietly reassigned to a different user. The client secret is encrypted before it is written and never sent back out. The exchange with your identity provider happens in the cloud service; your agent server never holds the secret and never talks to the provider.</p>
+
+<h2>The API</h2>
+<p>The single sign-on settings are in the <code>auth</code> configuration part. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="../runtime/overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getSystemConfigPart</code></td><td>Developers and above</td><td>Returns the <code>auth</code> part with its <code>configVersion</code>.</td></tr>
+<tr><td><code>/api/admin/updateSystemConfigPart</code></td><td>Administrators and the owner</td><td>Saves the <code>auth</code> part.</td></tr>
+<tr><td><code>/api/auth/ssoStart</code></td><td>Anyone</td><td>Returns the address at the identity provider to send the browser to.</td></tr>
+<tr><td><code>/api/auth/ssoFinish</code></td><td>Anyone</td><td>Completes the sign-in with the code and state that the identity provider returned.</td></tr>
+</tbody></table></div>

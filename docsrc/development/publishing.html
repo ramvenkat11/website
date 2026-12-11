@@ -62,3 +62,18 @@
 <li>A draft that is not valid JSON cannot be merged. Fix the draft first.</li>
 <li>The agent code may be at most 20,480 characters by default. If the merged draft would be longer, the merge is refused, and the draft must be merged by hand.</li>
 </ul>
+
+<h2>The API</h2>
+<p>Everything the Published page does with an agent is available through the <a href="../rest-api/overview.html">REST API</a>. The calls that describe an agent are on <a href="../search/describing-an-agent.html#the-api">Describing an agent</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/dev/publishDraft</code></td><td>Developers and above</td><td>Publishes a validated draft.</td></tr>
+<tr><td><code>/api/dev/mergeDraft</code></td><td>Developers and above</td><td>Merges a draft with the version of its agent that was published after the draft was created.</td></tr>
+<tr><td><code>/api/dev/getAgentList</code></td><td>Developers and above</td><td>Returns the published agents.</td></tr>
+<tr><td><code>/api/dev/getAgent</code></td><td>Developers and above</td><td>Returns one agent with its code, meta and description.</td></tr>
+<tr><td><code>/api/dev/getPastAgentVersions</code></td><td>Developers and above</td><td>Lists the past versions of an agent.</td></tr>
+<tr><td><code>/api/dev/getPastAgent</code></td><td>Developers and above</td><td>Returns one past version.</td></tr>
+<tr><td><code>/api/dev/updateAgentGroups</code></td><td>Developers and above</td><td>Changes the groups of a published agent.</td></tr>
+<tr><td><code>/api/dev/deleteAgent</code></td><td>Developers and above</td><td>Deletes an agent whose description has been removed.</td></tr>
+</tbody></table></div>

@@ -127,10 +127,21 @@
 <h2 id="what-tactet-stores-and-where-the-secret-lives">What Tactet stores, and where the secret lives</h2>
 <p>For each user, Tactet stores the identity provider's permanent id for that user together with the issuer, so the same email address can never be quietly reassigned to a different user. The client secret is encrypted before it is written and never sent back out. The exchange with your identity provider happens in the cloud service; your agent server never holds the secret and never talks to the provider.</p>
 
+<h2 id="the-api">The API</h2>
+<p>The single sign-on settings are in the <code>auth</code> configuration part. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="../runtime/overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getSystemConfigPart</code></td><td>Developers and above</td><td>Returns the <code>auth</code> part with its <code>configVersion</code>.</td></tr>
+<tr><td><code>/api/admin/updateSystemConfigPart</code></td><td>Administrators and the owner</td><td>Saves the <code>auth</code> part.</td></tr>
+<tr><td><code>/api/auth/ssoStart</code></td><td>Anyone</td><td>Returns the address at the identity provider to send the browser to.</td></tr>
+<tr><td><code>/api/auth/ssoFinish</code></td><td>Anyone</td><td>Completes the sign-in with the code and state that the identity provider returned.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../access-control/authentication.html'><small>Previous</small>Authentication</a><a class=next href='../access-control/service-accounts.html'><small>Next</small>Service accounts</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#before-you-start'>Before you start</a></li><li class=l2><a href='#step-1-register-an-application-at-your-identity-provider'>Step 1: register an application at your identity provider</a></li><li class=l2><a href='#step-2-enter-the-details-in-tactet'>Step 2: enter the details in Tactet</a></li><li class=l2><a href='#step-3-test-single-sign-on-then-decide-about-password-sign-in'>Step 3: test single sign-on, then decide about password sign-in</a></li><li class=l2><a href='#per-provider-notes'>Per-provider notes</a></li><li class=l2><a href='#what-your-users-see'>What your users see</a></li><li class=l2><a href='#roles-and-membership'>Roles and membership</a></li><li class=l2><a href='#groups-from-the-identity-provider'>Groups from the identity provider</a></li><li class=l2><a href='#removing-users'>Removing users</a></li><li class=l2><a href='#what-tactet-stores-and-where-the-secret-lives'>What Tactet stores, and where the secret lives</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#before-you-start'>Before you start</a></li><li class=l2><a href='#step-1-register-an-application-at-your-identity-provider'>Step 1: register an application at your identity provider</a></li><li class=l2><a href='#step-2-enter-the-details-in-tactet'>Step 2: enter the details in Tactet</a></li><li class=l2><a href='#step-3-test-single-sign-on-then-decide-about-password-sign-in'>Step 3: test single sign-on, then decide about password sign-in</a></li><li class=l2><a href='#per-provider-notes'>Per-provider notes</a></li><li class=l2><a href='#what-your-users-see'>What your users see</a></li><li class=l2><a href='#roles-and-membership'>Roles and membership</a></li><li class=l2><a href='#groups-from-the-identity-provider'>Groups from the identity provider</a></li><li class=l2><a href='#removing-users'>Removing users</a></li><li class=l2><a href='#what-tactet-stores-and-where-the-secret-lives'>What Tactet stores, and where the secret lives</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

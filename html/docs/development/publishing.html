@@ -129,10 +129,25 @@
 <li>The agent code may be at most 20,480 characters by default. If the merged draft would be longer, the merge is refused, and the draft must be merged by hand.</li>
 </ul>
 
+<h2 id="the-api">The API</h2>
+<p>Everything the Published page does with an agent is available through the <a href="../rest-api/overview.html">REST API</a>. The calls that describe an agent are on <a href="../search/describing-an-agent.html#the-api">Describing an agent</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/dev/publishDraft</code></td><td>Developers and above</td><td>Publishes a validated draft.</td></tr>
+<tr><td><code>/api/dev/mergeDraft</code></td><td>Developers and above</td><td>Merges a draft with the version of its agent that was published after the draft was created.</td></tr>
+<tr><td><code>/api/dev/getAgentList</code></td><td>Developers and above</td><td>Returns the published agents.</td></tr>
+<tr><td><code>/api/dev/getAgent</code></td><td>Developers and above</td><td>Returns one agent with its code, meta and description.</td></tr>
+<tr><td><code>/api/dev/getPastAgentVersions</code></td><td>Developers and above</td><td>Lists the past versions of an agent.</td></tr>
+<tr><td><code>/api/dev/getPastAgent</code></td><td>Developers and above</td><td>Returns one past version.</td></tr>
+<tr><td><code>/api/dev/updateAgentGroups</code></td><td>Developers and above</td><td>Changes the groups of a published agent.</td></tr>
+<tr><td><code>/api/dev/deleteAgent</code></td><td>Developers and above</td><td>Deletes an agent whose description has been removed.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../development/trace-and-validation.html'><small>Previous</small>Trace and validation</a><a class=next href='../runtime/index.html'><small>Next</small>Agent runtime</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#versions'>Versions</a></li><li class=l2><a href='#when-the-published-agent-changed-after-the-draft-was-made'>When the published agent changed after the draft was made</a></li><li class=l2><a href='#describing-the-agent'>Describing the agent</a></li><li class=l2><a href='#when-several-developers-change-the-same-agent'>When several developers change the same agent</a></li><li class=l3><a href='#how-the-merge-works'>How the merge works</a></li><li class=l3><a href='#after-a-merge'>After a merge</a></li><li class=l3><a href='#when-a-draft-cannot-be-merged'>When a draft cannot be merged</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#versions'>Versions</a></li><li class=l2><a href='#when-the-published-agent-changed-after-the-draft-was-made'>When the published agent changed after the draft was made</a></li><li class=l2><a href='#describing-the-agent'>Describing the agent</a></li><li class=l2><a href='#when-several-developers-change-the-same-agent'>When several developers change the same agent</a></li><li class=l3><a href='#how-the-merge-works'>How the merge works</a></li><li class=l3><a href='#after-a-merge'>After a merge</a></li><li class=l3><a href='#when-a-draft-cannot-be-merged'>When a draft cannot be merged</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

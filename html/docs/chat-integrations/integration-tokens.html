@@ -87,10 +87,20 @@
 <p>Tactet can sign users in through an organization's own identity provider with OpenID Connect; see <a href="../access-control/single-sign-on.html">Single sign-on</a>. Little changes for a chat integration. A token still belongs to a user, is still created by that user, and still works the same way. The <a href="connecting-a-person.html">connect flow</a> is unchanged, except that the approval page sends the user to the identity provider instead of showing a password form.</p>
 <p>Three points to plan for. The connect flow is the only route for users who never open the UI, so prefer it. A password reset no longer applies, because passwords live with the identity provider, so a token ends when it expires, when the user revokes it, or when the user is deleted. Disabling a user at the identity provider does not end their Tactet tokens; remove the user in Tactet as well.</p>
 
+<h2 id="the-api">The API</h2>
+<p>A signed-in user manages their own tokens through the <a href="../rest-api/overview.html">REST API</a>. An integration that asks a user for a token uses the calls on <a href="connecting-a-person.html">Connecting a person</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/user/createIntegrationToken</code></td><td>Any signed-in user</td><td>Creates a token that acts as the caller. The token is returned once.</td></tr>
+<tr><td><code>/api/user/getIntegrationTokens</code></td><td>Any signed-in user</td><td>Lists the caller's tokens, with when each was created and last used.</td></tr>
+<tr><td><code>/api/user/revokeIntegrationToken</code></td><td>Any signed-in user</td><td>Revokes one token at once.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../chat-integrations/connecting-a-person.html'><small>Previous</small>Connecting a user</a><a class=next href='../chat-integrations/finding-an-agent.html'><small>Next</small>Finding an agent</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-a-token-can-do'>What a token can do</a></li><li class=l2><a href='#expiry'>Expiry</a></li><li class=l2><a href='#managing-tokens'>Managing tokens</a></li><li class=l2><a href='#what-else-ends-a-token'>What else ends a token</a></li><li class=l2><a href='#single-sign-on'>Single sign-on</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-a-token-can-do'>What a token can do</a></li><li class=l2><a href='#expiry'>Expiry</a></li><li class=l2><a href='#managing-tokens'>Managing tokens</a></li><li class=l2><a href='#what-else-ends-a-token'>What else ends a token</a></li><li class=l2><a href='#single-sign-on'>Single sign-on</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

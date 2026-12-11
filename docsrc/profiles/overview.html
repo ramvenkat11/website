@@ -29,3 +29,14 @@
   <li>A profile carries a note. <a href="../development/build-with-ai.html">Build with AI</a> reads the note to learn what the API serves or what the database holds, so a useful note leads to a better draft.</li>
   <li>Profiles are versioned like every configuration part: a save is refused when someone else changed the profile first, and every create, update and delete produces an <a href="../system-management/audit-log.html">audit log entry</a>. See <a href="../runtime/overview.html">Runtime sync</a>.</li>
 </ul>
+
+<h2>The API</h2>
+<p>The four kinds of profile are the <code>llm</code>, <code>api</code>, <code>mcp</code> and <code>db</code> parts of the profile configuration. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="../runtime/overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getAgentConfigPart</code></td><td>Developers and above</td><td>Returns every profile of one kind with its groups, its <code>configVersion</code> and the agents that use it.</td></tr>
+<tr><td><code>/api/admin/upsertAgentConfigPart</code></td><td>Development leads and above</td><td>Adds or updates one profile, and optionally sets its groups.</td></tr>
+<tr><td><code>/api/admin/deleteAgentConfigPart</code></td><td>Development leads and above</td><td>Deletes one profile that no agent uses.</td></tr>
+<tr><td><code>/api/dev/getProfiles</code></td><td>Developers and above</td><td>Returns the name and note of every profile, by kind, for writing agents.</td></tr>
+</tbody></table></div>

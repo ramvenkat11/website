@@ -16,3 +16,12 @@
 <p>How long the agent code may be is a <a href="compile-rules.html#agent-length">compile rule</a>.</p>
 
 <!--fields:model:AgentValidationModel-->
+
+<h2>The API</h2>
+<p>The runtime limits are the <code>validation</code> configuration part. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getSystemConfigPart</code></td><td>Developers and above</td><td>Returns the <code>validation</code> part with its <code>configVersion</code>.</td></tr>
+<tr><td><code>/api/admin/updateSystemConfigPart</code></td><td>Development leads and above</td><td>Saves the <code>validation</code> part.</td></tr>
+</tbody></table></div>

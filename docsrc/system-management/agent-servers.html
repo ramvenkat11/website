@@ -77,3 +77,12 @@
 
 <h2>Health</h2>
 <p><code>GET /health</code> is answered by the agent server itself, without sign-in, and is the call for a load balancer or a monitor to use. It reaches nothing outside the agent server, so its response time reflects that agent server's own health. See <a href="agent-server-sizing.html">Agent server sizing</a>.</p>
+
+<h2>The API</h2>
+<p>The agent server configurations are in the <code>servers</code> configuration part. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="../runtime/overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getSystemConfigPart</code></td><td>Developers and above</td><td>Returns the <code>servers</code> part with its <code>configVersion</code>.</td></tr>
+<tr><td><code>/api/admin/updateSystemConfigPart</code></td><td>Development leads and above</td><td>Saves the <code>servers</code> part.</td></tr>
+</tbody></table></div>

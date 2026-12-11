@@ -49,3 +49,11 @@
   <li><strong>Tick the profiles first, and keep their notes useful.</strong> A profile's notes are what the AI knows about your system. "Orders database: orders, order_lines, customers" leads to a better draft than an empty note.</li>
   <li><strong>If something is refused at validation,</strong> say what the error was in your next request, or fix it in the editor. A validation error names the place in the agent code it is about.</li>
 </ul>
+
+<h2>The API</h2>
+<p>Build with AI is available through the <a href="../rest-api/overview.html">REST API</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/dev/draftHelp</code></td><td>Developers and above</td><td>Writes agent code from a request. The result is returned, not saved.</td></tr>
+</tbody></table></div>

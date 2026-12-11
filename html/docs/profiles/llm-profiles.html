@@ -86,10 +86,21 @@
 <h2 id="other-vendors">Other vendors</h2>
 <p>A model you host with Ollama, vLLM or SGLang needs only a profile that names the <code>ollama</code>, <code>vllm</code> or <code>sglang</code> adapter; see <a href="../llm/vendors.html">LLM vendors</a>. Any endpoint that speaks the OpenAI, Anthropic or Gemini protocol needs only a profile with the endpoint's URL. Any other endpoint needs an <a href="../llm/llm-adapters.html">adapter</a>.</p>
 
+<h2 id="the-api">The API</h2>
+<p>LLM profiles are the <code>llm</code> part of the profile configuration. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="../runtime/overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getAgentConfigPart</code></td><td>Developers and above</td><td>Returns every <code>llm</code> profile with its groups, its <code>configVersion</code> and the agents that use it.</td></tr>
+<tr><td><code>/api/admin/upsertAgentConfigPart</code></td><td>Development leads and above</td><td>Adds or updates one profile, and optionally sets its groups.</td></tr>
+<tr><td><code>/api/admin/deleteAgentConfigPart</code></td><td>Development leads and above</td><td>Deletes one profile that no agent uses.</td></tr>
+<tr><td><code>/api/admin/getLlmAdapters</code></td><td>Developers and above</td><td>Returns the LLM adapters that the agent server knows, with a description of each.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../profiles/overview.html'><small>Previous</small>How profiles work</a><a class=next href='../profiles/api-profiles.html'><small>Next</small>API profiles</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#settings'>Settings</a></li><li class=l2><a href='#model-prices'>Model prices</a></li><li class=l2><a href='#dynamic-values'>Dynamic values</a></li><li class=l2><a href='#seeded-profiles'>Seeded profiles</a></li><li class=l2><a href='#other-vendors'>Other vendors</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#settings'>Settings</a></li><li class=l2><a href='#model-prices'>Model prices</a></li><li class=l2><a href='#dynamic-values'>Dynamic values</a></li><li class=l2><a href='#seeded-profiles'>Seeded profiles</a></li><li class=l2><a href='#other-vendors'>Other vendors</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

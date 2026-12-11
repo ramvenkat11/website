@@ -84,10 +84,20 @@
 <h2 id="canceling-a-rotation">Canceling a rotation</h2>
 <p>If a problem occurs, cancel the rotation while the old key is still valid. The new key is invalidated at once, and the old key stays current. Agent servers already restarted with the new key must be restarted again with the old key.</p>
 
+<h2 id="the-api">The API</h2>
+<p>Everything the License page does with the license key is available through the <a href="../rest-api/overview.html">REST API</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getLicenseInfo</code></td><td>Administrators and the owner</td><td>Returns the current key and, during a rotation, the old key and when it expires. Keys are shown by their last four characters.</td></tr>
+<tr><td><code>/api/admin/rotateLicense</code></td><td>Administrators and the owner</td><td>Issues a new key and sets when the old key expires. The new key is returned once.</td></tr>
+<tr><td><code>/api/admin/cancelRotateLicense</code></td><td>Administrators and the owner</td><td>Cancels a rotation while the old key is still valid.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../security/index.html'><small>Previous</small>Security and privacy</a><a class=next href='../security/secret-vault.html'><small>Next</small>Secret vault</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#when-to-rotate'>When to rotate</a></li><li class=l2><a href='#how-a-rotation-works'>How a rotation works</a></li><li class=l2><a href='#canceling-a-rotation'>Canceling a rotation</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#when-to-rotate'>When to rotate</a></li><li class=l2><a href='#how-a-rotation-works'>How a rotation works</a></li><li class=l2><a href='#canceling-a-rotation'>Canceling a rotation</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

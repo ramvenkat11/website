@@ -13,3 +13,13 @@
 
 <h2>Canceling a rotation</h2>
 <p>If a problem occurs, cancel the rotation while the old key is still valid. The new key is invalidated at once, and the old key stays current. Agent servers already restarted with the new key must be restarted again with the old key.</p>
+
+<h2>The API</h2>
+<p>Everything the License page does with the license key is available through the <a href="../rest-api/overview.html">REST API</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getLicenseInfo</code></td><td>Administrators and the owner</td><td>Returns the current key and, during a rotation, the old key and when it expires. Keys are shown by their last four characters.</td></tr>
+<tr><td><code>/api/admin/rotateLicense</code></td><td>Administrators and the owner</td><td>Issues a new key and sets when the old key expires. The new key is returned once.</td></tr>
+<tr><td><code>/api/admin/cancelRotateLicense</code></td><td>Administrators and the owner</td><td>Cancels a rotation while the old key is still valid.</td></tr>
+</tbody></table></div>

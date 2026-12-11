@@ -24,3 +24,18 @@
 <!--fields:model:PasswordModel-->
 <h3>Emails</h3>
 <!--fields:model:EmailFormat-->
+
+<h2>The API</h2>
+<p>The session, password and email settings are in the <code>auth</code> configuration part. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="../runtime/overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getSystemConfigPart</code></td><td>Developers and above</td><td>Returns the <code>auth</code> part with its <code>configVersion</code>.</td></tr>
+<tr><td><code>/api/admin/updateSystemConfigPart</code></td><td>Administrators and the owner</td><td>Saves the <code>auth</code> part.</td></tr>
+<tr><td><code>/api/auth/login</code></td><td>Anyone</td><td>Signs a user in with an email and a password, and sets the session cookie.</td></tr>
+<tr><td><code>/api/auth/logout</code></td><td>Any signed-in user</td><td>Ends the session.</td></tr>
+<tr><td><code>/api/auth/emailCode</code></td><td>Anyone</td><td>Emails a one-time code for choosing a new password.</td></tr>
+<tr><td><code>/api/auth/createPasswordWithEmailCode</code></td><td>Anyone</td><td>Sets a password with the emailed code.</td></tr>
+<tr><td><code>/api/auth/getPasswordHelp</code></td><td>Anyone</td><td>Returns the text that says what a password must contain.</td></tr>
+<tr><td><code>/api/user/changePassword</code></td><td>Any signed-in user</td><td>Changes the caller's password.</td></tr>
+</tbody></table></div>

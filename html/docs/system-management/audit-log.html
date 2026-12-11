@@ -82,15 +82,22 @@
 
 <h2 id="reading-the-audit-log">Reading the audit log</h2>
 <p>The Audit log page opens from its icon in the UI's header, shown to developers and above. Choose a time window, and narrow the list to one kind of entry or to the changes made by one user, identified by email. Entries are kept for a limited period. See <a href="../support-licensing/account-limits.html">Account limits</a>.</p>
-<p>Through the <a href="../rest-api/overview.html">REST API</a>, <code>getAuditLog</code> returns the same entries to developers and above.</p>
 
 <h2 id="why-the-values-are-not-shown">Why the values are not shown</h2>
 <p>A configuration part may hold encryption settings or the names of secrets, and developers can read the audit log through the API. Reporting the field names says what changed without exposing the new value. The current value is on the configuration page itself, where access depends on the role.</p>
 
+<h2 id="the-api">The API</h2>
+<p>The audit log is available through the <a href="../rest-api/overview.html">REST API</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/dev/getAuditLog</code></td><td>Developers and above</td><td>Returns the entries, newest first. The call can be narrowed by time range, by type and by user.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../system-management/agent-server-sizing.html'><small>Previous</small>Agent server sizing</a><a class=next href='../security/index.html'><small>Next</small>Security and privacy</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-produces-an-entry'>What produces an entry</a></li><li class=l2><a href='#reading-the-audit-log'>Reading the audit log</a></li><li class=l2><a href='#why-the-values-are-not-shown'>Why the values are not shown</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-produces-an-entry'>What produces an entry</a></li><li class=l2><a href='#reading-the-audit-log'>Reading the audit log</a></li><li class=l2><a href='#why-the-values-are-not-shown'>Why the values are not shown</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

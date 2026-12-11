@@ -6,3 +6,12 @@
 <h2>Error detail</h2>
 <p>Opening a row shows the agent's failures by version, then by result code, then by error message. Each message comes with the path of the command in the agent where the error occurred. The same message from two different paths is reported as two entries. Requests are not shown: a request is readable only by the user who typed it.</p>
 <!--figure:report-errors-detail-->
+
+<h2>The API</h2>
+<p>The report is available through the <a href="../rest-api/overview.html">REST API</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/reports/getAgentErrorReport</code></td><td>Developers and above</td><td>Returns which agents failed, how often, and with which result codes.</td></tr>
+<tr><td><code>/api/reports/getAgentErrorDetailReport</code></td><td>Developers and above</td><td>Returns one agent's failures by version, result code and message.</td></tr>
+</tbody></table></div>

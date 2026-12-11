@@ -27,3 +27,12 @@
 
 <h2>When a rule changes</h2>
 <p>The rules are applied to a draft, at validation and at publishing, and at no other time. A published agent keeps the rules it was published under. A changed rule reaches that agent only when a developer creates a draft from it and publishes the draft again.</p>
+
+<h2>The API</h2>
+<p>The compile rules are the <code>compile</code> configuration part. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getSystemConfigPart</code></td><td>Developers and above</td><td>Returns the <code>compile</code> part with its <code>configVersion</code>.</td></tr>
+<tr><td><code>/api/admin/updateSystemConfigPart</code></td><td>Development leads and above</td><td>Saves the <code>compile</code> part.</td></tr>
+</tbody></table></div>

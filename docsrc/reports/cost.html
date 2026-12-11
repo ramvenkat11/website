@@ -8,3 +8,12 @@
 <h2>Cost detail</h2>
 <p>Opening a row shows the agent's spend per published version, each with its own trend.</p>
 <!--figure:report-cost-detail-->
+
+<h2>The API</h2>
+<p>The report is available through the <a href="../rest-api/overview.html">REST API</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/reports/getAgentCostReport</code></td><td>Developers and above</td><td>Returns the LLM cost of each agent.</td></tr>
+<tr><td><code>/api/reports/getAgentCostDetailReport</code></td><td>Developers and above</td><td>Returns one agent's LLM cost by version, with the trend.</td></tr>
+</tbody></table></div>

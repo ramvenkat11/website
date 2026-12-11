@@ -87,10 +87,19 @@
 
 <div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>maxIterationLoops</code></td><td class=ty>integer</td><td class=dflt>1000000</td><td>The most iterations a &#x27;while&#x27; or &#x27;for&#x27; may run. A loop inside a loop is counted separately.</td></tr><tr><td><code>yieldLoopsAfter</code></td><td class=ty>integer</td><td class=dflt>1000</td><td>How many iterations a loop runs before yielding, so the agent&#x27;s time limit can be checked.</td></tr><tr><td><code>dbMaxRows</code></td><td class=ty>integer</td><td class=dflt>10000</td><td>The most rows a single db command may return.</td></tr><tr><td><code>streamHeartbeat</code></td><td class=ty>integer</td><td class=dflt>15</td><td>How often a noop is sent on an idle output stream, in seconds, so browsers and proxies do not close it while the agent works.</td></tr></tbody></table></div>
 
+<h2 id="the-api">The API</h2>
+<p>The runtime limits are the <code>validation</code> configuration part. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getSystemConfigPart</code></td><td>Developers and above</td><td>Returns the <code>validation</code> part with its <code>configVersion</code>.</td></tr>
+<tr><td><code>/api/admin/updateSystemConfigPart</code></td><td>Development leads and above</td><td>Saves the <code>validation</code> part.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../runtime/compile-rules.html'><small>Previous</small>Compile rules</a><a class=next href='../runtime/time-and-cost-bounds.html'><small>Next</small>Time and cost limits</a></nav>
   </main>
-  
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#how-the-limits-are-checked'>How the limits are checked</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

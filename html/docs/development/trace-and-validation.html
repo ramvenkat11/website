@@ -174,10 +174,18 @@
   <li><strong>Keep credentials out of the agent code.</strong> The agent code itself is sent to Build with AI. Connection strings, API keys and URLs that carry credentials belong in profiles and secrets, not inline in the agent.</li>
 </ul>
 
+<h2 id="the-api">The API</h2>
+<p>Validation is available through the <a href="../rest-api/overview.html">REST API</a>; see <a href="../rest-api/running-agents.html#validating-a-draft">Validating a draft</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/dev/validateDraftStream</code></td><td>Developers and above</td><td>Runs the draft against its validation request with tracing on. With <code>stream</code> set, progress and traces are streamed.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../development/build-with-ai.html'><small>Previous</small>Build with AI</a><a class=next href='../development/publishing.html'><small>Next</small>Publishing</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-validation-checks'>What validation checks</a></li><li class=l2><a href='#running-a-validation'>Running a validation</a></li><li class=l3><a href='#follow-up-requests'>Follow-up requests</a></li><li class=l3><a href='#when-the-agent-asks-for-input'>When the agent asks for input</a></li><li class=l2><a href='#reading-the-result'>Reading the result</a></li><li class=l3><a href='#validation-errors'>Validation errors</a></li><li class=l3><a href='#runtime-errors'>Runtime errors</a></li><li class=l2><a href='#the-validation-output'>The validation output</a></li><li class=l3><a href='#sensitive-values-are-masked'>Sensitive values are masked</a></li><li class=l2><a href='#why-validation-errors-are-not-fixed-by-ai'>Why validation errors are not fixed by AI</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-validation-checks'>What validation checks</a></li><li class=l2><a href='#running-a-validation'>Running a validation</a></li><li class=l3><a href='#follow-up-requests'>Follow-up requests</a></li><li class=l3><a href='#when-the-agent-asks-for-input'>When the agent asks for input</a></li><li class=l2><a href='#reading-the-result'>Reading the result</a></li><li class=l3><a href='#validation-errors'>Validation errors</a></li><li class=l3><a href='#runtime-errors'>Runtime errors</a></li><li class=l2><a href='#the-validation-output'>The validation output</a></li><li class=l3><a href='#sensitive-values-are-masked'>Sensitive values are masked</a></li><li class=l2><a href='#why-validation-errors-are-not-fixed-by-ai'>Why validation errors are not fixed by AI</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

@@ -6,3 +6,12 @@
 <h2>User detail</h2>
 <p>Opening a row shows one user's activity: a summary, the agents the user ran, the user's trend, and the user's failures by result code.</p>
 <!--figure:report-usage-detail-->
+
+<h2>The API</h2>
+<p>The report is available through the <a href="../rest-api/overview.html">REST API</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/reports/getUserUsageReport</code></td><td>Administrators and the owner</td><td>Returns the usage of each user.</td></tr>
+<tr><td><code>/api/reports/getUserDetailReport</code></td><td>Administrators and the owner</td><td>Returns one user's usage by agent, with the trend and the errors.</td></tr>
+</tbody></table></div>

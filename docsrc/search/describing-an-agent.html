@@ -31,3 +31,13 @@ approve requests or modify HR records.
 <p>Search returns each matching agent with its name and its title, not its description. When search returns more than one agent, a user who is offered the matches reads the titles and chooses one. An agent harness reads the titles and chooses for the user.</p>
 <p>With <a href="search-settings.html#reranking">reranking</a> on, the title matters less. A reranking model reads the request and the title and description of each match, and puts the best match first. A user or a harness then rarely has to choose by title.</p>
 <p>Please write the title as a line that <strong>names the task in the words a user would use</strong>, so that a user or a harness can choose between agents by title alone. <em>Request vacation days and follow the approval</em> and <em>Check remaining vacation days</em> can be told apart. <em>HR agent</em> and <em>HR assistant</em> cannot.</p>
+
+<h2>The API</h2>
+<p>Describing an agent is available through the <a href="../rest-api/overview.html">REST API</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/dev/publishDescriptor</code></td><td>Developers and above</td><td>Saves an agent's description and indexes it for search. The call returns when indexing is done.</td></tr>
+<tr><td><code>/api/dev/deleteDescriptor</code></td><td>Developers and above</td><td>Removes the agent from search.</td></tr>
+<tr><td><code>/api/dev/updateTitle</code></td><td>Developers and above</td><td>Changes an agent's title.</td></tr>
+</tbody></table></div>

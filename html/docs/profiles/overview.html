@@ -100,10 +100,21 @@
   <li>Profiles are versioned like every configuration part: a save is refused when someone else changed the profile first, and every create, update and delete produces an <a href="../system-management/audit-log.html">audit log entry</a>. See <a href="../runtime/overview.html">Runtime sync</a>.</li>
 </ul>
 
+<h2 id="the-api">The API</h2>
+<p>The four kinds of profile are the <code>llm</code>, <code>api</code>, <code>mcp</code> and <code>db</code> parts of the profile configuration. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="../runtime/overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getAgentConfigPart</code></td><td>Developers and above</td><td>Returns every profile of one kind with its groups, its <code>configVersion</code> and the agents that use it.</td></tr>
+<tr><td><code>/api/admin/upsertAgentConfigPart</code></td><td>Development leads and above</td><td>Adds or updates one profile, and optionally sets its groups.</td></tr>
+<tr><td><code>/api/admin/deleteAgentConfigPart</code></td><td>Development leads and above</td><td>Deletes one profile that no agent uses.</td></tr>
+<tr><td><code>/api/dev/getProfiles</code></td><td>Developers and above</td><td>Returns the name and note of every profile, by kind, for writing agents.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../profiles/index.html'><small>Previous</small>Profiles</a><a class=next href='../profiles/llm-profiles.html'><small>Next</small>LLM profiles</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#the-four-kinds'>The four kinds</a></li><li class=l2><a href='#why-profiles'>Why profiles</a></li><li class=l2><a href='#rules-that-apply-to-every-profile'>Rules that apply to every profile</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#the-four-kinds'>The four kinds</a></li><li class=l2><a href='#why-profiles'>Why profiles</a></li><li class=l2><a href='#rules-that-apply-to-every-profile'>Rules that apply to every profile</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

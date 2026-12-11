@@ -20,3 +20,11 @@
 <p>The two limits belong to the agent, not to the account. A new draft starts with the default limits, which <a href="../support-licensing/account-limits.html">Account limits</a> lists, and a draft made from a published agent starts with that agent's limits. The limits are saved with the <a href="../development/drafts.html">draft</a>, the validation run is held to them, and publishing carries them to the agent.</p>
 <p>A developer can also change the limits on a published agent's page. That change applies from the next run, does not make a new version, and is recorded in the <a href="../system-management/audit-log.html">audit log</a>.</p>
 <p>Choose both limits from evidence. The <a href="../reports/performance.html">Agent performance report</a> shows the duration of each agent's runs, and the <a href="../reports/cost.html">LLM cost report</a> shows their LLM cost. Set each limit a little above what a normal run needs, so that a run that goes wrong is stopped early.</p>
+
+<h2>The API</h2>
+<p>A published agent's limits can be changed through the <a href="../rest-api/overview.html">REST API</a> without publishing it again. A draft's limits are saved with the draft; see <a href="../development/drafts.html#the-api">Drafts</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/dev/updateAgentBudget</code></td><td>Developers and above</td><td>Sets the time limit and the LLM cost limit of a published agent. Both are required.</td></tr>
+</tbody></table></div>

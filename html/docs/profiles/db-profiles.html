@@ -79,10 +79,20 @@
 
 <p>The connection string names an async SQLAlchemy driver, which must be installed in the agent server's environment: <code>postgresql+asyncpg://...</code>, <code>mysql+aiomysql://...</code>, <code>oracle+oracledb://...</code>, <code>mssql+aioodbc://...</code>, <code>sqlite+aiosqlite:///path</code>. The connection string is a dynamic string, so the password can come from <code>sys.secret</code>.</p>
 
+<h2 id="the-api">The API</h2>
+<p>Database profiles are the <code>db</code> part of the profile configuration. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="../runtime/overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getAgentConfigPart</code></td><td>Developers and above</td><td>Returns every <code>db</code> profile with its groups, its <code>configVersion</code> and the agents that use it.</td></tr>
+<tr><td><code>/api/admin/upsertAgentConfigPart</code></td><td>Development leads and above</td><td>Adds or updates one profile, and optionally sets its groups.</td></tr>
+<tr><td><code>/api/admin/deleteAgentConfigPart</code></td><td>Development leads and above</td><td>Deletes one profile that no agent uses.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../profiles/api-profiles.html'><small>Previous</small>API profiles</a><a class=next href='../profiles/mcp-servers.html'><small>Next</small>MCP servers</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#settings'>Settings</a></li><li class=l2><a href='#connection-pool'>Connection pool</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#settings'>Settings</a></li><li class=l2><a href='#connection-pool'>Connection pool</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

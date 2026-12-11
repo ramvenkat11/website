@@ -100,10 +100,20 @@ approve requests or modify HR records.</code></pre></figure>
 <p>With <a href="search-settings.html#reranking">reranking</a> on, the title matters less. A reranking model reads the request and the title and description of each match, and puts the best match first. A user or a harness then rarely has to choose by title.</p>
 <p>Please write the title as a line that <strong>names the task in the words a user would use</strong>, so that a user or a harness can choose between agents by title alone. <em>Request vacation days and follow the approval</em> and <em>Check remaining vacation days</em> can be told apart. <em>HR agent</em> and <em>HR assistant</em> cannot.</p>
 
+<h2 id="the-api">The API</h2>
+<p>Describing an agent is available through the <a href="../rest-api/overview.html">REST API</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/dev/publishDescriptor</code></td><td>Developers and above</td><td>Saves an agent's description and indexes it for search. The call returns when indexing is done.</td></tr>
+<tr><td><code>/api/dev/deleteDescriptor</code></td><td>Developers and above</td><td>Removes the agent from search.</td></tr>
+<tr><td><code>/api/dev/updateTitle</code></td><td>Developers and above</td><td>Changes an agent's title.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../search/why-search.html'><small>Previous</small>The selection problem</a><a class=next href='../search/how-matching-works.html'><small>Next</small>How matching works</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#writing-a-good-description'>Writing a good description</a></li><li class=l2><a href='#languages'>Languages</a></li><li class=l2><a href='#submitting-a-description'>Submitting a description</a></li><li class=l2><a href='#overlapping-agents'>Overlapping agents</a></li><li class=l2><a href='#the-title'>The title</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#writing-a-good-description'>Writing a good description</a></li><li class=l2><a href='#languages'>Languages</a></li><li class=l2><a href='#submitting-a-description'>Submitting a description</a></li><li class=l2><a href='#overlapping-agents'>Overlapping agents</a></li><li class=l2><a href='#the-title'>The title</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

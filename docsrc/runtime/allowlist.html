@@ -90,3 +90,12 @@ math.* as m        A star import cannot be renamed with 'as'.
 <h2>Your own code</h2>
 <p>Install the package on every agent server and name the function on the allowlist. A function that a <a href="compile-rules.html#rewriting-an-operator">Python operator</a> is rewritten to must be on the allowlist, and it must take the two values that operator works on. Code that the agent server itself calls, such as an <a href="../llm/llm-adapters.html">LLM adapter</a>, a vault function or an encryption key function, is not an allowlist entry; it is named on the Hooks page. See <a href="../hooks/index.html">Hooks</a>.</p>
 <!--fields:model:EvalAllowlistModel-->
+
+<h2>The API</h2>
+<p>The allowlist is the <code>allowlist</code> configuration part. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getSystemConfigPart</code></td><td>Developers and above</td><td>Returns the <code>allowlist</code> part with its <code>configVersion</code>.</td></tr>
+<tr><td><code>/api/admin/updateSystemConfigPart</code></td><td>Development leads and above</td><td>Saves the <code>allowlist</code> part.</td></tr>
+</tbody></table></div>

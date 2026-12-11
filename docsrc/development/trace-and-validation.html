@@ -103,3 +103,11 @@
   <li><strong>Describe the problem to Build with AI yourself</strong>, for example "the <code>for</code> loop contains an <code>ask</code>, which is not allowed". Definition errors describe the definition, not your data, so repeating one in your request is safe. Anything you type into the request is sent, so keep output and trace lines out of it.</li>
   <li><strong>Keep credentials out of the agent code.</strong> The agent code itself is sent to Build with AI. Connection strings, API keys and URLs that carry credentials belong in profiles and secrets, not inline in the agent.</li>
 </ul>
+
+<h2>The API</h2>
+<p>Validation is available through the <a href="../rest-api/overview.html">REST API</a>; see <a href="../rest-api/running-agents.html#validating-a-draft">Validating a draft</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/dev/validateDraftStream</code></td><td>Developers and above</td><td>Runs the draft against its validation request with tracing on. With <code>stream</code> set, progress and traces are streamed.</td></tr>
+</tbody></table></div>

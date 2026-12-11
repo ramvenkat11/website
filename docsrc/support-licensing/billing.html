@@ -5,3 +5,16 @@
   <li>The current invoice will show the charges so far and a projection for the end of the month; past invoices will show what was charged.</li>
 </ul>
 <p>For billing questions, write to <a href="mailto:billing@tactet.com">billing@tactet.com</a> with your account ID. Prices are on the <a href="../../pricing.html">Pricing</a> page.</p>
+
+<h2>The API</h2>
+<p>The Account and Invoices pages use these calls of the <a href="../rest-api/overview.html">REST API</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/owner/getAccount</code></td><td>The owner</td><td>Returns the account name, the billing and contact emails and the service level.</td></tr>
+<tr><td><code>/api/owner/updateAccount</code></td><td>The owner</td><td>Changes the account name and the billing and contact emails.</td></tr>
+<tr><td><code>/api/owner/getCurrentInvoice</code></td><td>The owner</td><td>Returns the invoice for the current billing period and the list of past periods.</td></tr>
+<tr><td><code>/api/owner/getPastInvoice</code></td><td>The owner</td><td>Returns the invoice for one past period.</td></tr>
+<tr><td><code>/api/owner/startPaidService</code></td><td>The owner</td><td>Moves the account to the paid service.</td></tr>
+<tr><td><code>/api/owner/deleteAccount</code></td><td>The owner</td><td>Deletes the account. This cannot be undone.</td></tr>
+</tbody></table></div>

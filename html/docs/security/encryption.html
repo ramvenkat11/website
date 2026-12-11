@@ -91,10 +91,20 @@
 <h3 id="a-key">A key</h3>
 <div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>keyName</code><span class=req>required</span></td><td class=ty>string</td><td class=dflt></td><td>The name your encryptionKey hook looks the key up by, such as my-key, alias/my-key or a key ARN. Letters, digits and _ . - : /, starting and ending with a letter or digit, up to 256 characters.</td></tr><tr><td><code>createdAt</code><span class=req>required</span></td><td class=ty>integer</td><td class=dflt></td><td>When the key was created, in epoch milliseconds.</td></tr></tbody></table></div>
 
+<h2 id="the-api">The API</h2>
+<p>The Encryption settings are in the <code>encryption</code> configuration part. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="../runtime/overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getSystemConfigPart</code></td><td>Developers and above</td><td>Returns the <code>encryption</code> part with its <code>configVersion</code>.</td></tr>
+<tr><td><code>/api/admin/updateSystemConfigPart</code></td><td>Development leads and above</td><td>Saves the <code>encryption</code> part.</td></tr>
+<tr><td><code>/api/admin/rotateEncryptionKey</code></td><td>Administrators and the owner</td><td>Rotates the Tactet-managed key.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../security/secrets-in-agent-code.html'><small>Previous</small>Secrets in agent code</a><a class=next href='../security/end-to-end-encryption.html'><small>Next</small>End-to-end encryption</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#built-in-encryption-a-key-managed-by-tactet'>Built-in encryption: a key managed by Tactet</a></li><li class=l2><a href='#end-to-end-encryption-a-key-you-hold'>End-to-end encryption: a key you hold</a></li><li class=l2><a href='#key-rotation'>Key rotation</a></li><li class=l2><a href='#what-is-encrypted'>What is encrypted</a></li><li class=l2><a href='#settings'>Settings</a></li><li class=l3><a href='#a-key'>A key</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#built-in-encryption-a-key-managed-by-tactet'>Built-in encryption: a key managed by Tactet</a></li><li class=l2><a href='#end-to-end-encryption-a-key-you-hold'>End-to-end encryption: a key you hold</a></li><li class=l2><a href='#key-rotation'>Key rotation</a></li><li class=l2><a href='#what-is-encrypted'>What is encrypted</a></li><li class=l2><a href='#settings'>Settings</a></li><li class=l3><a href='#a-key'>A key</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

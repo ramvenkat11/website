@@ -95,10 +95,25 @@
 <h3 id="emails">Emails</h3>
 <div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>subject</code><span class=req>required</span></td><td class=ty>string</td><td class=dflt></td><td>The subject line of the email.</td></tr><tr><td><code>bodyHtml</code><span class=req>required</span></td><td class=ty>string</td><td class=dflt></td><td>The body of the email, as HTML. This must be set.</td></tr></tbody></table></div>
 
+<h2 id="the-api">The API</h2>
+<p>The session, password and email settings are in the <code>auth</code> configuration part. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="../runtime/overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getSystemConfigPart</code></td><td>Developers and above</td><td>Returns the <code>auth</code> part with its <code>configVersion</code>.</td></tr>
+<tr><td><code>/api/admin/updateSystemConfigPart</code></td><td>Administrators and the owner</td><td>Saves the <code>auth</code> part.</td></tr>
+<tr><td><code>/api/auth/login</code></td><td>Anyone</td><td>Signs a user in with an email and a password, and sets the session cookie.</td></tr>
+<tr><td><code>/api/auth/logout</code></td><td>Any signed-in user</td><td>Ends the session.</td></tr>
+<tr><td><code>/api/auth/emailCode</code></td><td>Anyone</td><td>Emails a one-time code for choosing a new password.</td></tr>
+<tr><td><code>/api/auth/createPasswordWithEmailCode</code></td><td>Anyone</td><td>Sets a password with the emailed code.</td></tr>
+<tr><td><code>/api/auth/getPasswordHelp</code></td><td>Anyone</td><td>Returns the text that says what a password must contain.</td></tr>
+<tr><td><code>/api/user/changePassword</code></td><td>Any signed-in user</td><td>Changes the caller's password.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../access-control/index.html'><small>Previous</small>Access control</a><a class=next href='../access-control/single-sign-on.html'><small>Next</small>Single sign-on</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#sessions'>Sessions</a></li><li class=l2><a href='#passwords'>Passwords</a></li><li class=l2><a href='#restricting-who-can-be-added'>Restricting who can be added</a></li><li class=l2><a href='#emails-and-one-time-codes'>Emails and one-time codes</a></li><li class=l2><a href='#sign-in-methods'>Sign-in methods</a></li><li class=l2><a href='#password-sign-in-settings'>Password sign-in settings</a></li><li class=l3><a href='#session-cookie'>Session cookie</a></li><li class=l3><a href='#password-policy'>Password policy</a></li><li class=l3><a href='#emails'>Emails</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#sessions'>Sessions</a></li><li class=l2><a href='#passwords'>Passwords</a></li><li class=l2><a href='#restricting-who-can-be-added'>Restricting who can be added</a></li><li class=l2><a href='#emails-and-one-time-codes'>Emails and one-time codes</a></li><li class=l2><a href='#sign-in-methods'>Sign-in methods</a></li><li class=l2><a href='#password-sign-in-settings'>Password sign-in settings</a></li><li class=l3><a href='#session-cookie'>Session cookie</a></li><li class=l3><a href='#password-policy'>Password policy</a></li><li class=l3><a href='#emails'>Emails</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

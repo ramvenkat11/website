@@ -115,10 +115,26 @@
 <h2 id="freezing">Freezing</h2>
 <p>An administrator can freeze the account. A freeze stops every change to agents and configuration: drafts, publishing, profiles and settings. Searches and agent runs continue. The freeze records who applied it, and any administrator can lift it. A freeze suits a release or an investigation.</p>
 
+<h2 id="the-api">The API</h2>
+<p>Everything the Users page does is available through the <a href="../rest-api/overview.html">REST API</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/addUsers</code></td><td>Administrators and the owner</td><td>Adds users with a role and, optionally, groups.</td></tr>
+<tr><td><code>/api/admin/getUsers</code></td><td>Administrators and the owner</td><td>Returns the users, with the role and groups of each.</td></tr>
+<tr><td><code>/api/admin/getUser</code></td><td>Administrators and the owner</td><td>Returns one user.</td></tr>
+<tr><td><code>/api/admin/updateRole</code></td><td>Administrators and the owner</td><td>Changes a user's role. Granting the owner role needs the owner.</td></tr>
+<tr><td><code>/api/admin/updateUserGroups</code></td><td>Administrators and the owner</td><td>Replaces the groups of 1 to 25 users or service accounts.</td></tr>
+<tr><td><code>/api/admin/deleteUsers</code></td><td>Administrators and the owner</td><td>Deletes users. Only an owner can delete another owner.</td></tr>
+<tr><td><code>/api/admin/freeze</code></td><td>Administrators and the owner</td><td>Freezes the account.</td></tr>
+<tr><td><code>/api/admin/unfreeze</code></td><td>Administrators and the owner</td><td>Lifts the freeze.</td></tr>
+<tr><td><code>/api/admin/getFrozenInfo</code></td><td>Administrators and the owner</td><td>Says whether the account is frozen, and who froze it and when.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../access-control/service-accounts.html'><small>Previous</small>Service accounts</a><a class=next href='../access-control/groups.html'><small>Next</small>Groups</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#roles'>Roles</a></li><li class=l2><a href='#what-a-developer-reads-and-a-development-lead-changes'>What a developer reads and a development lead changes</a></li><li class=l2><a href='#permissions'>Permissions</a></li><li class=l2><a href='#adding-users'>Adding users</a></li><li class=l2><a href='#removing-users'>Removing users</a></li><li class=l2><a href='#freezing'>Freezing</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#roles'>Roles</a></li><li class=l2><a href='#what-a-developer-reads-and-a-development-lead-changes'>What a developer reads and a development lead changes</a></li><li class=l2><a href='#permissions'>Permissions</a></li><li class=l2><a href='#adding-users'>Adding users</a></li><li class=l2><a href='#removing-users'>Removing users</a></li><li class=l2><a href='#freezing'>Freezing</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

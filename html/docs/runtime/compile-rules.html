@@ -98,10 +98,19 @@
 <h2 id="when-a-rule-changes">When a rule changes</h2>
 <p>The rules are applied to a draft, at validation and at publishing, and at no other time. A published agent keeps the rules it was published under. A changed rule reaches that agent only when a developer creates a draft from it and publishes the draft again.</p>
 
+<h2 id="the-api">The API</h2>
+<p>The compile rules are the <code>compile</code> configuration part. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="overview.html#versions-and-concurrency">Runtime sync</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getSystemConfigPart</code></td><td>Developers and above</td><td>Returns the <code>compile</code> part with its <code>configVersion</code>.</td></tr>
+<tr><td><code>/api/admin/updateSystemConfigPart</code></td><td>Development leads and above</td><td>Saves the <code>compile</code> part.</td></tr>
+</tbody></table></div>
+
     </article>
     <nav class=prevnext><a class=prev href='../runtime/system-variables.html'><small>Previous</small>System variables</a><a class=next href='../runtime/runtime-limits.html'><small>Next</small>Runtime limits</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#python-operators'>Python operators</a></li><li class=l2><a href='#rewriting-an-operator'>Rewriting an operator</a></li><li class=l2><a href='#comprehensions'>Comprehensions</a></li><li class=l2><a href='#agent-length'>Agent length</a></li><li class=l2><a href='#settings'>Settings</a></li><li class=l2><a href='#what-validation-refuses'>What validation refuses</a></li><li class=l2><a href='#when-a-rule-changes'>When a rule changes</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#python-operators'>Python operators</a></li><li class=l2><a href='#rewriting-an-operator'>Rewriting an operator</a></li><li class=l2><a href='#comprehensions'>Comprehensions</a></li><li class=l2><a href='#agent-length'>Agent length</a></li><li class=l2><a href='#settings'>Settings</a></li><li class=l2><a href='#what-validation-refuses'>What validation refuses</a></li><li class=l2><a href='#when-a-rule-changes'>When a rule changes</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">
