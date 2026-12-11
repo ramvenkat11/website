@@ -92,7 +92,7 @@ Every link in `html/index.html` as of 2026-12-01, in page order, by section.
 | load-balanced cluster | `docs/system-management/agent-servers.html` |
 | takes effect on the next run | `docs/runtime/overview.html#how-a-change-reaches-every-agent-server` |
 | Browser | `docs/gui/index.html` |
-| User · Developer · Admin | `docs/system-management/users-and-roles.html` |
+| User · Developer · Admin | `docs/access-control/users-and-roles.html` |
 | Slack · Teams | `docs/chat-integrations/index.html` |
 | Bot | `docs/chat-integrations/index.html` |
 | Claude Code | `docs/skill-integration/index.html` |
@@ -120,12 +120,13 @@ Every link in `html/index.html` as of 2026-12-01, in page order, by section.
 |---|---|
 | vault | `docs/security/secret-vault.html` |
 | encrypted | `docs/security/encryption.html` |
-| end to end | `docs/security/encryption.html#end-to-end-a-key-you-hold` |
+| end to end | `docs/security/end-to-end-encryption.html` |
 | Data privacy | `docs/security/data-privacy.html` |
-| Four roles | `docs/system-management/users-and-roles.html` |
-| Service accounts | `docs/system-management/service-accounts.html` |
-| authentication | `docs/system-management/authentication.html` |
-| single sign-on | `docs/system-management/single-sign-on.html` |
+| authentication | `docs/access-control/authentication.html` |
+| single sign-on | `docs/access-control/single-sign-on.html` |
+| Service accounts | `docs/access-control/service-accounts.html` |
+| Five roles | `docs/access-control/users-and-roles.html` |
+| Groups | `docs/access-control/groups.html` |
 | versioned | `docs/development/publishing.html#versions` |
 | audit log | `docs/system-management/audit-log.html` |
 | Profiles | `docs/profiles/overview.html` |

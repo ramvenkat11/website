@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Controlled runtime — Tactet</title>
-<meta name="description" content="Tactet protects agents twice: when an agent is validated, and every time it runs. Developers and administrators set the controls once for the account, and the agent server enforces them on every run: allowlisted Python, named systems, credentials in a vault, and a time and cost limit on every agent.">
+<meta name="description" content="Tactet protects agents twice: when an agent is validated, and every time it runs. Development leads and administrators set the controls once for the account, and the agent server enforces them on every run: allowlisted Python, named systems, credentials in a vault, and a time and cost limit on every agent.">
 <meta property="og:title" content="Controlled runtime — Tactet">
-<meta property="og:description" content="Tactet protects agents twice: when an agent is validated, and every time it runs. Developers and administrators set the controls once for the account, and the agent server enforces them on every run: allowlisted Python, named systems, credentials in a vault, and a time and cost limit on every agent.">
+<meta property="og:description" content="Tactet protects agents twice: when an agent is validated, and every time it runs. Development leads and administrators set the controls once for the account, and the agent server enforces them on every run: allowlisted Python, named systems, credentials in a vault, and a time and cost limit on every agent.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/runtime.html">
 <meta property="og:url" content="https://tactet.com/runtime.html">
@@ -62,7 +62,7 @@
   <section class="page-hero">
     <div class="container">
       <h1>Controlled runtime</h1>
-      <p class="lead">Tactet protects agents twice: when an agent is validated, and every time it runs. Developers and administrators set the controls once, for the whole account, and the agent server enforces them on every run of every agent. The controls are part of the platform. In other frameworks, a team builds these controls itself.</p>
+      <p class="lead">Tactet protects agents twice: when an agent is validated, and every time it runs. Development leads and administrators set the controls once, for the whole account, and the agent server enforces them on every run of every agent. The controls are part of the platform. In other frameworks, a team builds these controls itself.</p>
     </div>
   </section>
 
@@ -96,7 +96,7 @@
         <p><b>Code written by an LLM is never run.</b> An LLM acts only through tool calls. It chooses among the functions that the agent provides and supplies their arguments. See <a href="docs/llm/code-from-llm.html">Executing code from an LLM</a>.</p>
         <p><b>Python is limited to an allowlist.</b> The <a href="docs/runtime/allowlist.html">allowlist</a> takes the place of Python&rsquo;s built-ins. A function, class or module is available to an agent only when the allowlist names it. An agent that uses any other name is refused.</p>
         <p><b>Systems are named in profiles.</b> An agent reaches an API, a database, an MCP server or an LLM only through a <a href="docs/profiles/overview.html">profile</a>. Every profile that an agent names must exist. The hosts an agent can reach are the ones set in the profiles.</p>
-        <p><b>Credentials stay in the vault.</b> A definition shows which secrets an agent uses, never their values. Every secret that an agent names must exist. The agent server reads each secret from the <a href="docs/security/secret-vault.html">secret vault</a> at run time.</p>
+        <p><b>Credentials stay in the vault.</b> A definition shows which secrets an agent uses, never their values. Every secret that an agent names must exist. The agent server reads each secret from the <a href="docs/security/secret-vault.html">secret vault</a> at run time. Developers reach a secret through a profile; reading a secret <a href="docs/security/secrets-in-agent-code.html">directly in an agent</a> needs a development lead.</p>
         <h3>Run with a validation request</h3>
         <p><b>The agent is run for real.</b> The agent server runs the draft once against a validation request and shows the <a href="docs/development/trace-and-validation.html">trace</a>: every command that ran, the values it received, and what it returned. The run is held to the agent&rsquo;s <a href="docs/runtime/time-and-cost-bounds.html">time limit and LLM cost limit</a>.</p>
         <p><b>Only a validated agent is published.</b> A draft cannot be published until it validates. Publishing gives the agent a version, and the agent is kept unchanged while it runs. A user, a bot or an agent harness chooses which agent runs. The agent code decides what runs.</p>
@@ -113,7 +113,7 @@
         <p><b>Time.</b> A run that passes its time limit is stopped, and a call in progress is canceled. The user reads: &ldquo;This request took longer than this agent&rsquo;s time limit allows.&rdquo;</p>
         <p><b>LLM cost.</b> After every LLM call, the agent server adds the cost of the call to the run&rsquo;s total. When the total passes the limit, the run stops and the user is told why.</p>
         <p><b>Loops and database rows.</b> Account-wide <a href="docs/runtime/runtime-limits.html">runtime limits</a> cap how many times a loop may iterate and how many rows a database call may return. A run that passes either one fails.</p>
-        <p><b>Connections.</b> Every HTTP call goes through a <a href="docs/runtime/connection-pools.html">connection pool</a> that administrators size.</p>
+        <p><b>Connections.</b> Every HTTP call goes through a <a href="docs/runtime/connection-pools.html">connection pool</a> that development leads size.</p>
         <p><b>Separation between agents.</b> An agent does not call another agent, and its variables belong to it. The conversation is the only channel between agents.</p>
         <p><b>Approval by the user.</b> Where a developer requires it, an agent pauses, <a href="docs/commands/ask.html">asks the user</a>, and continues only after the answer.</p>
         <p>Neither limit can be caught or bypassed by the agent&rsquo;s own error handling.</p>
@@ -127,10 +127,11 @@
         <h2>Who sets the controls</h2>
       </div>
       <div class="fw-text rt-points">
-        <p><b>Developers</b> edit the guardrails (allowlist, system variables, compile rules, runtime limits) and the profiles, and set each agent&rsquo;s time and cost limits.</p>
-        <p><b>Administrators</b> size the connection pools and manage secrets, encryption and hooks.</p>
+        <p><b>Developers</b> set each agent&rsquo;s groups and its time and cost limits.</p>
+        <p><b>Development leads</b> edit the guardrails (allowlist, system variables, compile rules, runtime limits) and the profiles, size the connection pools, and manage secrets, encryption and hooks.</p>
+        <p><b>Administrators</b> manage users, groups and sign-in.</p>
         <p><b>Hooks</b> are the organization&rsquo;s own code. They <a href="docs/hooks/overview.html">run</a> around agent runs and publishing, before LLM and API calls, and when handling conversation state, secrets and encryption keys.</p>
-        <p><b>Users</b> run agents. Every user in the account can run every published agent. User groups, which limit who can run an agent, are planned. See <a href="docs/system-management/users-and-roles.html">Users and roles</a>.</p>
+        <p><b>Users</b> run agents. <a href="docs/access-control/groups.html">Groups</a> decide which agents each user can find and run: an agent is open to everyone, or only to the groups set for it. See <a href="docs/access-control/users-and-roles.html">Users and roles</a>.</p>
         <p>Every control has a version, so two people cannot silently overwrite each other. Every change is recorded in the <a href="docs/system-management/audit-log.html">audit log</a> and applies to every agent run that starts after it, on every agent server. Every run is <a href="docs/reports/index.html">recorded</a> with the user who made the request.</p>
       </div>
     </div>

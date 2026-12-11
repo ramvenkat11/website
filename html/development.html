@@ -315,7 +315,7 @@
         </figure>
       </div>
       <div class="fw-text">
-        <p>A profile is shared by every agent that names it. A secret is read from the vault by name, so its value appears in neither the profile nor the agent. A prompt&rsquo;s system and user text are written like any other string: plain text, or a Python expression that reads the agent&rsquo;s variables.</p>
+        <p>A profile is shared by every agent that names it. A secret is read from the vault by name, so its value appears in neither the profile nor the agent. Developers reach secrets through profiles; reading a secret <a href="docs/security/secrets-in-agent-code.html">directly in an agent</a> needs a development lead. A prompt&rsquo;s system and user text are written like any other string: plain text, or a Python expression that reads the agent&rsquo;s variables.</p>
         <p>The <a href="docs/runtime/controlled-execution.html">agent runtime</a> handles everything the agent does not specify: credentials, connections to enterprise systems, streaming, conversation state, pauses for a user&rsquo;s answer, and the time and cost <a href="docs/runtime/time-and-cost-bounds.html">limits</a> for every run.</p>
       </div>
     </div>

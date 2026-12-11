@@ -53,7 +53,7 @@ A model for each step. In a harness, the steps run on the harness’s models. Cl
 
 ## Security
 
-Access is managed on the server. Not every user can have access to every enterprise system. With a skill for each workflow, each user’s machine needs a route and a credential for every system that the skills reach. Agent gateways were created to solve this: a gateway sits between the harnesses and the enterprise systems, handles the credentials, decides which user may call which tool, and records every call. Tactet takes the same place and also runs the agents. A user’s machine holds one revocable token for the agent server, and credentials for enterprise systems stay in a secret vault.
+Access is managed on the server. Not every user can have access to every enterprise system. With a skill for each workflow, each user’s machine needs a route and a credential for every system that the skills reach. Agent gateways were created to solve this: a gateway sits between the harnesses and the enterprise systems, handles the credentials, decides which user may call which tool, and records every call. Tactet takes the same place and also runs the agents. A user’s machine holds one revocable token for the agent server, and credentials for enterprise systems stay in a secret vault. Groups decide which agents each user can find and run.
 
 Which systems are called is decided when an agent is published. In a harness, the model decides at run time what to call, within that user’s access. A harness with the Tactet skill can only choose which published agent runs.
 

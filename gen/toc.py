@@ -109,18 +109,22 @@ TOC = [
         ("cost", "LLM cost"),
         ("usage", "User usage"),
     ]),
-    ("system-management", "System management", [
-        ("users-and-roles", "Users and roles"),
-        ("service-accounts", "Service accounts"),
-        ("agent-servers", "Agent servers"),
-        ("agent-server-sizing", "Agent server sizing"),
+    ("access-control", "Access control", [
         ("authentication", "Authentication"),
         ("single-sign-on", "Single sign-on"),
+        ("service-accounts", "Service accounts"),
+        ("users-and-roles", "Users and roles"),
+        ("groups", "Groups"),
+    ]),
+    ("system-management", "System management", [
+        ("agent-servers", "Agent servers"),
+        ("agent-server-sizing", "Agent server sizing"),
         ("audit-log", "Audit log"),
     ]),
     ("security", "Security and privacy", [
         ("license-rotation", "License key rotation"),
         ("secret-vault", "Secret vault"),
+        ("secrets-in-agent-code", "Secrets in agent code"),
         ("encryption", "Encryption"),
         ("end-to-end-encryption", "End-to-end encryption"),
         ("data-privacy", "Data privacy"),

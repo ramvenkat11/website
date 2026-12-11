@@ -1,4 +1,4 @@
-<p class="lead">Hooks are <code>async</code> functions of your own that the agent server calls at set points: when it starts and stops, before and after an agent runs, when an agent is published or deleted, before an LLM or API call, and when it needs a secret or an encryption key. Each takes one <code>dict</code>. LLM adapters, entered on the same page, are classes. Administrators name them in the UI under Operations &gt; Hooks.</p>
+<p class="lead">Hooks are <code>async</code> functions of your own that the agent server calls at set points: when it starts and stops, before and after an agent runs, when an agent is published or deleted, before an LLM or API call, and when it needs a secret or an encryption key. Each takes one <code>dict</code>. LLM adapters, entered on the same page, are classes. Development leads name them in the UI under Operations &gt; Hooks.</p>
 
 <h2>How hooks are loaded</h2>
 <p>Each hook is a dotted Python import path, such as <code>mycompany.hooks.on_agent_end</code>, naming a function or class. The code must be installed in the Python environment of every agent server of the account. An empty box means the hook is not set.</p>

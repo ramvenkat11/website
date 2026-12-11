@@ -1,0 +1,63 @@
+<p class="lead">Groups decide which agents a user can find and run. A group is a name, such as <code>hr</code> or <code>finance</code>. Users, agents and profiles are each given groups, and a user can find and run an agent when the two share a group, or when the agent is open to everyone.</p>
+
+<h2>Who groups limit</h2>
+<p>Groups limit the <a href="users-and-roles.html">user role</a> only: people and <a href="service-accounts.html">service accounts</a> with the user role, and their <a href="../chat-integrations/integration-tokens.html">integration tokens</a>. Developers, development leads, administrators and owners find and run every agent, whatever their groups.</p>
+<ul>
+  <li>A user is in any number of groups, up to 200.</li>
+  <li>An agent is in up to 10 groups, or is open to everyone.</li>
+  <li>A user can find and run an agent when the agent is open to everyone, or when the user and the agent share at least one group.</li>
+</ul>
+<p>In an account that defines no groups, every agent is open to everyone.</p>
+
+<h2>The group list</h2>
+<p>An account keeps one list of its groups. An administrator creates, renames and deletes groups on the Admin &gt; Groups page, and developers and above can see the list.</p>
+<ul>
+  <li>A group name is 1 to 256 characters, and any characters are allowed.</li>
+  <li><code>*</code> is reserved. On an agent or a profile, <code>*</code> means open to everyone. On a user, <code>*</code> means every group.</li>
+  <li>A group must be on the list before a user, an agent or a profile can be given it. An unknown name is refused with "Unknown group. An administrator must add it to the account's groups first."</li>
+  <li>Renaming a group changes it everywhere at once: on every user, agent and profile that has it.</li>
+  <li>A group can be deleted once no user, agent or profile has it. Remove it from them first.</li>
+</ul>
+
+<h2>Groups on a user</h2>
+<p>An administrator sets a user's groups on the Users page, for one user or for several at once, and can give groups when a user or a service account is created. Setting groups replaces the user's whole list. A user with no groups can still find and run every agent that is open to everyone. Users cannot see their own groups.</p>
+<p>With single sign-on, a user's groups can come from the identity provider; see <a href="single-sign-on.html#groups-from-the-identity-provider">Single sign-on</a>.</p>
+
+<h2>Groups on an agent</h2>
+<p>An agent's groups are set on its draft and take effect when the draft is published.</p>
+<ul>
+  <li>A developer chooses the groups on a draft.</li>
+  <li>When a draft has no groups, <a href="../development/trace-and-validation.html">validation</a> fills them in with the groups that all the profiles the agent uses have in common. An agent that uses no profiles is open to everyone.</li>
+  <li>A developer can change a published agent's groups without publishing it again. The change is recorded in the <a href="../system-management/audit-log.html">audit log</a>.</li>
+</ul>
+
+<h2>Groups on a profile</h2>
+<p>A <a href="../profiles/overview.html">profile</a> is open to a set of groups, or to everyone. A development lead sets this, and a new profile is open to everyone.</p>
+<p>A profile's groups do not limit who may write an agent that uses the profile. They limit who the agent can be offered to: every group an agent is in must be a group that every profile it uses is open to.</p>
+<ul>
+  <li>An agent that uses a profile open only to <code>finance</code> can be in <code>finance</code> and in no other group, and it cannot be opened to everyone.</li>
+  <li>When the profiles an agent uses share no group at all, the draft fails validation.</li>
+  <li>A group can be taken off a profile once no agent in that group uses the profile.</li>
+</ul>
+<p>The rule is checked when a draft is validated, when it is published, and when a published agent's groups are changed. The refusal reads "An agent's groups must be groups that every profile it uses is open to."</p>
+
+<h2>What a user sees</h2>
+<ul>
+  <li><strong>Search</strong> returns only agents that the user may run. An agent outside the user's groups is never offered.</li>
+  <li><strong>Running</strong> an agent that the user may not run is refused with "This agent does not exist or is not open to you." The message is the same for an agent that does not exist, so it does not reveal that the agent exists.</li>
+</ul>
+<p>The cloud service makes the check on every run, so an agent server cannot skip it.</p>
+
+<h2>The API</h2>
+<p>Everything the UI does with groups is available through the <a href="../rest-api/overview.html">REST API</a>.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>/api/admin/getGroups</code></td><td>Developers and above</td><td>Returns the account's list of groups.</td></tr>
+<tr><td><code>/api/admin/createGroups</code></td><td>Administrators and the owner</td><td>Adds 1 to 100 groups to the list.</td></tr>
+<tr><td><code>/api/admin/renameGroup</code></td><td>Administrators and the owner</td><td>Renames a group everywhere.</td></tr>
+<tr><td><code>/api/admin/deleteGroup</code></td><td>Administrators and the owner</td><td>Deletes a group that nothing uses.</td></tr>
+<tr><td><code>/api/admin/updateUserGroups</code></td><td>Administrators and the owner</td><td>Replaces the groups of 1 to 25 users or service accounts.</td></tr>
+<tr><td><code>/api/dev/updateAgentGroups</code></td><td>Developers and above</td><td>Changes the groups of a published agent. <code>["*"]</code> opens the agent to everyone.</td></tr>
+</tbody></table></div>
+<p>The calls that return users, service accounts, drafts, agents and profiles carry each one's <code>groups</code> as a list of names, where <code>["*"]</code> means everyone. The calls that create users and service accounts, and the calls that save drafts and profiles, accept <code>groups</code>. The schema at <code>/openapi.json</code> lists every field.</p>

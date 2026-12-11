@@ -1,10 +1,11 @@
 <p class="lead">Before a draft can be <a href="publishing.html">published</a>, it must validate: the cloud service checks the definition, and the agent server runs it against a validation request. Validation proves that the agent passes the schema and security checks, finds everything it needs in your account, and runs to the end. Publish stays unavailable until it does. Validation happens in the agent editor, on the <strong>Validate</strong> tab below the agent definition.</p>
 
 <h2>What validation checks</h2>
-<p>Validation has three stages. Problems from the first two are reported together, and the agent runs only if neither finds any.</p>
+<p>Validation has four stages. Problems from the first three are reported together, and the agent runs only if none of them finds any.</p>
 <ol>
   <li><strong>Definition and security checks.</strong> The agent code is checked again from scratch, with the account's current settings. Every command and field must be one the agent schema allows. Every Python expression must pass the checks listed under <a href="../agent-definition/python-expressions.html#what-the-cloud-service-refuses">Python expressions</a>, including the account's <a href="../runtime/compile-rules.html">compile rules</a>. The agent may read only the <code>sys</code> variables the account makes available, and every profile the agent names must exist. The prompts are checked with the agent code: a prompt cannot read <code>result</code>, or a variable the agent never sets.</li>
   <li><strong>What the agent server can find.</strong> Every name an expression calls must be on the account's <a href="../runtime/allowlist.html">allowlist</a>, and every secret the agent reads must exist.</li>
+  <li><strong>Roles and groups.</strong> A draft that reads a secret directly fails unless its developer is a development lead or above; see <a href="../security/secrets-in-agent-code.html">Secrets in agent code</a>. The draft's <a href="../access-control/groups.html#groups-on-an-agent">groups</a> must be groups that every profile it uses is open to, and a draft with no groups is given the groups those profiles have in common.</li>
   <li><strong>A real run.</strong> The agent runs against the draft's validation request, exactly as it would for a user, with tracing on, so that every step is visible.</li>
 </ol>
 <p>The draft validates only if the run finishes. Both results are stored with the draft: that it passed the checks, and that it ran. Saving any change to the draft clears both, so the draft validates again before it can be published.</p>

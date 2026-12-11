@@ -12,7 +12,7 @@
 <p>An agent's variables belong to that agent. The one channel between agents is the conversation: a <code>conv</code> variable set by one agent can be read by the next agent in the same conversation, by design. See <a href="../agent-definition/variables.html">Variables</a>.</p>
 
 <h2>Where an agent's calls can go</h2>
-<p>APIs, databases, MCP servers and LLMs are reached through <a href="../profiles/index.html">profiles</a>, which developers define and share across the account. An <code>api</code> command calls an API profile, so the hosts an agent can reach are the ones set in the profiles. Every LLM call and every <code>api</code> command goes through a <a href="../runtime/connection-pools.html">connection pool</a> that administrators size.</p>
+<p>APIs, databases, MCP servers and LLMs are reached through <a href="../profiles/index.html">profiles</a>, which development leads define and share across the account. An <code>api</code> command calls an API profile, so the hosts an agent can reach are the ones set in the profiles. Every LLM call and every <code>api</code> command goes through a <a href="../runtime/connection-pools.html">connection pool</a> that development leads size.</p>
 
 <h2>The limits every agent shares</h2>
 <p>An agent runs under the account's <a href="../runtime/runtime-limits.html">runtime limits</a>, the same for every agent: how many times a loop may iterate and how many rows a database call may return. A loop past its limit fails the run.</p>

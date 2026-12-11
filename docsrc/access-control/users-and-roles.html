@@ -1,0 +1,46 @@
+<p class="lead">Every user has one of five roles. They are listed here in ascending order, and each role includes every permission of the roles below it.</p>
+
+<h2>Roles</h2>
+<!--figure:roles-->
+<ol>
+  <li><strong>User</strong>: runs searches, converses with the agents that the user's <a href="groups.html">groups</a> allow, and manages a personal profile.</li>
+  <li><strong>Developer</strong>: creates, validates and publishes agents, and changes an agent's title, tag, run limits and groups; reads all configuration; reads the Agent performance, Agent errors and LLM cost reports; sees and runs all published agents.</li>
+  <li><strong>Development lead</strong> (<code>devlead</code> in the API): everything a developer can do, plus changing configuration: the profiles (LLM, API, MCP and database), the guardrails (compile rules, allowlist, system variables, runtime limits) and the Operations pages (agent servers, connection pools, secrets and encryption, hooks). A development lead can also <a href="../security/secrets-in-agent-code.html">use a secret directly in an agent</a>.</li>
+  <li><strong>Administrator</strong>: everything a development lead can do, plus users and their roles, groups, service accounts, the sign-in settings on the Authentication page, license and encryption key rotation, freezing the account, and the User usage report.</li>
+  <li><strong>Owner</strong>: everything an administrator can do, plus the account's name, deleting the account, invoices and starting the paid service.</li>
+</ol>
+<p>Nobody can change their own role.</p>
+<p>A program that calls the API on its own behalf is a <a href="service-accounts.html">service account</a>: a user with a key instead of a password, and with its own role, any except owner.</p>
+
+<h2>What a developer reads and a development lead changes</h2>
+<p>A developer can open every Profiles, Guardrails and Operations page and read it, and the fields are disabled. Saving or deleting a profile, or changing a system setting, needs a development lead or above; a developer who tries through the API is refused with "Must be a devlead or admin to perform this action." The sign-in settings need an administrator.</p>
+
+<h2>Permissions</h2>
+<div class="tablewrap"><table class="fields nums">
+<thead><tr><th>Capability</th><th>User</th><th>Developer</th><th>Development lead</th><th>Administrator</th><th>Owner</th></tr></thead>
+<tbody>
+<tr><td>Run searches and agents; for the user role, the agents that the user's groups allow</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>Create, validate, publish and describe agents</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>Change an agent's groups</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>View the Agent performance, Agent errors and LLM cost reports</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>Read the profiles and system settings</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>See the account's list of groups</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>Change the profiles and system settings, other than sign-in</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>Use a secret directly in an agent</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>Create, rename and delete groups</td><td>✖</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td></tr>
+<tr><td>Manage users, their roles and their groups</td><td>✖</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td></tr>
+<tr><td>Change the sign-in settings</td><td>✖</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td></tr>
+<tr><td>View the User usage report</td><td>✖</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td></tr>
+<tr><td>Manage the license</td><td>✖</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td></tr>
+<tr><td>Grant the owner role</td><td>✖</td><td>✖</td><td>✖</td><td>✖</td><td>✔</td></tr>
+<tr><td>Billing, the account's name and deleting the account</td><td>✖</td><td>✖</td><td>✖</td><td>✖</td><td>✔</td></tr>
+</tbody></table></div>
+
+<h2>Adding users</h2>
+<p>An administrator adds users by email address, up to 25 at a time, and can give the new users <a href="groups.html">groups</a>. Each new user receives an email saying they were added. The user then clicks <strong>New user / Forgot password</strong> on the sign-in dialog, enters that email address, receives a one-time code, and chooses a password. No password or code travels in the added-user email. If the account restricts email addresses to a domain, only addresses in that domain can be added.</p>
+
+<h2>Removing users</h2>
+<p>A deleted user cannot sign in and cannot be restored. The user's name stays on everything the user published. Nobody can delete themselves, and only an owner can delete another owner.</p>
+
+<h2>Freezing</h2>
+<p>An administrator can freeze the account. A freeze stops every change to agents and configuration: drafts, publishing, profiles and settings. Searches and agent runs continue. The freeze records who applied it, and any administrator can lift it. A freeze suits a release or an investigation.</p>

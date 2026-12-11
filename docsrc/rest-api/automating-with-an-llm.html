@@ -8,7 +8,7 @@ $ curl http://127.0.0.1:9020/openapi.json > tactet-openapi.json
 
 <h2>Giving the model access</h2>
 <ol>
-  <li>Create a <a href="../system-management/service-accounts.html">service account</a> for the automation, with the lowest role that covers the task. The user role covers search and conversations, the developer role covers agents and the Agent performance, Agent errors and LLM cost reports, and the administrator role covers users and the User usage report.</li>
+  <li>Create a <a href="../access-control/service-accounts.html">service account</a> for the automation, with the lowest role that covers the task. The user role covers search and conversations, the developer role covers agents and the Agent performance, Agent errors and LLM cost reports, the development lead role covers profiles and system settings, and the administrator role covers users, groups and the User usage report.</li>
   <li>Give the model's tool layer the service account's key, so that every call carries <code>Authorization: Bearer &hellip;</code>. See <a href="authentication.html">Authentication</a>.</li>
   <li>Tell the model the base URL of the agent server, and that every endpoint under <code>/api/</code> is a POST with a JSON body.</li>
 </ol>

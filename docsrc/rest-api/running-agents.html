@@ -31,6 +31,7 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 
 <h2>Result codes</h2>
 <!--enum:AgentExecResult-->
+<p>A run that the caller's <a href="../access-control/groups.html">groups</a> do not allow ends with <code>callFailed</code> and the message "This agent does not exist or is not open to you."</p>
 <p><code>success</code> and <code>ask</code> are the two normal endings. Every other code is recorded in the <a href="../reports/errors.html">Agent errors report</a>. A client receives <code>unknownConversation</code> when the conversation is unknown or has expired, when it is paused on an <code>ask</code> by a different agent, or when the agent that asked has been republished since, so the answers can no longer be used. The message says which. Start a new conversation.</p>
 
 <h2>Answering an ask</h2>

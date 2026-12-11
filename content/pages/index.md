@@ -66,13 +66,13 @@ The platform has two parts: an agent server in your organization that runs the a
 
 Secrets live in your vault. Requests, conversations and memories are encrypted by default. End‑to‑end encryption is optional. See Data privacy.
 
-### Identity & access
+### Access control
 
-Four roles: users, developers, administrators and owners. Service accounts for bots and scripts. Built-in authentication as well as single sign-on.
+Built-in authentication and single sign-on. Service accounts for bots and scripts. Five roles, from user to owner. Groups decide which agents each user can find and run.
 
 ### Change control
 
-Agents are versioned. An audit log records every change. Agent servers stay in sync. Profiles and prompts live outside the agent code, so the same agent runs in dev and prod.
+Agents are versioned. An audit log records every change. Agent servers stay in sync. Profiles and prompts live outside the agent code.
 
 ### Model neutrality
 

@@ -15,7 +15,7 @@
 <h2>How a change reaches every agent server</h2>
 <!--figure:config-sync-->
 <ol>
-  <li>A developer or an administrator changes a part or a profile in the UI. The cloud service stores the change, stamped with the time.</li>
+  <li>A development lead or an administrator changes a part or a profile in the UI. The cloud service stores the change, stamped with the time.</li>
   <li>Every time an agent run starts, the agent server tells the cloud service. The reply carries the time of the latest change.</li>
   <li>If that time is newer than the agent server's runtime, the agent server asks for what changed since it last asked, and receives only those parts.</li>
   <li>The agent server builds a new runtime from the changed parts and the unchanged pieces of the old one, then swaps it in. The agent runs against it.</li>
@@ -37,14 +37,14 @@
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Part</th><th>Where in the UI</th><th>Edited by</th></tr></thead>
 <tbody>
-<tr><td><a href="allowlist.html">Allowlist</a></td><td>Guardrails &gt; Allowlist</td><td>Developer</td></tr>
-<tr><td><a href="system-variables.html">System variables</a></td><td>Guardrails &gt; System variables</td><td>Developer</td></tr>
-<tr><td><a href="compile-rules.html">Compile rules</a></td><td>Guardrails &gt; Compile rules</td><td>Developer</td></tr>
-<tr><td><a href="runtime-limits.html">Runtime limits</a></td><td>Guardrails &gt; Runtime</td><td>Developer</td></tr>
-<tr><td><a href="connection-pools.html">Connection pools</a></td><td>Operations &gt; Connection pools</td><td>Administrator</td></tr>
-<tr><td><a href="../profiles/index.html">Profiles</a></td><td>Profiles</td><td>Developer</td></tr>
-<tr><td><a href="../security/secret-vault.html">Secrets</a> and <a href="../security/encryption.html">encryption</a></td><td>Operations &gt; Secrets &amp; encryption</td><td>Administrator</td></tr>
-<tr><td><a href="../hooks/index.html">Hooks</a></td><td>Operations &gt; Hooks</td><td>Administrator</td></tr>
+<tr><td><a href="allowlist.html">Allowlist</a></td><td>Guardrails &gt; Allowlist</td><td>Development lead</td></tr>
+<tr><td><a href="system-variables.html">System variables</a></td><td>Guardrails &gt; System variables</td><td>Development lead</td></tr>
+<tr><td><a href="compile-rules.html">Compile rules</a></td><td>Guardrails &gt; Compile rules</td><td>Development lead</td></tr>
+<tr><td><a href="runtime-limits.html">Runtime limits</a></td><td>Guardrails &gt; Runtime</td><td>Development lead</td></tr>
+<tr><td><a href="connection-pools.html">Connection pools</a></td><td>Operations &gt; Connection pools</td><td>Development lead</td></tr>
+<tr><td><a href="../profiles/index.html">Profiles</a></td><td>Profiles</td><td>Development lead</td></tr>
+<tr><td><a href="../security/secret-vault.html">Secrets</a> and <a href="../security/encryption.html">encryption</a></td><td>Operations &gt; Secrets &amp; encryption</td><td>Development lead</td></tr>
+<tr><td><a href="../hooks/index.html">Hooks</a></td><td>Operations &gt; Hooks</td><td>Development lead</td></tr>
 </tbody></table></div>
 
 <h2>Versions and concurrency</h2>

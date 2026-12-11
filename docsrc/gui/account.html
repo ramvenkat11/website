@@ -1,16 +1,19 @@
-<p class="lead">Two groups. Admin holds Users, Service accounts, Authentication and License, for administrators and the owner. Billing holds Account and Invoices, for the owner. The audit log, opened from the header, is for developers and above.</p>
+<p class="lead">Two sections. Admin holds Users, Groups, Service accounts, Authentication and License, for administrators and the owner. Billing holds Account and Invoices, for the owner. The audit log, opened from the header, is for developers and above.</p>
 
 <h2>Users</h2>
-<p>Everyone in the account, with their role. Filter the list by role. Add users by email. Each new user receives an email and sets a password through <strong>New user / Forgot password</strong> on the sign-in dialog. Change a user's role, or delete users, from this page. See <a href="../system-management/users-and-roles.html">Users and roles</a>.</p>
+<p>Everyone in the account, with their role. Filter the list by role. Add users by email. Each new user receives an email and sets a password through <strong>New user / Forgot password</strong> on the sign-in dialog. Change a user's role or groups, or delete users, from this page. See <a href="../access-control/users-and-roles.html">Users and roles</a>.</p>
+
+<h2>Groups</h2>
+<p>The account's list of groups. Add groups, rename one, or delete one that nothing uses. See <a href="../access-control/groups.html">Groups</a>.</p>
 
 <h2>Service accounts</h2>
-<p>The programs that call the API on their own behalf, each with a name, a role and a key. Create one, change its role, rotate its key, delete it. The key is shown once, when it is created or rotated. See <a href="../system-management/service-accounts.html">Service accounts</a>.</p>
+<p>The programs that call the API on their own behalf, each with a name, a role, groups and a key. Create one, change its role or groups, rotate its key, delete it. The key is shown once, when it is created or rotated. See <a href="../access-control/service-accounts.html">Service accounts</a>.</p>
 
 <h2>Authentication</h2>
-<p>The session cookie, the password policy, session lifetimes, the allowed email domain, and the emails sent to users. See <a href="../system-management/authentication.html">Authentication</a>.</p>
+<p>The session cookie, the password policy, session lifetimes, the allowed email domain, single sign-on with the groups it supplies, and the emails sent to users. See <a href="../access-control/authentication.html">Authentication</a>.</p>
 
 <h2>License</h2>
-<p>The account name and three administrator actions: <a href="../security/license-rotation.html">license key rotation</a>, <a href="../security/encryption.html#key-rotation">encryption key rotation</a>, and the <a href="../system-management/users-and-roles.html#freezing">account freeze</a>.</p>
+<p>The account name and three administrator actions: <a href="../security/license-rotation.html">license key rotation</a>, <a href="../security/encryption.html#key-rotation">encryption key rotation</a>, and the <a href="../access-control/users-and-roles.html#freezing">account freeze</a>.</p>
 
 <h2>Audit log</h2>
 <p>What changed in the account and who changed it, from agents published and described to configuration edited and failed sign-ins. Filter by type, by user, and by time. The page opens from its icon in the header. See <a href="../system-management/audit-log.html">Audit log</a>.</p>

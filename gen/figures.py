@@ -624,14 +624,15 @@ def _conversation_state():
 
 @figure("roles")
 def _roles():
-    f = Fig("roles", 220, "Four roles; each includes the ones below it")
-    roles = [("User", "search, converse, own profile", "soft"), ("Developer", "+ agents, dev configuration, agent reports", "card"),
-             ("Administrator", "+ users, system configuration, license, usage reports", "dark"), ("Account owner", "+ owner role, billing", "accent")]
+    f = Fig("roles", 266, "Five roles; each includes the ones below it")
+    roles = [("User", "search, converse, own profile", "soft"), ("Developer", "+ agents, agent reports, read configuration", "card"),
+             ("Development lead", "+ profiles, system settings, secrets in agents", "card"),
+             ("Administrator", "+ users, groups, sign-in, license, usage report", "dark"), ("Account owner", "+ owner role, billing", "accent")]
     for i, (a, b, k) in enumerate(roles):
-        w = 380 + i * 100
-        f.box(20, 170 - i * 46, w, 40, "", kind=k)
-        f.text(36, 190 - i * 46, a, size=12.5, weight=700, fill="white" if k in ("dark", "accent") else "ink")
-        f.text(w + 6, 190 - i * 46, b, size=11, anchor="end", fill="white" if k in ("dark", "accent") else "muted")
+        w = 380 + i * 75
+        f.box(20, 216 - i * 46, w, 40, "", kind=k)
+        f.text(36, 236 - i * 46, a, size=12.5, weight=700, fill="white" if k in ("dark", "accent") else "ink")
+        f.text(w + 6, 236 - i * 46, b, size=11, anchor="end", fill="white" if k in ("dark", "accent") else "muted")
         if k in ("dark", "accent"):
             f.parts[-1] = f.parts[-1].replace('fill="#fff"', 'fill="rgba(255,255,255,.8)"')
     return f.render()

@@ -4,7 +4,7 @@ Choosing the right agent is the weak point of every agent harness, and the choic
 
 ## What search returns
 
-Search returns up to three agents, with the best match first, in under a second. It matches by meaning: a request and a description do not need to share any words, or even a language.
+Search returns up to three agents, with the best match first, in under a second. It matches by meaning: a request and a description do not need to share any words, or even a language. A user is offered only the agents that the user’s groups allow.
 
 Search is tested with up to 10,000 agents. With 1,000 agents, the right agent is among those returned for 96.2% of requests, and it comes first for 89.8%. With 10,000 agents, it is among those returned for 90.7%, and it comes first for 76.5%. Search quality has the full results, and The selection problem explains why the methods that agent harnesses use today do not reach these numbers.
 
