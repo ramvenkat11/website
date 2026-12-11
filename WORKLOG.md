@@ -5022,3 +5022,9 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Home aria-label "colour" → "color" (Ram: American spelling everywhere, no input needed). Review doc item 1 marked fixed.
 - Ram: groups are a feature, not a limitation to repeat on other features. Reverted the one qualifier added in the review (what-tactet-provides "available to everyone"); review items 2, 3, 24, 25 closed with no change. Docs rebuilt.
 - content/site-review-2026-12-11.md trimmed on Ram's request: the fixed list and the closed items removed; 26 open items renumbered 1–26.
+
+## 2026-12-11 — Ram's answers to the review applied
+- Applied: demo-agents sentence; runtime "Every LLM call and every api command" (html+md); Why list "Central access to systems" replaces "Central control" (html+md); Encryption key rotation: both stolen/exposed-key sentences cut; sizing page pool and memory figures and scaling page (90 row, 30 users) corrected from content/agent_server_capacity_test.md; gui/personal lead (users have no docs icon); skill pages: passwords are refused in the chat, parts run in sequence or in parallel as the harness chooses; api command example without sys.secret, rule explains developers have no access to secrets, Secrets in agent code lead says so; const example reduced to one prompt; prompts.html notes the user-text rule; UI example imports from ./orval; Reports link dropped; "thousands of focused agents" on two search leads (+md); unused .why-fit/.why-try/.why-go CSS removed.
+- Closed without change: groups in the cached-agent list (groups are enforced in the cloud), skill install routes.
+- Open (content/site-review-2026-12-11.md, 6 rows): harness "LLM choice" wording (proposal given), search request length issue kept, s2o rename low priority, UI section is Ram's separate task, bucket old addresses at next deploy, rm of 4 txt + 3 og images blocked by permission (command given to Ram).
+- Docs rebuilt, 175 pages, 0 bad links. Local only.
