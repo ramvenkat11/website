@@ -5021,3 +5021,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Local only, not deployed.
 - Home aria-label "colour" → "color" (Ram: American spelling everywhere, no input needed). Review doc item 1 marked fixed.
 - Ram: groups are a feature, not a limitation to repeat on other features. Reverted the one qualifier added in the review (what-tactet-provides "available to everyone"); review items 2, 3, 24, 25 closed with no change. Docs rebuilt.
+- content/site-review-2026-12-11.md trimmed on Ram's request: the fixed list and the closed items removed; 26 open items renumbered 1–26.
