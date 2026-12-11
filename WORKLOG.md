@@ -4949,3 +4949,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Not deployed. On deploy the three old pages remain in the bucket unless removed there (Ram's call; deleting from the bucket cannot be undone).
 - Later task agreed with Ram: remove the section index pages from every section (docs home cards and breadcrumbs then point elsewhere). Not started.
 - For s2oserver (not ours): docs summaries under maintenance/data/docs_summaries are keyed by the old paths (system-management__service-accounts.json etc.).
+
+## 2026-12-10 Authentication and Single sign-on moved to Access control
+- Ram (tentative: "I think - its confusing"). Access control: Users and roles, Groups, Service accounts, Authentication, Single sign-on. System management: Agent servers, Agent server sizing, Audit log. Both section leads rewritten. Links repointed in docsrc, html/index.html (targets only) and content/home_links.md. Old built pages moved to scratchpad moved-out. 154 docs pages, 0 broken links. Not deployed; five old addresses remain in the bucket until removed.
