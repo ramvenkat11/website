@@ -5019,3 +5019,4 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Document for Ram: content/site-review-2026-12-11.md (fixed list; 31 numbered items needing his input; notes for other projects). Home page untouched.
 - Settled by code, do not re-ask: group delete is refused while in use (cloud); a freeze blocks drafts, publishing, profiles and settings except the auth part; audit entries are filtered by visibility level.
 - Local only, not deployed.
+- Home aria-label "colour" → "color" (Ram: American spelling everywhere, no input needed). Review doc item 1 marked fixed.
