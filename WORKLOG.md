@@ -4952,3 +4952,7 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-10 Authentication and Single sign-on moved to Access control
 - Ram (tentative: "I think - its confusing"). Access control: Users and roles, Groups, Service accounts, Authentication, Single sign-on. System management: Agent servers, Agent server sizing, Audit log. Both section leads rewritten. Links repointed in docsrc, html/index.html (targets only) and content/home_links.md. Old built pages moved to scratchpad moved-out. 154 docs pages, 0 broken links. Not deployed; five old addresses remain in the bucket until removed.
+
+## 2026-12-10 Section renamed: Identity and access
+- Ram: the section mixed authentication and authorization; chose one section with a name that covers both. Name "Identity and access" (my pick of the two offered; slug identity-and-access), order: Authentication, Single sign-on, Users and roles, Groups, Service accounts. Links repointed everywhere; docs rebuilt (154), 0 broken links. Not deployed.
+- Next: last section of the home page (#platform) needs to mention groups; discuss with Ram first.
