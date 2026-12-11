@@ -5002,3 +5002,10 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Ram edited content/pages/index.md (AI writes; "Search matches" heading; Conversation card; How the platform works: stateless server, a few hundred users / thousands; Observability; Integration order). Fixed two usage points in the md ("through shared", comma before "or from Python expressions") and applied the same text to html/index.html, plus meta/og description ("Search matches").
 - State: local only, not deployed. Other pages still say "Search routes" where they did before (not touched).
 - Observability card last line is now "Drill down to the version and the command that failed." (html/index.html and content/pages/index.md). Local only.
+
+## 2026-12-11 — Figure pass: arrows that did not reach their boxes
+- docs Parts of the system (first figure): removed the "encrypted" pill (docsrc + aria-label), cloud arrow now runs to the cloud box, phone layout's clients→server arrow too (html/styles/styles.css .ui-fan rules: st-link height 70, .ln bottom 0, st-srv::after right -8, phone st-srv margin-top 0, ui-down 40).
+- pricing figure (.price-fig): cloud arrow and UI→server arrow run box to box at both layouts. "encrypted" pill left there.
+- gen/figures.py: two-headed arrows used a start marker that pointed the wrong way (now the same marker, auto-start-reverse) — architecture, skill-flow, encryption figures; encryption dashed arrow ended 10 short; step-flow return arrow ended 2 short (request-lifecycle, build-pipeline); parallel figure's three arrowheads spread apart on the result box (PARALLEL_RESULT_SPREAD).
+- Checked and left: all other docs SVG figures (endpoint check script scratchpad arrowcheck.py), home hero figure, home architecture, home "use" section, development anno/pl-fig/fr-map, conversation, runtime rt-fig5 and harness hn-flow (short separator arrows that float between cards by design — asked Ram).
+- Docs rebuilt (154 pages). Local only, not deployed.
