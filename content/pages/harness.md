@@ -48,7 +48,7 @@ A small context. With a skill for each workflow, the harness context holds the s
 
 Tokens only where the task needs them. Search uses no LLM. In an agent, API calls, database calls and flow control use no LLM either. Only an llm command spends tokens.
 
-A model for each step. In a harness, the steps run on the harness’s models. Claude Code, for example, can give a skill or a subagent a different model, but only a Claude model. In an agent, each llm command names the best or the cheapest model for its task, from any vendor or one that the organization hosts.
+A model for each step. In a harness, a skill runs on the harness’s model. Claude Code can give a subagent a different model, but only a Claude model, and other harnesses may not have subagents. In an agent, each llm command names the best or the cheapest model for its task, from any vendor or one that the organization hosts.
 
 
 ## Security

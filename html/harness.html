@@ -182,7 +182,7 @@
       <div class="hn-row">
         <div class="fw-text">
           <p><b>Tokens only where the task needs them.</b> Search uses no LLM. In an agent, API calls, database calls and flow control use no LLM either. Only an <a href="docs/commands/llm.html"><code>llm</code></a> command spends tokens.</p>
-          <p><b>A model for each step.</b> In a harness, the steps run on the harness&rsquo;s models. Claude&nbsp;Code, for example, can give a skill or a subagent a different model, but only a Claude model. In an agent, each <code>llm</code> command names the best or the cheapest model for its task, from <a href="docs/llm/vendors.html">any vendor</a> or one that the organization hosts.</p>
+          <p><b>A model for each step.</b> In a harness, a skill runs on the harness&rsquo;s model. Claude&nbsp;Code can give a subagent a different model, but only a Claude model, and other harnesses may not have subagents. In an agent, each <code>llm</code> command names the best or the cheapest model for its task, from <a href="docs/llm/vendors.html">any vendor</a> or one that the organization hosts.</p>
         </div>
         <div class="hn-art" role="group" aria-label="One request through Tactet, step by step. Search, an api command, a db command and an if command use no LLM. One llm command uses a small model and another uses a self-hosted model.">
           <span class="hn-art-t">One request, step by step</span>
