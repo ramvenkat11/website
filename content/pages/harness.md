@@ -77,6 +77,7 @@ Publish once. A new or corrected agent is available to every user on the next re
 | LLM choice | Every step runs on the harness model | Each step uses the cheapest model that fits, even one you host |
 | Control | The model decides what runs on your enterprise systems | Agents do only what their authors fixed, within time and cost limits |
 | Credentials | Credentials and scripts on every laptop | Credentials stay on the server |
+| Access | Anyone with the skill can run it | Groups decide who can run each agent |
 | Versions | A copy on every machine, at whatever version | Validated agents, one version for everyone |
 | Run record | A record only if you collect session telemetry | Every run recorded, with its cost |
 

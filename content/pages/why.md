@@ -1,6 +1,6 @@
 # Why Tactet
 
-## What problems do we solve?
+## Where Tactet fits
 
 Agents that many people use, from one central place. Agents run on agent servers in your organization. A developer publishes an agent once, and every user reaches the same version.
 
@@ -10,12 +10,13 @@ Agents with what an enterprise needs around them. The platform provides these fo
 
 - Model-neutral. Each LLM step names its own model, from any vendor, including open models that you host.
 - Central control. Credentials, access rules and a record of every run stay in one place.
+- Access by group. Each user finds and runs only the agents that their groups allow.
 - Found by search. Users ask for what they need, and the right agent runs.
 - Open to every client. Chat, an agent harness and your own applications use the same agents.
 - Low cost. Tokens are spent only in the steps that need a model.
 
 
-## What problems do we not solve?
+## Where it does not
 
 A standalone agent. An agent that is a program of its own, which you start from a command line. Tactet agents run only inside the Tactet agent server.
 

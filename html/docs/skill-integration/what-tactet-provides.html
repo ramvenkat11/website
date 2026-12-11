@@ -110,7 +110,7 @@
 
 <h3 id="6-laptops-hold-one-token-not-system-credentials">6. Laptops hold one token, not system credentials</h3>
 <p>For a skill's script, or an MCP server set up on the laptop, to reach an enterprise system, the laptop needs a network route and a credential: for the system itself, or for the MCP server in front of it. In Claude Code, a skill's scripts have <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">the same network access as any other program</a> on the user's computer.</p>
-<p>With Tactet the laptop reaches one host, the agent server, with one credential: a per-user <a href="installing-the-skill.html">integration token</a>. The token can search, run agents and manage that user's own conversations. It cannot read or change configuration, and it can be revoked.</p>
+<p>With Tactet the laptop reaches one host, the agent server, with one credential: a per-user <a href="installing-the-skill.html">integration token</a>. The token can search, run agents and manage that user's own conversations. It finds and runs only the agents that the user's <a href="../access-control/groups.html">groups</a> allow. It cannot read or change configuration, and it can be revoked.</p>
 <p>Credentials for the systems themselves are <a href="../security/data-privacy.html">read on the agent server at run time</a> and never reach the laptop or Claude. Direct routes from laptops to those systems can be closed. This is the place an agent gateway takes, except that Tactet also runs the agents.</p>
 
 <h3 id="7-claude-chooses-which-agent-runs-it-does-not-write-what-runs">7. Claude chooses which agent runs; it does not write what runs</h3>
