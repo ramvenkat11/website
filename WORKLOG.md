@@ -5012,3 +5012,10 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Pricing figure: "encrypted" pill removed (html/pricing.html), aria-label now "The agent server connects to the cloud service"; phone arrow shortened (st-link 47px). Runtime and harness separator arrows stay as they are (Ram). Local only.
 - Pricing figure: "Open source" links to github.com/tactet-ai/ui, "Source-available" to github.com/tactet-ai/agent-server (new tab). Local only.
 - Pricing: sentence now "The source code of the agent server and of the UI is on GitHub, in separate repositories, and both can be installed from source." (html + md, links kept). Local only.
+
+## 2026-12-11 — Full site review and fixes
+- Five read-only reviewers read all 16 web pages and 154 docs pages against scratchpad factsheet2.md; mechanical checks (links, anchors, comments, head tags, md copies, sitemap, spelling) run separately.
+- About 60 settled fixes applied (roles given to the wrong role, groups leftovers, skill timeout 60 minutes and skills/tactet paths, OpenAI url example, for/while pause wording, hooks afterLlmCall, broken sentences, link texts, lead class). Verified against search2o, s2oserver and search2o-skill (read only). Docs rebuilt: 154 pages, 175 pages, 0 bad links.
+- Document for Ram: content/site-review-2026-12-11.md (fixed list; 31 numbered items needing his input; notes for other projects). Home page untouched.
+- Settled by code, do not re-ask: group delete is refused while in use (cloud); a freeze blocks drafts, publishing, profiles and settings except the auth part; audit entries are filtered by visibility level.
+- Local only, not deployed.
