@@ -20,11 +20,11 @@ Right arrows: "How many 7731s does Berlin have on the shelf?" (Inventory: Berlin
 
 ## Create agents with AI-assisted development
 
-A development environment is built into the platform. Explain the agentic workflow of a single task, and the AI writes a focused agent based on your enterprise systems and allowlist. Then refine, validate and publish it. Try the Build with AI demo.
+A development environment is built into the platform. Explain the agentic workflow of a single task, and AI writes a focused agent based on your enterprise systems and allowlist. Then refine, validate and publish it. Try the Build with AI demo.
 
 [figure, titled "An agent is defined in JSON with Python expressions. The 20 built-in commands cover workflow and agentic features.": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
-## Search routes each request to the agent built to handle it
+## Search matches each request to the agent built to handle it
 
 A request finds the right agent, even among thousands, using the descriptions you write. This solves the [selection problem] that limits every agent harness. See [Search quality].
 
@@ -36,7 +36,7 @@ Your agents run in one central place, in your organization. Whatever you use to 
 
 ### Conversation
 
-Conversations are already built into the platform, and a chat window only displays them. Each request in a conversation finds its own agent, and the agents build on each other using shared message history and variables, within that conversation. The agents are written separately, and the conversation connects them.
+Conversations are already built into the platform, and a chat window only displays them. Each request in a conversation finds its own agent. Agents using different models build on each other through shared LLM message history and variables, within that conversation.
 
 [two small cards: Browser chat. Tactet UI, or build your own with AI. Link: Demo: Chat with agents. | Chat apps. Slack or Microsoft Teams, through a bot. Link: Chat integrations]
 
@@ -56,7 +56,7 @@ Link: Writing an orchestrator
 
 ## How the platform works
 
-The platform has two parts: an agent server in your organization that runs the agents, and a cloud service behind it that provides state, search and reporting. The agent server is stateless and asynchronous. Run one standalone for up to 80 simultaneous agent runs, or scale out in a load-balanced cluster. The agent server is source-available.
+The platform has two parts: a stateless agent server in your organization that runs the agents, and a cloud service behind it that provides state, search and reporting. Run a standalone agent server for a few hundred users, or scale out in a load-balanced cluster for thousands of users. The agent server is source-available.
 
 [figure: the architecture diagram. Your organization (Browser, Slack · Teams, Claude Code, REST client; agent server cluster; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Unchanged.]
 
@@ -80,11 +80,11 @@ Bring your own keys. GPT, Claude, Gemini, Ollama, vLLM, SGLang and compatible LL
 
 ### Observability
 
-Every agent run is recorded. Reports show agent performance, errors, LLM cost and usage. Reports break down by published version, so a regression stands out.
+Every agent run is recorded. Reports show agent performance, errors, LLM cost and usage. Drill down to the version and the command that failed.
 
 ### Integration
 
-Integrate at three levels: from Python expressions inside an agent, through the REST API, and with hooks that run your code at the platform's decision points.
+Integrate at three levels: through the REST API, with hooks that run your code at the platform's decision points, or from Python expressions inside an agent.
 
 > NOTE, NOT ON THE PAGE. Whose words. Ram's: the hero heading and hero text; the framework, architecture and enterprise sections (copied from index.html); "with higher accuracy and scalability than an LLM". Section 2 ("Lots of agents work as a single application") is Ram's wording from content/newhome.txt, 2026-12-02. Claude's drafts, for Ram to rewrite: the headings and text of "Agents run safely", "Use agents from a conversation" and "Use agents from an orchestrator".
 >

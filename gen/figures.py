@@ -45,7 +45,7 @@ class Fig:
     def arrow(self, x1, y1, x2, y2, label="", dashed=False, both=False, curve=0):
         d = f'M{x1},{y1} L{x2},{y2}' if not curve else f'M{x1},{y1} Q{(x1 + x2) / 2},{(y1 + y2) / 2 + curve} {x2},{y2}'
         dash = ' stroke-dasharray="5 4"' if dashed else ""
-        mk = f' marker-start="url(#{self.name}-arr-r)"' if both else ""
+        mk = f' marker-start="url(#{self.name}-arr)"' if both else ""
         self.parts.append(f'<path d="{d}" fill="none" stroke="var(--faint)" stroke-width="1.6"{dash} marker-end="url(#{self.name}-arr)"{mk}/>')
         if label:
             mx, my = (x1 + x2) / 2, (y1 + y2) / 2 + curve / 2
@@ -311,7 +311,7 @@ def _step_flow(f, steps, loop_label):
         centers.append(x + step_width / 2)
     f.line(centers[-1], STEP_BOTTOM, centers[-1], LOOP_Y)
     f.line(centers[-1], LOOP_Y, centers[0], LOOP_Y)
-    f.arrow(centers[0], LOOP_Y, centers[0], STEP_BOTTOM + 2)
+    f.arrow(centers[0], LOOP_Y, centers[0], STEP_BOTTOM)
     f.text(f.w / 2, LOOP_Y + 18, loop_label, size=11.5, anchor="middle")
 
 
@@ -556,6 +556,9 @@ def _deep_agent():
     return f.render()
 
 
+PARALLEL_RESULT_SPREAD = 16  # keeps the three arrowheads apart on the result box
+
+
 @figure("parallel")
 def _parallel():
     f = Fig("parallel", 220, "parallel runs functions at once and returns their results keyed by name")
@@ -564,7 +567,7 @@ def _parallel():
         y = 20 + i * 66
         f.box(300, y, 150, 50, f"function {n}", "own locals", kind="dark")
         f.arrow(170, 108, 300, y + 25)
-        f.arrow(450, y + 25, 560, 108)
+        f.arrow(450, y + 25, 560, 108 + (i - 1) * PARALLEL_RESULT_SPREAD)
     f.box(560, 80, 140, 56, "result", "{A: rA, B: rB, C: rC}", kind="ok", mono=False)
     return f.render()
 
@@ -648,7 +651,7 @@ def _encryption():
     f.text(190, 50, "gets the key", size=10.5, anchor="middle")
     f.arrow(105, 110, 105, 150)
     f.box(40, 150, 130, 50, "AES-GCM", "encrypts state", kind="card", size=12)
-    f.arrow(170, 175, 270, 120, "ciphertext only", dashed=True)
+    f.arrow(170, 175, 270, 110, "ciphertext only", dashed=True)
     f.group(370, 20, 330, 210, "END-TO-END")
     f.box(390, 60, 130, 50, "agent server", kind="dark", size=12)
     f.box(560, 60, 120, 50, "encryptionKey", "hook", kind="card", size=12)

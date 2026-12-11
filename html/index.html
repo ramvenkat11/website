@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tactet — A complete platform for focused AI agents</title>
-<meta name="description" content="Tactet is a complete platform for focused AI agents. Create a few agents today with AI-assisted development, and scale to thousands later. Search routes each request to the agent built to handle it. It is an agent backbone for your enterprise: conversations are built in, a harness connects with one skill, and your own application with two calls. The agent server runs in your organization, is model-neutral and comes with enterprise controls.">
+<meta name="description" content="Tactet is a complete platform for focused AI agents. Create a few agents today with AI-assisted development, and scale to thousands later. Search matches each request to the agent built to handle it. It is an agent backbone for your enterprise: conversations are built in, a harness connects with one skill, and your own application with two calls. The agent server runs in your organization, is model-neutral and comes with enterprise controls.">
 <meta property="og:title" content="Tactet — A complete platform for focused AI agents">
-<meta property="og:description" content="Tactet is a complete platform for focused AI agents. Create a few agents today with AI-assisted development, and scale to thousands later. Search routes each request to the agent built to handle it. It is an agent backbone for your enterprise: conversations are built in, a harness connects with one skill, and your own application with two calls. The agent server runs in your organization, is model-neutral and comes with enterprise controls.">
+<meta property="og:description" content="Tactet is a complete platform for focused AI agents. Create a few agents today with AI-assisted development, and scale to thousands later. Search matches each request to the agent built to handle it. It is an agent backbone for your enterprise: conversations are built in, a harness connects with one skill, and your own application with two calls. The agent server runs in your organization, is model-neutral and comes with enterprise controls.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/">
 <meta property="og:url" content="https://tactet.com/">
@@ -103,7 +103,7 @@
     <div class="container">
       <div class="section-head center">
         <h2>Create agents with AI&#8209;assisted&nbsp;development</h2>
-        <p>A <a href="development.html">development&nbsp;environment</a> is built into the platform. Explain the agentic workflow of a single task, and the AI writes a <a href="focused-agents.html">focused</a> agent based on your <a href="docs/profiles/overview.html">enterprise&nbsp;systems</a> and <a href="docs/runtime/allowlist.html">allowlist</a>. Then refine, validate and publish&nbsp;it. Try the <a href="demo-build.html">Build with AI&nbsp;demo</a>.</p>
+        <p>A <a href="development.html">development&nbsp;environment</a> is built into the platform. Explain the agentic workflow of a single task, and AI writes a <a href="focused-agents.html">focused</a> agent based on your <a href="docs/profiles/overview.html">enterprise&nbsp;systems</a> and <a href="docs/runtime/allowlist.html">allowlist</a>. Then refine, validate and publish&nbsp;it. Try the <a href="demo-build.html">Build with AI&nbsp;demo</a>.</p>
       </div>
       <div class="fr" aria-label="The structure of an agent and the 20 commands. An agent is defined in JSON with Python expressions. The 20 built-in commands cover workflow and agentic features. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to numpy.mean([1, 2, 3]), a Python expression that uses the NumPy package and is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Instrumentation.">
         <div class="fr-map"><span class="fr-map-t">An agent is defined in JSON with Python&nbsp;expressions. The 20 built&#8209;in commands cover workflow and agentic&nbsp;features.</span>
@@ -156,7 +156,7 @@
   <section class="section" id="search">
     <div class="container">
       <div class="section-head center">
-        <h2>Search routes each request to the agent built to handle&nbsp;it</h2>
+        <h2>Search matches each request to the agent built to handle&nbsp;it</h2>
         <p>A request <a href="search.html">finds the right agent</a>, even among thousands, using the descriptions you&nbsp;write. This solves the <a href="docs/search/why-search.html">selection&nbsp;problem</a> that limits every agent harness. See <a href="docs/search/search-quality.html">Search&nbsp;quality</a>.</p>
       </div>
       <div class="fa" role="img" aria-label="A request, Why did I get less money in March?, above a field of agent names that fades out at the bottom. One agent, Payslips, is picked. Below it, three results at three catalog sizes. With 100 agents: recall 97.2 percent, top-1 accuracy 89.0 percent, top-1 with reranking 96.1 percent. With 1,000 agents: recall 96.2 percent, top-1 accuracy 89.8 percent, top-1 with reranking 94.1 percent. With 10,000 agents: recall 90.7 percent, top-1 accuracy 76.5 percent, top-1 with reranking 87.7 percent. Beside these, on its own: latency, less than 1 second.">
@@ -183,7 +183,7 @@
       <div class="u1">
         <div class="u1-text">
           <h3>Conversation</h3>
-          <p>Conversations are already built into the platform, and a chat window only displays them. Each request in a conversation finds its own agent, and the agents <a href="conversation.html">build on each other</a> using shared message history and variables, within that conversation. The agents are written separately, and the conversation connects&nbsp;them.</p>
+          <p>Conversations are already built into the platform, and a chat window only displays them. Each request in a conversation finds its own agent. Agents using different models <a href="conversation.html">build on each other</a> through shared LLM message history and variables, within that&nbsp;conversation.</p>
           <div class="u1-apps">
             <article class="way mini">
               <h3>Browser chat</h3>
@@ -225,7 +225,7 @@
     <div class="container">
       <div class="section-head center">
         <h2>How the platform&nbsp;works</h2>
-        <p>The platform has two parts: an agent server in your organization that runs the agents, and a cloud service behind it that provides <a href="docs/agent-execution/conversation-state.html">state</a>, <a href="search.html">search</a> and <a href="docs/reports/index.html">reporting</a>. The agent server is stateless and&nbsp;asynchronous. Run one <a href="docs/introduction/how-the-platform-scales.html">standalone</a> for up to 80 simultaneous agent runs, or scale out in a load&#8209;balanced&nbsp;cluster. The agent server is <a href="https://github.com/tactet-ai/agent-server" target="_blank" rel="noopener">source&#8209;available</a>.</p>
+        <p>The platform has two parts: a stateless agent server in your organization that runs the agents, and a cloud service behind it that provides <a href="docs/agent-execution/conversation-state.html">state</a>, <a href="search.html">search</a> and <a href="docs/reports/index.html">reporting</a>. Run a <a href="docs/introduction/how-the-platform-scales.html">standalone</a> agent server for a few hundred users, or scale out in a load&#8209;balanced cluster for thousands of&nbsp;users. The agent server is <a href="https://github.com/tactet-ai/agent-server" target="_blank" rel="noopener">source&#8209;available</a>.</p>
       </div>
       <div class="ui-fig">
       <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has two parts: an agent server in your organization, which also serves the UI, and a cloud service, which is shared or dedicated. The parts are drawn in the same dark colour. A browser running the UI, used by users and developers, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls enterprise systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server is stateless and async: an encrypted link connects it to the cloud service, which provides state, search and reports.">
@@ -304,12 +304,12 @@
         <article class="pcard">
           <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></div>
           <h3>Observability</h3>
-          <p>Every agent run is <a href="docs/reports/index.html">recorded</a>. Reports show <a href="docs/reports/performance.html">agent performance</a>, <a href="docs/reports/errors.html">errors</a>, <a href="docs/reports/cost.html">LLM cost</a> and <a href="docs/reports/usage.html">usage</a>. Reports break down by published version, so a regression stands&nbsp;out.</p>
+          <p>Every agent run is <a href="docs/reports/index.html">recorded</a>. Reports show <a href="docs/reports/performance.html">agent performance</a>, <a href="docs/reports/errors.html">errors</a>, <a href="docs/reports/cost.html">LLM cost</a> and <a href="docs/reports/usage.html">usage</a>. Drill down to the version and the command that&nbsp;failed.</p>
         </article>
         <article class="pcard">
           <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/></svg></div>
           <h3>Integration</h3>
-          <p>Integrate at three levels: from <a href="docs/agent-definition/python-expressions.html">Python expressions</a> inside an agent, through the <a href="docs/rest-api/overview.html">REST API</a>, and with <a href="docs/hooks/index.html">hooks</a> that run your code at the platform&rsquo;s decision points.</p>
+          <p>Integrate at three levels: through the <a href="docs/rest-api/overview.html">REST API</a>, with <a href="docs/hooks/index.html">hooks</a> that run your code at the platform&rsquo;s decision points, or from <a href="docs/agent-definition/python-expressions.html">Python expressions</a> inside an&nbsp;agent.</p>
         </article>
       </div>
     </div>

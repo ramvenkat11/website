@@ -43,7 +43,7 @@ Get started
 
 The Tactet agent server has no license fee. It runs in your organization and serves the UI. The agent server is stateless and runs either standalone or in a load-balanced cluster. Install the agent server with pip install tactet.
 
-The source of the agent server and of the UI is available separately on GitHub, and both can also be installed from the source. The UI is open source under the MIT license.
+The source code of the agent server and of the UI is on GitHub, in separate repositories, and both can be installed from source. The UI is open source under the MIT license.
 
 
 ## The shared cloud service is currently free
