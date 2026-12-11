@@ -4969,3 +4969,6 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 
 ## 2026-12-10 Home cards: sign-in back in Access control, Data privacy link back
 - Ram reversed the move. Security & privacy is as it was before today ("… End-to-end encryption is optional. See Data privacy."). Access control: "Groups decide which agents each user can find and run. Five roles, from user to owner. Service accounts for bots and scripts. Built-in authentication as well as single sign-on." md copy and home_links.md match. Not deployed.
+
+## 2026-12-10 Home Access control card: both cuts
+- Ram: "1 and 2" (drop service accounts and drop the roles sentence). I read it as both cuts together. Card now: "Groups decide which agents each user can find and run. Built-in authentication and single sign-on." md copy and home_links.md match. 3 lines at 1280 and at 375. Not deployed.
