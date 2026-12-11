@@ -22,7 +22,6 @@ Nothing is deployed.
 
 | # | Where | What | State |
 |---|---|---|---|
-| 2 | `docsrc/support-licensing/account-limits.html:76` | "A search request can be up to 1,000 characters, and all of it is kept." The cloud service allows 1,000; the agent server accepts up to 10,000 and passes on the first 500. | Kept as an open issue |
 | 3 | Page source of every page | The old short name in names a visitor does not see: `s2o-theme`, `data-s2o-demo`, the `s2o-` style classes, `window.SEARCH2O_CONFIG` | To rename, low priority. The demo script and demo styles are built by the UI project, so the rename has to happen there too |
 | 4 | `docsrc/gui/*` (the UI section) | The License page and the account name; two pages titled "Build with AI" | Left for your separate task on the UI section |
 | 5 | The bucket | The old addresses under `docs/system-management/` (users-and-roles, groups, service-accounts, authentication, single-sign-on). The local copies are already gone. | To remove from the bucket at the next deploy. The live site still links to them until then |
@@ -32,5 +31,4 @@ Nothing is deployed.
 
 - **Agent server:** the description of the `deleteGroup` route says the group "is removed from every user, agent and profile". The cloud service refuses the delete while the group is in use, which is what the docs say.
 - **Agent server:** the description of the `freeze` route says developers can still create drafts. The cloud service blocks drafts too, which is what the docs say.
-- **Agent server:** it accepts a search request of up to 10,000 characters and passes on the first 500; the cloud service allows 1,000 (see item 7).
 - **Cloud service:** the docs summaries used by "ask the docs" are keyed by the old page addresses under `system-management/`.

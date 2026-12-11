@@ -10,13 +10,13 @@
 <p>In an account that defines no groups, every agent is open to everyone.</p>
 
 <h2>The group list</h2>
-<p>An account keeps one list of its groups. An administrator creates, renames and deletes groups on the Admin &gt; Groups page, and developers and above can see the list.</p>
+<p>An account keeps one list of its groups. An administrator creates, renames and deletes groups on the Admin &gt; Groups page, and developers and above can see the list. The list is in the order in which the groups were created.</p>
 <ul>
   <li>A group name is 1 to 256 characters, and any characters are allowed.</li>
   <li><code>*</code> is reserved. On an agent or a profile, <code>*</code> means open to everyone. On a user, <code>*</code> means every group.</li>
   <li>A group must be on the list before a user, an agent or a profile can be given it. An unknown name is refused with "Unknown group. An administrator must add it to the account's groups first."</li>
   <li>Renaming a group changes it everywhere at once: on every user, agent and profile that has it.</li>
-  <li>A group can be deleted once no user, agent or profile has it. Remove it from them first.</li>
+  <li>A group can be deleted once no user, service account, agent or profile has it. Remove it from them first.</li>
 </ul>
 
 <h2>Groups on a user</h2>

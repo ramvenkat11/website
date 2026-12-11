@@ -2,7 +2,7 @@
 
 <h2>What produces an entry</h2>
 <ul>
-  <li><strong>Agents</strong>: a draft published, with the fields that changed; a description submitted for indexing; indexing completed; indexing failed, with the reason; a description removed from search; a title, a tag or the time and cost limits changed, with the old and new values; the <a href="../access-control/groups.html">groups</a> of a published agent changed, with the groups before and after; prompts added, changed or removed, by name only. Each entry names the agent.</li>
+  <li><strong>Agents</strong>: a draft published, with the fields that changed; indexing of a description completed; indexing failed, with the reason; a description removed from search; a title, a tag or the time and cost limits changed, with the old and new values; the <a href="../access-control/groups.html">groups</a> of a published agent changed, with the groups before and after; prompts added, changed or removed, by name only. Each entry names the agent.</li>
   <li><strong>Configuration</strong>: a configuration part created, updated or deleted: agent servers, encryption, secrets, authentication, compile rules, runtime limits, allowlist, system variables, connection pools, hooks. The entry lists the <em>names</em> of the fields that changed, never their values. An allowlist change lists the entries added and removed.</li>
   <li><strong>Profiles</strong>: an LLM, API, database or MCP profile created, updated or deleted, with the profile name and the names of the fields that changed.</li>
   <li><strong>Sign-ins</strong>: repeated failed sign-ins for a user, one entry per three attempts, so that a continuing attack remains visible. A password reset requested for an email address the account does not know. The requester learns nothing either way; the entry is how an administrator sees the attempt.</li>
@@ -21,5 +21,5 @@
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>/api/dev/getAuditLog</code></td><td>Developers and above</td><td>Returns the entries, newest first. The call can be narrowed by time range, by type and by user.</td></tr>
+<tr><td><code>/api/dev/getAuditLog</code></td><td>Developers and above</td><td>Returns the entries in a time window, newest first. The call can be narrowed by type or by user, not by both. Entries above the caller's role are left out.</td></tr>
 </tbody></table></div>

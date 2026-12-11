@@ -35,6 +35,6 @@
   <li>When an element is a tuple and several loop variables are given, the tuple is unpacked into the variables in order. A single loop variable over pairs, such as <code>{ prices.items() }</code>, gets the whole pair.</li>
   <li>The loop variables are locals of the function, removed when the loop ends. They follow the rules for variable names: no reserved name, no Python keyword.</li>
   <li>A <code>for</code> nested inside another <code>for</code> may not reuse the outer loop's variable names.</li>
-  <li><code>maxIterations</code> stops the loop quietly when the count is reached, and <code>0</code> means zero iterations. Without it, a loop that reaches the <em>max loop iterations</em> setting in <a href="../runtime/runtime-limits.html">Runtime limits</a> fails the run with a message, as <code>while</code> does.</li>
+  <li><code>maxIterations</code> stops the loop quietly when the count is reached, and <code>0</code> means zero iterations. The <em>max loop iterations</em> setting in <a href="../runtime/runtime-limits.html">Runtime limits</a> applies to every loop, with or without <code>maxIterations</code>: a loop that reaches that setting fails the run with a message, as <code>while</code> does. So the loop runs at most the smaller of the two numbers.</li>
   <li><code>ask</code> is not allowed inside a <code>for</code> block, nor in any function called from one.</li>
 </ul>

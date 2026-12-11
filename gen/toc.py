@@ -132,15 +132,7 @@ TOC = [
     ]),
     ("gui", "UI", [
         ("how-the-gui-runs", "How the UI runs"),
-        ("search", "Search and conversations"),
-        ("agents", "Agents"),
-        ("profiles", "Profiles"),
-        ("guardrails", "Guardrails"),
-        ("operations", "Operations"),
-        ("reports", "Reports"),
-        ("account", "Admin and billing"),
-        ("personal", "Profile and docs"),
-        ("building-a-ui-with-an-ai-assistant", "Build with AI"),
+        ("building-a-ui-with-an-ai-assistant", "Build your own UI"),
     ]),
     ("rest-api", "REST API", [
         ("overview", "Overview"),

@@ -13,7 +13,7 @@
   <li>The bot posts a button pointing at that address, and shows the short code beside the button.</li>
   <li>The user opens the page. The page shows what is asking for access and the same short code.</li>
   <li>The user compares the two codes and approves. A token is created for that user.</li>
-  <li>The bot calls <code>getConnectToken</code> with the identifier and the secret, no more often than the poll interval, until the status is <code>approved</code>, <code>denied</code> or <code>expired</code>. The token comes back once, with the approved status.</li>
+  <li>The bot calls <code>getConnectToken</code> with the identifier and the secret, no more often than the poll interval, until the status is <code>approved</code>, <code>denied</code> or <code>expired</code>. A call made sooner than the poll interval is answered <code>pending</code>. The token comes back once, with the approved status. The status <code>expired</code> also covers an unknown request, a wrong secret, and a token that was already collected.</li>
 </ol>
 <x-code lang="bash">
 $ curl -s -X POST http://127.0.0.1:9020/api/auth/startConnect \

@@ -12,6 +12,6 @@
 <tbody>
 <tr><td><code>/api/user/setConversationTitle</code></td><td><code>convid</code>, <code>title</code></td><td>Renames the conversation. The title is the first 200 characters of the first request, until renamed.</td></tr>
 <tr><td><code>/api/user/setPinned</code></td><td><code>convid</code>, <code>pinned</code></td><td>Pins or unpins. A pinned conversation is kept indefinitely; an unpinned one expires when its retention period ends. <a href="../support-licensing/account-limits.html">Account limits</a> gives the period and the number of conversations that a user may pin.</td></tr>
-<tr><td><code>/api/user/deleteConversation</code></td><td><code>convid</code></td><td>Deletes the conversation and its stored state. This cannot be undone.</td></tr>
+<tr><td><code>/api/user/deleteConversation</code></td><td><code>convid</code></td><td>Deletes the conversation and its stored state. Memories that an agent stored are kept. This cannot be undone.</td></tr>
 </tbody></table></div>
 <p>Every call here acts on the caller's own conversations. A <code>convid</code> that belongs to another user, or that has expired, is reported as unknown.</p>

@@ -4,7 +4,7 @@
 <p>Every action in the UI is a call to the agent server&rsquo;s <a href="../rest-api/overview.html">REST API</a>. The UI has no private endpoints and no other channel, so everything it does is available to your own code.</p>
 
 <h2>Where the UI lives</h2>
-<p>The UI&rsquo;s files sit in the agent server&rsquo;s <code>ui</code> directory, and the server serves them at its <code>/ui</code> path. Installing the agent server is sufficient.</p>
+<p>The UI&rsquo;s files sit in the agent server&rsquo;s <code>ui</code> directory, and the server serves them at its <code>/ui</code> path. An agent server installed with <code>pip install tactet</code> includes the UI. An agent server installed from the source does not, so the UI is built and copied in separately; see <a href="../getting-started/registering-and-downloading.html">Creating an account and downloading</a>.</p>
 
 <h2>Serving the UI from somewhere else</h2>
 <p>The files are static, so any web server or CDN can serve them. <code>index.html</code> carries one setting in a <code>&lt;meta name="tactet-ui-config"&gt;</code> tag:</p>
@@ -19,4 +19,4 @@
 
 <h2>Your own client</h2>
 <p>The UI is one client of the REST API, not a privileged one. A search box in your intranet, a bot, or a full application of your own can offer the same experience; see <a href="../rest-api/clients.html">Creating your own client</a> and <a href="../chat-integrations/index.html">Chat integrations</a>.</p>
-<p>The Tactet UI itself, as it stands today, is mostly AI generated. An AI coding assistant can write your UI the same way; see <a href="building-a-ui-with-an-ai-assistant.html">Build with AI</a>.</p>
+<p>The Tactet UI itself, as it stands today, is mostly AI generated. An AI coding assistant can write your UI the same way; see <a href="building-a-ui-with-an-ai-assistant.html">Build your own UI</a>.</p>
