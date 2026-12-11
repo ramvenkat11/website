@@ -4931,3 +4931,13 @@ html/legal/license.html clause (f): SEARCH2O_CLOUD_URL -> TACTET_WHERE_URL (Ram;
 - Removed from License key rotation (the added line), Encryption (built-in and end-to-end sections) and End-to-end encryption (lead, "Why it protects better", table row). "Why it protects better" now argues from who holds the key: Tactet and Google can in principle read under built-in, nobody outside the organization under end-to-end.
 - Left: Encryption > Key rotation "Rotation does not protect data already written under a stolen key" (older text, about the encryption key).
 - Docs rebuilt (151). Not deployed.
+
+## 2026-12-10 Groups, the development lead role, secrets in agent code
+- Source: content/groups-devlead-secrets.md; Ram: in production; home page left out (separate pass).
+- New docs pages: system-management/groups.html (after Users and roles), security/secrets-in-agent-code.html (after Secret vault). 153 docs pages.
+- Users and roles rewritten for five roles (new permissions table, class "fields nums"; roles figure redrawn with five rows, 266 high).
+- Changed docs pages: service-accounts, single-sign-on (new section "Groups from the identity provider"), audit-log, secret-vault, namespaces, python-expressions, system-variables, trace-and-validation (four stages), drafts, publishing, structure (groups are agent meta), how-it-fits-together, rest-api overview/running-agents/search/authentication/automating-with-an-llm, integration-tokens, search/index, profiles overview+index, runtime allowlist/compile-rules/runtime-limits/connection-pools/controlled-execution/overview (edited-by table), hooks/overview, gui index/agents/profiles/guardrails/operations/account/personal, the-gui, parts-of-the-system, what-is-tactet, data-privacy, asking-the-docs, support, system-management index, account-limits (three group limits).
+- Web pages (+ md copies): runtime.html (lead, meta and og description, credentials, connections, "Who sets the controls"), harness.html (access card), development.html (secrets line), search.html (what search returns).
+- Decisions: "development lead" lower case; no mention of tests; no advice on keeping developers apart; UI detail kept short; API calls named on the Groups page ("The API" section), as Service accounts does.
+- 174 pages, 0 broken links/anchors, no comments. Rendered roles figure, permissions table, both new pages, runtime "who" section and the harness card at 9 widths light and dark.
+- Not deployed. Open: home page pass for groups/roles; runtime.html still says "Every HTTP call goes through a connection pool" (docs say LLM calls and api commands).
