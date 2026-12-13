@@ -5049,3 +5049,6 @@ Read ~/Downloads/langchain_agent_report.pdf at Ram's request and gave suggestion
 
 ## 2026-12-12 Home: user approval in both conversation examples (trial, for Ram to look at)
 Hero figure: Purchase orders now asks "Buy 18 units of 7731 from Acme for Berlin?", the user answers "Yes.", then "Done. PO-5519 is raised." (new .as-flow .sub.as-you style for the user reply). Conversation figure: Travel desk asks "UA1191 and one hotel night come to $1,240. Book it?", "Yes.", "Booked.". aria-labels and content/pages/index.md updated. Rendered both figures at nine widths light and dark, overflow 0. Local only. Next: Ram decides whether to keep both, one, or neither.
+
+## 2026-12-12 Home: approval shown as choices, not a typed "Yes."
+Ram: the "Yes." was not obvious; use the earlier hero image (commit de05db3: question, Book/Hold pills, Submit). Hero figure: Approve (chosen) / Cancel pills under the Purchase orders question (.as-opts). Conversation figure: Book (chosen) / Hold pills and a Submit button inside the Travel desk bubble (.cx-opts); the user "Yes." bubble is gone. aria-labels and content/pages/index.md updated. Nine widths light and dark, overflow 0; pills made smaller on phones so Approve clears the rail at 320. Local only. Next: Ram decides.
