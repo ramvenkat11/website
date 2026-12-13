@@ -1,17 +1,17 @@
-// Experiment Log Summarizer - ollama_nemotron.
+// Experiment Log Summarizer - ollama_cloud.
 {
   "functions": {
     "main": {
       "commands": {
         // Write to the agent server's log.
-        "log": { "level": "info", "message": "{ 'experiment_log asked: ' + sys.query[:80] }" },
+        "log": { "level": "info", "message": "{ 'experiment_log asked: ' + sys.request[:80] }" },
 
         // Shown only when the agent is validated.
-        "trace": "{ 'Question length: ' + str(len(sys.query)) }",
+        "trace": "{ 'Question length: ' + str(len(sys.request)) }",
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Ollama gemma4:31b to generate mock data as an agent that summarizes lab notebook entries for an experiment into the method used, the results, anything unexpected and the next steps...",
-        "llm": { "profile": "ollama_nemotron", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "ollama_cloud", "prompt": "default", "streamOutput": true }
       }
     }
   }

@@ -1,17 +1,17 @@
-// Mailroom Package Notifier - gemini_flash.
+// Mailroom Package Notifier - gemini_mini.
 {
   "functions": {
     "main": {
       "commands": {
         // Write to the agent server's log.
-        "log": { "level": "info", "message": "{ 'mailroom asked: ' + sys.query[:80] }" },
+        "log": { "level": "info", "message": "{ 'mailroom asked: ' + sys.request[:80] }" },
 
         // Shown only when the agent is validated.
-        "trace": "{ 'Question length: ' + str(len(sys.query)) }",
+        "trace": "{ 'Question length: ' + str(len(sys.request)) }",
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to generate mock data as an agent that tells an employee when a package or letter has arrived for them in the mailroom and where to collect it...",
-        "llm": { "profile": "gemini_flash", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

@@ -1,4 +1,4 @@
-// Hazardous Materials Handling Guide - gpt5_mini.
+// Hazardous Materials Handling Guide - openai_mini.
 {
   "functions": {
     "main": {
@@ -12,7 +12,7 @@
         "progress": "Asking Google gemini-3.6-flash to find the hazardous material in your message, and whether you do not know what it is...",
 
         // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
         "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
 
         // An extraction failure must show in the log; the agent then asks instead of guessing.
@@ -38,7 +38,7 @@
             "progress": "Asking Google gemini-3.6-flash to find the hazardous material in your answer, and whether you do not know what it is...",
 
             // Check the typed answer as well.
-            "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
             "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
             "var.3": { "unknownMaterial": "{ facts['unknownMaterial'] if 'unknownMaterial' in facts and facts['unknownMaterial'] is not None else None }" }
           }
@@ -53,8 +53,8 @@
           "then": { "fail": "Do not touch it. Call the safety officer." }
         },
 
-        "progress.2": "Asking OpenAI gpt-5-mini to generate mock data as an agent that explains how to store, label, ship and dispose of hazardous materials such as chemicals and batteries, and what to do after a spill...",
-        "llm.2": { "profile": "gpt5_mini", "prompt": "default", "streamOutput": true }
+        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that explains how to store, label, ship and dispose of hazardous materials such as chemicals and batteries, and what to do after a spill...",
+        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // The shape of the extraction; never run.

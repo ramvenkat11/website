@@ -1,68 +1,51 @@
-// Expense Report Checker - gemini_flash.
+// Expenses - gemini_mini.
 {
   "functions": {
     "main": {
       "commands": {
-        // What this or another agent already learned in this conversation.
-        "var": {
-          "expenseKind": "{ conv.expenseKind if sys.exists('conv', 'expenseKind') else '' }"
-        },
+        // The trip another agent stored earlier in this conversation.
+        "var": { "trip": "{ conv.trip if sys.exists('conv', 'trip') else {} }" },
 
-        // Tell the user what is happening before each wait for an LLM.
-        "progress": "Asking Google gemini-3.6-flash to find the kind of expense in your message, and whether it is personal...",
-
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
+        // No stored trip: look for one in what was said earlier. The prompt is named chat and
+        // has the conversation scope, so it continues the exchange other agents had.
         "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
-        },
-        "var.3": {
-          "expenseKind": "{ facts['expenseKind'] if 'expenseKind' in facts and facts['expenseKind'] else expenseKind }",
-          "personal": "{ facts['personal'] if 'personal' in facts and facts['personal'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ expenseKind == '' }",
+          "condition": "{ not trip }",
           "then": {
-            "ask": {
-              "message": "What kind of expense?",
-              "inputs": [ { "name": "expenseKind", "type": "str", "description": "For example Travel, Meals, Software or Personal." } ]
-            },
-            "var": { "expenseKind": "{ result['expenseKind'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the kind of expense in your answer, and whether it is personal...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "personal": "{ facts['personal'] if 'personal' in facts and facts['personal'] is not None else None }" }
+            "progress": "Asking Google gemini-3.6-flash to find a booked trip in this conversation...",
+            "llm": { "profile": "gemini_mini", "prompt": "chat", "outputFormat": "structured", "functions": ["trip"] },
+            "var": { "found": "{ result['trip'] if isinstance(result, dict) and 'trip' in result and isinstance(result['trip'], dict) else {} }" },
+            "var.2": { "trip": "{ {'city': found['city'], 'amount': found['amount']} if 'city' in found and found['city'] and 'amount' in found and found['amount'] else {} }" }
           }
         },
 
-        // Shared with every agent in the conversation.
-        "var.4": { "conv.expenseKind": "{ expenseKind }" },
-
-        // Stop with an error the user sees.
-        "if.3": {
-          "condition": "{ personal == True }",
-          "then": { "fail": "Personal expenses cannot be claimed." }
+        // Still nothing: ask instead of guessing.
+        "if.2": {
+          "condition": "{ not trip }",
+          "then": {
+            "ask": {
+              "message": "Which trip should I file?",
+              "inputs": [
+                { "name": "city", "type": "str", "label": "City of the trip" },
+                { "name": "amount", "type": "str", "label": "Amount in dollars" }
+              ]
+            },
+            "var": { "trip": "{ {'city': result['city'], 'amount': result['amount']} }" }
+          }
         },
 
-        "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that checks an expense report before it is submitted: flags missing receipts, spending over policy limits and categories that are wrong, and explains how to fix each one...",
-        "llm.2": { "profile": "gemini_flash", "prompt": "default", "streamOutput": true }
+        // 1240 is shown as 1,240; an amount with no digits is shown as it was given.
+        "var.2": { "digits": "{ ''.join(c for c in str(trip['amount']).split('.')[0] if c.isdigit()) }" },
+        "var.3": { "amountText": "{ f'{int(digits):,}' if digits else str(trip['amount']) }" },
+
+        "output": "{ 'Filed $' + amountText + ' for the ' + str(trip['city']) + ' trip. Sent to your manager.' }"
       }
     },
     // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the expense the user is claiming.",
+    "trip": {
+      "description": "Records the work trip that was booked earlier in this conversation.",
       "args": {
-        "expenseKind": { "type": "str", "required": false, "description": "The kind of expense being claimed, for example Meals or Office supplies. Empty if unknown." },
-        "personal": { "type": "bool | null", "required": false, "description": "True if the expense is a personal one, False if it is a business one, null when neither the message nor the known facts say." }
+        "city": { "type": "str", "required": false, "description": "The name of the city the booked trip is to, and nothing else. Empty if no trip was booked in this conversation." },
+        "amount": { "type": "str", "required": false, "description": "The total cost of the booked trip in dollars, digits only. Empty if no trip was booked in this conversation." }
       }
     }
   }

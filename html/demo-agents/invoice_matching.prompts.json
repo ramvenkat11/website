@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the invoice three-way match checker at Northwind Corp. Use made-up invoices, purchase orders and goods receipts. Keep the answer short. Answer in plain text, not JSON or code. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ sys.query }",
+    "user": "{ sys.request }",
     "doc": "Checks a supplier invoice against its purchase order and the goods received, and explains any mismatch in quantity or price that is holding the invoice back from payment."
   }
 }

@@ -1,28 +1,28 @@
-// Research Idea Evaluator - gpt5_mini.
+// Research Idea Evaluator - openai_mini.
 {
   "functions": {
     "main": {
       "commands": {
         // Run both functions at the same time.
         "parallel": {
-          "feasibility": { "question": "{ sys.query }" },
-          "novelty": { "question": "{ sys.query }" }
+          "feasibility": { "question": "{ sys.request }" },
+          "novelty": { "question": "{ sys.request }" }
         },
 
         // parallel returns a dict keyed by function name.
         "var": { "feasibilityView": "{ result['feasibility'] }", "noveltyView": "{ result['novelty'] }" },
 
         // Tell the user what is happening before each wait for an LLM.
-        "progress": "Asking OpenAI gpt-5-mini to generate mock data as an agent that judges a new research idea on whether we can build it and how new it is compared with past projects and known work elsewhere...",
-        "llm": { "profile": "gpt5_mini", "prompt": "default", "streamOutput": true }
+        "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that judges a new research idea on whether we can build it and how new it is compared with past projects and known work elsewhere...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
     "feasibility": {
       "args": { "question": { "type": "str" } },
       "commands": {
-        "progress": "Asking OpenAI gpt-5-mini to judge whether the idea can be built with the skills, equipment and budget Northwind has (mock data)...",
-        "llm": { "profile": "gpt5_mini", "prompt": "feasibility" },
+        "progress": "Asking OpenAI gpt-6-luna to judge whether the idea can be built with the skills, equipment and budget Northwind has (mock data)...",
+        "llm": { "profile": "openai_mini", "prompt": "feasibility" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }
@@ -31,8 +31,8 @@
     "novelty": {
       "args": { "question": { "type": "str" } },
       "commands": {
-        "progress": "Asking OpenAI gpt-5-mini to say how the idea differs from past Northwind projects and known work elsewhere (mock data)...",
-        "llm": { "profile": "gpt5_mini", "prompt": "novelty" },
+        "progress": "Asking OpenAI gpt-6-luna to say how the idea differs from past Northwind projects and known work elsewhere (mock data)...",
+        "llm": { "profile": "openai_mini", "prompt": "novelty" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }

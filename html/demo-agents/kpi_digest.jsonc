@@ -1,12 +1,12 @@
-// Weekly KPI Digest - gemini_flash.
+// Weekly KPI Digest - gemini_mini.
 {
   "functions": {
     "main": {
       "commands": {
         // Run both functions at the same time.
         "parallel": {
-          "growth": { "question": "{ sys.query }" },
-          "retention": { "question": "{ sys.query }" }
+          "growth": { "question": "{ sys.request }" },
+          "retention": { "question": "{ sys.request }" }
         },
 
         // parallel returns a dict keyed by function name.
@@ -14,7 +14,7 @@
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to generate mock data as an agent that gives a manager a short weekly summary of the company's key numbers - revenue, sign-ups, retention and support volume - with what moved and why...",
-        "llm": { "profile": "gemini_flash", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -22,7 +22,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Google gemini-3.6-flash to summarize this week's revenue and sign-up numbers in a few lines (mock data)...",
-        "llm": { "profile": "gemini_flash", "prompt": "growth" },
+        "llm": { "profile": "gemini_mini", "prompt": "growth" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }
@@ -32,7 +32,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Google gemini-3.6-flash to summarize this week's retention and support volume in a few lines (mock data)...",
-        "llm": { "profile": "gemini_flash", "prompt": "retention" },
+        "llm": { "profile": "gemini_mini", "prompt": "retention" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }

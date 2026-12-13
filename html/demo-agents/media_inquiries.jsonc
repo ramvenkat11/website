@@ -1,10 +1,10 @@
-// Media Inquiry Responder - gpt5_mini.
+// Media Inquiry Responder - openai_mini.
 {
   "functions": {
     "main": {
       "commands": {
         // Write to the agent server's log.
-        "log": { "level": "info", "message": "{ 'media_inquiries asked: ' + sys.query[:80] }" },
+        "log": { "level": "info", "message": "{ 'media_inquiries asked: ' + sys.request[:80] }" },
 
         // What this or another agent already learned in this conversation.
         "var": {
@@ -15,7 +15,7 @@
         "progress": "Asking Google gemini-3.6-flash to find when the reporter needs a reply in your message...",
 
         // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
         "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
 
         // An extraction failure must show in the log; the agent then asks instead of guessing.
@@ -42,8 +42,8 @@
         // Shared with every agent in the conversation.
         "var.4": { "conv.replyDeadline": "{ replyDeadline }" },
 
-        "progress.2": "Asking OpenAI gpt-5-mini to generate mock data as an agent that handles a question from a journalist: who should respond, what can be said on the record, and a short draft reply...",
-        "llm.2": { "profile": "gpt5_mini", "prompt": "default", "streamOutput": true }
+        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that handles a question from a journalist: who should respond, what can be said on the record, and a short draft reply...",
+        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // The shape of the extraction; never run.

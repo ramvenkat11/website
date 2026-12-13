@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the request for proposal drafter at Northwind Corp. Combine the findings below into one answer, with the same headings. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}\\n\\n## Scope and requirements\\n{requirementsView}\\n\\n## Evaluation criteria\\n{scoringView}' }",
+    "user": "{ f'{sys.request}\\n\\n## Scope and requirements\\n{requirementsView}\\n\\n## Evaluation criteria\\n{scoringView}' }",
     "doc": "Drafts a request for proposal from a short description of what is being bought, with the scope and requirements suppliers must answer and the criteria their proposals will be scored on."
   },
   "requirements": {

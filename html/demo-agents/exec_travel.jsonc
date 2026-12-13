@@ -1,53 +1,65 @@
-// Executive Travel Planner - gemini_flash.
+// Travel desk - gemini_mini.
 {
   "functions": {
     "main": {
       "commands": {
-        // What this or another agent already learned in this conversation.
-        "var": {
-          "seatPreference": "{ conv.seatPreference if sys.exists('conv', 'seatPreference') else '' }"
-        },
-
         // Tell the user what is happening before each wait for an LLM.
-        "progress": "Asking Google gemini-3.6-flash to find the executive's seat preference in your message...",
+        "progress": "Asking Google gemini-3.6-flash to find the day and the city of the trip in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
+        // The prompt is named chat and has the conversation scope, so a later agent with a
+        // prompt of the same name continues this exchange.
+        "llm": { "profile": "gemini_mini", "prompt": "chat", "outputFormat": "structured", "functions": ["trip"] },
+        "var": { "facts": "{ result['trip'] if isinstance(result, dict) and 'trip' in result and isinstance(result['trip'], dict) else {} }" },
 
         // An extraction failure must show in the log; the agent then asks instead of guessing.
         "if": {
           "condition": "{ len(facts) == 0 }",
           "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
         },
-        "var.3": {
-          "seatPreference": "{ facts['seatPreference'] if 'seatPreference' in facts and facts['seatPreference'] else seatPreference }"
+        "var.2": {
+          "day": "{ facts['day'] if 'day' in facts and facts['day'] else '' }",
+          "city": "{ facts['city'] if 'city' in facts and facts['city'] else '' }"
         },
 
-        // Ask only for what neither the message nor the conversation has.
+        // Ask only for what the message does not say.
         "if.2": {
-          "condition": "{ seatPreference == '' }",
+          "condition": "{ city == '' }",
           "then": {
             "ask": {
-              "message": "Which seat does the executive prefer?",
-              "inputs": [ { "name": "seatPreference", "type": "str", "description": "For example Aisle, Window or No preference." } ]
+              "message": "Which city is the trip to?",
+              "inputs": [ { "name": "city", "type": "str", "label": "City" } ]
             },
-            "var": { "seatPreference": "{ result['seatPreference'] }" }
+            "var": { "city": "{ result['city'] }" }
           }
         },
 
-        // Shared with every agent in the conversation.
-        "var.4": { "conv.seatPreference": "{ seatPreference }" },
+        // Mock data: the same flight and price for every trip.
+        "var.3": { "flight": "UA1191", "amount": "{ 1240 }" },
 
-        "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that plans travel for an executive: flights, hotels and ground transport around their meetings, remembering their seat preference for next time...",
-        "llm.2": { "profile": "gemini_flash", "prompt": "default", "streamOutput": true }
+        // Nothing is booked before the user agrees.
+        "ask": {
+          "message": "UA1191 and one hotel night come to $1,240. Book it?",
+          "inputs": [ { "name": "choice", "type": "chooseOne", "label": "Your choice", "options": ["Book", "Hold"] } ]
+        },
+        "if.3": {
+          "condition": "{ result['choice'] == 'Book' }",
+          "then": {
+            // Shared with every agent in the conversation.
+            "var": { "conv.trip": "{ {'city': city, 'amount': amount, 'flight': flight} }" },
+            "output": "Booked."
+          },
+          "else": {
+            "output": "{ 'Held ' + flight + ' and the hotel night' + (' for ' + day if day else '') + '. Nothing is booked yet.' }"
+          }
+        }
       }
     },
     // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the seat the executive prefers.",
+    "trip": {
+      "description": "Records the day and the city of the work trip.",
       "args": {
-        "seatPreference": { "type": "str", "required": false, "description": "The seat the executive prefers, for example Aisle or Window, or No preference. Empty if unknown." }
+        "day": { "type": "str", "required": false, "description": "The day of the trip as the user wrote it, for example Tuesday. Empty if the message does not say." },
+        "city": { "type": "str", "required": false, "description": "The name of the city the trip is to, and nothing else. Empty if the message does not say." }
       }
     }
   }

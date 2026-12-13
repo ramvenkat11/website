@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the carrier selection advisor at Northwind Corp. Recommend one carrier and say why. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}{known}\\n\\nCost comparison:\\n{costView}\\n\\nReliability comparison:\\n{reliabilityView}' }",
+    "user": "{ f'{sys.request}{known}\\n\\nCost comparison:\\n{costView}\\n\\nReliability comparison:\\n{reliabilityView}' }",
     "doc": "Compares shipping carriers for a route on price, on-time delivery and damage rates, and recommends which one to book."
   },
   "cost": {

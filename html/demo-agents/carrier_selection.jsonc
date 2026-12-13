@@ -1,4 +1,4 @@
-// Carrier Selection Advisor - gemini_flash.
+// Carrier Selection Advisor - gemini_mini.
 {
   "functions": {
     "main": {
@@ -15,8 +15,8 @@
 
         // Run both functions at the same time.
         "parallel": {
-          "cost": { "question": "{ sys.query + known }" },
-          "reliability": { "question": "{ sys.query + known }" }
+          "cost": { "question": "{ sys.request + known }" },
+          "reliability": { "question": "{ sys.request + known }" }
         },
 
         // Copy the result into a variable right away.
@@ -24,7 +24,7 @@
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to generate mock data as an agent that compares shipping carriers for a route on price, on-time delivery and damage rates, and recommends which one to book...",
-        "llm": { "profile": "gemini_flash", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -32,7 +32,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Google gemini-3.6-flash to compare three carriers on price for this lane (mock data)...",
-        "llm": { "profile": "gemini_flash", "prompt": "cost" },
+        "llm": { "profile": "gemini_mini", "prompt": "cost" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }
@@ -42,7 +42,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Google gemini-3.6-flash to compare three carriers on on-time delivery and damage rates (mock data)...",
-        "llm": { "profile": "gemini_flash", "prompt": "reliability" },
+        "llm": { "profile": "gemini_mini", "prompt": "reliability" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }

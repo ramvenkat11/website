@@ -1,12 +1,12 @@
-// Supplier Quote Comparer - gemini_flash.
+// Supplier Quote Comparer - gemini_mini.
 {
   "functions": {
     "main": {
       "commands": {
         // Run both functions at the same time.
         "parallel": {
-          "cheapest": { "question": "{ sys.query }" },
-          "fastest": { "question": "{ sys.query }" }
+          "cheapest": { "question": "{ sys.request }" },
+          "fastest": { "question": "{ sys.request }" }
         },
 
         // parallel returns a dict keyed by function name.
@@ -14,7 +14,7 @@
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to generate mock data as an agent that compares quotes from several suppliers for the same item on price, delivery time and terms, and recommends the best one...",
-        "llm": { "profile": "gemini_flash", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -22,7 +22,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Google gemini-3.6-flash to name the cheapest supplier (mock data)...",
-        "llm": { "profile": "gemini_flash", "prompt": "cheapest" },
+        "llm": { "profile": "gemini_mini", "prompt": "cheapest" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }
@@ -32,7 +32,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Google gemini-3.6-flash to name the fastest supplier (mock data)...",
-        "llm": { "profile": "gemini_flash", "prompt": "fastest" },
+        "llm": { "profile": "gemini_mini", "prompt": "fastest" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }

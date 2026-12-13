@@ -1,4 +1,4 @@
-// Feature Flag Manager - gemini_flash.
+// Feature Flag Manager - gemini_mini.
 {
   "functions": {
     "main": {
@@ -12,7 +12,7 @@
         "progress": "Asking Google gemini-3.6-flash to find your environment in your message...",
 
         // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
         "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
 
         // An extraction failure must show in the log; the agent then asks instead of guessing.
@@ -40,7 +40,7 @@
         "var.4": { "conv.deployEnvironment": "{ deployEnvironment }" },
 
         "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that turns product feature flags on or off for customers, regions or percentages of users, and shows which flags are currently active...",
-        "llm.2": { "profile": "gemini_flash", "prompt": "default", "streamOutput": true }
+        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // The shape of the extraction; never run.

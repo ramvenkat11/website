@@ -1,14 +1,14 @@
-// Supply Disruption Monitor - ollama_nemotron.
+// Supply Disruption Monitor - ollama_cloud.
 {
   "functions": {
     "main": {
       "commands": {
         // Write to the agent server's log.
-        "log": { "level": "info", "message": "{ 'supply_disruptions asked: ' + sys.query[:80] }" },
+        "log": { "level": "info", "message": "{ 'supply_disruptions asked: ' + sys.request[:80] }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Ollama gemma4:31b to generate mock data as an agent that shows current events that could delay supplies - port congestion, strikes, storms or supplier outages - and which open orders each one affects...",
-        "llm": { "profile": "ollama_nemotron", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "ollama_cloud", "prompt": "default", "streamOutput": true }
       }
     }
   }

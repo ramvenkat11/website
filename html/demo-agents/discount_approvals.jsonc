@@ -1,4 +1,4 @@
-// Discount Approval Requester - gpt5_mini.
+// Discount Approval Requester - openai_mini.
 {
   "functions": {
     "main": {
@@ -12,7 +12,7 @@
         "progress": "Asking Google gemini-3.6-flash to find the discount and whether it is over 40% in your message...",
 
         // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
         "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
 
         // An extraction failure must show in the log; the agent then asks instead of guessing.
@@ -38,7 +38,7 @@
             "progress": "Asking Google gemini-3.6-flash to find the discount and whether it is over 40% in your answer...",
 
             // Check the typed answer as well.
-            "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
             "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
             "var.3": { "overForty": "{ facts['overForty'] if 'overForty' in facts and facts['overForty'] is not None else None }" }
           }
@@ -53,8 +53,8 @@
           "then": { "fail": "Discounts over 40% need the sales director's approval in person." }
         },
 
-        "progress.2": "Asking OpenAI gpt-5-mini to generate mock data as an agent that prepares a request to approve a discount above the standard limit, with the deal size, the discount asked for and the business reason, and routes it to the right approver...",
-        "llm.2": { "profile": "gpt5_mini", "prompt": "default", "streamOutput": true }
+        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that prepares a request to approve a discount above the standard limit, with the deal size, the discount asked for and the business reason, and routes it to the right approver...",
+        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // The shape of the extraction; never run.

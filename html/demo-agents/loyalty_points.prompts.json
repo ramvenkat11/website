@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the loyalty points lookup at Northwind Corp. Use made-up data. Keep the answer short. Answer in plain text, not JSON or code. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query} (Question {agent.visits} in this conversation.)' }",
+    "user": "{ f'{sys.request} (Question {agent.visits} in this conversation.)' }",
     "doc": "Tells a customer how many loyalty points they have, how they earned them, when they expire and what they can redeem them for."
   }
 }

@@ -1,4 +1,4 @@
-// Parking Permit Requester - gemini_flash.
+// Parking Permit Requester - gemini_mini.
 {
   "functions": {
     "main": {
@@ -12,7 +12,7 @@
         "progress": "Asking Google gemini-3.6-flash to find who the permit is for, and whether that is a delivery, in your message...",
 
         // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
         "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
 
         // An extraction failure must show in the log; the agent then asks instead of guessing.
@@ -38,7 +38,7 @@
             "progress": "Asking Google gemini-3.6-flash to find who the permit is for, and whether that is a delivery, in your answer...",
 
             // Check the typed answer as well.
-            "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
             "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
             "var.3": { "isDelivery": "{ facts['isDelivery'] if 'isDelivery' in facts and facts['isDelivery'] is not None else None }" }
           }
@@ -54,7 +54,7 @@
         },
 
         "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that requests a parking permit for the office car park, for an employee or a visitor, and explains the parking rules and spaces available...",
-        "llm.2": { "profile": "gemini_flash", "prompt": "default", "streamOutput": true }
+        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // The shape of the extraction; never run.

@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the supplier quote comparer at Northwind Corp. Combine the findings below into one answer, with the same headings. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}\\n\\n## Lowest price\\n{cheapestView}\\n\\n## Fastest delivery\\n{fastestView}' }",
+    "user": "{ f'{sys.request}\\n\\n## Lowest price\\n{cheapestView}\\n\\n## Fastest delivery\\n{fastestView}' }",
     "doc": "Compares quotes from several suppliers for the same item on price, delivery time and terms, and recommends the best one."
   },
   "cheapest": {

@@ -1,17 +1,17 @@
-// Sales Call Notes Logger - ollama_nemotron.
+// Sales Call Notes Logger - ollama_cloud.
 {
   "functions": {
     "main": {
       "commands": {
         // Write to the agent server's log.
-        "log": { "level": "info", "message": "{ 'call_notes asked: ' + sys.query[:80] }" },
+        "log": { "level": "info", "message": "{ 'call_notes asked: ' + sys.request[:80] }" },
 
         // Shown only when the agent is validated.
-        "trace": "{ 'Question length: ' + str(len(sys.query)) }",
+        "trace": "{ 'Question length: ' + str(len(sys.request)) }",
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Ollama gemma4:31b to generate mock data as an agent that turns a salesperson's notes from a customer call into a clean summary with next steps, decision makers mentioned and follow-up dates...",
-        "llm": { "profile": "ollama_nemotron", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "ollama_cloud", "prompt": "default", "streamOutput": true }
       }
     }
   }

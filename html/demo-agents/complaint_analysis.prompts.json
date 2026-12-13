@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the product complaint analyzer at Northwind Corp. Combine the findings below into one answer, with the same headings. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}\\n\\n## Complaint themes\\n{themesView}\\n\\n## Suggested fixes\\n{fixesView}' }",
+    "user": "{ f'{sys.request}\\n\\n## Complaint themes\\n{themesView}\\n\\n## Suggested fixes\\n{fixesView}' }",
     "doc": "Groups customer complaints about a product into recurring quality problems and suggests which fixes would remove the most complaints."
   },
   "themes": {

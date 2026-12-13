@@ -1,12 +1,12 @@
-// Third Party Risk Assessor - claude_haiku.
+// Third Party Risk Assessor - anthropic_mini.
 {
   "functions": {
     "main": {
       "commands": {
         // Run both functions at the same time.
         "parallel": {
-          "security": { "question": "{ sys.query }" },
-          "financial": { "question": "{ sys.query }" }
+          "security": { "question": "{ sys.request }" },
+          "financial": { "question": "{ sys.request }" }
         },
 
         // parallel returns a dict keyed by function name.
@@ -14,7 +14,7 @@
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that assesses the risk of working with a vendor or partner, covering their security, privacy and financial health, and gives an overall risk rating...",
-        "llm": { "profile": "claude_haiku", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -22,7 +22,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Anthropic claude-haiku-4-5 to rate the vendor's security and privacy risk from its questionnaire answers (mock data)...",
-        "llm": { "profile": "claude_haiku", "prompt": "security" },
+        "llm": { "profile": "anthropic_mini", "prompt": "security" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }
@@ -32,7 +32,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Anthropic claude-haiku-4-5 to rate the vendor's financial stability and dependency risk (mock data)...",
-        "llm": { "profile": "claude_haiku", "prompt": "financial" },
+        "llm": { "profile": "anthropic_mini", "prompt": "financial" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }

@@ -1,17 +1,17 @@
-// All-Hands Question Collector - ollama_nemotron.
+// All-Hands Question Collector - ollama_cloud.
 {
   "functions": {
     "main": {
       "commands": {
         // Write to the agent server's log.
-        "log": { "level": "info", "message": "{ 'all_hands asked: ' + sys.query[:80] }" },
+        "log": { "level": "info", "message": "{ 'all_hands asked: ' + sys.request[:80] }" },
 
         // Shown only when the agent is validated.
-        "trace": "{ 'Question length: ' + str(len(sys.query)) }",
+        "trace": "{ 'Question length: ' + str(len(sys.request)) }",
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Ollama gemma4:31b to generate mock data as an agent that takes employee questions for the next all-hands meeting, groups similar ones together and shows the answers given to past questions...",
-        "llm": { "profile": "ollama_nemotron", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "ollama_cloud", "prompt": "default", "streamOutput": true }
       }
     }
   }

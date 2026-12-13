@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the vendor security questionnaire reviewer at Northwind Corp. Combine the findings below into one answer, with the same headings. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}\\n\\n## Controls in place\\n{strengthsView}\\n\\n## Gaps to close\\n{gapsView}' }",
+    "user": "{ f'{sys.request}\\n\\n## Controls in place\\n{strengthsView}\\n\\n## Gaps to close\\n{gapsView}' }",
     "doc": "Reviews a supplier's answers to the security questionnaire before they get access to company data, listing the controls they meet and the gaps they must close first."
   },
   "strengths": {

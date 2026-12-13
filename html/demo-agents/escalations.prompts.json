@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the complaint escalation router at Northwind Corp. Combine the findings below into one answer, with the same headings. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}\\n\\n## Summary\\n{summaryView}\\n\\n## Who handles it\\n{ownerView}' }",
+    "user": "{ f'{sys.request}\\n\\n## Summary\\n{summaryView}\\n\\n## Who handles it\\n{ownerView}' }",
     "doc": "Takes a customer complaint that needs more than a standard answer and routes it to the right team or manager, with a summary of the history and urgency."
   },
   "summary": {

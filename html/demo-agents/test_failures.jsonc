@@ -1,4 +1,4 @@
-// Test Failure Analyzer - claude_haiku.
+// Test Failure Analyzer - anthropic_mini.
 {
   "functions": {
     "main": {
@@ -9,14 +9,14 @@
         },
 
         // Write to the agent server's log.
-        "log": { "level": "warning", "message": "{ 'test_failures asked: ' + sys.query[:80] }" },
+        "log": { "level": "warning", "message": "{ 'test_failures asked: ' + sys.request[:80] }" },
 
         // Shown only when the agent is validated.
-        "trace": "{ 'Question length: ' + str(len(sys.query)) }",
+        "trace": "{ 'Question length: ' + str(len(sys.request)) }",
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that explains why an automated test failed: the error, the likely cause in recent code changes, and whether the test fails intermittently...",
-        "llm": { "profile": "claude_haiku", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

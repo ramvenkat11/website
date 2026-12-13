@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the third party risk assessor at Northwind Corp. Combine the findings below into one answer, with the same headings. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}\\n\\n## Security and privacy\\n{securityView}\\n\\n## Financial health\\n{financialView}' }",
+    "user": "{ f'{sys.request}\\n\\n## Security and privacy\\n{securityView}\\n\\n## Financial health\\n{financialView}' }",
     "doc": "Assesses the risk of working with a vendor or partner, covering their security, privacy and financial health, and gives an overall risk rating."
   },
   "security": {

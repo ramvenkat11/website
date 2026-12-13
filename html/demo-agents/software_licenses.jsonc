@@ -1,4 +1,4 @@
-// Software License Requester - gemini_flash.
+// Software License Requester - gemini_mini.
 {
   "functions": {
     "main": {
@@ -10,7 +10,7 @@
         "progress": "Asking Google gemini-3.6-flash to find your team in your message...",
 
         // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
         "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
 
         // An extraction failure must show in the log; the agent then asks instead of guessing.
@@ -38,7 +38,7 @@
         "var.4": { "conv.team": "{ team }" },
 
         "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that requests a license for a software application an employee needs, checks whether one is already available, and routes it for approval...",
-        "llm.2": { "profile": "gemini_flash", "prompt": "default", "streamOutput": true }
+        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // The shape of the extraction; never run.

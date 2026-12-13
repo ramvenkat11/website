@@ -1,4 +1,4 @@
-// Employee Spotlight Writer - claude_haiku.
+// Employee Spotlight Writer - anthropic_mini.
 {
   "functions": {
     "main": {
@@ -12,7 +12,7 @@
         "progress": "Asking Google gemini-3.6-flash to find notes about the person in your message...",
 
         // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
         "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
 
         // An extraction failure must show in the log; the agent then asks instead of guessing.
@@ -46,7 +46,7 @@
         "var.4": { "conv.spotlightNotes": "{ spotlightNotes }" },
 
         "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that turns a few notes about a colleague into a warm short profile for the intranet celebrating their work...",
-        "llm.2": { "profile": "claude_haiku", "prompt": "default", "streamOutput": true }
+        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // The shape of the extraction; never run.

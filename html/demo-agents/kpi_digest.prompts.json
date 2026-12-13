@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the weekly KPI digest at Northwind Corp. Combine the findings below into one answer, with the same headings. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}\\n\\n## Growth\\n{growthView}\\n\\n## Retention and support\\n{retentionView}' }",
+    "user": "{ f'{sys.request}\\n\\n## Growth\\n{growthView}\\n\\n## Retention and support\\n{retentionView}' }",
     "doc": "Gives a manager a short weekly summary of the company's key numbers - revenue, sign-ups, retention and support volume - with what moved and why."
   },
   "growth": {

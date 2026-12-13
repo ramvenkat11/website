@@ -1,28 +1,28 @@
-// Complaint Escalation Router - gpt5_mini.
+// Complaint Escalation Router - openai_mini.
 {
   "functions": {
     "main": {
       "commands": {
         // Run both functions at the same time.
         "parallel": {
-          "summary": { "question": "{ sys.query }" },
-          "owner": { "question": "{ sys.query }" }
+          "summary": { "question": "{ sys.request }" },
+          "owner": { "question": "{ sys.request }" }
         },
 
         // parallel returns a dict keyed by function name.
         "var": { "summaryView": "{ result['summary'] }", "ownerView": "{ result['owner'] }" },
 
         // Tell the user what is happening before each wait for an LLM.
-        "progress": "Asking OpenAI gpt-5-mini to generate mock data as an agent that takes a customer complaint that needs more than a standard answer and routes it to the right team or manager, with a summary of the history and urgency...",
-        "llm": { "profile": "gpt5_mini", "prompt": "default", "streamOutput": true }
+        "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that takes a customer complaint that needs more than a standard answer and routes it to the right team or manager, with a summary of the history and urgency...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
     "summary": {
       "args": { "question": { "type": "str" } },
       "commands": {
-        "progress": "Asking OpenAI gpt-5-mini to summarize the complaint (mock data)...",
-        "llm": { "profile": "gpt5_mini", "prompt": "summary" },
+        "progress": "Asking OpenAI gpt-6-luna to summarize the complaint (mock data)...",
+        "llm": { "profile": "openai_mini", "prompt": "summary" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }
@@ -31,8 +31,8 @@
     "owner": {
       "args": { "question": { "type": "str" } },
       "commands": {
-        "progress": "Asking OpenAI gpt-5-mini to name the team that should handle it (mock data)...",
-        "llm": { "profile": "gpt5_mini", "prompt": "owner" },
+        "progress": "Asking OpenAI gpt-6-luna to name the team that should handle it (mock data)...",
+        "llm": { "profile": "openai_mini", "prompt": "owner" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }

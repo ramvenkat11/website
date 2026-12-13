@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the board meeting minutes drafter at Northwind Corp. Combine the findings below into one answer, with the same headings. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}\\n\\n## Decisions\\n{decisionsView}\\n\\n## Actions\\n{actionsView}' }",
+    "user": "{ f'{sys.request}\\n\\n## Decisions\\n{decisionsView}\\n\\n## Actions\\n{actionsView}' }",
     "doc": "Drafts the minutes of a board meeting from the agenda and notes: attendees, discussion, resolutions passed and actions assigned."
   },
   "decisions": {

@@ -1,12 +1,12 @@
-// Blog Article Drafter - claude_haiku.
+// Blog Article Drafter - anthropic_mini.
 {
   "functions": {
     "main": {
       "commands": {
         // Run both functions at the same time.
         "parallel": {
-          "outline": { "question": "{ sys.query }" },
-          "headlines": { "question": "{ sys.query }" }
+          "outline": { "question": "{ sys.request }" },
+          "headlines": { "question": "{ sys.request }" }
         },
 
         // parallel returns a dict keyed by function name.
@@ -14,7 +14,7 @@
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that drafts a company blog article from a topic and key points, with a headline, introduction, sections and a closing call to action...",
-        "llm": { "profile": "claude_haiku", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -22,7 +22,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Anthropic claude-haiku-4-5 to write a short outline (mock data)...",
-        "llm": { "profile": "claude_haiku", "prompt": "outline" },
+        "llm": { "profile": "anthropic_mini", "prompt": "outline" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }
@@ -32,7 +32,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Anthropic claude-haiku-4-5 to suggest three headlines (mock data)...",
-        "llm": { "profile": "claude_haiku", "prompt": "headlines" },
+        "llm": { "profile": "anthropic_mini", "prompt": "headlines" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }

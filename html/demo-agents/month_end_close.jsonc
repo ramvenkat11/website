@@ -1,12 +1,12 @@
-// Month-End Close Tracker - gemini_flash.
+// Month-End Close Tracker - gemini_mini.
 {
   "functions": {
     "main": {
       "commands": {
         // Run both functions at the same time.
         "parallel": {
-          "done": { "question": "{ sys.query }" },
-          "open": { "question": "{ sys.query }" }
+          "done": { "question": "{ sys.request }" },
+          "open": { "question": "{ sys.request }" }
         },
 
         // parallel returns a dict keyed by function name.
@@ -14,7 +14,7 @@
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to generate mock data as an agent that shows the status of the month-end close: which reconciliations and journal entries are done, which are late, and who owns each remaining task...",
-        "llm": { "profile": "gemini_flash", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -22,7 +22,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Google gemini-3.6-flash to list the close tasks already completed (mock data)...",
-        "llm": { "profile": "gemini_flash", "prompt": "done" },
+        "llm": { "profile": "gemini_mini", "prompt": "done" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }
@@ -32,7 +32,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Google gemini-3.6-flash to list the close tasks still open and who owns them (mock data)...",
-        "llm": { "profile": "gemini_flash", "prompt": "open" },
+        "llm": { "profile": "gemini_mini", "prompt": "open" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }

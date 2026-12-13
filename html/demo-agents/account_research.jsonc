@@ -1,12 +1,12 @@
-// Prospect Account Researcher - claude_haiku.
+// Prospect Account Researcher - anthropic_mini.
 {
   "functions": {
     "main": {
       "commands": {
         // Run both functions at the same time.
         "parallel": {
-          "overview": { "question": "{ sys.query }" },
-          "contacts": { "question": "{ sys.query }" }
+          "overview": { "question": "{ sys.request }" },
+          "contacts": { "question": "{ sys.request }" }
         },
 
         // parallel returns a dict keyed by function name.
@@ -14,7 +14,7 @@
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that prepares a briefing on a prospect company before a sales meeting: what it does, its size, recent news, likely needs and who the decision makers are...",
-        "llm": { "profile": "claude_haiku", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -22,7 +22,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Anthropic claude-haiku-4-5 to describe the company in a few lines (mock data)...",
-        "llm": { "profile": "claude_haiku", "prompt": "overview" },
+        "llm": { "profile": "anthropic_mini", "prompt": "overview" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }
@@ -32,7 +32,7 @@
       "args": { "question": { "type": "str" } },
       "commands": {
         "progress": "Asking Anthropic claude-haiku-4-5 to list likely decision makers (mock data)...",
-        "llm": { "profile": "claude_haiku", "prompt": "contacts" },
+        "llm": { "profile": "anthropic_mini", "prompt": "contacts" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }

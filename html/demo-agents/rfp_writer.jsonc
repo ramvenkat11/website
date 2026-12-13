@@ -1,28 +1,28 @@
-// Request for Proposal Drafter - gpt5_mini.
+// Request for Proposal Drafter - openai_mini.
 {
   "functions": {
     "main": {
       "commands": {
         // Run both functions at the same time.
         "parallel": {
-          "requirements": { "question": "{ sys.query }" },
-          "scoring": { "question": "{ sys.query }" }
+          "requirements": { "question": "{ sys.request }" },
+          "scoring": { "question": "{ sys.request }" }
         },
 
         // parallel returns a dict keyed by function name.
         "var": { "requirementsView": "{ result['requirements'] }", "scoringView": "{ result['scoring'] }" },
 
         // Tell the user what is happening before each wait for an LLM.
-        "progress": "Asking OpenAI gpt-5-mini to generate mock data as an agent that drafts a request for proposal from a short description of what is being bought, with the scope and requirements suppliers must answer and the criteria their proposals will be scored on...",
-        "llm": { "profile": "gpt5_mini", "prompt": "default", "streamOutput": true }
+        "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that drafts a request for proposal from a short description of what is being bought, with the scope and requirements suppliers must answer and the criteria their proposals will be scored on...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
     "requirements": {
       "args": { "question": { "type": "str" } },
       "commands": {
-        "progress": "Asking OpenAI gpt-5-mini to write the scope and the requirements suppliers must answer (mock data)...",
-        "llm": { "profile": "gpt5_mini", "prompt": "requirements" },
+        "progress": "Asking OpenAI gpt-6-luna to write the scope and the requirements suppliers must answer (mock data)...",
+        "llm": { "profile": "openai_mini", "prompt": "requirements" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }
@@ -31,8 +31,8 @@
     "scoring": {
       "args": { "question": { "type": "str" } },
       "commands": {
-        "progress": "Asking OpenAI gpt-5-mini to list the evaluation criteria with a weight for each (mock data)...",
-        "llm": { "profile": "gpt5_mini", "prompt": "scoring" },
+        "progress": "Asking OpenAI gpt-6-luna to list the evaluation criteria with a weight for each (mock data)...",
+        "llm": { "profile": "openai_mini", "prompt": "scoring" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }

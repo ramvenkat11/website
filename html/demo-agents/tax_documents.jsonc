@@ -1,17 +1,17 @@
-// Tax Document Finder - gpt5_mini.
+// Tax Document Finder - openai_mini.
 {
   "functions": {
     "main": {
       "commands": {
         // Write to the agent server's log.
-        "log": { "level": "info", "message": "{ 'tax_documents asked: ' + sys.query[:80] }" },
+        "log": { "level": "info", "message": "{ 'tax_documents asked: ' + sys.request[:80] }" },
 
         // Shown only when the agent is validated.
-        "trace": "{ 'Question length: ' + str(len(sys.query)) }",
+        "trace": "{ 'Question length: ' + str(len(sys.request)) }",
 
         // Tell the user what is happening before each wait for an LLM.
-        "progress": "Asking OpenAI gpt-5-mini to generate mock data as an agent that finds the company's tax documents and forms - W-9s, tax certificates, VAT registrations and filed returns - for a given year or entity...",
-        "llm": { "profile": "gpt5_mini", "prompt": "default", "streamOutput": true }
+        "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that finds the company's tax documents and forms - W-9s, tax certificates, VAT registrations and filed returns - for a given year or entity...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

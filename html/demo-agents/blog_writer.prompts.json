@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the blog article drafter at Northwind Corp. Combine the findings below into one answer, with the same headings. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}\\n\\n## Outline\\n{outlineView}\\n\\n## Headline ideas\\n{headlinesView}' }",
+    "user": "{ f'{sys.request}\\n\\n## Outline\\n{outlineView}\\n\\n## Headline ideas\\n{headlinesView}' }",
     "doc": "Drafts a company blog article from a topic and key points, with a headline, introduction, sections and a closing call to action."
   },
   "outline": {

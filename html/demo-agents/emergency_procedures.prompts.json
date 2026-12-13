@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the emergency procedures guide at Northwind Corp. Combine the findings below into one answer, with the same headings. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}\\n\\n## What to do now\\n{stepsView}\\n\\n## Who to call\\n{contactsView}' }",
+    "user": "{ f'{sys.request}\\n\\n## What to do now\\n{stepsView}\\n\\n## Who to call\\n{contactsView}' }",
     "doc": "Explains what to do in an office emergency - fire, medical incident, severe weather or a security threat - including evacuation routes and whom to call."
   },
   "steps": {

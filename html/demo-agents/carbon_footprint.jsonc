@@ -1,4 +1,4 @@
-// Shipping Emissions Calculator - gpt5_mini.
+// Shipping Emissions Calculator - openai_mini.
 {
   "functions": {
     "main": {
@@ -24,8 +24,8 @@
         "trace": "{ 'Estimated kg CO2: ' + str(co2) }",
 
         // Tell the user what is happening before each wait for an LLM.
-        "progress": "Asking OpenAI gpt-5-mini to generate mock data as an agent that estimates the carbon emissions of shipments by weight, distance and transport mode, and suggests lower-carbon ways to ship...",
-        "llm": { "profile": "gpt5_mini", "prompt": "default", "streamOutput": true }
+        "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that estimates the carbon emissions of shipments by weight, distance and transport mode, and suggests lower-carbon ways to ship...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // Compute a value and return it.

@@ -1,4 +1,4 @@
-// Beta Program Enrollment - claude_haiku.
+// Beta Program Enrollment - anthropic_mini.
 {
   "functions": {
     "main": {
@@ -12,7 +12,7 @@
         "progress": "Asking Google gemini-3.6-flash to find the customer's plan and whether it is a free trial in your message...",
 
         // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
         "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
 
         // An extraction failure must show in the log; the agent then asks instead of guessing.
@@ -38,7 +38,7 @@
             "progress": "Asking Google gemini-3.6-flash to find the customer's plan and whether it is a free trial in your answer...",
 
             // Check the typed answer as well.
-            "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
             "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
             "var.3": { "freeTrial": "{ facts['freeTrial'] if 'freeTrial' in facts and facts['freeTrial'] is not None else None }" }
           }
@@ -54,7 +54,7 @@
         },
 
         "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that signs a customer account up for an early-access beta of a new feature, checks it is eligible, and explains what to expect and how to give feedback...",
-        "llm.2": { "profile": "claude_haiku", "prompt": "default", "streamOutput": true }
+        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // The shape of the extraction; never run.

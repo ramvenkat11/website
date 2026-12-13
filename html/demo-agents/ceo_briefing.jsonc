@@ -1,28 +1,28 @@
-// CEO Briefing Builder - gpt5_mini.
+// CEO Briefing Builder - openai_mini.
 {
   "functions": {
     "main": {
       "commands": {
         // Run both functions at the same time.
         "parallel": {
-          "headlines": { "question": "{ sys.query }" },
-          "risks": { "question": "{ sys.query }" }
+          "headlines": { "question": "{ sys.request }" },
+          "risks": { "question": "{ sys.request }" }
         },
 
         // parallel returns a dict keyed by function name.
         "var": { "headlinesView": "{ result['headlines'] }", "risksView": "{ result['risks'] }" },
 
         // Tell the user what is happening before each wait for an LLM.
-        "progress": "Asking OpenAI gpt-5-mini to generate mock data as an agent that prepares a one-page weekly briefing for the CEO with the business headlines, key numbers and the risks and decisions that need attention...",
-        "llm": { "profile": "gpt5_mini", "prompt": "default", "streamOutput": true }
+        "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that prepares a one-page weekly briefing for the CEO with the business headlines, key numbers and the risks and decisions that need attention...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
     "headlines": {
       "args": { "question": { "type": "str" } },
       "commands": {
-        "progress": "Asking OpenAI gpt-5-mini to list the key business headlines for this week (mock data)...",
-        "llm": { "profile": "gpt5_mini", "prompt": "headlines" },
+        "progress": "Asking OpenAI gpt-6-luna to list the key business headlines for this week (mock data)...",
+        "llm": { "profile": "openai_mini", "prompt": "headlines" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }
@@ -31,8 +31,8 @@
     "risks": {
       "args": { "question": { "type": "str" } },
       "commands": {
-        "progress": "Asking OpenAI gpt-5-mini to list the risks and decisions that need the CEO's attention (mock data)...",
-        "llm": { "profile": "gpt5_mini", "prompt": "risks" },
+        "progress": "Asking OpenAI gpt-6-luna to list the risks and decisions that need the CEO's attention (mock data)...",
+        "llm": { "profile": "openai_mini", "prompt": "risks" },
         // Hand the result back to the caller.
         "return": "{ result }"
       }

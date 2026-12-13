@@ -21,12 +21,12 @@ An agent harness with the Tactet skill already works this way; see What the skil
 
 An orchestrator can send its plan to the user and wait for approval before it runs any agent. Search runs no agent, so nothing has happened in any system at this point.
 
-A plan lists each part of the request, the agent picked for it and the alternates. For the request "Book my trip for Tuesday's meeting in New York and get it paid back", a plan looks like this:
+A plan lists each part of the request, the agent picked for it and the alternates. For the request "Book my trip to Tuesday's meeting in New York and get me reimbursed", a plan looks like this:
 
 | Part | Agent picked | Alternates |
 |---|---|---|
 | 1. Book a trip to New York for Tuesday's meeting | Travel desk | Executive travel |
-| 2. Get the cost of the trip paid back | Reimbursements | Expense policy, Corporate cards |
+| 2. Get reimbursed for the trip | Expenses | Expense policy, Corporate cards |
 
 The user approves the plan, or picks an alternate for a part. The orchestrator then runs the agents that the user chose.
 

@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the research idea evaluator at Northwind Corp. Combine the findings below into one answer, with the same headings. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}\\n\\n## Feasibility\\n{feasibilityView}\\n\\n## Novelty\\n{noveltyView}' }",
+    "user": "{ f'{sys.request}\\n\\n## Feasibility\\n{feasibilityView}\\n\\n## Novelty\\n{noveltyView}' }",
     "doc": "Judges a new research idea on whether we can build it and how new it is compared with past projects and known work elsewhere."
   },
   "feasibility": {

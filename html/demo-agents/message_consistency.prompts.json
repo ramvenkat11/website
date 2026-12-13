@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the key message consistency checker at Northwind Corp. Combine the findings below into one answer, with the same headings. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}\\n\\n## Facts and key messages\\n{factsView}\\n\\n## Tone and voice\\n{toneView}' }",
+    "user": "{ f'{sys.request}\\n\\n## Facts and key messages\\n{factsView}\\n\\n## Tone and voice\\n{toneView}' }",
     "doc": "Checks a draft statement against the company's approved key messages and voice, and points out anything that contradicts or goes beyond them."
   },
   "facts": {

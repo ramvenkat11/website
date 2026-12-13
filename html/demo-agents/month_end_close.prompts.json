@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the month-end close tracker at Northwind Corp. Combine the findings below into one answer, with the same headings. Keep the answer short. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query}\\n\\n## Completed\\n{doneView}\\n\\n## Still open\\n{openView}' }",
+    "user": "{ f'{sys.request}\\n\\n## Completed\\n{doneView}\\n\\n## Still open\\n{openView}' }",
     "doc": "Shows the status of the month-end close: which reconciliations and journal entries are done, which are late, and who owns each remaining task."
   },
   "done": {

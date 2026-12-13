@@ -1,4 +1,4 @@
-// Lab Safety Checker - gemini_flash.
+// Lab Safety Checker - gemini_mini.
 {
   "functions": {
     "main": {
@@ -12,7 +12,7 @@
         "progress": "Asking Google gemini-3.6-flash to find the kind of lab work in your message, and whether it involves an unknown substance...",
 
         // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
         "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
 
         // An extraction failure must show in the log; the agent then asks instead of guessing.
@@ -38,7 +38,7 @@
             "progress": "Asking Google gemini-3.6-flash to find the kind of lab work in your answer, and whether it involves an unknown substance...",
 
             // Check the typed answer as well.
-            "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
             "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
             "var.3": { "unknownSubstance": "{ facts['unknownSubstance'] if 'unknownSubstance' in facts and facts['unknownSubstance'] is not None else None }" }
           }
@@ -54,7 +54,7 @@
         },
 
         "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that tells a researcher what protective equipment, training and approvals are needed before working with chemicals, lasers, high voltage or biological samples...",
-        "llm.2": { "profile": "gemini_flash", "prompt": "default", "streamOutput": true }
+        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // The shape of the extraction; never run.

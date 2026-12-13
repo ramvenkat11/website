@@ -1,4 +1,4 @@
-// Purchasing Card Limit Requester - claude_haiku.
+// Purchasing Card Limit Requester - anthropic_mini.
 {
   "functions": {
     "main": {
@@ -15,7 +15,7 @@
         "progress": "Asking Google gemini-3.6-flash to find the card request, and whether it is for a higher limit, in your message...",
 
         // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
         "var.3": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
 
         // An extraction failure must show in the log; the agent then asks instead of guessing.
@@ -41,7 +41,7 @@
             "progress": "Asking Google gemini-3.6-flash to find the card request, and whether it is for a higher limit, in your answer...",
 
             // Check the typed answer as well.
-            "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
             "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
             "var.3": { "higherLimit": "{ facts['higherLimit'] if 'higherLimit' in facts and facts['higherLimit'] is not None else None }" }
           }
@@ -58,7 +58,7 @@
         "var.5": { "conv.cardRequest": "{ cardRequest }" },
 
         "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that requests a new company purchasing card or a higher monthly limit on an existing one, and explains which purchases the card may and may not be used for...",
-        "llm.2": { "profile": "claude_haiku", "prompt": "default", "streamOutput": true }
+        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // The shape of the extraction; never run.

@@ -1,17 +1,17 @@
-// Invoice Three-Way Match Checker - ollama_nemotron.
+// Invoice Three-Way Match Checker - ollama_cloud.
 {
   "functions": {
     "main": {
       "commands": {
         // Write to the agent server's log.
-        "log": { "level": "info", "message": "{ 'invoice_matching asked: ' + sys.query[:80] }" },
+        "log": { "level": "info", "message": "{ 'invoice_matching asked: ' + sys.request[:80] }" },
 
         // Shown only when the agent is validated.
-        "trace": "{ 'Question length: ' + str(len(sys.query)) }",
+        "trace": "{ 'Question length: ' + str(len(sys.request)) }",
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Ollama gemma4:31b to generate mock data as an agent that checks a supplier invoice against its purchase order and the goods received, and explains any mismatch in quantity or price that is holding the invoice back from payment...",
-        "llm": { "profile": "ollama_nemotron", "prompt": "default", "streamOutput": true }
+        "llm": { "profile": "ollama_cloud", "prompt": "default", "streamOutput": true }
       }
     }
   }

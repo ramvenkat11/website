@@ -1,4 +1,4 @@
-// Pricing Experiment Planner - gpt5_mini.
+// Pricing Experiment Planner - openai_mini.
 {
   "functions": {
     "main": {
@@ -12,7 +12,7 @@
         "progress": "Asking Google gemini-3.6-flash to find the test audience, and whether it is existing customers at renewal, in your message...",
 
         // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
         "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
 
         // An extraction failure must show in the log; the agent then asks instead of guessing.
@@ -38,7 +38,7 @@
             "progress": "Asking Google gemini-3.6-flash to find the test audience, and whether it is existing customers at renewal, in your answer...",
 
             // Check the typed answer as well.
-            "llm": { "profile": "gemini_flash", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
+            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
             "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
             "var.3": { "atRenewal": "{ facts['atRenewal'] if 'atRenewal' in facts and facts['atRenewal'] is not None else None }" }
           }
@@ -53,8 +53,8 @@
           "then": { "fail": "Price tests on existing customers at renewal need approval from the pricing committee first." }
         },
 
-        "progress.2": "Asking OpenAI gpt-5-mini to generate mock data as an agent that plans a pricing or packaging test: which customers see which price, how long it runs, what to measure and the risks to watch for...",
-        "llm.2": { "profile": "gpt5_mini", "prompt": "default", "streamOutput": true }
+        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that plans a pricing or packaging test: which customers see which price, how long it runs, what to measure and the risks to watch for...",
+        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     },
     // The shape of the extraction; never run.

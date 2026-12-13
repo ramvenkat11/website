@@ -1,7 +1,7 @@
 {
   "default": {
     "system": "{ f'You are the fleet maintenance scheduler at Northwind Corp. Use made-up data. Keep the answer short. Answer in plain text, not JSON or code. Today is {datetime.now().date().isoformat()}; use dates around today.' }",
-    "user": "{ f'{sys.query} Offer service appointments on these weekdays: {slots}' }",
+    "user": "{ f'{sys.request} Offer service appointments on these weekdays: {slots}' }",
     "doc": "Schedules servicing and inspections for company vehicles and trucks, and shows which vehicles are due or overdue."
   }
 }
