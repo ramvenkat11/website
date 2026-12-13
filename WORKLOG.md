@@ -5060,3 +5060,6 @@ Ram wants the middle box to say "Focused agents" and the definition, inside the 
 ## 2026-12-12 Hero box: "Focused agents" and the definition (option A, without "in plain language")
 Ram chose option A and dropped "in plain language". html/index.html hero box label: bold "Focused agents" and under it "Each does a single task and takes a single request." (.as-agents-lbl b, .as-def in styles.css). aria-label and content/pages/index.md updated. Nine widths light and dark, overflow 0. Local only.
 - Hero box definition is now "Each does a single task from a single request, written in plain language." (Ram chose "from"); aria-label and index.md updated; nine widths light and dark, overflow 0.
+
+## 2026-12-12 Focused agents lead matches the hero box; link removed from the home title
+html/focused-agents.html lead, meta description and og:description now start "A Tactet agent does a single task from a single request, written in plain language." (md copy too). Home h1: "focused" is plain text again (.hero-claim a style removed); index.md note updated. Text-only, no renders. Open: hero line 3 ("Create a few today, and scale to thousands later.") is to be replaced by a value line; three options offered to Ram.
