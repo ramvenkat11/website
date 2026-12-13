@@ -12,11 +12,11 @@ The figure shows a request that finds one agent among many. Under it are the res
 
 ## Reranking puts the right agent first more often
 
-Reranking is an option, and it is off by default. When search returns two or three agents, a reranking model compares the request with the title and the description of each one, and moves the best match to first place.
+Reranking is part of search, not a separate call. When search returns two or three agents, a reranking model compares the request with the title and the description of each one, and moves the best match to first place.
 
 The last row of the figure shows the effect. With 1,000 agents, the right agent comes first for 94.1% of requests, against 89.8% without reranking. Reranking only changes the order, so recall stays the same.
 
-Reranking adds about 0.15 seconds to a typical search. It sends the request, with the titles and descriptions of the agents found, to another company; see Data privacy. Search settings shows how to turn it on.
+Reranking adds about 0.15 seconds to a typical search. We currently use Jev for reranking: the request, with the titles and descriptions of the agents found, is sent to that service; see Data privacy. Reranking is off by default, and Search settings shows how to turn it on.
 
 ## What a client does with the results
 
@@ -26,13 +26,13 @@ Search only finds the matching agents. The client decides what happens next:
 - run a single match at once and offer a choice when there are two or three,
 - or always show the matches and let the user choose.
 
-The search call is the same from the Tactet UI, a chat bot, an agent harness or a custom client. See Search settings.
+The search call is the same from the Tactet UI, a bot, an agent harness or a custom client. See Search settings.
 
 Search returns each agent with its title. When a client shows the matches, a user or an agent harness chooses among them by title, so the title has to tell the agent apart from similar agents. When a client runs the best match with reranking on, the title matters less, because the reranking model also reads the description. See The title.
 
 ## The description is what search matches against
 
-A developer describes each agent in plain language (most major languages) after publishing it. Search indexes that description and matches every request against it. A request such as "Book a trip to New York" matches this one.
+A developer describes each agent in plain language after publishing it. Most major languages are supported. Search indexes that description and matches every request against it. A request such as "Book a trip to New York" matches this one.
 
 [figure: The description of the Travel desk agent. Unchanged.]
 

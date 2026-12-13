@@ -115,7 +115,7 @@
           <span class="al" data-n="3"><span class=key>&quot;queryParams&quot;</span>: { <span class=key>&quot;q&quot;</span>: <span class=str>&quot;<span class=ex>{ sys.request }</span>&quot;</span> }</span>
 <span class="al-note" style="margin-left:10ch"><span class="an">3</span>A string enclosed in braces is a Python expression. <code>sys.request</code> contains the user&rsquo;s request.</span>        },
         <span class=key>&quot;var&quot;</span>: {
-          <span class="al" data-n="4"><span class=key>&quot;passages&quot;</span>: <span class=str>&quot;<span class=ex>{ [hit[&#x27;text&#x27;] for hit in result[:5]] }</span>&quot;</span></span>
+          <span class="al" data-n="4"><span class=key>&quot;passages&quot;</span>: <span class=str>&quot;<span class=ex>{ [hit.text for hit in result[:5]] }</span>&quot;</span></span>
 <span class="al-note" style="margin-left:10ch"><span class="an">4</span><code>result</code> contains what the last command returned. This expression keeps the text of the first five hits in a variable named <code>passages</code>.</span>        },
         <span class=key>&quot;llm&quot;</span>: {
           <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>,
@@ -136,7 +136,7 @@
         <svg class="anno-svg" aria-hidden="true"></svg>
       </figure>
       <div class="fw-text">
-        <p>Every value keeps its JSON meaning, with one extension: a string enclosed in braces is a <a href="docs/agent-definition/python-expressions.html">Python expression</a>, evaluated when the agent runs. Any other string is plain text. Most strings are allowed to be a Python expression. The exceptions are names that validation checks, such as function, prompt, profile, variable and MCP tool names, and a few fixed texts such as an ask input's label and options. An expression can read variables, the result of the last command, and what the runtime provides, such as the user&rsquo;s request. Each expression is compiled and validated. It can use only the objects and functions on an <a href="docs/runtime/allowlist.html">allowlist</a> that development leads maintain, and it cannot use <a href="docs/runtime/allowlist.html#how-expressions-are-contained">unsafe Python</a>. It runs in a <a href="docs/runtime/controlled-execution.html">controlled runtime</a>.</p>
+        <p>Every value keeps its JSON meaning, with one extension: a string enclosed in braces is a <a href="docs/agent-definition/python-expressions.html">Python expression</a>, evaluated when the agent runs. Any other string is plain text. Most strings are allowed to be a Python expression. The exceptions are names that validation checks, such as function, prompt, profile, variable and MCP tool names, and a few fixed texts such as an ask input&rsquo;s label and options. An expression can read variables, the result of the last command, and what the runtime provides, such as the user&rsquo;s request. Each expression is compiled and validated. It can use only the objects and functions on an <a href="docs/runtime/allowlist.html">allowlist</a> that development leads maintain, and it cannot use <a href="docs/runtime/allowlist.html#how-expressions-are-contained">unsafe Python</a>. It runs in a <a href="docs/runtime/controlled-execution.html">controlled runtime</a>.</p>
       </div>
     </div>
   </section>
@@ -217,10 +217,10 @@
         <span class="al" data-n="2"><span class=key>&quot;progress&quot;</span>: <span class=str>&quot;Looking up the order&quot;</span>,</span>
 <span class="al-note" style="margin-left:8ch"><span class="an">2</span>Each of these two commands is a single line. The <code>progress</code> command shows the user a short message while the agent works. The <code>log</code> command writes a line to the agent server&rsquo;s log, which stays in the organization&rsquo;s environment.</span>        <span class=key>&quot;log&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;Order {orderId} requested by {sys.userEmail}&#x27; }</span>&quot;</span>,
         <span class="al" data-n="3"><span class=key>&quot;api&quot;</span>: {</span>
-<span class="al-note" style="margin-left:8ch"><span class="an">3</span>The <code>api</code> command calls the API named by the profile. The host, credentials, and headers come from the profile. Only the path comes from the agent. The parsed response is placed in <code>result</code>.</span>          <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;orders&quot;</span>,
+<span class="al-note" style="margin-left:8ch"><span class="an">3</span>The <code>api</code> command calls the API named by the profile. The host, credentials and headers come from the profile. Only the path comes from the agent. The parsed response is placed in <code>result</code>.</span>          <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;orders&quot;</span>,
           <span class=key>&quot;path&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;/orders/{orderId}&#x27; }</span>&quot;</span>
         },
-        <span class="al" data-n="4"><span class=key>&quot;trace&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;Status: {result[&#x27;status&#x27;]}&#x27; }</span>&quot;</span>,</span>
+        <span class="al" data-n="4"><span class=key>&quot;trace&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;Status: {result.status}&#x27; }</span>&quot;</span>,</span>
 <span class="al-note" style="margin-left:8ch"><span class="an">4</span>The <code>trace</code> command writes to the trace that a developer reads while validating a draft. In production it does nothing.</span>        <span class="al" data-n="5"><span class=key>&quot;progress.done&quot;</span>: <span class=str>&quot;Found the order&quot;</span>,</span>
 <span class="al-note" style="margin-left:8ch"><span class="an">5</span>To use a command a second time in the same function, add a dot and a suffix to its name. The suffix can be any word or number. It only keeps the two keys distinct.</span>        <span class=key>&quot;return&quot;</span>: <span class=str>&quot;<span class=ex>{ result }</span>&quot;</span>   <span class=cm>// the order goes back to the LLM</span>
       }
@@ -240,7 +240,7 @@
         <ol class="anno-notes">
           <li data-n="1"><span class="an">1</span>A function with a description and typed arguments can be given to an LLM as a tool. The LLM reads both, decides when it needs the function, and supplies the arguments.</li>
           <li data-n="2"><span class="an">2</span>Each of these two commands is a single line. The <code>progress</code> command shows the user a short message while the agent works. The <code>log</code> command writes a line to the agent server&rsquo;s log, which stays in the organization&rsquo;s environment.</li>
-          <li data-n="3"><span class="an">3</span>The <code>api</code> command calls the API named by the profile. The host, credentials, and headers come from the profile. Only the path comes from the agent. The parsed response is placed in <code>result</code>.</li>
+          <li data-n="3"><span class="an">3</span>The <code>api</code> command calls the API named by the profile. The host, credentials and headers come from the profile. Only the path comes from the agent. The parsed response is placed in <code>result</code>.</li>
           <li data-n="4"><span class="an">4</span>The <code>trace</code> command writes to the trace that a developer reads while validating a draft. In production it does nothing.</li>
           <li data-n="5"><span class="an">5</span>To use a command a second time in the same function, add a dot and a suffix to its name. The suffix can be any word or number. It only keeps the two keys distinct.</li>
           <li data-n="6"><span class="an">6</span>Listing <code>getOrder</code> here gives the LLM that function as a tool. The LLM calls it whenever a question needs an order looked up.</li>
@@ -290,7 +290,7 @@
               <span class="pl-kind"><a href="docs/profiles/api-profiles.html">API profile</a></span>
               <span class="pl-name">helpdesk</span>
               <span class="pl-row"><span>URL</span><span><code>https://helpdesk.example.com/api</code></span></span>
-              <span class="pl-row"><span>Header</span><span>Authorization: <code>{ f"Bearer {sys.secret['HELPDESK_KEY']}" }</code></span></span>
+              <span class="pl-row"><span>Header</span><span>Authorization: <code>{ f"Bearer {sys.secret.HELPDESK_KEY}" }</code></span></span>
               <span class="pl-row"><span>Pool</span><span>8 connections, 10&nbsp;s timeout, 3&nbsp;retries</span></span>
               <span class="pl-foot">One profile for every agent that calls the help desk.</span>
             </div>
@@ -298,7 +298,7 @@
               <span class="pl-kind"><a href="docs/profiles/llm-profiles.html">LLM profile</a></span>
               <span class="pl-name">openai_mini</span>
               <span class="pl-row"><span>Vendor</span><span>OpenAI, <code>gpt-6-luna</code></span></span>
-              <span class="pl-row"><span>Key</span><span><code>{ sys.secret['OPENAI_API_KEY'] }</code></span></span>
+              <span class="pl-row"><span>Key</span><span><code>{ sys.secret.OPENAI_API_KEY }</code></span></span>
               <span class="pl-row"><span>Prices</span><span>Per million tokens in and out, for the LLM cost report</span></span>
               <span class="pl-foot"><a href="docs/llm/vendors.html">Six adapters</a>: OpenAI, Anthropic, Gemini, Ollama, vLLM, SGLang.</span>
             </div>

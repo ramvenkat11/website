@@ -73,7 +73,7 @@
 </ul>
 <p>Content parts have the same shape as the parts an agent sends to the user with the <a href="../commands/output.html"><code>output</code></a> command. An image the agent received or produced can be passed directly to a prompt. This user text sends a photo from the agent's inputs with a question:</p>
 <x-code lang="python">
-{ ['What is in this picture?', {'contentType': 'image', 'data': sys.inputs['photo'], 'mimeType': 'image/jpeg'}] }
+{ ['What is in this picture?', {'contentType': 'image', 'data': sys.inputs.photo, 'mimeType': 'image/jpeg'}] }
 </x-code>
 <p>Anything else is refused before the model is called, with an error that names the prompt and the field. That includes a number, true or false, a dict that is not a content part, an unknown <code>contentType</code>, an image without a <code>mimeType</code>, and a list inside a list:</p>
 <ul>

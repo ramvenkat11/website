@@ -15,7 +15,7 @@
   "query": "{ sys.request }",
   "limit": 5
 },
-"var": { "memories": "{ [m['text'] for m in result] }" },
+"var": { "memories": "{ [m.text for m in result] }" },
 "llm": { "profile": "openai_mini", "prompt": "answer" },
 "var.airline": { "airline": "KLM" },   // in a real agent, taken from what the user said
 "memory.store": {

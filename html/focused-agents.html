@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Focused agents — Tactet</title>
-<meta name="description" content="A Tactet agent does a single task from a single request, written in plain language. A developer defines its steps, and the agent is compiled and validated before it is published, so it behaves like a program: dependable, repeatable, bounded and observable.">
+<meta name="description" content="A Tactet agent does a single business task from a single plain-language request. A developer defines its steps, and the agent is compiled and validated before it is published, so it behaves like a program: dependable, repeatable, bounded and observable.">
 <meta property="og:title" content="Focused agents — Tactet">
-<meta property="og:description" content="A Tactet agent does a single task from a single request, written in plain language. A developer defines its steps, and the agent is compiled and validated before it is published, so it behaves like a program: dependable, repeatable, bounded and observable.">
+<meta property="og:description" content="A Tactet agent does a single business task from a single plain-language request. A developer defines its steps, and the agent is compiled and validated before it is published, so it behaves like a program: dependable, repeatable, bounded and observable.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/focused-agents.html">
 <meta property="og:url" content="https://tactet.com/focused-agents.html">
@@ -62,7 +62,7 @@
   <section class="page-hero">
     <div class="container">
       <h1>Focused agents</h1>
-      <p class="lead">A Tactet agent does a single task from a single request, written in plain&nbsp;language.</p>
+      <p class="lead">A Tactet agent does a single business task from a single plain-language&nbsp;request.</p>
     </div>
   </section>
 
@@ -85,7 +85,7 @@
           <ul class="fg-f">
             <li><b>Input</b><span>A name and a schema of&nbsp;arguments.</span></li>
             <li><b>Chosen</b><span>By an LLM, from a list of&nbsp;tools.</span></li>
-            <li><b>Scale</b><span>The choice becomes unreliable as the tools&nbsp;grow.</span></li>
+            <li><b>Scale</b><span>The choice becomes unreliable as tools are&nbsp;added.</span></li>
           </ul>
         </div>
         <div class="fg-p is-fa">
@@ -216,16 +216,16 @@
       <div class="fa-ways">
         <div class="fa-way">
           <div class="fg-h"><strong>In a conversation</strong><span>One request after another</span></div>
-          <div class="fa-way-d is-conv" role="img" aria-label="Two requests in one conversation. Book my trip runs the Travel desk agent. Now get it paid back runs the Reimbursements agent.">
+          <div class="fa-way-d is-conv" role="img" aria-label="Two requests in one conversation. Book my trip runs the Travel desk agent. Now get it paid back runs the Expenses agent.">
             <div class="fa-row"><span class="fa-req">Book my trip</span><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><span class="fa-chip">Travel desk</span></div>
-            <div class="fa-row"><span class="fa-req">Now get it paid back</span><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><span class="fa-chip">Reimbursements</span></div>
+            <div class="fa-row"><span class="fa-req">Now get it paid back</span><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><span class="fa-chip">Expenses</span></div>
           </div>
           <p>Each request finds its own agent, and each agent builds on the earlier ones. See <a href="conversation.html">Conversation</a>.</p>
         </div>
         <div class="fa-way">
           <div class="fg-h"><strong>With an orchestrator</strong><span>One request, split into parts</span></div>
-          <div class="fa-way-d" role="img" aria-label="One request goes to an orchestrator, which splits it and runs two agents: Travel desk and Reimbursements.">
-            <div class="fa-row is-orch"><span class="fa-req">One request</span><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><span class="fa-orch">Orchestrator</span><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><span class="fa-col"><span class="fa-chip">Travel desk</span><span class="fa-chip">Reimbursements</span></span></div>
+          <div class="fa-way-d" role="img" aria-label="One request goes to an orchestrator, which splits it and runs two agents: Travel desk and Expenses.">
+            <div class="fa-row is-orch"><span class="fa-req">One request</span><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><span class="fa-orch">Orchestrator</span><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><span class="fa-col"><span class="fa-chip">Travel desk</span><span class="fa-chip">Expenses</span></span></div>
           </div>
           <p>An agent harness with the Tactet skill runs an agent for each part and combines the results. You can also build your own on the <a href="docs/rest-api/overview.html">REST&nbsp;API</a>.</p>
         </div>

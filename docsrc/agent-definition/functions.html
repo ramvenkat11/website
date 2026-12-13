@@ -23,7 +23,7 @@
   },
   "commands": {
     "api": { "profile": "orders", "path": "{ f'/orders/{orderId}' }" },
-    "return": "{ {'status': result['status'], 'total': result['total']} }"
+    "return": "{ {'status': result.status, 'total': result.total} }"
   },
   "onError": {
     "log": "{ f'Order lookup failed: {exc}' }",

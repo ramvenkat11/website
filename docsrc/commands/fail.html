@@ -6,9 +6,9 @@
 <h2>Example</h2>
 <x-code lang="jsonc">
 "if": {
-  "condition": "{ location['country_code'] != 'US' }",
+  "condition": "{ location.country_code != 'US' }",
   "then": {
-    "fail": "{ f'You are in {location['country_name']}. This agent supports only locations in the USA.' }"
+    "fail": "{ f'You are in {location.country_name}. This agent supports only locations in the USA.' }"
   }
 }
 </x-code>

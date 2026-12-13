@@ -8,7 +8,7 @@
 <p>The cloud service checks every expression when the agent is validated and refuses the constructs that lead out of the agent's data. <a href="../agent-definition/python-expressions.html#what-the-cloud-service-refuses">Python expressions</a> lists them. Each Python operator is allowed, denied or rewritten to a function of the account's own; see <a href="compile-rules.html">Compile rules</a>.</p>
 
 <h2>What an agent cannot see</h2>
-<p>Credentials stay out of the definition. A secret is read as <code>sys.secret['NAME']</code>, with the name written out, and the agent server resolves it at run time. The definition shows which secrets an agent uses, never their values. See <a href="../security/secret-vault.html">Secret vault</a>.</p>
+<p>Credentials stay out of the definition. A secret is read as <code>sys.secret.NAME</code>, with the name written out, and the agent server resolves it at run time. The definition shows which secrets an agent uses, never their values. See <a href="../security/secret-vault.html">Secret vault</a>.</p>
 <p>An agent's variables belong to that agent. The one channel between agents is the conversation: a <code>conv</code> variable set by one agent can be read by the next agent in the same conversation, by design. See <a href="../agent-definition/variables.html">Variables</a>.</p>
 
 <h2>Where an agent's calls can go</h2>

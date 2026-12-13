@@ -160,25 +160,6 @@ Write a Microsoft Teams bot in <your language> using the reference above.
   - Attach image parts as card images or file attachments.
 </x-code>
 
-<h2>The instructions for Google Chat</h2>
-<x-code lang="text" title="Google Chat">
-Write a Google Chat app in <your language> using the reference above.
-
-  - Receive events over Pub/Sub, so the app needs no public address and can run inside a
-    private network next to the agent server.
-  - Respond to messages in spaces and in direct messages.
-  - Key the conversation record on the space name and the thread name.
-  - On first use by a person, run the connect flow. Send the button as a card, in a direct
-    message rather than a space.
-  - Reply in the same thread.
-  - Acknowledge the event at once, then create the answer as a new message with the Chat API
-    when it arrives. An agent can take a minute, which is longer than the wait allowed for a
-    reply to the event itself.
-  - Render an ask as a card with a section per field and a submit button.
-  - Convert markdown to Google Chat formatting. Bold is *text*, links are <url|label>.
-  - Upload image parts as card images.
-</x-code>
-
 <h2>Points to check in the generated code</h2>
 <p>An assistant produces something plausible. These are the points where a plausible answer is wrong. Check each one against the running bot.</p>
 <ul>

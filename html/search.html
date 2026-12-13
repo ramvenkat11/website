@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Search — Tactet</title>
-<meta name="description" content="Search in Tactet finds the right agent for a request in plain language, even among thousands of focused agents. It returns up to three agents, best first, in under a second. Reranking, an option, puts the right agent first more often.">
+<meta name="description" content="Search in Tactet finds the right agent for a request in plain language, even among thousands of focused agents. It returns up to three agents, best first, in under a second. Reranking, a part of search, puts the right agent first more often.">
 <meta property="og:title" content="Search — Tactet">
-<meta property="og:description" content="Search in Tactet finds the right agent for a request in plain language, even among thousands of focused agents. It returns up to three agents, best first, in under a second. Reranking, an option, puts the right agent first more often.">
+<meta property="og:description" content="Search in Tactet finds the right agent for a request in plain language, even among thousands of focused agents. It returns up to three agents, best first, in under a second. Reranking, a part of search, puts the right agent first more often.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/search.html">
 <meta property="og:url" content="https://tactet.com/search.html">
@@ -95,11 +95,11 @@
     <div class="container">
       <div class="section-head">
         <h2>Reranking puts the right agent first more often</h2>
-        <p>Reranking is an option, and it is off by default. When search returns two or three agents, a reranking model compares the request with the title and the description of each one, and moves the best match to first&nbsp;place.</p>
+        <p>Reranking is part of search, not a separate call. When search returns two or three agents, a reranking model compares the request with the title and the description of each one, and moves the best match to first&nbsp;place.</p>
       </div>
       <div class="fw-text">
         <p>The last row of the figure shows the effect. With 1,000 agents, the right agent comes first for 94.1% of requests, against 89.8% without reranking. Reranking only changes the order, so recall stays the&nbsp;same.</p>
-        <p>Reranking adds about 0.15 seconds to a typical search. It sends the request, with the titles and descriptions of the agents found, to another company; see <a href="docs/security/data-privacy.html#who-else-can-see-it">Data&nbsp;privacy</a>. <a href="docs/search/search-settings.html#reranking">Search settings</a> shows how to turn it&nbsp;on.</p>
+        <p>Reranking adds about 0.15 seconds to a typical search. We currently use Jev for reranking: the request, with the titles and descriptions of the agents found, is sent to that service; see <a href="docs/security/data-privacy.html#who-else-can-see-it">Data&nbsp;privacy</a>. Reranking is off by default, and <a href="docs/search/search-settings.html#reranking">Search settings</a> shows how to turn it&nbsp;on.</p>
       </div>
     </div>
   </section>
@@ -116,7 +116,7 @@
           <li>run a single match at once and offer a choice when there are two or three,</li>
           <li>or always show the matches and let the user choose.</li>
         </ul>
-        <p>The search call is the same from the Tactet&nbsp;UI, a chat bot, an agent harness or a custom client. See <a href="docs/search/search-settings.html">Search settings</a>.</p>
+        <p>The search call is the same from the Tactet&nbsp;UI, a bot, an agent harness or a custom client. See <a href="docs/search/search-settings.html">Search settings</a>.</p>
         <p>Search returns each agent with its title. When a client shows the matches, a user or an agent harness chooses among them by title, so the title has to tell the agent apart from similar agents. When a client runs the best match with reranking on, the title matters less, because the reranking model also reads the description. See <a href="docs/search/describing-an-agent.html#the-title">The&nbsp;title</a>.</p>
       </div>
     </div>
@@ -126,7 +126,7 @@
     <div class="container">
       <div class="section-head">
         <h2>The description is what search matches against</h2>
-        <p>A developer describes each agent in plain language (most major languages) after publishing it. Search indexes that description and matches every request against it. A request such as &ldquo;Book a trip to New York&rdquo; matches this one.</p>
+        <p>A developer describes each agent in plain language after publishing it. Most major languages are supported. Search indexes that description and matches every request against it. A request such as &ldquo;Book a trip to New York&rdquo; matches this one.</p>
       </div>
       <figure class="desc-example" aria-label="The description of the Travel desk agent">
         <div class="desc-head"><span class="st-label">travel_desk</span><span class="st-hint">Travel desk</span></div>

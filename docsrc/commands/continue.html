@@ -11,7 +11,7 @@
   "iter": "{ rows }",
   "loopVar": "row",
   "do": {
-    "continue": "{ row['status'] != 'open' }",
+    "continue": "{ row.status != 'open' }",
     "var": { "openRows": "{ openRows + [row] }" }
   }
 }

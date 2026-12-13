@@ -1,4 +1,4 @@
-<p class="lead">What differs between Slack, Microsoft Teams and Google Chat: how the bot receives events, how a form is drawn, and what identifies a thread.</p>
+<p class="lead">What differs between Slack and Microsoft Teams: how the bot receives events, how a form is drawn, and what identifies a thread.</p>
 
 <h2>Slack</h2>
 <ul>
@@ -13,11 +13,4 @@
   <li>Teams bots are registered in Azure and receive events over HTTPS. The bot needs a public endpoint, or a tunnel into the organization's network.</li>
   <li>Adaptive Cards suit the connect button, and the input form when an agent asks a question.</li>
   <li>Teams identifies a conversation and a reply chain. Both are needed to key the record of which thread belongs to which Tactet conversation.</li>
-</ul>
-
-<h2>Google Chat</h2>
-<ul>
-  <li>A Google Chat app receives events over HTTPS or through Pub/Sub. Pub/Sub suits a bot inside a private network, for the same reason as Socket Mode in Slack.</li>
-  <li>Card messages suit the connect button and the input forms.</li>
-  <li>Google Chat identifies a space and a thread. Key the record on both.</li>
 </ul>

@@ -12,7 +12,7 @@
 <p>Agent and conversation variables are saved with the conversation, so their values must be JSON serializable. Reading a variable that has never been set raises an error. <code>sys.exists(scope, name)</code> answers whether the variable exists first, so a variable can be seeded on first use: <code>"{ (agent.count if sys.exists('agent', 'count') else 0) + 1 }"</code>.</p>
 
 <h2>Setting variables</h2>
-<p>The <a href="../commands/var.html"><code>var</code></a> command sets variables of all three kinds. It can also set one element of an existing list or dict: <code>"totals['q3']": "{ ... }"</code>. Once set, a variable can be read in any dynamic string.</p>
+<p>The <a href="../commands/var.html"><code>var</code></a> command sets variables of all three kinds. It can also set one element of an existing list or dict: <code>"totals['q3']": "{ ... }"</code>. Once set, a variable can be read in any dynamic string. A field of a dict held in a variable is read with a dot, as in <code>order.customer.name</code>; see <a href="python-expressions.html#reading-a-field-with-a-dot">Python expressions</a>.</p>
 <p>Validation refuses an expression that reads a local variable nothing before it can have set, and a prompt that does the same; see <a href="python-expressions.html#variables-that-nothing-sets">Python expressions</a>.</p>
 
 <h2>result and exc</h2>

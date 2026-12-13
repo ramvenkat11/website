@@ -7,8 +7,8 @@
 <p>The runtime provides <code>sys</code>. These names are always present:</p>
 <ul>
   <li><code>sys.inputs</code>: the inputs the agent was started with, as a dict. For a search the dict is <code>{ "request": ... }</code>. A call to <a href="../rest-api/running-agents.html"><code>execAgent</code></a> can pass any inputs.</li>
-  <li><code>sys.request</code>: the user's request, the same as <code>sys.inputs['request']</code>.</li>
-  <li><code>sys.secret[name]</code>: reads a secret by name. Where secrets come from, the environment, a file or your own vault, is on <a href="../security/secret-vault.html">Secret vault</a>. Reading a secret directly in an agent needs a development lead or above; see <a href="../security/secrets-in-agent-code.html">Secrets in agent code</a>.</li>
+  <li><code>sys.request</code>: the user's request, the same as <code>sys.inputs.request</code>.</li>
+  <li><code>sys.secret.NAME</code>: reads a secret by name. Where secrets come from, the environment, a file or your own vault, is on <a href="../security/secret-vault.html">Secret vault</a>. Reading a secret directly in an agent needs a development lead or above; see <a href="../security/secrets-in-agent-code.html">Secrets in agent code</a>.</li>
   <li><code>sys.exists(scope, name)</code>: whether a variable exists, before reading it. The scope is <code>local</code>, <code>agent</code>, <code>conv</code>, <code>const</code> or <code>allowlist</code>; see <a href="python-expressions.html#checking-whether-a-variable-exists">Python expressions</a>.</li>
 </ul>
 <p>These names are present only when a development lead enables them in the <a href="../runtime/system-variables.html">system variables</a> configuration:</p>
@@ -21,3 +21,13 @@
 
 <h2>command</h2>
 <p><code>command</code> holds the values of the current command's fields evaluated so far. A field may refer to a field written earlier in the same command as <code>command.field</code>.</p>
+
+<h2>What an expression can change</h2>
+<p><code>sys</code>, <code>const</code> and <code>command</code> are read-only: a name on them cannot be set or removed. The messages are, for example, <code>sys is read-only: 'request' cannot be set</code> and <code>const is read-only: 'KEY' cannot be removed</code>. <code>agent</code> and <code>conv</code> are writable.</p>
+<p>The values held in <code>sys</code>, <code>const</code> and <code>command</code> are ordinary lists and dicts. A method that changes one in place, such as <code>sys.inputs.update(...)</code> or <code>const.KEY.append(1)</code>, is not refused. Such a change lasts for that run at most:</p>
+<ul>
+  <li>It is not saved with the conversation.</li>
+  <li>It does not survive a pause. A run that resumes after a question starts again from the inputs the caller sent and from the const of the agent.</li>
+  <li>It does not reach another run or another user.</li>
+</ul>
+<p>Do not rely on an in-place change to a value under <code>sys</code> or <code>const</code>. Keep a value that has to last in a local, <code>agent</code> or <code>conv</code> variable. <code>sys.request</code> does not change when <code>sys.inputs</code> is changed in place.</p>

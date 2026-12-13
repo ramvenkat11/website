@@ -16,7 +16,7 @@ This demo answers your request in the same way as the Chat with agents demo, and
 ## How to use it
 
 - Ask for something that one of the 200 agents handles.
-- Use the filters to narrow the trace to the kinds of line you want to see.
+- Use the filters to narrow the trace to the kinds of lines you want to see.
 
 
 ## Keep in mind

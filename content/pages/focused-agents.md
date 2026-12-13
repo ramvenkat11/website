@@ -1,6 +1,6 @@
 # Focused agents
 
-A Tactet agent does a single task from a single request, written in plain language.
+A Tactet agent does a single business task from a single plain-language request.
 
 
 ## One request, in plain language
@@ -20,7 +20,7 @@ An LLM picks the tool and fills in the arguments
 
 - Input: A name and a schema of arguments.
 - Chosen: By an LLM, from a list of tools.
-- Scale: The choice becomes unreliable as the tools grow.
+- Scale: The choice becomes unreliable as tools are added.
 
 [right panel, highlighted]
 
@@ -140,14 +140,14 @@ A focused agent does not call another agent. Work that spans several tasks is co
 **In a conversation**
 One request after another
 
-[drawing: "Book my trip" with an arrow to the agent "Travel desk"; "Now get it paid back" with an arrow to the agent "Reimbursements"]
+[drawing: "Book my trip" with an arrow to the agent "Travel desk"; "Now get it paid back" with an arrow to the agent "Expenses"]
 
 Each request finds its own agent, and each agent builds on the earlier ones. See [Conversation].
 
 **With an orchestrator**
 One request, split into parts
 
-[drawing: "One request", an arrow to "Orchestrator", an arrow to two agents: Travel desk, Reimbursements]
+[drawing: "One request", an arrow to "Orchestrator", an arrow to two agents: Travel desk, Expenses]
 
 An agent harness with the Tactet skill runs an agent for each part and combines the results. You can also build your own on the [REST API].
 
@@ -166,4 +166,4 @@ An agent harness with the Tactet skill runs an agent for each part and combines 
 
 > NOTE, NOT ON THE PAGE. Whose words. The sections "What counts as one task", "Why focused agents" and "Requests with several parts" follow the docs page Tactet agents. The lead sentence is Ram's (2026-12-12). Claude's drafts, for Ram to rewrite: every short line, card and figure label on the page.
 
-> NOTE, NOT ON THE PAGE. Title tag: "Focused agents — Tactet". Meta description and og:description: "A Tactet agent does a single task from a single request, written in plain language. A developer defines its steps, and the agent is compiled and validated before it is published, so it behaves like a program: dependable, repeatable, bounded and observable."
+> NOTE, NOT ON THE PAGE. Title tag: "Focused agents — Tactet". Meta description and og:description: "A Tactet agent does a single business task from a single plain-language request. A developer defines its steps, and the agent is compiled and validated before it is published, so it behaves like a program: dependable, repeatable, bounded and observable."

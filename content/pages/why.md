@@ -27,7 +27,7 @@ An agent that exists as a single instance. A Tactet agent runs as many instances
 
 ## Tactet and LangChain
 
-LangChain and LangGraph are tools for building a general purpose agent application in Python. The same goes for frameworks such as CrewAI and LlamaIndex.
+LangChain and LangGraph are tools for building a general-purpose agent application in Python. The same goes for frameworks such as CrewAI and LlamaIndex.
 
 
 ### Choose LangChain or other Python frameworks when
@@ -67,7 +67,7 @@ Keep the harness for the thinking, and give the enterprise work to focused agent
 
 ## Tactet and Microsoft, Salesforce, OpenAI
 
-Copilot Studio, Agentforce, and OpenAI Frontier also let you build agents for other people to use. Each is at its best inside its own vendor’s products, models, and cloud.
+Copilot Studio, Agentforce and OpenAI Frontier also let you build agents for other people to use. Each is at its best inside its own vendor’s products, models and cloud.
 
 
 ### Choose the vendor’s builder when

@@ -8,11 +8,11 @@
 "api": { "profile": "weather", "path": "/gridpoints/BOX/71,90/forecast/hourly" },
 "var": { "lines": [] },
 "for": {
-  "iter": "{ result['properties']['periods'][:8] }",
+  "iter": "{ result.properties.periods[:8] }",
   "loopVar": "period",
   "do": {
     "var": {
-      "lines": "{ lines + [f'In {period['number']} hours: {period['temperature']} and {period['shortForecast']}'] }"
+      "lines": "{ lines + [f'In {period.number} hours: {period.temperature} and {period.shortForecast}'] }"
     }
   }
 }

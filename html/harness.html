@@ -70,9 +70,9 @@
   <section class="fw-sec fw-first" id="two-ways">
     <div class="container">
       <div class="section-head">
-        <h2>Two ways to open a workflow to a harness</h2>
+        <h2>Two ways to give a harness a workflow</h2>
       </div>
-      <div class="hn-ways" role="group" aria-label="Two ways to open a workflow to an agent harness. With a skill for each workflow, the agent harness on each user&rsquo;s machine calls MCP servers, APIs and databases directly, and the machine holds a skill for each workflow, scripts and a credential for each system. With an agent for each workflow, the agent harness calls the agent server, which runs the agents and calls the APIs, databases and MCP servers, and the machine holds the Tactet skill and one token.">
+      <div class="hn-ways" role="group" aria-label="Two ways to give an agent harness a workflow. With a skill for each workflow, the agent harness on each user&rsquo;s machine calls MCP servers, APIs and databases directly, and the machine holds a skill for each workflow, scripts and a credential for each system. With an agent for each workflow, the agent harness calls the agent server, which runs the agents and calls the APIs, databases and MCP servers, and the machine holds the Tactet skill and one token.">
         <div class="hn-way">
           <h3>A skill for each workflow</h3>
           <p>The skill holds instructions that the model follows, or a script that the harness runs. Either way, the work reaches enterprise systems from each user&rsquo;s machine, through MCP servers, command-line tools or direct API calls.</p>
@@ -129,7 +129,7 @@
       <div class="fw-text">
         <p><b>What a subagent solves.</b> The steps and the intermediate results of the work stay out of the main context. A skill does not do this: its steps run in the main&nbsp;conversation.</p>
         <p><b>What stays the same as a skill.</b> A subagent is still a model that follows instructions, so the model decides the steps on every run. The harness model chooses a subagent by reading the descriptions of all of them, and those descriptions take up context. A subagent is a file that is installed with the harness: in a project, for a user, or through a plugin. It works with the tools and the permission rules of the user&rsquo;s session, and it can be given a different model, but only a Claude&nbsp;model.</p>
-        <p><b>A Tactet agent.</b> It also runs outside the harness context and returns only its result. Its steps are fixed and validated before it is published. Search finds it, without a model call, and the harness picks among at most three agents by title. It runs on the agent server, with credentials that stay there, and each of its LLM steps names its own model, from any&nbsp;vendor.</p>
+        <p><b>A Tactet agent.</b> It also runs outside the harness context and returns only its result. Its steps are fixed and validated before it is published. Search finds it, and search itself does not use an LLM. The harness picks among at most three agents by title. It runs on the agent server, with credentials that stay there, and each of its LLM steps names its own model, from any&nbsp;vendor.</p>
         <p>The sections below compare Tactet agents with skills. Each point applies to subagents as well, except where it concerns what fills the main&nbsp;context.</p>
       </div>
     </div>
@@ -142,16 +142,16 @@
       </div>
       <div class="hn-row">
         <div class="fw-text">
-          <p><b>High-quality search.</b> There can be thousands of workflows, and a harness has two ways to choose among them. The model can read every description, but a model&rsquo;s accuracy drops sharply as the list grows. Or the harness can search the list first with keyword matching, such as regex or BM25, which matches words and not meaning. Tactet does neither. Its <a href="search.html">semantic search</a> matches a request to an agent&rsquo;s description by meaning, without calling an LLM. This is what lets a single Tactet&nbsp;skill replace a skill for each workflow. Tactet tests the search and <a href="docs/search/search-quality.html">publishes the results</a>: with 1,000 agents, the right agent came first for 89.8% of 10,000 requests and was among the agents returned for 96.2%. Even with 10,000 agents, it was among the agents returned for 90.7%.</p>
+          <p><b>High-quality search.</b> There can be thousands of workflows, and a harness has two ways to choose among them. The model can read every description, but a model&rsquo;s accuracy drops sharply as the list grows. Or the harness can search the list first with keyword matching, such as regex or BM25, which matches words and not meaning. Tactet does neither. Its <a href="search.html">semantic search</a> matches a request to an agent&rsquo;s description by meaning, and search itself does not use an LLM. This is what lets a single Tactet&nbsp;skill replace a skill for each workflow. Tactet tests the search and <a href="docs/search/search-quality.html">publishes the results</a>: with 1,000 agents, the right agent came first for 94.1% of 10,000 requests and was among the agents returned for 96.2%. Even with 10,000 agents, it was among the agents returned for 90.7%.</p>
         </div>
-        <div class="hn-art" role="group" aria-label="Three ways to choose among thousands of workflows. The model reads every description: accuracy drops as the list grows. Keyword search with regex or BM25: matches words, not meaning. Tactet semantic search: matches meaning, with no LLM call. In published tests with 1,000 agents and 10,000 requests, the right agent came first for 89.8% and was among the agents returned for 96.2%.">
+        <div class="hn-art" role="group" aria-label="Three ways to choose among thousands of workflows. The model reads every description: accuracy drops as the list grows. Keyword search with regex or BM25: matches words, not meaning. Tactet semantic search: matches meaning, and search itself does not use an LLM. In published tests with 1,000 agents and 10,000 requests, the right agent came first for 94.1% and was among the agents returned for 96.2%.">
           <span class="hn-art-t">Choosing among thousands of workflows</span>
           <ul class="hn-opts" aria-hidden="true">
             <li><svg class="hx-no" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span><b>The model reads every description</b><i>Accuracy drops as the list grows</i></span></li>
             <li><svg class="hx-no" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg><span><b>Keyword search: regex, BM25</b><i>Matches words, not meaning</i></span></li>
-            <li class="is-tactet"><svg class="hx-yes" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Tactet semantic search</b><i>Matches meaning, with no LLM call</i></span></li>
+            <li class="is-tactet"><svg class="hx-yes" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><b>Tactet semantic search</b><i>Matches meaning, without an LLM</i></span></li>
           </ul>
-          <div class="hn-stats" aria-hidden="true"><div><b>89.8%</b><span>right agent first</span></div><div><b>96.2%</b><span>among those returned</span></div></div>
+          <div class="hn-stats" aria-hidden="true"><div><b>94.1%</b><span>right agent first</span></div><div><b>96.2%</b><span>among those returned</span></div></div>
           <span class="hn-cap" aria-hidden="true">Published tests: 1,000 agents, 10,000 requests</span>
         </div>
       </div>
@@ -181,7 +181,7 @@
       </div>
       <div class="hn-row">
         <div class="fw-text">
-          <p><b>Tokens only where the task needs them.</b> Search uses no LLM. In an agent, API calls, database calls and flow control use no LLM either. Only an <a href="docs/commands/llm.html"><code>llm</code></a> command spends tokens.</p>
+          <p><b>Tokens only where the task needs them.</b> Search itself does not use an LLM. In an agent, API calls, database calls and flow control use no LLM either. Only an <a href="docs/commands/llm.html"><code>llm</code></a> command spends tokens.</p>
           <p><b>A model for each step.</b> In a harness, a skill runs on the harness&rsquo;s model. Claude&nbsp;Code can give a subagent a different model, but only a Claude model, and other harnesses may not have subagents. In an agent, each <code>llm</code> command names the best or the cheapest model for its task, from <a href="docs/llm/vendors.html">any vendor</a> or one that the organization hosts.</p>
         </div>
         <div class="hn-art" role="group" aria-label="One request through Tactet, step by step. Search, an api command, a db command and an if command use no LLM. One llm command uses a small model and another uses a self-hosted model.">
@@ -231,7 +231,7 @@
         <h2>Stability</h2>
       </div>
       <div class="hn-points">
-        <div class="hn-point"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><p><b>One skill to retest.</b> A skill is a set of instructions for a model, and Anthropic advises retesting skills when the model changes. With Tactet, a single skill is due a retest when the harness model changes. An agent&rsquo;s own LLM steps stay on the models that its <a href="docs/profiles/llm-profiles.html">profiles</a> name.</p></div>
+        <div class="hn-point"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><p><b>One skill to retest.</b> A skill is a set of instructions for a model, and Anthropic advises retesting skills when the model changes. With Tactet, a single skill is due for a retest when the harness model changes. An agent&rsquo;s own LLM steps stay on the models that its <a href="docs/profiles/llm-profiles.html">profiles</a> name.</p></div>
         <div class="hn-point"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><p><b>Publish once.</b> A new or corrected agent is available to every user on the next request. Nothing is installed on a user&rsquo;s machine.</p></div>
       </div>
     </div>
@@ -247,7 +247,7 @@
           <tr><th scope="col"><span class="fa-sr">What differs</span></th><th scope="col">A skill for each workflow</th><th scope="col">An agent for each workflow</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Selection</th><td data-l="A skill">The model picks from a list that grows with every&nbsp;skill</td><td data-l="An agent">Search finds the agent, with no model&nbsp;call</td></tr>
+          <tr><th scope="row">Selection</th><td data-l="A skill">The model picks from a list that grows with every&nbsp;skill</td><td data-l="An agent">Search finds the agent, without an&nbsp;LLM</td></tr>
           <tr><th scope="row">Tokens</th><td data-l="A skill">Workflow generated again on every&nbsp;run</td><td data-l="An agent">No tokens spent generating the&nbsp;workflow</td></tr>
           <tr><th scope="row">Context</th><td data-l="A skill">Context fills with steps and&nbsp;results</td><td data-l="An agent">Context holds only the&nbsp;result</td></tr>
           <tr><th scope="row">Model upgrades</th><td data-l="A skill">Each workflow needs a retest when the model&nbsp;changes</td><td data-l="An agent">Workflows do not change when the harness model&nbsp;changes</td></tr>

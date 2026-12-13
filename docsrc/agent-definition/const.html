@@ -38,7 +38,7 @@
   <li>An agent that reads <code>const.anything</code> with no const, or an empty one, gets the same report for each read.</li>
   <li>A const that is not a JSON object, for example a list, or that is not valid JSON, is reported at <code>const</code>.</li>
 </ul>
-<p>Only top-level keys are checked before the run. A missing nested key, such as <code>const.support['phone']</code>, fails when that expression runs: <code>Could not evaluate the Python expression at ...: 'phone'</code>. Use <code>.get()</code> for a nested value that may be absent.</p>
+<p>Only top-level keys are checked before the run. A missing nested key, such as <code>const.support.phone</code>, fails when that expression runs: <code>Could not evaluate the Python expression: no field named 'phone'</code>. Use <code>.get()</code> for a nested value that may be absent.</p>
 
 <h2>Size</h2>
 <p>The encrypted const may be up to 50,000 characters. Encryption makes text about a third longer, and characters outside ASCII take more room, so a const of plain ASCII text fits up to roughly 37,000 characters, less when it holds accented or other non-ASCII characters. A const that is too long is refused when you save it: <code>The const is too long. Encrypted, it is 53,541 characters, over the 50,000 that can be stored. Encryption adds about a third, more for characters outside ASCII.</code></p>

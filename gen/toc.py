@@ -152,7 +152,7 @@ TOC = [
         ("finding-an-agent", "Finding an agent"),
         ("running-an-agent", "Running an agent"),
         ("showing-the-answer", "Showing the answer"),
-        ("chat-applications", "Slack, Teams and Google Chat"),
+        ("chat-applications", "Slack and Teams"),
         ("ai-prompts", "Building a bot with an AI assistant"),
     ]),
     ("skill-integration", "Skill integration", [

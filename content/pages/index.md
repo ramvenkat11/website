@@ -40,9 +40,9 @@ A development environment is built into the platform. Explain the agentic workfl
 
 ## An agent backbone for your enterprise
 
-Your agents run in one central place: a stateless agent server in your organization, with a cloud service behind it for state, search and reporting. Whatever you use to reach them is a thin layer on top. Conversations are built into the platform, so agents build on each other from any client.
+Your agents run in one central place: a stateless agent server in your organization, with a cloud service behind it for state, search and reports. Whatever you use to reach them is a thin layer on top. Conversations are built into the platform, so agents build on each other from any client.
 
-[figure: the architecture diagram. Your organization (four client tiles; the box "Agent server" with "Standalone or cluster" under its name; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Two client tiles changed on 2026-12-13. "Claude Code" is now "Agent harness" (links to Focused agents vs skills), with "Claude Code · Codex" under it (links to the docs section Skill integration); its chip is still tactet-skill. "REST client" is now "Your own application" (links to Writing an orchestrator); its chip is still REST API. Link in the subtitle: "build on each other" to conversation.html.]
+[figure: the architecture diagram. Your organization (four client tiles; the box "Agent server" with "Standalone or cluster" under its name; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. The client tiles are Browser, Chat apps (with "Slack · Teams" under the name), Agent harness and Your own application. Three client tiles changed on 2026-12-13. "Claude Code" is now "Agent harness" (links to Focused agents vs skills), with "Claude Code · Codex" under it (links to the docs section Skill integration); its chip is still tactet-skill. "REST client" is now "Your own application" (links to Writing an orchestrator); its chip is still REST API. Link in the subtitle: "build on each other" to conversation.html.]
 
 ## Built for enterprise operations
 

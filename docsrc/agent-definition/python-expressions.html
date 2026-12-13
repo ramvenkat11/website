@@ -60,19 +60,21 @@
 <tr><td>Calling the result of an expression</td><td><code>handlers[0](x)</code>, <code>f()()</code></td><td>Only a function called by name, or a method, can be called.</td></tr>
 <tr><td>A keyword argument that starts with an underscore</td><td><code>f(_x=1)</code></td><td>Same reason as private members.</td></tr>
 <tr><td>Characters outside printable ASCII</td><td><code>'café'</code></td><td>Use a Python escape. In the JSON the backslash is doubled: <code>"{ 'caf\\u00e9' }"</code>.</td></tr>
+<tr><td>A loop variable that is not a plain name</td><td><code>[1 for a.b in xs]</code>, <code>[1 for sys in xs]</code></td><td>A loop variable in a comprehension or a generator expression is a plain name, or a tuple of plain names such as <code>for a, b in pairs</code>. The names <code>sys</code>, <code>command</code>, <code>const</code>, <code>result</code>, <code>exc</code>, <code>agent</code> and <code>conv</code> cannot be loop variables.</td></tr>
+<tr><td><code>yield</code> and <code>yield from</code></td><td><code>(yield x)</code></td><td>An expression cannot be a generator.</td></tr>
 <tr><td>Deep comprehensions</td><td>five nested list comprehensions</td><td>The account sets the limits. By default, comprehensions may be nested 4 deep, and one comprehension may have 3 <code>for</code> clauses.</td></tr>
 <tr><td>An operator the account has turned off</td><td><code>a &lt;&lt; b</code></td><td>The account decides which operators are allowed.</td></tr>
 </tbody>
 </table>
 </div>
 
-<p>Each refusal is reported with the path of the command that holds the expression.</p>
+<p>Each refusal is reported with the path of the command that holds the expression. For a loop variable the message is <code>A loop variable must be a plain name</code> or, for one of the seven names above, <code>'sys' cannot be used as a loop variable</code>. For <code>yield</code> the message is <code>yield is not allowed in expressions</code>. Each message is followed by a colon and the expression.</p>
 <p>The check on <code>format</code> and <code>format_map</code> is on the attribute name alone and is made before anything runs, so a class of your own with a legitimate <code>format</code> method is refused too. To make such a method callable, bind it to a module-level name in your package, for example <code>render_report = Report.format</code>, add that name to the allowlist, and call <code>render_report(report, ...)</code>.</p>
 <p>The account's settings for comprehensions and operators are under <a href="../runtime/compile-rules.html">Compile rules</a>. The functions to keep off the allowlist are under <a href="../runtime/allowlist.html#functions-to-keep-off-the-allowlist">Allowlist</a>.</p>
 
 <h3>Rules for sys</h3>
 <p><code>sys</code> holds what the runtime provides, and can only be used as <code>sys.&lt;member&gt;</code>. An expression cannot pass <code>sys</code> to a function or store it in a variable.</p>
-<p>A secret can only be read as <code>sys.secret['NAME']</code>, with the name written out. A key held in a variable is refused, and so is <code>sys.secret</code> on its own. The name of every secret an agent uses is therefore visible in its definition; the values never are. Reading a secret directly in an agent needs a development lead or above; see <a href="../security/secrets-in-agent-code.html">Secrets in agent code</a>.</p>
+<p>A secret can only be read as <code>sys.secret.NAME</code> or <code>sys.secret['NAME']</code>, with the name written out. Both forms read the same value. A name that is computed or held in a variable is refused. So are <code>sys.secret</code> on its own and any method called on <code>sys.secret</code>, such as <code>sys.secret.get('NAME')</code> or <code>sys.secret.keys()</code>. The message is <code>A secret can only be read as sys.secret.NAME or sys.secret['NAME'], with the name written out</code>. A method can be called on the value, as in <code>sys.secret.NAME.startswith('/')</code>. The name of every secret an agent uses is therefore visible in its definition; the values never are. Reading a secret directly in an agent needs a development lead or above; see <a href="../security/secrets-in-agent-code.html">Secrets in agent code</a>.</p>
 <p>A member of <code>sys</code> that does not exist is refused. <code>sys.inputs</code>, <code>sys.request</code>, <code>sys.secret</code> and <code>sys.exists</code> are always present. <code>sys.userEmail</code>, <code>sys.userSession</code>, <code>sys.serverIp</code> and <code>sys.cookies</code> are present only when a development lead enables them. See <a href="../runtime/system-variables.html">System variables</a>.</p>
 <p>Inside a command, <code>command.&lt;field&gt;</code> reads a field that the same command has already set. A field the command does not have is refused.</p>
 
@@ -84,7 +86,7 @@
 
 <h3>What the agent server checks</h3>
 <p>The cloud service does not know which functions the agent server provides or which secrets it holds. The cloud service therefore gives the agent server the names the expressions use and the secrets they read.</p>
-<p>The agent server refuses the agent when a name is not on the allowlist or a secret cannot be found. Each message gives the path of the first place the name or secret is used.</p>
+<p>The agent server refuses the agent when a name is not on the allowlist or a secret cannot be found. For a secret the message is <code>Secret 'NAME' was not found.</code> Each message gives the path of the first place the name or secret is used.</p>
 <p>Secrets from environment variables and files are stored on one machine. The check therefore tells a developer that the secret exists on the agent server that validated the agent. Another agent server in the same account must have the same secrets, and the same vault when secrets come from one.</p>
 
 <h3>The validation run</h3>
@@ -105,6 +107,26 @@
   <li>The names on the allowlist.</li>
 </ul>
 <p>Nothing else. The allowlist takes the place of Python's builtins, so <code>len</code> or <code>sorted</code> works only when the allowlist lists it. The namespaces are described under <a href="namespaces.html">Namespaces</a>.</p>
+
+<h3>Reading a field with a dot</h3>
+<p>A field of a dict can be read with a dot in any expression. <code>order.customer.name</code> reads the same value as <code>order['customer']['name']</code>. Square brackets still work, and a key that is not a plain name, such as <code>'my-api.key'</code>, needs them.</p>
+<p>The dot works to any depth, and it mixes with indexes and brackets:</p>
+
+<x-code lang="python" title="Reading fields with a dot">
+order.customer.address.city
+order.items[1].qty
+result['facts'].country
+[i.sku for i in order.items if i.qty > 2]
+</x-code>
+
+<p>It works inside f-strings, comprehensions and the arguments of a function, and in the values of a profile that are expressions. It works on a local variable, on <code>result</code>, and on the values held in <code>agent</code>, <code>conv</code>, <code>const</code>, <code>sys</code> and <code>command</code>: <code>agent.cart.total</code>, <code>conv.step.name</code>, <code>const.LIMITS.daily</code>, <code>sys.inputs.name</code>. After an <a href="../commands/ask.html"><code>ask</code></a> with an input named <code>city</code>, <code>result.city</code> is the answer.</p>
+<p>A dot followed by a call is a method call. A dot that is not called reads a field. For a dict that has a key named <code>items</code>:</p>
+<ul>
+  <li><code>order.items</code> is the value stored under the key <code>items</code>.</li>
+  <li><code>order.items()</code> is the dict's own <code>items()</code> method.</li>
+</ul>
+<p>The same holds for <code>keys</code>, <code>values</code>, <code>get</code> and every other dict method. A method can be called on a field, as in <code>order.customer.name.upper()</code>. An attribute of an object, for example of a value that an allowlisted function returns, is read with a dot as well.</p>
+<p>A field that holds <code>None</code> is read as <code>None</code>. A value read with a dot is the same before and after an agent pauses on a question and resumes.</p>
 
 <h3>Checking whether a variable exists</h3>
 <p>Reading a variable that was never set is an error. <code>sys.exists(scope, name)</code> answers whether the variable exists first. The scope is one of <code>local</code>, <code>agent</code>, <code>conv</code>, <code>const</code> or <code>allowlist</code>.</p>
@@ -130,6 +152,12 @@
 
 <h3>Errors</h3>
 <p>An expression that raises an error stops the command. The message gives the path of the command and the Python error. An <code>onError</code> block on the command or the function can handle the error instead. Inside that block <code>exc</code> holds the error.</p>
+<p>Two errors come from reading a field with a dot:</p>
+<ul>
+  <li>A field that does not exist: <code>Could not evaluate the Python expression: no field named 'phone'</code>.</li>
+  <li>A field of an empty value: <code>Could not evaluate the Python expression: cannot read 'text': the value before it is empty</code>.</li>
+</ul>
+<p>Both behave like any other failed expression. Without an <code>onError</code> block, the run ends as described under <a href="../agent-execution/error-handling.html">Error handling</a>, and the error report of the agent records the message with the path of the command.</p>
 
 <h3>Limits</h3>
 <p>The rules on this page decide what an expression can reach, not how much work it does. An expression runs on the agent server alongside every other agent run, so a very long computation delays the other runs. The limits that apply are the agent's <a href="../runtime/time-and-cost-bounds.html">time limit</a>, the account's <a href="../runtime/runtime-limits.html">runtime limits</a> on loop iterations and database rows, and the operator rewrites described above.</p>

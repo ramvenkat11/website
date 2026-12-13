@@ -14,10 +14,10 @@
       "queryParams": { "page": "{ page }" }
     },
     "var": {
-      "items": "{ items + result['items'] }",
+      "items": "{ items + result.items }",
       "page": "{ page + 1 }"
     },
-    "break": "{ not result['hasMore'] }"
+    "break": "{ not result.hasMore }"
   }
 }
 </x-code>
