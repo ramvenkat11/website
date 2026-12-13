@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Focused agents — Tactet</title>
-<meta name="description" content="A focused agent is an agent that performs one well-defined task. A developer defines its steps, and the agent is compiled and validated before it is published. This makes an agent behave like a program: dependable, repeatable, bounded and observable.">
+<meta name="description" content="A Tactet agent does a single task from a single request, written in plain language. A developer defines its steps, and the agent is compiled and validated before it is published, so it behaves like a program: dependable, repeatable, bounded and observable.">
 <meta property="og:title" content="Focused agents — Tactet">
-<meta property="og:description" content="A focused agent is an agent that performs one well-defined task. A developer defines its steps, and the agent is compiled and validated before it is published. This makes an agent behave like a program: dependable, repeatable, bounded and observable.">
+<meta property="og:description" content="A Tactet agent does a single task from a single request, written in plain language. A developer defines its steps, and the agent is compiled and validated before it is published, so it behaves like a program: dependable, repeatable, bounded and observable.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/focused-agents.html">
 <meta property="og:url" content="https://tactet.com/focused-agents.html">
@@ -62,25 +62,68 @@
   <section class="page-hero">
     <div class="container">
       <h1>Focused agents</h1>
-      <p class="lead">A focused agent is an agent that performs one well&#8209;defined task. A task is one outcome that a user would ask for in a single request, such as reporting the status of an invoice or filing the expenses of a&nbsp;trip.</p>
-      <p class="lead">A developer defines the steps of a focused agent, and the agent is compiled and validated before it is published. The systems that it can reach are fixed in its definition. It does not call other agents, and it does not generate arbitrary code and run&nbsp;it.</p>
-      <p class="lead">Every Tactet agent is a focused&nbsp;agent.</p>
+      <p class="lead">A Tactet agent does a single task from a single request, written in plain&nbsp;language.</p>
     </div>
   </section>
 
-  <section class="fw-sec fw-first" id="benefits">
+  <section class="fw-sec fw-first" id="one-request">
+    <div class="container">
+      <div class="section-head">
+        <h2>One request, in plain language</h2>
+        <p>A sentence is the agent&rsquo;s only input. It has no parameters and no&nbsp;schema.</p>
+      </div>
+      <div class="fg fq" role="group" aria-label="A tool and a focused agent side by side. A tool, for example get_invoice_status, has a name and a schema of arguments: a supplier and a month. An LLM picks the tool from a list and fills in the arguments, and that choice becomes unreliable as the number of tools grows. A focused agent takes one request in plain language, for example: Has Acme been paid for March? Search matches the request to the description of the Invoice status agent, which reports where a supplier's invoice stands in accounts payable. Search works among thousands of agents.">
+        <div class="fg-p">
+          <div class="fg-h"><strong>A tool</strong><span>Called with arguments</span></div>
+          <div class="fg-d" aria-hidden="true">
+            <span class="fq-code">get_invoice_status(
+  supplier: string,
+  month: string
+)</span>
+            <span class="fg-cap">An LLM picks the tool and fills in the&nbsp;arguments</span>
+          </div>
+          <ul class="fg-f">
+            <li><b>Input</b><span>A name and a schema of&nbsp;arguments.</span></li>
+            <li><b>Chosen</b><span>By an LLM, from a list of&nbsp;tools.</span></li>
+            <li><b>Scale</b><span>The choice becomes unreliable as the tools&nbsp;grow.</span></li>
+          </ul>
+        </div>
+        <div class="fg-p is-fa">
+          <div class="fg-h"><strong>A focused agent</strong><span>Asked in a sentence</span></div>
+          <div class="fg-d" aria-hidden="true">
+            <span class="fq-say">Has Acme been paid for&nbsp;March?</span>
+            <span class="fq-via"><span>search</span></span>
+            <span class="fq-agent"><b>Invoice status</b><em>Reports where a supplier&rsquo;s invoice stands in accounts&nbsp;payable.</em></span>
+            <span class="fg-cap">Search matches the request to the&nbsp;description</span>
+          </div>
+          <ul class="fg-f">
+            <li><b>Input</b><span>One request, in plain&nbsp;language.</span></li>
+            <li><b>Chosen</b><span>By search, from the agent&rsquo;s&nbsp;description.</span></li>
+            <li><b>Scale</b><span>Works among thousands of&nbsp;agents.</span></li>
+          </ul>
+        </div>
+      </div>
+      <ul class="fa-pts">
+        <li class="fa-pt"><b>The agent reads the request</b><span>It finds the supplier and the month itself, with an <code>llm</code> step or a popular language&#8209;processing library on the <a href="docs/runtime/allowlist.html">allowlist</a>.</span></li>
+        <li class="fa-pt"><b>Search finds the agent</b><span>The request and the description are both plain language, so <a href="search.html">search</a> can match&nbsp;them.</span></li>
+        <li class="fa-pt"><b>Questions come during the run</b><span>An agent can pause with <code>ask</code>, most often for approval before a critical&nbsp;action.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fw-sec" id="benefits">
     <div class="container">
       <div class="section-head">
         <h2>Why focused agents</h2>
-        <p>Focus makes an agent behave like a program: it is dependable and&nbsp;repeatable.</p>
+        <p>A focused agent behaves like a program: dependable and&nbsp;repeatable.</p>
       </div>
-      <div class="fw-text">
-        <p><b>Behavior is known before publication.</b> The steps of an agent are fixed in its code, validated with a real run, and versioned. See <a href="development.html">Agent&nbsp;development</a>.</p>
-        <p><b>Agents are dependable.</b> Every run follows the same definition, so an agent performs in production as it did in&nbsp;development.</p>
-        <p><b>Thousands of agents work as a single application.</b> Each agent has one task, so descriptions overlap little, and an organization can publish thousands of agents. <a href="search.html">Search</a> matches each request to the agent built to handle it, so users do not need to know which agents exist. To a user, the agents work as one&nbsp;application.</p>
-        <p><b>Every run is bounded.</b> A single task has a predictable duration and cost, so every agent is published with a time limit and an LLM cost limit. See <a href="runtime.html">Controlled&nbsp;runtime</a>.</p>
-        <p><b>Every run is observable.</b> Tactet records who ran which agent, which version ran, how long it took, the result and the LLM cost. See <a href="docs/reports/index.html">Reports</a>.</p>
-      </div>
+      <ul class="fa-pts">
+        <li class="fa-pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg><b>Known before publication</b><span>Steps are fixed in code, validated with a real run, and versioned. See <a href="development.html">Agent&nbsp;development</a>.</span></li>
+        <li class="fa-pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8"/><path d="M20 4v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 16"/><path d="M4 20v-4h4"/></svg><b>Dependable</b><span>Every run follows the same definition, in production as in&nbsp;development.</span></li>
+        <li class="fa-pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><b>Thousands work as one application</b><span><a href="search.html">Search</a> matches each request to its agent. Users do not need to know which agents&nbsp;exist.</span></li>
+        <li class="fa-pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Bounded</b><span>Every agent has a time limit and an LLM cost limit. See <a href="runtime.html">Controlled&nbsp;runtime</a>.</span></li>
+        <li class="fa-pt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><b>Observable</b><span>Every run records the user, the version, the duration, the result and the LLM cost. See <a href="docs/reports/index.html">Reports</a>.</span></li>
+      </ul>
     </div>
   </section>
 
@@ -88,7 +131,7 @@
     <div class="container">
       <div class="section-head">
         <h2>Focused and general&#8209;purpose agents</h2>
-        <p>A general&#8209;purpose agent accepts any request. An LLM plans the steps at run time, chooses among many tools, and repeats until it judges the work complete. An agent harness, such as Claude&nbsp;Code, is a general&#8209;purpose agent. A focused agent performs one task. Where it uses an LLM, the LLM works within the steps the developer&nbsp;defined.</p>
+        <p>A general&#8209;purpose agent, such as Claude&nbsp;Code, plans its steps at run time. A focused agent runs the steps its developer&nbsp;defined.</p>
       </div>
       <div class="fg" role="group" aria-label="Two kinds of agent side by side. A general-purpose agent takes any request and goes around a loop: plan, pick a tool, run it, judge, and repeat until the LLM judges the work complete. An LLM decides its steps at run time, it can reach any tool it is given, it may generate code and run it, and it ends when it judges the work complete, which can take hours or days. A focused agent takes one task, for example invoice status, and runs the steps its developer defined: api, llm, db, return. A developer defines its steps before publishing, it reaches only the APIs, databases and MCP servers in its definition, it runs only compiled and validated steps, and it typically ends in seconds.">
         <div class="fg-p">
@@ -123,7 +166,7 @@
         </div>
       </div>
       <div class="fw-text">
-        <p>A focused agent can be thought of as a subagent in Claude&nbsp;Code, or as a skill that you write. The main difference is that an LLM does not generate the code of a Tactet agent at run time. The agent is compiled and validated before it is published. A focused agent does not call other agents, and it does not generate arbitrary code and run&nbsp;it.</p>
+        <p>A focused agent is like a subagent in Claude&nbsp;Code, except that its code is compiled and validated before it is&nbsp;published.</p>
       </div>
     </div>
   </section>
@@ -132,21 +175,35 @@
     <div class="container">
       <div class="section-head">
         <h2>What counts as one task</h2>
-        <p>A task is one outcome that a user would ask for in a single request. Three checks help to decide whether an agent is&nbsp;focused.</p>
+        <p>A task is one outcome that a user would ask for in a single&nbsp;request.</p>
+      </div>
+      <ul class="fa-pts">
+        <li class="fa-pt"><b>One sentence</b><span>A user can ask for it in one&nbsp;sentence.</span></li>
+        <li class="fa-pt"><b>A short description</b><span>A developer can describe it in a few&nbsp;sentences.</span></li>
+        <li class="fa-pt"><b>Two limits</b><span>It can be given a time limit and an LLM cost&nbsp;limit.</span></li>
+      </ul>
+      <div class="fw-text">
+        <p>A department is not a task. It is published as separate&nbsp;agents.</p>
+      </div>
+      <div class="fa-split" role="group" aria-label="A finance assistant names a department, not a task. It is published as three agents, one task each: Invoice status, Expense filing and Purchase order approval.">
+        <span class="fa-dept" aria-hidden="true"><b>Finance assistant</b><em>A department, not a&nbsp;task</em></span>
+        <svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg>
+        <span class="fa-tasks" aria-hidden="true">
+          <span class="fa-chip">Invoice status</span>
+          <span class="fa-chip">Expense filing</span>
+          <span class="fa-chip">Purchase order approval</span>
+          <em>Three tasks, three&nbsp;agents</em>
+        </span>
       </div>
       <div class="fw-text">
-        <ul>
-          <li>A user can ask for it in one&nbsp;sentence.</li>
-          <li>A developer can describe it in a few sentences, including what the agent leaves to other&nbsp;agents.</li>
-          <li>It can be given a time limit and an LLM cost&nbsp;limit.</li>
-        </ul>
-        <p>Focused does not mean small. A focused agent can have many steps, call several systems, make several LLM calls, repeat steps in a loop, and pause to ask the user a question. An agent is focused because it has a single outcome, not because it has few&nbsp;steps.</p>
-        <p><b>Vacation request.</b> Takes the dates from the request, checks the leave balance, files the request and reports the&nbsp;result.</p>
-        <p><b>Invoice status.</b> Takes an invoice number and reports where the invoice stands in accounts&nbsp;payable.</p>
-        <p><b>Expense filing for a trip.</b> Retrieves the trip&rsquo;s amounts, files the claim and asks the user before&nbsp;submitting.</p>
-        <p><b>Part reorder.</b> Compares the stock of a part with its reorder point and raises a purchase order with an approved&nbsp;supplier.</p>
-        <p>A &ldquo;finance assistant&rdquo; names a department, not a task. It is published as separate agents, such as invoice status, expense filing and purchase order approval. Each of them can be described, limited and matched on its own. Agents are divided by task, not by subject: one invoice status agent serves every supplier, because it takes the invoice number from the&nbsp;request.</p>
+        <p>Focused does not mean small. An agent can have many steps and still have one&nbsp;outcome.</p>
       </div>
+      <ul class="fa-pts is-2">
+        <li class="fa-pt"><b>Vacation request</b><span>Takes the dates from the request, checks the leave balance, files the request and reports the&nbsp;result.</span></li>
+        <li class="fa-pt"><b>Invoice status</b><span>Reports where a supplier&rsquo;s invoice stands in accounts&nbsp;payable.</span></li>
+        <li class="fa-pt"><b>Expense filing for a trip</b><span>Retrieves the trip&rsquo;s amounts, files the claim and asks the user before&nbsp;submitting.</span></li>
+        <li class="fa-pt"><b>Part reorder</b><span>Compares the stock of a part with its reorder point and raises a purchase&nbsp;order.</span></li>
+      </ul>
     </div>
   </section>
 
@@ -154,11 +211,24 @@
     <div class="container">
       <div class="section-head">
         <h2>Requests with several parts</h2>
-        <p>A focused agent does not call another agent. Work that spans several tasks is coordinated outside the agents, in one of two&nbsp;ways.</p>
+        <p>A focused agent does not call another agent. Work that spans several tasks is coordinated outside the&nbsp;agents.</p>
       </div>
-      <div class="fw-text">
-        <p><b>In a conversation.</b> A user makes one request after another. Each request is matched to its own agent, and each agent builds on what earlier agents left in the conversation. See <a href="conversation.html">Conversation</a>.</p>
-        <p><b>With an orchestrator.</b> An agent harness with the Tactet skill splits a request into parts, runs an agent for each part, and combines the results. A custom orchestrator can be built on the <a href="docs/rest-api/overview.html">REST&nbsp;API</a>.</p>
+      <div class="fa-ways">
+        <div class="fa-way">
+          <div class="fg-h"><strong>In a conversation</strong><span>One request after another</span></div>
+          <div class="fa-way-d is-conv" role="img" aria-label="Two requests in one conversation. Book my trip runs the Travel desk agent. Now get it paid back runs the Reimbursements agent.">
+            <div class="fa-row"><span class="fa-req">Book my trip</span><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><span class="fa-chip">Travel desk</span></div>
+            <div class="fa-row"><span class="fa-req">Now get it paid back</span><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><span class="fa-chip">Reimbursements</span></div>
+          </div>
+          <p>Each request finds its own agent, and each agent builds on the earlier ones. See <a href="conversation.html">Conversation</a>.</p>
+        </div>
+        <div class="fa-way">
+          <div class="fg-h"><strong>With an orchestrator</strong><span>One request, split into parts</span></div>
+          <div class="fa-way-d" role="img" aria-label="One request goes to an orchestrator, which splits it and runs two agents: Travel desk and Reimbursements.">
+            <div class="fa-row is-orch"><span class="fa-req">One request</span><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><span class="fa-orch">Orchestrator</span><svg class="fg-ar" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13M10 1l4 4-4 4"/></svg><span class="fa-col"><span class="fa-chip">Travel desk</span><span class="fa-chip">Reimbursements</span></span></div>
+          </div>
+          <p>An agent harness with the Tactet skill runs an agent for each part and combines the results. You can also build your own on the <a href="docs/rest-api/overview.html">REST&nbsp;API</a>.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -167,7 +237,14 @@
     <div class="container">
       <div class="section-head">
         <h2>Where to read more</h2>
-        <p>Why not just use skills? A skill, or a subagent in Claude&nbsp;Code, is also typically focused on a single task, and <a href="harness.html">Focused agents vs skills</a> compares them with Tactet agents. <a href="docs/introduction/tactet-agents.html">Focused agents</a> in the docs defines a focused agent, and <a href="why.html">Why Tactet</a> covers when another tool fits better. To write a focused agent, try the <a href="demo-build.html">Build with AI&nbsp;demo</a>.</p>
+      </div>
+      <div class="fw-text">
+        <ul>
+          <li><a href="harness.html">Focused agents vs skills</a>: why not just use&nbsp;skills.</li>
+          <li><a href="docs/introduction/tactet-agents.html">Focused agents</a> in the docs: the full&nbsp;definition.</li>
+          <li><a href="why.html">Why Tactet</a>: when another tool fits&nbsp;better.</li>
+          <li><a href="demo-build.html">Build with AI demo</a>: write a focused&nbsp;agent.</li>
+        </ul>
       </div>
     </div>
   </section>

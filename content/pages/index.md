@@ -4,19 +4,31 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 ## Hero
 
-# A complete platform for focused AI agents
+[small line above the title: "A complete platform for focused AI agents"]
 
-Create a few focused agents today.
-Scale to thousands later, with search.
-Agents work together in chat or a harness.
+# Thousands of AI agents that work as one
 
-[the heading is the title; the three lines under it are smaller, one per line]
+An LLM cannot pick the right tool from a list of hundreds. Tactet's search finds the right agent among thousands.
 
-[two buttons under the hero figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
+[figure: one scale with two lanes. The scale is "Number of tools or agents": 50, 100, 1,000, 10,000.
+Lane "One agent, many tools" ("An LLM picks from a list"): a solid bar up to 50, then a broken red line to the end, with the label "Picking degrades past 30 to 50 tools".
+Lane "Tactet agents" ("Search finds the agent"): a solid blue bar across the whole scale, with 98–99% at 50, 97–99% at 100, 96% at 1,000 and 91% at 10,000.]
 
-[figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Agents".
+Share of requests for which the right agent is found. Sources: [Anthropic's documentation] and [our search tests].
+
+[two buttons under the figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
+
+## How it works
+
+A focused agent does a single task from a single request, written in plain language. Search finds the right agent for each request, and agents build on each other in chat or a harness.
+
+[an ordinary subtitle under the heading]
+
+[figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Focused agents".
 Left arrows: "Build, validate, publish agents" and "Describe what each agent does" (Inventory: Reports stock levels by product and site. Purchase orders: Raises a PO with an approved vendor.)
-Right arrows: "How many 7731s does Berlin have on the shelf?" (Inventory: Berlin has 42 units, below its reorder point of 60.) and "Buy more from Acme." (Purchase orders: Done. PO-5519 buys 18 units of 7731 for Berlin.)]
+Right arrows: "How many 7731s does Berlin have on the shelf?" (Inventory: Berlin has 42 units, below its reorder point of 60.) and "Buy more from Acme." (Purchase orders: Buy 18 units of 7731 from Acme for Berlin? Two choices under the question, Approve (chosen) and Cancel. Purchase orders: Done. PO-5519 is raised.)]
+
+> NOTE, NOT ON THE PAGE. 2026-12-12: the hero was split in two (Ram). Headline "Thousands of AI agents that work as one" is Claude's line, accepted by Ram. The lead under it, the labels in the scale figure, and the source line are Claude's drafts, built from Ram's paragraph in content/ui.txt. The subtitle under "How it works" carries the meaning of the old hero's lines and the definition of a focused agent (Ram: as a subtitle, not selling; the "Create a few today" line is dropped). Numbers: "30 to 50 tools" is Anthropic's documentation as quoted on the docs page Why search; the percentages are the "Right agent in the result" column of the Test results table on the docs page Search quality (ranges cover the catalogs of that size). Links: Anthropic's documentation -> docs/search/why-search.html; our search tests -> docs/search/search-quality.html. The page already has a later section titled "How the platform works"; one of the two titles is to change. Title tag and og:title unchanged (the tagline); meta description and og:description follow the new hero.
 
 ## Create agents with AI-assisted development
 
@@ -40,7 +52,7 @@ Conversations are already built into the platform, and a chat window only displa
 
 [two small cards: Browser chat. Tactet UI, or build your own with AI. Link: Demo: Chat with agents. | Chat apps. Slack or Microsoft Teams, through a bot. Link: Chat integrations]
 
-[figure: one conversation, two agents. User: "Book my trip for Tuesday's meeting in New York". Travel desk: "Booked UA1191 and one hotel night. $1,240." User: "Now get it paid back." Reimbursements: "Filed $1,240 for the New York trip. Sent to your manager." The amount and the city are highlighted in the answers. Line under the conversation: "Reimbursements was never told the amount or the city."]
+[figure: one conversation, two agents. User: "Book my trip for Tuesday's meeting in New York". Travel desk: "UA1191 and one hotel night come to $1,240. Book it?" with two choices in the same bubble, Book (chosen) and Hold, and a Submit button. Travel desk: "Booked." User: "Now get it paid back." Reimbursements: "Filed $1,240 for the New York trip. Sent to your manager." The amount and the city are highlighted in the answers. Line under the conversation: "Reimbursements was never told the amount or the city."]
 
 ### Agent harness
 
