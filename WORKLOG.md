@@ -5059,3 +5059,4 @@ Ram wants the middle box to say "Focused agents" and the definition, inside the 
 
 ## 2026-12-12 Hero box: "Focused agents" and the definition (option A, without "in plain language")
 Ram chose option A and dropped "in plain language". html/index.html hero box label: bold "Focused agents" and under it "Each does a single task and takes a single request." (.as-agents-lbl b, .as-def in styles.css). aria-label and content/pages/index.md updated. Nine widths light and dark, overflow 0. Local only.
+- Hero box definition is now "Each does a single task from a single request, written in plain language." (Ram chose "from"); aria-label and index.md updated; nine widths light and dark, overflow 0.
