@@ -1,0 +1,243 @@
+From the agent server (search2o), for the website documentation. Everything that changed
+for an agent developer in agent server 0.19.0 with cloud releases 53 to 55. Three parts:
+the ask command (items 2 to 24), expressions (items 25 to 43), and what did not change
+(items 44 to 46). Written 2026-12-13.
+
+RELEASE STATE
+
+1. None of this is released. It needs agent server 0.19.0, which is not uploaded, and
+   cloud release 55, which is on dev only. Every item was run on dev with the two
+   together, except where an item says otherwise.
+
+PART ONE: THE ASK COMMAND
+
+WHAT IT IS FOR
+
+2. An ask command can now take its values from the user's request with an LLM, and ask
+   the user only for what the request did not say. Before, getting values out of a
+   request took an llm command with structured output, a function declared only for its
+   arguments, a var to unpack the result, and an if before the ask.
+
+3. Example:
+     "ask": {
+       "profile": "fast",
+       "prompt": "travelEntities",
+       "message": "Where and when do you want to travel?",
+       "inputs": [
+         {"name": "city", "description": "Destination city"},
+         {"name": "cabin", "type": "chooseOne", "options": ["economy", "business"]},
+         {"name": "note", "description": "Any special wish", "required": false}
+       ]
+     }
+   For the request "Book me business class from Oslo to Paris, window seat please" the
+   agent did not pause, and the result was
+     {'city': 'Paris', 'cabin': 'business', 'note': 'window seat'}
+   For "I want to fly to Paris" the agent paused and asked for cabin and note; city was
+   kept.
+
+NEW FIELDS
+
+4. On the command, all optional:
+     profile   The name of an LLM profile. Naming one is what turns reading from the
+               request on. A static name, not an expression.
+     prompt    The name of one of the agent's prompts. A static name, not an expression.
+               Refused at validation without profile.
+     onError   A command block, as on the llm command.
+
+5. On an input: required, true or false, default true. No input type was added: type is
+   still str, text, password, chooseOne or chooseMany.
+
+6. An ask command without profile makes no LLM call.
+
+HOW THE VALUES ARE READ
+
+7. With profile, the ask makes one LLM call. The LLM is given one field per input, built
+   from the input's label, description and options, and is told to pass a value only when
+   the text states it and not to guess.
+
+8. The text that is read is the named prompt's user text. Without a prompt, or when its
+   user text is empty, it is the request. If both are empty, no LLM call is made.
+
+9. The named prompt's system text is sent as the system text. It is where the developer
+   describes the values at more length than an input's description allows (80
+   characters, shown to the user as help text).
+
+10. The history kept under the prompt is sent with the call. The call itself is not added
+    to that history. This is the same as an llm command with structured output.
+
+11. Which values from the LLM are kept:
+    - str and text inputs: a text that is not empty.
+    - chooseOne: a text that is one of the options.
+    - chooseMany: a list that holds only options. One value outside the options drops
+      the whole list.
+    A value that is not kept counts as not found.
+
+12. password inputs and hidden inputs are never read from the text.
+
+13. An input with a default, for which nothing was found, takes its default and counts as
+    found.
+
+WHEN THE AGENT PAUSES
+
+14. required decides two things: whether the ask pauses, and whether it asks again after
+    an answer. If no required input is missing a value, the ask does not pause. An ask in
+    which every input is not required never pauses.
+
+15. When the ask pauses, the user is shown every input that still has no value, required
+    or not. Inputs that already have a value are not shown.
+
+16. Values found or answered are kept across the pause. The LLM is not called again when
+    the user answers.
+
+17. The ask asks again by itself while a required input has no value. An agent does not
+    wrap an ask in a while command for this. An empty answer to a required input is not
+    accepted: nothing, a text that is empty or only spaces, or an empty list. Before this
+    release an empty text was accepted.
+
+18. An input that is not required and is left empty is not asked for again.
+
+19. A password answer is not kept across a pause. If the ask asks again, the password
+    input is shown again.
+
+THE RESULT
+
+20. The result is a dict keyed by input name that holds every declared input, whoever
+    supplied the value. An input with no value holds None, or its default when it has
+    one. Before this release a hidden input the client did not send back was missing
+    from the result.
+
+21. Every value is a text, or for a chooseMany a list of texts. A developer who needs a
+    number converts it, for example int(result.qty).
+
+ERRORS AND LIMITS
+
+22. A failed LLM call is an ordinary command error. With onError on the ask, the handler
+    runs with exc set and the agent goes on to the next command; the ask sets no result.
+    Without onError the run ends with result code errorInAgent. The developer's message
+    in a validation run starts with "Error in LLM call: LLM call to NAME (MODEL) failed."
+    and names the path of the ask.
+
+23. The ask's LLM call is an LLM call like any other: it counts against the agent's LLM
+    cost limit, the beforeLlmCall and afterLlmCall hooks run for it, and the profile's
+    retries apply. Its time limit is 60 seconds. The cost limit was checked in the agent
+    server's own tests, not on dev.
+
+24. An ask is refused inside a for command and inside onError, with or without a
+    profile. A profile that turns on Anthropic's extended thinking cannot be used by an
+    ask, for the same reason as with structured output on the llm command; that case was
+    not run.
+
+PART TWO: EXPRESSIONS
+
+READING A FIELD WITH A DOT
+
+25. A field of a dict can be read with a dot in any expression. order.customer.name reads
+    the same value as order['customer']['name']. Square brackets still work.
+
+26. It works to any depth and mixes with indexes and brackets:
+      order.customer.address.city
+      order.items[1].qty
+      result['facts'].country
+      [i.sku for i in order.items if i.qty > 2]
+    It works inside f-strings, comprehensions, arguments to a function, and in profile
+    values that are expressions.
+
+27. It works on a local variable, on result, and on values held in agent, conv, const,
+    sys and command:
+      result.city              the answer to an ask input named city
+      agent.cart.total
+      conv.step.name
+      sys.inputs.name
+      const.LIMITS.daily
+
+28. A dot followed by a call is a method call, as before. A dot that is not called reads
+    a field. So for a dict that has a key named items:
+      order.items      the value stored under the key 'items'
+      order.items()    the dict's own items() method
+    The same holds for keys, values, get and every other dict method.
+
+29. A method can be called on a field: order.customer.name.upper().
+
+30. An object's attribute is still read with a dot as before, for example a value
+    returned by an allowlisted function.
+
+31. A field that holds an empty value (None) is read as None. No error.
+
+32. A value read with a dot is the same before and after an agent pauses on a question
+    and resumes.
+
+33. A field that does not exist fails the expression. The message the developer sees in a
+    validation run is:
+      Could not evaluate the Python expression: no field named 'phone'
+
+34. Reading a field of an empty value fails the expression. The message is:
+      Could not evaluate the Python expression: cannot read 'text': the value before it is empty
+
+35. Both behave like any failed expression. An onError handler receives them. Without
+    one, the run ends with result code errorInAgent, the end user sees "This agent could
+    not complete your request. The problem has been reported to its developer.", and the
+    run is recorded in the agent's error report with the message and the command's path.
+
+WHAT AN EXPRESSION CAN CHANGE
+
+36. sys, const and command are read-only. A name on them cannot be set or removed. The
+    messages are, for example:
+      sys is read-only: 'request' cannot be set
+      const is read-only: 'KEY' cannot be removed
+    agent and conv are writable.
+
+37. The values held in sys, const and command are ordinary lists and dicts. A method that
+    changes one in place is not refused, for example sys.inputs.update(...) or
+    const.KEY.append(1).
+
+38. Such a change lasts for that run and no longer:
+    - It is not saved with the conversation.
+    - It does not survive a pause. A run that resumes after a question starts again from
+      the inputs the caller sent and from the agent's const.
+    - It does not reach another run or another user.
+    This is not a guarantee in either direction. A developer should not rely on an
+    in-place change to a value under sys or const. A value that has to last belongs in a
+    local, agent or conv variable.
+
+39. sys.request does not change when sys.inputs is changed in place.
+
+40. An empty list or dict written in a definition is new on every run.
+
+SECRETS, LOOP VARIABLES AND YIELD
+
+41. A secret can be read with a dot: sys.secret.NAME, as well as sys.secret['NAME']. Both
+    read the same value, before and after a pause. A method can be called on the value:
+    sys.secret.NAME.startswith('/').
+    Refused when the draft is validated: sys.secret on its own, a name that is computed or
+    held in a variable, and any method called on sys.secret, such as
+    sys.secret.get('NAME') or sys.secret.keys(). The message is:
+      A secret can only be read as sys.secret.NAME or sys.secret['NAME'], with the name written out
+    A secret that does not exist fails validation with:
+      Secret 'NAME' was not found.
+
+42. A loop variable in a list, dict or set comprehension or a generator expression must
+    be a plain name, or a tuple of plain names such as  for a, b in pairs. Refused when
+    the draft is validated:
+      [1 for a.b in xs]       A loop variable must be a plain name
+      [1 for d['k'] in xs]    A loop variable must be a plain name
+      [1 for sys in xs]       'sys' cannot be used as a loop variable
+    The second message is given for each of sys, command, const, result, exc, agent and
+    conv, also inside a tuple, after a star, and in a second for of the same
+    comprehension.
+
+43. yield and yield from are refused in an expression when the draft is validated. The
+    message is:
+      yield is not allowed in expressions
+    In 41 to 43 the message is followed by a colon and the expression, and names the
+    command's path, for example main.commands.output.
+
+PART THREE: WHAT DID NOT CHANGE
+
+44. The llm command. Its definition, its structured output and its result are as before.
+
+45. The shape of an ask sent to a client and of the answer sent back. An input in an ask
+    has one more field, required. An ask may now list fewer inputs than the agent
+    declares.
+
+46. For a caller of the REST API: an agent with an ask may now answer without pausing at
+    all, and an empty answer to a required input brings the ask back.

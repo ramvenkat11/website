@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Agent development — Tactet</title>
-<meta name="description" content="An agent is a simple JSON structure with Python expressions and 20 built-in commands. Build with AI writes the agent, and developers refine, validate and publish it in the development environment that is part of the UI.">
+<meta name="description" content="An agent is a simple JSON structure with Python expressions and 20 built-in commands. It takes the values it needs from a plain-language request and asks the user only for the rest. Build with AI writes the agent, and developers refine, validate and publish it in the development environment that is part of the UI.">
 <meta property="og:title" content="Agent development — Tactet">
-<meta property="og:description" content="An agent is a simple JSON structure with Python expressions and 20 built-in commands. Build with AI writes the agent, and developers refine, validate and publish it in the development environment that is part of the UI.">
+<meta property="og:description" content="An agent is a simple JSON structure with Python expressions and 20 built-in commands. It takes the values it needs from a plain-language request and asks the user only for the rest. Build with AI writes the agent, and developers refine, validate and publish it in the development environment that is part of the UI.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/development.html">
 <meta property="og:url" content="https://tactet.com/development.html">
@@ -247,6 +247,47 @@
         </ol>
         <svg class="anno-svg" aria-hidden="true"></svg>
       </figure>
+    </div>
+  </section>
+
+  <section class="fw-sec" id="values-from-the-request">
+    <div class="container">
+      <div class="section-head">
+        <h2>An agent takes its values from the request</h2>
+        <p>An agent receives its request as one plain-language string. The <code>ask</code> command takes the values that the agent needs from the request, and asks the user only for what the request did not say.</p>
+      </div>
+      <figure class="anno" aria-label="A complete agent with four notes. The agent has one function, main, with two commands. The ask command names the LLM profile fast and three inputs: city, cabin, which is a choice of economy or business, and note, which is not required. One LLM call reads the values from the user&rsquo;s request, and the agent asks the user only when a required input has no value. The progress command then shows the city and the cabin.">
+        <div class="codecard"><div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">flights.jsonc</span></div><pre><code>{
+  <span class=key>&quot;functions&quot;</span>: {
+    <span class=key>&quot;main&quot;</span>: {
+      <span class=key>&quot;commands&quot;</span>: {
+        <span class=key>&quot;ask&quot;</span>: {
+          <span class="al" data-n="1"><span class=key>&quot;profile&quot;</span>: <span class=str>&quot;fast&quot;</span>,</span>
+<span class="al-note" style="margin-left:10ch"><span class="an">1</span>Naming an LLM profile makes the <code>ask</code> command read the values of its inputs from the user&rsquo;s request, with one LLM call.</span>          <span class=key>&quot;message&quot;</span>: <span class=str>&quot;A few details for your flight:&quot;</span>,
+          <span class=key>&quot;inputs&quot;</span>: [
+            <span class="al" data-n="2">{ <span class=key>&quot;name&quot;</span>: <span class=str>&quot;city&quot;</span>, <span class=key>&quot;description&quot;</span>: <span class=str>&quot;Destination city&quot;</span> },</span>
+<span class="al-note" style="margin-left:12ch"><span class="an">2</span>Each input is one value that the agent needs. The LLM passes a value only when the request states it.</span>            { <span class=key>&quot;name&quot;</span>: <span class=str>&quot;cabin&quot;</span>, <span class=key>&quot;type&quot;</span>: <span class=str>&quot;chooseOne&quot;</span>,
+              <span class=key>&quot;options&quot;</span>: [<span class=str>&quot;economy&quot;</span>, <span class=str>&quot;business&quot;</span>] },
+            { <span class=key>&quot;name&quot;</span>: <span class=str>&quot;note&quot;</span>, <span class=key>&quot;description&quot;</span>: <span class=str>&quot;Any special wish&quot;</span>,
+              <span class="al" data-n="3"><span class=key>&quot;required&quot;</span>: <span class=kw>false</span> }</span>
+<span class="al-note" style="margin-left:14ch"><span class="an">3</span>The agent pauses and asks the user only when a required input has no value. An input is required unless it says otherwise.</span>          ]
+        },
+        <span class="al" data-n="4"><span class=key>&quot;progress&quot;</span>: <span class=str>&quot;<span class=ex>{ f'Flights to {result.city}, {result.cabin}' }</span>&quot;</span></span>
+<span class="al-note" style="margin-left:8ch"><span class="an">4</span><code>result</code> holds every input, whether its value came from the request or from the user.</span>      }
+    }
+  }
+}</code></pre></div>
+        <ol class="anno-notes">
+          <li data-n="1"><span class="an">1</span>Naming an LLM profile makes the <code>ask</code> command read the values of its inputs from the user&rsquo;s request, with one LLM call.</li>
+          <li data-n="2"><span class="an">2</span>Each input is one value that the agent needs. The LLM passes a value only when the request states it.</li>
+          <li data-n="3"><span class="an">3</span>The agent pauses and asks the user only when a required input has no value. An input is required unless it says otherwise.</li>
+          <li data-n="4"><span class="an">4</span><code>result</code> holds every input, whether its value came from the request or from the user.</li>
+        </ol>
+        <svg class="anno-svg" aria-hidden="true"></svg>
+      </figure>
+      <div class="fw-text">
+        <p>For the request &ldquo;Book me business class from Oslo to Paris, window seat please&rdquo;, the agent does not pause: the city, the cabin and the note are all in the request. For &ldquo;I want to fly to Paris&rdquo;, the agent keeps the city, pauses, and asks for the cabin and the note. When the user answers, the agent resumes at the same command. The <a href="docs/commands/ask.html"><code>ask</code> command</a> page explains what is read and when the agent pauses.</p>
+      </div>
     </div>
   </section>
 

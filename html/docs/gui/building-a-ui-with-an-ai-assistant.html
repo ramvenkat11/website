@@ -241,6 +241,8 @@ and models in openapi.json. Do not invent endpoints, fields or values.
     asked. Each block has a message and a list of inputs. Show one form section per
     block. Call execAgent again with the same convid, and with inputs set to the
     answers: the same keys, each with one dictionary of input name to answer.
+    Mark an input whose &quot;required&quot; is true. An empty answer to a required input
+    brings the ask back, with the inputs that still have no value.
   - Give the user a stop button that closes the connection.
   - List the user&#x27;s conversations in a side panel, with rename, pin and delete.</code></pre></figure>
 

@@ -100,7 +100,7 @@
   <li>It does not survive a pause. A run that resumes after a question starts again from the inputs the caller sent and from the const of the agent.</li>
   <li>It does not reach another run or another user.</li>
 </ul>
-<p>Do not rely on an in-place change to a value under <code>sys</code> or <code>const</code>. Keep a value that has to last in a local, <code>agent</code> or <code>conv</code> variable. <code>sys.request</code> does not change when <code>sys.inputs</code> is changed in place.</p>
+<p>Do not rely on an in-place change to a value under <code>sys</code> or <code>const</code>. Keep a value that has to last in a local, <code>agent</code> or <code>conv</code> variable. <code>sys.request</code> does not change when <code>sys.inputs</code> is changed in place. An empty list or dict written in a definition is new on every run.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../agent-definition/variables.html'><small>Previous</small>Variables</a><a class=next href='../agent-execution/index.html'><small>Next</small>Agent execution</a></nav>

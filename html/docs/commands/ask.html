@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>ask — Tactet docs</title>
-<meta name="description" content="Pauses the agent and asks the user for one or more inputs. When the user answers, the agent resumes at this command, with the answers as the command&#x27;s result.">
+<meta name="description" content="Gets the values that an agent needs from the user. With an LLM profile, the command first takes the values from the user&#x27;s request, and pauses to ask the use…">
 <link rel="canonical" href="https://tactet.com/docs/commands/ask.html">
 <meta property="og:title" content="ask — Tactet docs">
-<meta property="og:description" content="Pauses the agent and asks the user for one or more inputs. When the user answers, the agent resumes at this command, with the answers as the command&#x27;s result.">
+<meta property="og:description" content="Gets the values that an agent needs from the user. With an LLM profile, the command first takes the values from the user&#x27;s request, and pauses to ask the use…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/commands/ask.html">
 <meta property="og:image" content="https://tactet.com/images/og16.png">
@@ -68,34 +68,98 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../commands/index.html'>Command reference</a></div>
     <article class="docs-article">
       <h1>ask</h1>
-      <p class="lead">Pauses the agent and asks the user for one or more inputs. When the user answers, the agent resumes at this command, with the answers as the command's result.</p>
+      <p class="lead">Gets the values that an agent needs from the user. With an LLM profile, the command first takes the values from the user's request, and pauses to ask the user only for what the request did not say. When the user answers, the agent resumes at this command. The command's result holds a value for every input.</p>
+
+<p>An agent receives its request as one plain-language string, so most agents begin by taking values out of it: a city, a date, an order number. An <code>ask</code> command with a <code>profile</code> does this in one command.</p>
 
 <h2 id="fields">Fields</h2>
-<div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>inputs</code></td><td class=ty>list of input object</td><td class=dflt></td><td>The inputs to ask the user for.</td></tr><tr><td><code>message</code></td><td class=ty>dynamic string</td><td class=dflt>&quot;Please provide these inputs&quot;</td><td>Shown to the user above the input fields.</td></tr></tbody></table></div>
-<p>Each element of <code>inputs</code> describes one control:</p>
-<div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code><span class=req>required</span></td><td class=ty>string</td><td class=dflt></td><td>The name of the input. The user&#x27;s answer is returned under this name.</td></tr><tr><td><code>type</code></td><td class=ty>&quot;str&quot; | &quot;password&quot; | &quot;text&quot; | &quot;chooseOne&quot; | &quot;chooseMany&quot;</td><td class=dflt>&quot;str&quot;</td><td>The kind of input control to show.</td></tr><tr><td><code>label</code></td><td class=ty>string</td><td class=dflt></td><td>The label shown next to the input.</td></tr><tr><td><code>description</code></td><td class=ty>string</td><td class=dflt></td><td>Help text shown to the user under the input.</td></tr><tr><td><code>options</code></td><td class=ty>list of string</td><td class=dflt></td><td>The values the user chooses from, for chooseOne and chooseMany.</td></tr><tr><td><code>default</code></td><td class=ty>string</td><td class=dflt></td><td>The value the input starts with.</td></tr><tr><td><code>hidden</code></td><td class=ty>boolean</td><td class=dflt>false</td><td>Sent back by the UI without being shown to the user.</td></tr></tbody></table></div>
+<div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>onError</code></td><td class=ty>command block</td><td class=dflt></td><td>Commands to run if this command raises an uncaught error. The agent then continues with the next command. A command that fails sets no result, so have these commands set a variable, and read &#x27;result&#x27; afterwards only when that variable shows the command succeeded.</td></tr><tr><td><code>inputs</code></td><td class=ty>list of input object</td><td class=dflt></td><td>The values the agent needs. The result is a dict keyed by input name that holds every one of them; an input with no value holds None.</td></tr><tr><td><code>message</code></td><td class=ty>dynamic string</td><td class=dflt>&quot;Please provide these inputs&quot;</td><td>Shown to the user above the input fields.</td></tr><tr><td><code>profile</code></td><td class=ty>profile name</td><td class=dflt></td><td>An LLM profile. When set, one LLM call first takes the inputs&#x27; values from the request, and the user is asked only when a required input was not found. Without it, the user is always asked.</td></tr><tr><td><code>prompt</code></td><td class=ty>name</td><td class=dflt></td><td>The name of one of the agent&#x27;s prompts, used only with &#x27;profile&#x27;. Its system text describes the values to the LLM, and its user text is the text they are taken from. Without a prompt, or without a user text, they are taken from the request. The call is not added to the prompt&#x27;s history.</td></tr></tbody></table></div>
+<p>Each element of <code>inputs</code> describes one value:</p>
+<div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code><span class=req>required</span></td><td class=ty>string</td><td class=dflt></td><td>The name of the input. The user&#x27;s answer is returned under this name.</td></tr><tr><td><code>type</code></td><td class=ty>&quot;str&quot; | &quot;password&quot; | &quot;text&quot; | &quot;chooseOne&quot; | &quot;chooseMany&quot;</td><td class=dflt>&quot;str&quot;</td><td>The kind of input control to show.</td></tr><tr><td><code>label</code></td><td class=ty>string</td><td class=dflt></td><td>The label shown next to the input.</td></tr><tr><td><code>description</code></td><td class=ty>string</td><td class=dflt></td><td>Help text shown to the user under the input.</td></tr><tr><td><code>options</code></td><td class=ty>list of string</td><td class=dflt></td><td>The values the user chooses from, for chooseOne and chooseMany.</td></tr><tr><td><code>default</code></td><td class=ty>string</td><td class=dflt></td><td>The value the input starts with.</td></tr><tr><td><code>hidden</code></td><td class=ty>boolean</td><td class=dflt>false</td><td>Sent back by the UI without being shown to the user.</td></tr><tr><td><code>required</code></td><td class=ty>boolean</td><td class=dflt>true</td><td>Whether the agent needs a value for this input. The agent asks again until every required input has one. An input that is not required may be left empty, and then holds None.</td></tr></tbody></table></div>
+
+<h2 id="taking-values-from-the-request">Taking values from the request</h2>
+<p>Name an LLM profile in <code>profile</code>. The command then makes one LLM call that reads the values of the inputs from the request, before it asks the user anything. Without <code>profile</code>, the command makes no LLM call and always asks the user.</p>
+
+<figure class=code data-lang=jsonc><pre><code><span class=key>&quot;ask&quot;</span>: {
+  <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;fast&quot;</span>,
+  <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;travelEntities&quot;</span>,
+  <span class=key>&quot;message&quot;</span>: <span class=str>&quot;Where and when do you want to travel?&quot;</span>,
+  <span class=key>&quot;inputs&quot;</span>: [
+    { <span class=key>&quot;name&quot;</span>: <span class=str>&quot;city&quot;</span>, <span class=key>&quot;description&quot;</span>: <span class=str>&quot;Destination city&quot;</span> },
+    { <span class=key>&quot;name&quot;</span>: <span class=str>&quot;cabin&quot;</span>, <span class=key>&quot;type&quot;</span>: <span class=str>&quot;chooseOne&quot;</span>, <span class=key>&quot;options&quot;</span>: [<span class=str>&quot;economy&quot;</span>, <span class=str>&quot;business&quot;</span>] },
+    { <span class=key>&quot;name&quot;</span>: <span class=str>&quot;note&quot;</span>, <span class=key>&quot;description&quot;</span>: <span class=str>&quot;Any special wish&quot;</span>, <span class=key>&quot;required&quot;</span>: <span class=kw>false</span> }
+  ]
+},
+<span class=key>&quot;progress&quot;</span>: <span class=str>&quot;{ f&#x27;Looking for {result.cabin} flights to {result.city}&#x27; }&quot;</span></code></pre></figure>
+
+<ul>
+  <li>For the request "Book me business class from Oslo to Paris, window seat please", the agent does not pause. The result is <code>{'city': 'Paris', 'cabin': 'business', 'note': 'window seat'}</code>.</li>
+  <li>For the request "I want to fly to Paris", the agent pauses and asks for <code>cabin</code> and <code>note</code>. It keeps <code>city</code>.</li>
+</ul>
+
+<h3 id="what-the-llm-reads">What the LLM reads</h3>
+<ul>
+  <li>The LLM is given one field for each input, built from the input's label, description and options. It is told to pass a value only when the text states it, and not to guess.</li>
+  <li>The text it reads is the user text of the prompt named in <code>prompt</code>. Without a prompt, or when the prompt's user text is empty, the text is the request. When both are empty, the command makes no LLM call.</li>
+  <li>The system text of the named prompt is sent as the system text. Describe the values there when an input's description is too short for it: a description is limited to 80 characters and is shown to the user as help text.</li>
+  <li>The history kept under the prompt is sent with the call. The call itself is not added to that history. See <a href="../agent-definition/prompts.html">Prompts</a>.</li>
+  <li><code>profile</code> and <code>prompt</code> are names written out, not expressions. A <code>prompt</code> without a <code>profile</code> fails validation.</li>
+</ul>
+
+<h3 id="which-values-are-kept">Which values are kept</h3>
+<ul>
+  <li>For a <code>str</code> or <code>text</code> input: a text that is not empty.</li>
+  <li>For a <code>chooseOne</code> input: a text that is one of the options.</li>
+  <li>For a <code>chooseMany</code> input: a list that holds only options. One value outside the options drops the whole list.</li>
+  <li>A <code>password</code> input and a hidden input are never read from the text.</li>
+  <li>An input with a <code>default</code>, for which the LLM found nothing, takes its default.</li>
+</ul>
+<p>An input whose value is not kept counts as an input without a value.</p>
+
+<h2 id="when-the-agent-pauses">When the agent pauses</h2>
+<p>The <code>required</code> field of an input decides this. It is true unless the input sets it to false.</p>
+<ul>
+  <li>The command pauses when a required input has no value. When every required input has a value, the agent continues without a pause. A command whose inputs are all not required never pauses.</li>
+  <li>When the command pauses, the user is shown every input that still has no value, required or not. Inputs that already have a value are not shown.</li>
+  <li>Values that were found or answered are kept across the pause. The LLM is not called again when the user answers.</li>
+  <li>The command asks again by itself while a required input has no value, so an agent does not wrap an <code>ask</code> in a <code>while</code> command. An empty answer to a required input is not accepted: no answer, a text that is empty or only spaces, or an empty list.</li>
+  <li>An input that is not required and is left empty is not asked for again.</li>
+  <li>A password answer is not kept across a pause. When the command asks again, the password input is shown again.</li>
+</ul>
 
 <h2 id="how-a-pause-works">How a pause works</h2>
 <figure class="fig"><svg viewBox="0 0 720 260" role="img" aria-label="Pausing on ask and resuming with the answers" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ask-pause-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--faint)"/></marker><marker id="ask-pause-arr-r" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10 z" fill="var(--faint)"/></marker></defs><rect x="20" y="40" width="110" height="50" rx="10" fill="var(--bg-soft)" stroke="var(--line)"/><text x="75.0" y="58.0" text-anchor="middle" dominant-baseline="middle" font-size="13.5" font-weight="600" fill="var(--ink)">commands</text><text x="75.0" y="76.0" text-anchor="middle" dominant-baseline="middle" font-size="11.5" fill="var(--muted)">run</text><rect x="150" y="40" width="110" height="50" rx="10" fill="var(--blue)" stroke="var(--blue)"/><text x="205.0" y="58.0" text-anchor="middle" dominant-baseline="middle" font-size="13.5" font-weight="600" fill="#ffffff">ask</text><text x="205.0" y="76.0" text-anchor="middle" dominant-baseline="middle" font-size="11.5" fill="rgba(255,255,255,.75)">pause</text><rect x="280" y="40" width="200" height="50" rx="10" fill="var(--navy)" stroke="var(--navy)"/><text x="380.0" y="58.0" text-anchor="middle" dominant-baseline="middle" font-size="13.5" font-weight="600" fill="#ffffff">position saved</text><text x="380.0" y="76.0" text-anchor="middle" dominant-baseline="middle" font-size="10.5" fill="rgba(255,255,255,.75)">with the conversation</text><path d="M130,65 L150,65" fill="none" stroke="var(--faint)" stroke-width="1.6" marker-end="url(#ask-pause-arr)"/><path d="M260,65 L280,65" fill="none" stroke="var(--faint)" stroke-width="1.6" marker-end="url(#ask-pause-arr)"/><rect x="500" y="40" width="200" height="50" rx="10" fill="var(--bg-soft)" stroke="var(--line)"/><text x="600.0" y="58.0" text-anchor="middle" dominant-baseline="middle" font-size="13.5" font-weight="600" fill="var(--ink)">UI shows a form</text><text x="600.0" y="76.0" text-anchor="middle" dominant-baseline="middle" font-size="10.5" fill="var(--muted)">user answers later</text><path d="M480,65 L500,65" fill="none" stroke="var(--faint)" stroke-width="1.6" marker-end="url(#ask-pause-arr)"/><path d="M600,90 L600,122" fill="none" stroke="var(--line)" stroke-width="1.4"/><path d="M600,122 L205,122" fill="none" stroke="var(--line)" stroke-width="1.4"/><path d="M205,122 L205,160" fill="none" stroke="var(--faint)" stroke-width="1.6" marker-end="url(#ask-pause-arr)"/><text x="402" y="138" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="500" fill="var(--muted)">the answers arrive as the next message</text><rect x="150" y="160" width="110" height="50" rx="10" fill="var(--blue)" stroke="var(--blue)"/><text x="205.0" y="178.0" text-anchor="middle" dominant-baseline="middle" font-size="13.5" font-weight="600" fill="#ffffff">ask</text><text x="205.0" y="196.0" text-anchor="middle" dominant-baseline="middle" font-size="11.5" fill="rgba(255,255,255,.75)">resumes here</text><rect x="280" y="160" width="200" height="50" rx="10" fill="var(--card)" stroke="var(--line)"/><text x="380.0" y="178.0" text-anchor="middle" dominant-baseline="middle" font-size="13.5" font-weight="600" fill="var(--ink)">result = answers</text><text x="380.0" y="196.0" text-anchor="middle" dominant-baseline="middle" font-size="10.5" fill="var(--muted)">keyed by input name</text><path d="M260,185 L280,185" fill="none" stroke="var(--faint)" stroke-width="1.6" marker-end="url(#ask-pause-arr)"/><rect x="500" y="160" width="200" height="50" rx="10" fill="var(--bg-soft)" stroke="var(--line)"/><text x="600.0" y="178.0" text-anchor="middle" dominant-baseline="middle" font-size="13.5" font-weight="600" fill="var(--ink)">rest of the agent</text><text x="600.0" y="196.0" text-anchor="middle" dominant-baseline="middle" font-size="10.5" fill="var(--muted)">variables restored</text><path d="M480,185 L500,185" fill="none" stroke="var(--faint)" stroke-width="1.6" marker-end="url(#ask-pause-arr)"/><text x="20" y="240" text-anchor="start" dominant-baseline="middle" font-size="11" font-weight="500" fill="var(--muted)">Commands before the pause are not re-executed; a function, loop or LLM tool loop in progress continues where it was.</text></svg><figcaption>Pausing on ask and resuming with the answers</figcaption></figure>
-<p>The agent's position, every function, <code>while</code> loop and tool call in progress, is saved with the conversation. The run then ends with a result that tells the client what to ask. The user's next message on the conversation carries the answers. The agent resumes at the same position, and the <code>ask</code> command returns a dict of the answers keyed by input name. Execution then continues. Inputs the user did not answer are asked for again. Hidden inputs are sent back by the client without being shown. Variables set before the pause keep their values. When several branches of a <code>parallel</code> command ask, the run pauses once, with every branch's questions.</p>
+<p>The agent's position, every function, <code>while</code> loop and tool call in progress, is saved with the conversation. The run then ends with a result that tells the client what to ask. The user's next message on the conversation carries the answers. The agent resumes at the same position, and execution continues. Hidden inputs are sent back by the client without being shown. Variables set before the pause keep their values. When several branches of a <code>parallel</code> command ask, the run pauses once, with every branch's questions.</p>
 
-<h2 id="example">Example</h2>
+<h2 id="the-result">The result</h2>
+<p>The result is a dict keyed by input name. It holds every input that the command declares, whether the value came from the request, from the user or from a default. An input without a value holds <code>None</code>.</p>
+<p>Every value is a text, and the value of a <code>chooseMany</code> input is a list of texts. Convert a value that the agent needs as a number, for example <code>int(result.qty)</code>.</p>
+
+<h2 id="asking-without-an-llm">Asking without an LLM</h2>
+<p>An <code>ask</code> command without a <code>profile</code> shows all its inputs to the user:</p>
 <figure class=code data-lang=jsonc><pre><code><span class=key>&quot;ask&quot;</span>: {
   <span class=key>&quot;message&quot;</span>: <span class=str>&quot;A few details to book the trip:&quot;</span>,
   <span class=key>&quot;inputs&quot;</span>: [
     { <span class=key>&quot;name&quot;</span>: <span class=str>&quot;departure&quot;</span>, <span class=key>&quot;type&quot;</span>: <span class=str>&quot;str&quot;</span>, <span class=key>&quot;label&quot;</span>: <span class=str>&quot;Departure city&quot;</span> },
     { <span class=key>&quot;name&quot;</span>: <span class=str>&quot;seat&quot;</span>, <span class=key>&quot;type&quot;</span>: <span class=str>&quot;chooseOne&quot;</span>, <span class=key>&quot;label&quot;</span>: <span class=str>&quot;Seat&quot;</span>,
       <span class=key>&quot;options&quot;</span>: [<span class=str>&quot;aisle&quot;</span>, <span class=str>&quot;window&quot;</span>], <span class=key>&quot;default&quot;</span>: <span class=str>&quot;aisle&quot;</span> },
-    { <span class=key>&quot;name&quot;</span>: <span class=str>&quot;notes&quot;</span>, <span class=key>&quot;type&quot;</span>: <span class=str>&quot;text&quot;</span>, <span class=key>&quot;label&quot;</span>: <span class=str>&quot;Anything else&quot;</span>, <span class=key>&quot;description&quot;</span>: <span class=str>&quot;Optional&quot;</span> }
+    { <span class=key>&quot;name&quot;</span>: <span class=str>&quot;notes&quot;</span>, <span class=key>&quot;type&quot;</span>: <span class=str>&quot;text&quot;</span>, <span class=key>&quot;label&quot;</span>: <span class=str>&quot;Anything else&quot;</span>, <span class=key>&quot;required&quot;</span>: <span class=kw>false</span> }
   ]
 },
 <span class=key>&quot;var&quot;</span>: { <span class=key>&quot;answers&quot;</span>: <span class=str>&quot;{ result }&quot;</span> },
 <span class=key>&quot;progress&quot;</span>: <span class=str>&quot;{ f&#x27;Booking from {answers.departure}, {answers.seat} seat&#x27; }&quot;</span></code></pre></figure>
 
+<h2 id="errors-and-limits">Errors and limits</h2>
+<ul>
+  <li>A failed LLM call is an error of the command. With an <code>onError</code> block on the <code>ask</code>, the block runs with <code>exc</code> set, the command sets no result, and the agent continues with the next command. Without one, the error is handled like any other command error; see <a href="../agent-execution/error-handling.html">Error handling</a>.</li>
+  <li>The LLM call counts against the agent's <a href="../runtime/time-and-cost-bounds.html">LLM cost limit</a>. The <code>beforeLlmCall</code> and <code>afterLlmCall</code> hooks run for it, and the retries of the profile apply. The call has a time limit of 60 seconds.</li>
+  <li>A profile that turns on Anthropic's extended thinking cannot be used by an <code>ask</code>.</li>
+</ul>
+
 <h2 id="rules">Rules</h2>
 <ul>
   <li>An input cannot be named <code>request</code>.</li>
-  <li><code>ask</code> is not allowed inside a <code>for</code> block or in error handling, nor in any function called from those places. The agent fails validation.</li>
+  <li><code>ask</code> is not allowed inside a <code>for</code> block or in error handling, nor in any function called from those places, with or without a <code>profile</code>. The agent fails validation.</li>
   <li><code>ask</code> is allowed in a function run by <a href="parallel.html#asking-from-a-branch"><code>parallel</code></a>. The command waits for every branch, sends the questions of all the paused branches together, and resumes each branch with its own answers.</li>
   <li><code>ask</code> is allowed inside a function that the LLM calls as a tool. The tool loop resumes where the agent paused.</li>
   <li>Values typed as <code>password</code> are masked in the UI but are ordinary strings to the agent. Keep them out of agent and conversation variables.</li>
@@ -104,7 +168,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../commands/memory.html'><small>Previous</small>memory</a><a class=next href='../commands/output.html'><small>Next</small>output</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#fields'>Fields</a></li><li class=l2><a href='#how-a-pause-works'>How a pause works</a></li><li class=l2><a href='#example'>Example</a></li><li class=l2><a href='#rules'>Rules</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#fields'>Fields</a></li><li class=l2><a href='#taking-values-from-the-request'>Taking values from the request</a></li><li class=l3><a href='#what-the-llm-reads'>What the LLM reads</a></li><li class=l3><a href='#which-values-are-kept'>Which values are kept</a></li><li class=l2><a href='#when-the-agent-pauses'>When the agent pauses</a></li><li class=l2><a href='#how-a-pause-works'>How a pause works</a></li><li class=l2><a href='#the-result'>The result</a></li><li class=l2><a href='#asking-without-an-llm'>Asking without an LLM</a></li><li class=l2><a href='#errors-and-limits'>Errors and limits</a></li><li class=l2><a href='#rules'>Rules</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

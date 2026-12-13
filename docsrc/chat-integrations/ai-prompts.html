@@ -78,12 +78,14 @@ ASKING THE PERSON FOR INPUT
       { "<key>": { "message": "shown above the fields",
                    "inputs": [ { "name": "...", "type": "...", "label": "...",
                                  "description": "...", "options": [], "default": null,
-                                 "hidden": false } ] } }
+                                 "hidden": false, "required": true } ] } }
   The key is "ask_" for an ordinary ask. When the agent asked from several
   parallel branches there is one block per branch, keyed by the branch name;
   a value whose "inputs" is not a list is a nested group of blocks.
   type is one of str, password, text, chooseOne, chooseMany.
   A hidden input is not shown to the person. Send it back unchanged.
+  Mark an input whose "required" is true. An empty answer to a required input
+  brings the ask back, with the inputs that still have no value.
   Show each block as its own form section. Collect the answers and call
   execAgent again with the same convid and inputs set to
   { "<key>": { "<name>": "<answer>", ... }, ... } using the same keys.

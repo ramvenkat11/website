@@ -15,6 +15,8 @@
 "llm": { "profile": "openai_mini", "prompt": "orders", "functions": ["getOrder"], "streamOutput": true }
 </x-code>
 
+<p>An <a href="../commands/ask.html"><code>ask</code></a> command with an LLM profile can also name a prompt. The command reads values from the prompt's user text, sends its system text and its history, and does not add its call to the history.</p>
+
 <h2>Fields</h2>
 <!--fields:model:AgentPromptModel-->
 <p>A prompt needs a system text, a user text, or both. An <code>llm</code> command needs a user text, with one exception; see <a href="#what-stays-in-the-history">What stays in the history</a>. A prompt name follows the same rules as other names in an agent: a letter first, then letters, digits and underscores, ending with a letter or a digit, so a name is at least two characters long. The number of prompts in an agent and the length of each text are limited. See <a href="../support-licensing/account-limits.html">Account limits</a>.</p>

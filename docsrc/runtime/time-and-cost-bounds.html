@@ -10,7 +10,7 @@
 
 <h2>LLM cost limit</h2>
 <p>The LLM cost limit is the most one run may spend on LLM calls, in US dollars, an amount above zero. After every LLM call the agent server prices the call from its token counts and the per-million-token prices in the <a href="../profiles/llm-profiles.html">LLM profile</a>, and adds the amount to the run's total.</p>
-<p>Once the total exceeds the limit, the run stops with the result code <code>errorInAgent</code>, and the user is told that the request reached the LLM cost limit set for the agent. The stop cannot be caught by <code>onError</code>, and it applies inside tool calls and <code>parallel</code> branches. Retries count toward the total.</p>
+<p>Once the total exceeds the limit, the run stops with the result code <code>errorInAgent</code>, and the user is told that the request reached the LLM cost limit set for the agent. The stop cannot be caught by <code>onError</code>, and it applies inside tool calls and <code>parallel</code> branches. Retries count toward the total, and so does the LLM call of an <a href="../commands/ask.html"><code>ask</code></a> command that reads values from the request.</p>
 <p>The limit is checked after a call, so the call that crosses the limit is completed and paid for. A profile with no prices adds nothing to the total, so give every LLM profile its prices.</p>
 
 <h2>What one run is</h2>

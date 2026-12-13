@@ -69,6 +69,15 @@ This agent answers questions about orders. Its function getOrder looks up one or
 [figure: An agent with a tool, with six notes]
 
 
+## An agent takes its values from the request
+
+An agent receives its request as one plain-language string. The `ask` command takes the values that the agent needs from the request, and asks the user only for what the request did not say.
+
+[figure: A complete agent with four notes]
+
+For the request “Book me business class from Oslo to Paris, window seat please”, the agent does not pause: the city, the cabin and the note are all in the request. For “I want to fly to Paris”, the agent keeps the city, pauses, and asks for the cabin and the note. When the user answers, the agent resumes at the same command. The `ask` command page explains what is read and when the agent pauses.
+
+
 ## Systems and prompts are defined outside the agent code
 
 An agent names the systems it calls and the prompts it sends. The connection details are in platform-wide profiles, and the text of each prompt is kept with the agent, outside its code. In Tactet, a prompt also keeps the message history of its exchange with the LLM. This agent lists a user’s open IT tickets and has an LLM say where each one stands.

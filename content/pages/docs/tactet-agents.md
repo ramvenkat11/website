@@ -35,6 +35,8 @@ Focused does not mean small. A focused agent can have many steps, call several s
 - **Part reorder**: compares the stock of a part with its reorder point and creates a purchase order with an approved supplier.
 - **Support ticket summary**: retrieves a customer's open tickets and summarizes the state of each.
 
+An agent takes such values from the request with the `ask` command, and asks the user only for what the request did not say.
+
 ### An agent that is too broad
 
 A "finance assistant" names a department, not a task. It is published instead as separate agents, such as invoice status, expense filing and purchase order approval. Each of them can be described, limited and matched on its own.
