@@ -73,7 +73,7 @@
 <h2 id="how-the-limits-are-checked">How the limits are checked</h2>
 <p>The limits are checked while the agent runs. The settings table below also holds two runtime settings: <em>yield loops after</em> and the stream heartbeat.</p>
 <ul>
-  <li><strong>Loop iterations.</strong> <em>Max loop iterations</em> is the most iterations a <code>for</code> or <code>while</code> loop may run. The default is 1,000,000. A loop that goes over the limit stops the agent with an error. A <code>for</code> loop can set a smaller number in its own <code>maxIterations</code>: the loop then processes only the first that many items, and the agent carries on. A <code>maxIterations</code> above the limit does not raise it.</li>
+  <li><strong>Loop iterations.</strong> <em>Max loop iterations</em> is the most iterations a <code>for</code> or <code>while</code> loop may run. The default is 1,000,000. A loop that goes over the limit stops the agent with an error. A <code>for</code> loop can set a smaller number in its own <code>maxIterations</code>: the loop then processes only the first that many items, and the agent continues. A <code>maxIterations</code> above the limit does not raise it.</li>
   <li><strong>Yield loops after.</strong> A loop pauses after this many iterations to check whether the agent has exceeded its maximum runtime. The agent's <a href="time-and-cost-bounds.html">time limit</a> is the main guard against a long loop, and the iteration limit is a backstop.</li>
   <li><strong>Database rows.</strong> A <code>db</code> command that returns more rows than the row limit fails.</li>
   <li><strong>Stream heartbeat.</strong> How often a streamed response sends a keep-alive line.</li>

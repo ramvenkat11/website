@@ -6,7 +6,7 @@ Choosing the right agent is the weak point of every agent harness, and the choic
 
 Search returns up to three agents, with the best match first, in under a second. It matches by meaning: a request and a description do not need to share any words, or even a language. A user is offered only the agents that the user’s groups allow.
 
-[figure, moved here from the home page on 2026-12-13: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 97.2%, 96.2%, 90.7%. Row "Top-1 accuracy": 89.0%, 89.8%, 76.5%. Row "Top-1 with reranking": 96.1%, 94.1%, 87.7%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
+[figure, moved here from the home page on 2026-12-13: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Pay stubs, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 97.2%, 96.2%, 90.7%. Row "Top-1 accuracy": 89.0%, 89.8%, 76.5%. Row "Top-1 with reranking": 96.1%, 94.1%, 87.7%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
 The figure shows a request that finds one agent among many. Under it are the results of our tests with 100, 1,000 and 10,000 agents. Recall is how often the right agent is among those returned, and top-1 accuracy is how often it comes first. Search quality has the full results, and The selection problem explains why the methods that agent harnesses use today do not reach these numbers.
 

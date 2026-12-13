@@ -17,7 +17,7 @@ Both methods fail as the number of tools, skills or agents grows. The next two s
 
 Keyword search matches words rather than interpreting meaning, context, or intent. It can miss relevant results that use synonyms, paraphrases, or related concepts, and return irrelevant results when a word has multiple meanings. For conceptual or natural-language queries, it often has lower recall than semantic search.
 
-A request and a description are both short, and they often share no words. A user asks "Why did I get less money in March?", and the agent that answers is described as showing payslips and deductions. A search on words finds nothing in common between the two.
+A request and a description are both short, and they often share no words. A user asks "Why did I get less money in March?", and the agent that answers is described as showing pay stubs and deductions. A search on words finds nothing in common between the two.
 
 In a harness, the model writes the pattern or the query. The model has to guess the words that the author of each tool used. When it guesses differently, the tool is not found, and the model does not learn that the tool exists.
 

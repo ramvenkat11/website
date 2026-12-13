@@ -1,35 +1,46 @@
-IN ONE LINE
+Replace two agents in the live demo account with the two agents below. They are
+the example on the website's home page, so the demo must reproduce it exactly.
+All data is mock data, as for the other demo agents.
 
-Thousands of AI agents that work as one.
+Agent 1
+  Title: Travel desk
+  Description: Arranges flights and hotels for work travel, within company policy.
+  Behavior: from the request it takes the day and the city, picks flight UA1191
+  and one hotel night, and asks before booking:
+    "UA1191 and one hotel night come to $1,240. Book it?"
+  with two choices, Book and Hold (an ask command). On Book it answers "Booked."
+  On Hold it holds the booking and says so.
+  It stores the trip (city: New York, amount: 1240, flight: UA1191) in a
+  conversation variable, conv.trip, for later agents.
 
+Agent 2
+  Title: Expenses
+  Description: Files an expense report and sends it to the manager for approval.
+  Behavior: reads conv.trip from the conversation, files the expense report, and
+  answers:
+    "Filed $1,240 for the New York trip. Sent to your manager."
+  The request never states the amount or the city. If conv.trip is missing, it
+  asks which trip to file.
 
-IN A SHORT PARAGRAPH
+Both agents use the standard prompt name, chat, with the conversation scope.
 
-A general agent with a list of tools stops choosing well long before the list reaches hundreds. A multi-agent framework needs its agents wired together, and each new agent changes the wiring.
+The two requests, in one conversation, in this order:
+  1. Book my trip for Tuesday's meeting in New York
+  2. Now get it paid back.
 
-Each Tactet agent does a single task from a single request, written in plain language. Search finds the right agent for each request with high accuracy. Agents build on each other in a conversation or from a harness.
+Requirements
+  - Request 1 must return Travel desk as the first match, and request 2 must
+    return Expenses as the first match, among all 200 demo agents. A single
+    match is best. Run each request several times and report the matches.
+  - A request shares no keyword with the title or the description of its agent.
+    Keep the titles and descriptions above as written. If a request does not
+    match first, report it; do not change the wording yourself.
+  - Tell me which two existing demo agents you replaced, and check that no other
+    demo agent now competes for these two requests.
 
-Nothing is prewired, so your agents add up organically. Build them one at a time, and use them as one system, whether you have ten or thousands.
-
-
-THE CONTRAST
-
-One agent, many tools
-  Agents come together by: an LLM choosing from a list
-  As agents are added: choosing fails long before hundreds
-
-Multi-agent framework
-  Agents come together by: wiring by a developer
-  As agents are added: the wiring changes each time
-
-Tactet
-  Agents come together by: search and the conversation
-  As agents are added: the system only gets larger
-
-
-THE FOUR IDEAS
-
-1. The wall: other approaches fail or need rewiring as agents multiply.
-2. Alone: each Tactet agent does a single task from a single plain-language request.
-3. Unwired: search and the conversation connect agents at run time.
-4. Adds up: build one at a time, use as one system.
+American usage
+  - Rename the demo agent titled "Payslips" to "Pay stubs", and change
+    "payslip" to "pay stub" in its description and answers. Check that the
+    request "Why did I get less money in March?" still returns it first.
+  - Report any other demo agent whose title, description or answers use
+    British words or spellings.

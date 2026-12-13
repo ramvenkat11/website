@@ -106,7 +106,7 @@ CONNECTING A PERSON  (run once per person, no password is ever handled by the bo
               &quot;status&quot;: &quot;pending&quot; | &quot;approved&quot; | &quot;denied&quot; | &quot;expired&quot;,
               &quot;token&quot;: &quot;...&quot;, &quot;tokenType&quot;: &quot;Bearer&quot;, &quot;expiresIn&quot;: 31536000,
               &quot;userEmail&quot;: &quot;...&quot;, &quot;userName&quot;: &quot;...&quot; }
-     token is set only when status is approved, and only once. Store it against the
+     token is set only when status is approved, and only once. Store it under the
      person&#x27;s chat-application user id. Stop polling on denied or expired.
 
 FINDING AN AGENT
@@ -171,7 +171,7 @@ RULES YOU MUST FOLLOW
   - Keep your own record of which chat thread belongs to which convid. Tactet holds no
     link to the chat application.
   - When execAgent returns unknownConversation, forget the stored convid, start a
-    new conversation and carry on. It is not an error to report.
+    new conversation and continue. It is not an error to report.
   - Never log a token, never put one in a URL, never post one into a channel.
   - An answer is markdown. Convert it to the chat application&#x27;s own format.
   - image parts are base64. Upload them using the chat application&#x27;s file API.
@@ -212,10 +212,10 @@ RULES YOU MUST FOLLOW
 
   - Use the Bot Framework. The bot needs a public HTTPS endpoint, or a tunnel into the
     network where the agent server runs.
-  - Respond to messages in channels and in one-to-one chats.
+  - Respond to messages in channels and in one-on-one chats.
   - Key the conversation record on the Teams conversation id and the reply chain id.
   - On first use by a person, run the connect flow. Send the button as an Adaptive Card,
-    in a one-to-one chat rather than a channel.
+    in a one-on-one chat rather than a channel.
   - Acknowledge the activity at once. Keep the conversation reference, and send the answer
     as a proactive message when it arrives, or update the activity. An agent can take a
     minute, which is longer than the connector will wait, so never answer inline.

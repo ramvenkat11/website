@@ -31,8 +31,8 @@ Focused does not mean small. A focused agent can have many steps, call several s
 
 - **Vacation request**: takes the dates from the request, checks the leave balance, files the request and reports the result.
 - **Invoice status**: takes an invoice number and reports where the invoice stands in accounts payable.
-- **Expense filing for a trip**: retrieves the trip's amounts, files the claim and asks the user before submitting.
-- **Part reorder**: compares the stock of a part with its reorder point and raises a purchase order with an approved supplier.
+- **Expense filing for a trip**: retrieves the trip's amounts, files the expense report and asks the user before submitting.
+- **Part reorder**: compares the stock of a part with its reorder point and creates a purchase order with an approved supplier.
 - **Support ticket summary**: retrieves a customer's open tickets and summarizes the state of each.
 
 ### An agent that is too broad

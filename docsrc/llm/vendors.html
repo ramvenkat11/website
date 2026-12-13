@@ -36,7 +36,7 @@ $ export GEMINI_API_KEY=...        # Gemini
 <tr><td><code>model</code></td><td>The model name as the vendor writes it.</td></tr>
 <tr><td><code>pricing</code></td><td>The prices per million tokens.</td></tr>
 </tbody></table></div>
-<p>Every field is described in <a href="../profiles/llm-profiles.html">LLM profiles</a>. An agent changes model by naming a different profile. Nothing in the agent changes.</p>
+<p>Every field is described in <a href="../profiles/llm-profiles.html">LLM profiles</a>. An agent changes its model by naming a different profile. Nothing in the agent changes.</p>
 
 <h2>Models you host: Ollama, vLLM and SGLang</h2>
 <p>The <code>ollama</code>, <code>vllm</code> and <code>sglang</code> adapters connect to open models on your own hardware, served by <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>, <a href="https://docs.vllm.ai/en/latest/" target="_blank" rel="noopener">vLLM</a> or <a href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener">SGLang</a>. All three call the model server's OpenAI-compatible Responses API at <code>/v1/responses</code>. The seeded profiles expect the model server on the agent server's machine at its default port; for any other setup, create a profile under <strong>Profiles &gt; LLM</strong> and set:</p>

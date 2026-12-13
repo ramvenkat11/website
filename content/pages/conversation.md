@@ -31,7 +31,7 @@ conversation (the default). One history for the whole conversation, shared by ev
 
 agent. The agent’s own history for the whole conversation. Other agents in the same conversation cannot see it.
 
-local. A history for one run, empty at the start of every run. Use it for one-off tasks, such as classifying or summarizing, where earlier runs should not affect the answer.
+local. A history for one run, empty at the start of every run. Use it for one-time tasks, such as classifying or summarizing, where earlier runs should not affect the answer.
 
 Each prompt has a name, and that name connects agents. A second agent continues the first agent’s exchange only when its prompt has the same name and uses the conversation scope. A prompt with a different name starts its own history. Prompts explains how prompts are written and evaluated.
 

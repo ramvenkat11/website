@@ -16,7 +16,7 @@
   <li>Enter a <strong>validation request</strong>: a typical request a user would make to this agent. The request is saved with the draft.</li>
   <li>Select <strong>Validate/Trace</strong>, or press Ctrl+Enter (&#8984;&#9166; on a Mac). Unsaved changes are saved first.</li>
 </ol>
-<p>While the run is under way, the Validate tab reads <strong>Validating</strong>, and <strong>Stop</strong> appears beside it in the output panel. Stopping ends the run, and nothing from the run is saved. The Build with AI tab is locked until the run finishes, so its result is always in view.</p>
+<p>While the run is underway, the Validate tab reads <strong>Validating</strong>, and <strong>Stop</strong> appears beside it in the output panel. Stopping ends the run, and nothing from the run is saved. The Build with AI tab is locked until the run finishes, so its result is always in view.</p>
 
 <h3>Follow-up requests</h3>
 <p>A user rarely makes only one request. Validation lets you test the follow-ups too, in the conversation your validation run started. Every draft has its own validation conversation, separate from anyone's searches. It holds what the agent carried over between turns, such as its <code>agent.</code> and <code>conv.</code> variables, as a user's conversation would.</p>
@@ -62,12 +62,12 @@
 
 <h2>The validation output</h2>
 <p>Below the errors, the <strong>Validation output</strong> console lists the run step by step. Each line shows how long after the start it happened, what happened, and, when the line belongs to a command, where in the agent the command is. Select that location to jump to the command in the editor.</p>
-<p>A traced run mixes very different kinds of line, and the payloads are usually the largest part. The filters above the console hide a kind of line and show it again.</p>
+<p>A traced run mixes very different kinds of lines, and the payloads are usually the largest part. The filters above the console hide a kind of line and show it again.</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Filter</th><th>What it shows</th></tr></thead>
 <tbody>
 <tr><td>Agent output</td><td>What the agent produced: the output a user would see.</td></tr>
-<tr><td>Progress</td><td>Progress notes sent while the run is under way.</td></tr>
+<tr><td>Progress</td><td>Progress notes sent while the run is underway.</td></tr>
 <tr><td>Agent trace</td><td>The agent author's own notes, written with the <code>trace</code> command.</td></tr>
 <tr><td>Flow</td><td>Command and function boundaries, <code>if</code> and loop conditions, <code>break</code> and <code>continue</code> when they fire, <code>end</code>, and the definition checks.</td></tr>
 <tr><td>Input</td><td>What each command was called with: the LLM request, the prompt's name, scope and text, API URL and headers, SQL, a function's arguments, and the fields an <code>ask</code> presented.</td></tr>
@@ -83,7 +83,7 @@
 </ul>
 <p><strong>Clear</strong> empties the console and removes the errors shown for the last run. It does not change whether the draft is validated: if the last run failed, the Validate tab goes back to showing the stored status. Validation runs are your own testing and are not counted in the reports.</p>
 <h3>Sensitive values are masked</h3>
-<p>A trace masks credentials and nothing else. Ordinary values stay visible: counts, statuses, page tokens, IDs and prose. Four kinds of value are masked.</p>
+<p>A trace masks credentials and nothing else. Ordinary values stay visible: counts, statuses, page tokens, IDs and prose. Four kinds of values are masked.</p>
 <ul>
   <li><strong>The run's own secrets.</strong> Any value the agent read with <code>sys.secret[...]</code> is replaced wherever it appears in the trace. That covers API, LLM, database and MCP calls, function arguments and results, <code>var</code>, <code>return</code>, <code>end</code>, <code>fail</code>, <code>ask</code> answers, <code>parallel</code> results, and the agent's own <code>trace</code> command.</li>
   <li><strong>Values under a credential name.</strong> Examples are <code>password</code>, <code>api_key</code>, <code>client_secret</code>, <code>Authorization</code>, <code>x-api-key</code>, <code>session_id</code>, <code>refresh_token</code>, <code>cookie</code>, <code>signature</code>, and recovery and MFA codes. An ordinary name that only contains one of those words stays visible: <code>token_count</code>, <code>page_token</code>, <code>progressToken</code>, <code>idempotency_key</code>, <code>thoughtSignature</code>, <code>password_last_changed</code>. A value under the bare name <code>key</code> is masked only when the value looks like a credential.</li>

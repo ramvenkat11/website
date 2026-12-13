@@ -22,7 +22,7 @@ Tactet also delivers turnkey solutions on the platform. You describe the tasks y
 3. Build and validation. We build the agents and validate each one against your systems.
 4. Deployment. We set up the agent servers in your environment, the connections to your LLMs, APIs and databases, the guardrails, user access, and the clients your users work in, such as the browser, Slack or Claude Code.
 5. Other work. If the project needs other frameworks or custom development outside our product, we bring in other consultants, with your prior approval.
-6. Handover. When the project ends, your team has a working system and knows how to maintain and extend it. We can keep looking after the agents, for a short time or for the long term.
+6. Handover. When the project ends, your team has a working system and knows how to maintain and extend it. We can keep supporting the agents, for a short time or for the long term.
 
 
 ### What you can expect

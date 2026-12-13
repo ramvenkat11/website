@@ -156,7 +156,7 @@
 <tr><td><code>local</code></td><td>A history for one run only. It starts empty on every run, survives an <code>ask</code> and resume within that run, and is shared by every function in the run that uses the prompt.</td></tr>
 </tbody></table></div>
 <ul>
-  <li>Use <code>local</code> for one-off tasks inside a run, such as classifying, extracting or summarizing, where earlier runs should not influence the answer.</li>
+  <li>Use <code>local</code> for one-time tasks inside a run, such as classifying, extracting or summarizing, where earlier runs should not influence the answer.</li>
   <li>Use <code>agent</code> when the agent should remember its own exchanges with the user but not mix them with other agents'.</li>
   <li>Use <code>conversation</code> when several agents take turns in one conversation and should share context.</li>
 </ul>
@@ -169,7 +169,7 @@
 
 <h2 id="sharing-a-history-between-agents">Sharing a history between agents</h2>
 <p>A conversation can move from one agent to another, as it does when a follow-up search matches a different agent. Nothing links the two agents. What connects them is the prompt name: the second agent continues the first agent's exchange only when it has a prompt with the same name and the <code>conversation</code> scope. A prompt with another name starts a history of its own, and the model behind it knows nothing of what was said before.</p>
-<p>Agents in an account are written by different developers at different times, so the name has to be agreed in advance. Choose one standard prompt name for the account, such as <code>chat</code>, and give every agent that should see the earlier exchange a prompt with that name and the <code>conversation</code> scope. An agent that should not share, because its exchange is private to it or is a one-off task, uses another name with the <code>agent</code> or <code>local</code> scope.</p>
+<p>Agents in an account are written by different developers at different times, so the name has to be agreed on in advance. Choose one standard prompt name for the account, such as <code>chat</code>, and give every agent that should see the earlier exchange a prompt with that name and the <code>conversation</code> scope. An agent that should not share, because its exchange is private to it or is a one-time task, uses another name with the <code>agent</code> or <code>local</code> scope.</p>
 <p>When the second agent's prompt has a system text, that text replaces the first agent's at the second agent's first <code>llm</code> call, so each agent gives the model its own instructions while the history of user turns and answers continues. The history holds what was asked and answered, not the tool calls in between; see <a href="#what-stays-in-the-history">What stays in the history</a>.</p>
 <p>The history is one of two things a later agent inherits. The other is the conversation variables, <code>conv.</code>, which any agent in the conversation can set and read. See <a href="../agent-execution/building-on-each-other.html">Agents building on each other</a>.</p>
 

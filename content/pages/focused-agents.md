@@ -126,9 +126,9 @@ Focused does not mean small. An agent can have many steps and still have one out
 
 **Invoice status.** Reports where a supplier’s invoice stands in accounts payable.
 
-**Expense filing for a trip.** Retrieves the trip’s amounts, files the claim and asks the user before submitting.
+**Expense filing for a trip.** Retrieves the trip’s amounts, files the expense report and asks the user before submitting.
 
-**Part reorder.** Compares the stock of a part with its reorder point and raises a purchase order.
+**Part reorder.** Compares the stock of a part with its reorder point and creates a purchase order.
 
 
 ## Requests with several parts
