@@ -5056,3 +5056,6 @@ Ram: the "Yes." was not obvious; use the earlier hero image (commit de05db3: que
 ## 2026-12-12 Hero box: three trial versions of "Focused agents" plus the definition
 Ram wants the middle box to say "Focused agents" and the definition, inside the box. Made three trial pages in the scratchpad (hero-option-a/b/c.html, not in the project): a = full sentence, b = two short sentences, c = two ticked lines. Rendered at 1280, 700, 375, 320 light and dark, overflow 0. html/index.html not changed for this. Next: Ram picks one.
 - The three hero box options are also in one page, scratchpad hero-options.html (A, B, C stacked), as Ram asked.
+
+## 2026-12-12 Hero box: "Focused agents" and the definition (option A, without "in plain language")
+Ram chose option A and dropped "in plain language". html/index.html hero box label: bold "Focused agents" and under it "Each does a single task and takes a single request." (.as-agents-lbl b, .as-def in styles.css). aria-label and content/pages/index.md updated. Nine widths light and dark, overflow 0. Local only.
