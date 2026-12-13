@@ -5067,3 +5067,4 @@ html/focused-agents.html lead, meta description and og:description now start "A 
 
 ## 2026-12-12 Differentiating value, written to content/ui.txt for Ram to edit
 Agreed with Ram: the differentiating value is that thousands of separate AI agents work as one system with nothing wired between them (others: an LLM choosing from a tool list fails long before hundreds; multi-agent frameworks need wiring that changes with each agent). One line, short paragraph, contrast and four ideas written to content/ui.txt (the file was empty) at his request. Next: he edits it; then we work out how to place it in the hero. Hero line 3 is still unchanged.
+- content/ui.txt: Ram edited the short paragraph ("with high accuracy", "in a conversation or from a harness", "Nothing is prewired"); last paragraph now "Nothing is prewired, so your agents add up organically. Build them one at a time, and use them as one system, whether you have ten or thousands." Next: place it in the hero.
