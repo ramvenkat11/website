@@ -12,17 +12,19 @@ An LLM cannot pick the right tool from a list of hundreds. Tactet's search finds
 
 [figure: one scale with two lanes. The scale is "Number of tools or agents": 50, 100, 1,000, 10,000.
 Lane "One agent, many tools" ("An LLM picks from a list"): a solid bar up to 50, then a broken red line to the end, with the label "Picking degrades past 30 to 50 tools".
-Lane "Tactet agents" ("Search finds the agent"): a solid blue bar across the whole scale, with 98–99% at 50, 97–99% at 100, 96% at 1,000 and 91% at 10,000.]
+Lane "Tactet agents" ("Search finds the right agent"): a solid blue bar across the whole scale, with 98–99% at 50, 97–99% at 100, 96% at 1,000 and 91% at 10,000.]
 
-Share of requests for which the right agent is found. Sources: [Anthropic's documentation] and [our search tests].
+Sources: [Anthropic's documentation] and [our search tests].
 
 [two buttons under the figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
 ## How it works
 
-A focused agent does a single task from a single request, written in plain language. Search finds the right agent for each request, and agents build on each other in chat or a harness.
+A developer builds each focused agent to do a single task from a single request, written in plain language, and describes what the agent does.
+For each request, search uses those descriptions to find the right agent, so no one has to know which agent to ask.
+Agents build on each other in chat or a harness: a follow-up request can go to a different agent, which already knows what was said before.
 
-[an ordinary subtitle under the heading]
+[an ordinary subtitle under the heading, as three separate lines]
 
 [figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Focused agents".
 Left arrows: "Build, validate, publish agents" and "Describe what each agent does" (Inventory: Reports stock levels by product and site. Purchase orders: Raises a PO with an approved vendor.)
