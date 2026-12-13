@@ -6,13 +6,15 @@ Choosing the right agent is the weak point of every agent harness, and the choic
 
 Search returns up to three agents, with the best match first, in under a second. It matches by meaning: a request and a description do not need to share any words, or even a language. A user is offered only the agents that the user’s groups allow.
 
-Search is tested with up to 10,000 agents. With 1,000 agents, the right agent is among those returned for 96.2% of requests, and it comes first for 89.8%. With 10,000 agents, it is among those returned for 90.7%, and it comes first for 76.5%. Search quality has the full results, and The selection problem explains why the methods that agent harnesses use today do not reach these numbers.
+[figure, moved here from the home page on 2026-12-13: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 97.2%, 96.2%, 90.7%. Row "Top-1 accuracy": 89.0%, 89.8%, 76.5%. Row "Top-1 with reranking": 96.1%, 94.1%, 87.7%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
+
+The figure shows a request that finds one agent among many. Under it are the results of our tests with 100, 1,000 and 10,000 agents. Recall is how often the right agent is among those returned, and top-1 accuracy is how often it comes first. Search quality has the full results, and The selection problem explains why the methods that agent harnesses use today do not reach these numbers.
 
 ## Reranking puts the right agent first more often
 
 Reranking is an option, and it is off by default. When search returns two or three agents, a reranking model compares the request with the title and the description of each one, and moves the best match to first place.
 
-With reranking, the right agent comes first for 94.1% of requests with 1,000 agents, against 89.8% without it. With 10,000 agents, it comes first for 87.7%, against 76.5%. Reranking only changes the order, so the right agent is among those returned exactly as often as before.
+The last row of the figure shows the effect. With 1,000 agents, the right agent comes first for 94.1% of requests, against 89.8% without reranking. Reranking only changes the order, so recall stays the same.
 
 Reranking adds about 0.15 seconds to a typical search. It sends the request, with the titles and descriptions of the agents found, to another company; see Data privacy. Search settings shows how to turn it on.
 
@@ -65,3 +67,5 @@ The search section of the documentation covers how matching works, describing an
 > NOTE, NOT ON THE PAGE. Links intended: Search quality (docs/search/search-quality.html), Search settings (docs/search/search-settings.html); existing links on the kept text stay.
 >
 > NOTE, NOT ON THE PAGE. 2026-12-09 (Ram: "search page must include reranking section… rewrite this page"): new lead that starts from the selection problem; top-1 figures added to "What search returns"; new section "Reranking puts the right agent first more often" (figures from Search quality: 94.1/89.8 at 1,000, 87.7/76.5 at 10,000; 0.15 s); the title paragraph says the title matters less with reranking; "How it works" mentions the second model. The description section, the demo and "Where to read more" are unchanged. Jev is not named (only Data privacy names it).
+>
+> NOTE, NOT ON THE PAGE. 2026-12-13 (Ram): the search figure moved here from the home page, into "What search returns". The two paragraphs that listed the same numbers in words were rewritten by Claude to explain the figure instead (what recall and top-1 accuracy mean; one reranking pair kept).

@@ -72,12 +72,12 @@
         <h1 class="hv-title">Thousands of AI agents that work as&nbsp;one</h1>
         <p class="hv-lead">An LLM cannot pick the right tool from a list of hundreds. Tactet&rsquo;s search finds the right agent among&nbsp;thousands.</p>
       </div>
-      <div class="sc" role="img" aria-label="How well the right tool or agent is found as their number grows from 50 to 10,000. One agent with many tools, where an LLM picks from a list: picking degrades past 30 to 50 tools. Tactet agents, where search finds the agent: the right agent is found for 98 to 99 percent of requests among 50 agents, 97 to 99 percent among 100, 96 percent among 1,000 and 91 percent among 10,000.">
+      <div class="sc" role="img" aria-label="How well the right tool or agent is found as their number grows from 50 to 10,000. One agent with many tools, where an LLM picks from a list: picking degrades past 30 to 50 tools. Tactet agents, where search puts the right agent first in under a second: the right agent comes first for 97 to 98 percent of requests among 50 agents, 96 percent among 100, 94 percent among 1,000 and 88 percent among 10,000.">
         <div class="sc-row sc-axis"><div class="sc-name"><span>Number of tools or agents</span></div><div class="sc-tick">50</div><div class="sc-tick">100</div><div class="sc-tick">1,000</div><div class="sc-tick">10,000</div></div>
-        <div class="sc-row"><div class="sc-name"><b>One agent, many tools</b><span>An LLM picks from a list</span></div><div class="sc-cell"><div class="sc-bar"></div><span class="sc-val">&nbsp;</span></div><div class="sc-fail"><div class="sc-bar is-off"></div><span class="sc-val is-bad">Picking degrades past 30 to 50&nbsp;tools</span></div></div>
-        <div class="sc-row sc-us"><div class="sc-name"><b>Tactet agents</b><span>Search finds the right agent</span></div><div class="sc-cell"><div class="sc-bar is-on"></div><span class="sc-val">98&ndash;99%</span></div><div class="sc-cell"><div class="sc-bar is-on"></div><span class="sc-val">97&ndash;99%</span></div><div class="sc-cell"><div class="sc-bar is-on"></div><span class="sc-val">96%</span></div><div class="sc-cell"><div class="sc-bar is-on"></div><span class="sc-val">91%</span></div></div>
+        <div class="sc-row"><div class="sc-name"><b>One agent, many tools</b><span>An LLM picks</span></div><div class="sc-cell"><div class="sc-bar"></div><span class="sc-val">&nbsp;</span></div><div class="sc-fail"><div class="sc-bar is-off"></div><span class="sc-val is-bad">Picking degrades past 30 to 50&nbsp;tools</span></div></div>
+        <div class="sc-row sc-us"><div class="sc-name"><b>Tactet agents</b><span>Search picks</span><i class="sc-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>&lt;&nbsp;1&nbsp;second</i></div><div class="sc-cell"><div class="sc-bar is-on"></div><span class="sc-val">97&ndash;98%</span></div><div class="sc-cell"><div class="sc-bar is-on"></div><span class="sc-val">96%</span></div><div class="sc-cell"><div class="sc-bar is-on"></div><span class="sc-val">94%</span></div><div class="sc-cell"><div class="sc-bar is-on"></div><span class="sc-val">88%</span></div></div>
       </div>
-      <p class="sc-note">Sources: <a href="docs/search/why-search.html">Anthropic&rsquo;s documentation</a> and <a href="docs/search/search-quality.html">our search tests</a>.</p>
+      <p class="sc-note">See <a href="docs/search/why-search.html">the selection problem</a> and <a href="docs/search/search-quality.html">our search tests</a>.</p>
       <div class="hero-actions hero-cta"><a class="btn btn-blue" href="gettingstarted.html">Get started free</a><a class="btn btn-ghost" href="demo-search.html">Try the live demo</a></div>
     </div>
   </section>
@@ -85,9 +85,9 @@
     <div class="container">
       <div class="section-head center">
         <h2>How it&nbsp;works</h2>
-        <p class="hw-lines"><span>A developer builds each focused agent to do a single task from a single request, written in plain language, and describes what the agent&nbsp;does.</span> <span>For each request, search uses those descriptions to find the right agent, so no one has to know which agent to&nbsp;ask.</span> <span>Agents build on each other in chat or a harness: a follow-up request can go to a different agent, which already knows what was said&nbsp;before.</span></p>
+        <p>An agent in Tactet is <a href="focused-agents.html">focused</a>: it does a single business task from a single plain-language request. <a href="search.html">Search</a> finds the right agent for each request, using the descriptions that developers write. Agents <a href="conversation.html">build on each other</a> within a conversation, in chat or a&nbsp;harness.</p>
       </div>
-      <div class="appsrv" aria-label="Developers build, validate and publish agents, and describe what each agent does, for example Inventory, which reports stock levels by product and site, and Purchase orders, which raises a PO with an approved vendor. The Tactet agent platform holds focused agents. Clients send requests to it: a first request, How many 7731s does Berlin have on the shelf?, is matched to Inventory, which answers Berlin has 42 units, below its reorder point of 60. A follow-up, Buy more from Acme, is matched to Purchase orders, which first asks Buy 18 units of 7731 from Acme for Berlin? with the choices Approve and Cancel. The user chooses Approve, and Purchase orders answers Done. PO-5519 is raised.">
+      <div class="appsrv" aria-label="Developers build, validate and publish agents, and describe what each agent does, for example Travel desk, which arranges flights and hotels for work travel, within company policy, and Expenses, which files an expense claim and sends it to the manager for approval. The Tactet agent platform holds focused agents. Clients send requests to it: a first request, Book my trip for Tuesday&#39;s meeting in New York, is matched to Travel desk, which first asks UA1191 and one hotel night come to 1,240 dollars. Book it? with the choices Book and Hold. The user chooses Book, and Travel desk answers Booked. A follow-up, Now get it paid back, is matched to a different agent, Expenses, which answers Filed 1,240 dollars for the New York trip, sent to your manager.">
         <div class="as-side as-dev">
           <div class="as-actor"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/></svg></span><span class="nm">Developers</span></div>
           <i class="rail"></i>
@@ -99,17 +99,17 @@
         <div class="as-srv" aria-hidden="true"></div>
         <div class="as-title"><span>Tactet agent platform</span><code>pip install tactet</code></div>
         <div class="as-agents"><span class="as-agents-lbl"><b>Focused agents</b></span><div class="as-agent-field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="as-lane as-right as-r1">
+          <div class="as-flow l"><span class="lbl">Book my trip for Tuesday&rsquo;s meeting in New&nbsp;York</span><i class="ln"></i><span class="sub"><b class="as-agent">Travel desk</b>: UA1191 and one hotel night come to <mark>$1,240</mark>. Book&nbsp;it?</span><span class="as-opts"><i class="on">Book</i><i>Hold</i></span><span class="sub"><b class="as-agent">Travel desk</b>: Booked.</span></div>
+        </div>
         <div class="as-lane as-left as-r1">
           <div class="as-flow r"><span class="lbl">Build, validate, publish agents</span><i class="ln"></i></div>
         </div>
-        <div class="as-lane as-right as-r1">
-          <div class="as-flow l"><span class="lbl">How many 7731s does Berlin have on the shelf?</span><i class="ln"></i><span class="sub"><b class="as-agent">Inventory</b>: Berlin has 42 units, below its reorder point of 60.</span></div>
-        </div>
         <div class="as-lane as-left as-r2">
-          <div class="as-flow r"><span class="lbl">Describe what each agent does</span><i class="ln"></i><span class="sub"><b class="as-agent">Inventory</b>: Reports stock levels by product and site.</span><span class="sub"><b class="as-agent">Purchase orders</b>: Raises a PO with an approved vendor.</span></div>
+          <div class="as-flow r"><span class="lbl">Describe what each agent does</span><i class="ln"></i><span class="sub"><b class="as-agent">Travel desk</b>: Arranges flights and hotels for work travel, within company policy.</span><span class="sub"><b class="as-agent">Expenses</b>: Files an expense claim and sends it to the manager for approval.</span></div>
         </div>
         <div class="as-lane as-right as-r2">
-          <div class="as-flow l"><span class="lbl">Buy more from Acme.</span><i class="ln"></i><span class="sub"><b class="as-agent">Purchase orders</b>: Buy 18 units of 7731 from Acme for Berlin?</span><span class="as-opts"><i class="on">Approve</i><i>Cancel</i></span><span class="sub"><b class="as-agent">Purchase orders</b>: Done. PO&#8209;5519 is&nbsp;raised.</span></div>
+          <div class="as-flow l"><span class="lbl">Now get it paid back.</span><i class="ln"></i><span class="sub"><b class="as-agent">Expenses</b>: Filed <mark>$1,240</mark> for the <mark>New&nbsp;York</mark> trip. Sent to your manager.</span></div>
         </div>
       </div>
     </div>
@@ -118,7 +118,7 @@
     <div class="container">
       <div class="section-head center">
         <h2>Create agents with AI&#8209;assisted&nbsp;development</h2>
-        <p>A <a href="development.html">development&nbsp;environment</a> is built into the platform. Explain the agentic workflow of a single task, and AI writes a <a href="focused-agents.html">focused</a> agent based on your <a href="docs/profiles/overview.html">enterprise&nbsp;systems</a> and <a href="docs/runtime/allowlist.html">allowlist</a>. Then refine, validate and publish&nbsp;it. Try the <a href="demo-build.html">Build with AI&nbsp;demo</a>.</p>
+        <p>A <a href="development.html">development&nbsp;environment</a> is built into the platform. Explain the agentic workflow of a single task, and interactively build a <a href="focused-agents.html">focused</a> agent with&nbsp;AI. Try the <a href="demo-build.html">Build with AI&nbsp;demo</a>.</p>
       </div>
       <div class="fr" aria-label="The structure of an agent and the 20 commands. An agent is defined in JSON with Python expressions. The 20 built-in commands cover workflow and agentic features. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to numpy.mean([1, 2, 3]), a Python expression that uses the NumPy package and is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Instrumentation.">
         <div class="fr-map"><span class="fr-map-t">An agent is defined in JSON with Python&nbsp;expressions. The 20 built&#8209;in commands cover workflow and agentic&nbsp;features.</span>
@@ -168,28 +168,7 @@
       </div>
     </div>
   </section>
-  <section class="section" id="search">
-    <div class="container">
-      <div class="section-head center">
-        <h2>Search matches each request to the agent built to handle&nbsp;it</h2>
-        <p>A request <a href="search.html">finds the right agent</a>, even among thousands, using the descriptions you&nbsp;write. This solves the <a href="docs/search/why-search.html">selection&nbsp;problem</a> that limits every agent harness. See <a href="docs/search/search-quality.html">Search&nbsp;quality</a>.</p>
-      </div>
-      <div class="fa" role="img" aria-label="A request, Why did I get less money in March?, above a field of agent names that fades out at the bottom. One agent, Payslips, is picked. Below it, three results at three catalog sizes. With 100 agents: recall 97.2 percent, top-1 accuracy 89.0 percent, top-1 with reranking 96.1 percent. With 1,000 agents: recall 96.2 percent, top-1 accuracy 89.8 percent, top-1 with reranking 94.1 percent. With 10,000 agents: recall 90.7 percent, top-1 accuracy 76.5 percent, top-1 with reranking 87.7 percent. Beside these, on its own: latency, less than 1 second.">
-        <div class="fa-ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg>Why did I get less money in&nbsp;March?</div>
-        <div class="fa-grid"><span>Vacation request</span><span>Invoice status</span><span class="hit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Payslips</span><span>Inventory</span><span>Part reorder</span><span>Ticket summary</span><span>Travel desk</span><span>Leave balance</span><span>Order status</span><span>Supplier lookup</span><span>Purchase orders</span><span>Contract review</span><span>Inventory count</span><span>Price check</span><span>Shipment tracking</span><span>Expense filing</span><span>Badge access</span><span>Asset request</span><span>Benefits enrollment</span><span>Onboarding</span><span>Timesheet</span><span>Credit check</span><span>Returns</span><span>Quote builder</span><span>Password reset</span><span>Room booking</span><span>Vendor onboarding</span><span>Budget check</span><span>Warranty lookup</span><span>Policy lookup</span><span>Incident report</span><span>Change request</span><span>Stock transfer</span><span>Delivery slot</span><span>Refund status</span><span>Lead lookup</span><span>Renewal quote</span><span>Training record</span><span>Safety check</span><span>Meeting notes</span><span>Shift roster</span><span>Tax form</span><span>Fleet booking</span><span>Access review</span><span>Price update</span><span>Shift swap</span><span>Customer lookup</span><span>Claim status</span><span>Parts catalog</span><span>Audit request</span><span>Visitor pass</span></div>
-        <div class="fa-foot">
-          <div class="fa-stats">
-            <i></i><strong>100 <em>agents</em></strong><strong>1,000 <em>agents</em></strong><strong>10,000 <em>agents</em></strong>
-            <span>Recall</span><b>97.2%</b><b>96.2%</b><b>90.7%</b>
-            <span>Top&#8209;1 accuracy</span><b>89.0%</b><b>89.8%</b><b>76.5%</b>
-            <span>Top&#8209;1 with reranking</span><b>96.1%</b><b>94.1%</b><b>87.7%</b>
-          </div>
-          <div class="fa-speed"><b>&lt;&nbsp;1&nbsp;second</b><span>Latency</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section soft" id="use">
+  <section class="section" id="use">
     <div class="container">
       <div class="section-head center">
         <h2>An agent backbone for your&nbsp;enterprise</h2>
@@ -199,7 +178,8 @@
         <div class="u1-text">
           <h3>Conversation</h3>
           <p>Conversations are already built into the platform, and a chat window only displays them. Each request in a conversation finds its own agent. Agents using different models <a href="conversation.html">build on each other</a> through shared LLM message history and variables, within that&nbsp;conversation.</p>
-          <div class="u1-apps">
+        </div>
+        <div class="u1-apps">
             <article class="way mini">
               <h3>Browser chat</h3>
               <p><a href="docs/gui/index.html">Tactet&nbsp;UI</a>, or <a href="docs/gui/building-a-ui-with-an-ai-assistant.html">build your own with&nbsp;AI</a></p>
@@ -211,15 +191,6 @@
               <a class="way-link" href="docs/chat-integrations/index.html">Chat integrations</a>
             </article>
           </div>
-        </div>
-        <div class="cx" role="img" aria-label="One conversation, two agents. The user asks: Book my trip for Tuesday's meeting in New York. The Travel desk agent asks: UA1191 and one hotel night come to 1,240 dollars. Book it? with the choices Book and Hold and a Submit button. The user chooses Book, and Travel desk answers Booked. The user then asks: Now get it paid back. A different agent, Reimbursements, answers: Filed 1,240 dollars for the New York trip, sent to your manager. The amount and the city are highlighted in both answers. Reimbursements was never told the amount or the city.">
-          <div class="cx-u">Book my trip for Tuesday&rsquo;s meeting in New&nbsp;York</div>
-          <div class="cx-a"><span class="cx-n">Travel desk</span>UA1191 and one hotel night come to <mark>$1,240</mark>. Book&nbsp;it?<span class="cx-opts"><i class="on">Book</i><i>Hold</i><b>Submit</b></span></div>
-          <div class="cx-a"><span class="cx-n">Travel desk</span>Booked.</div>
-          <div class="cx-u">Now get it paid&nbsp;back.</div>
-          <div class="cx-a"><span class="cx-n">Reimbursements</span>Filed <mark>$1,240</mark> for the <mark>New&nbsp;York</mark> trip. Sent to your manager.</div>
-          <div class="cx-foot">Reimbursements was never told the amount or the&nbsp;city.</div>
-        </div>
       </div>
       <div class="u23">
         <article class="pcard">
@@ -237,11 +208,11 @@
       </div>
     </div>
   </section>
-  <section class="section" id="user-interfaces">
+  <section class="section soft" id="user-interfaces">
     <div class="container">
       <div class="section-head center">
-        <h2>How the platform&nbsp;works</h2>
-        <p>The platform has two parts: a stateless agent server in your organization that runs the agents, and a cloud service behind it that provides <a href="docs/agent-execution/conversation-state.html">state</a>, <a href="search.html">search</a> and <a href="docs/reports/index.html">reporting</a>. Run a <a href="docs/introduction/how-the-platform-scales.html">standalone</a> agent server for a few hundred users, or scale out in a load&#8209;balanced cluster for thousands of&nbsp;users. The agent server is <a href="https://github.com/tactet-ai/agent-server" target="_blank" rel="noopener">source&#8209;available</a>.</p>
+        <h2>Platform&nbsp;architecture</h2>
+        <p>The platform has two parts: a stateless agent server in your organization that runs the agents, and a cloud service behind it that provides state, search and reporting. The agent server is source&#8209;available.</p>
       </div>
       <div class="ui-fig">
       <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has two parts: an agent server in your organization, which also serves the UI, and a cloud service, which is shared or dedicated. The parts are drawn in the same dark color. A browser running the UI, used by users and developers, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls enterprise systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server is stateless and async: an encrypted link connects it to the cloud service, which provides state, search and reports.">
@@ -258,7 +229,8 @@
             <div class="arch-link cc-down" aria-hidden="true"></div>
             <div class="cc-main">
               <div class="arch-node cc-server">
-                <div class="cc-server-head"><span class="cc-cluster" aria-hidden="true"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg></i><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg></i><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg></i></span><strong>Agent server cluster</strong></div>
+                <div class="cc-server-head"><span class="cc-cluster" aria-hidden="true"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg></i><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg></i><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg></i></span><strong>Agent server</strong></div>
+                <span class="cc-server-links"><a href="docs/introduction/how-the-platform-scales.html">Standalone or cluster</a></span>
                 <span class="cc-server-links cc-server-traits">Stateless<i class="sep">&nbsp;&middot; </i>Async</span>
                 <span class="cc-server-links"><a href="docs/getting-started/registering-and-downloading.html#install">pip</a><i class="sep">&nbsp;&middot; </i><a href="docs/getting-started/registering-and-downloading.html#to-install-from-the-source">GitHub</a></span>
               </div>
@@ -291,7 +263,7 @@
     </div>
   </section>
 
-  <section class="section soft" id="platform">
+  <section class="section" id="platform">
     <div class="container">
       <div class="section-head center">
         <h2>Built for enterprise&nbsp;operations</h2>

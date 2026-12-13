@@ -11,38 +11,32 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 An LLM cannot pick the right tool from a list of hundreds. Tactet's search finds the right agent among thousands.
 
 [figure: one scale with two lanes. The scale is "Number of tools or agents": 50, 100, 1,000, 10,000.
-Lane "One agent, many tools" ("An LLM picks from a list"): a solid bar up to 50, then a broken red line to the end, with the label "Picking degrades past 30 to 50 tools".
-Lane "Tactet agents" ("Search finds the right agent"): a solid blue bar across the whole scale, with 98–99% at 50, 97–99% at 100, 96% at 1,000 and 91% at 10,000.]
+Lane "One agent, many tools" ("An LLM picks"): a solid bar up to 50, then a broken red line to the end, with the label "Picking degrades past 30 to 50 tools".
+Lane "Tactet agents" ("Search picks", and under it a small pill with a clock icon: "< 1 second"): a solid blue bar across the whole scale, with 97–98% at 50, 96% at 100, 94% at 1,000 and 88% at 10,000.]
 
-Sources: [Anthropic's documentation] and [our search tests].
+[decided by Ram, 2026-12-13, because an LLM picks one tool, so the like-for-like number is the right agent coming first: the percentages are "Right agent first, with reranking" from the docs page Search quality: 98.2 and 96.6 at 50; 95.8, 95.5 and 96.1 at 100; 94.1 at 1,000; 87.7 at 10,000]
+
+See [the selection problem] and [our search tests].
 
 [two buttons under the figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
 ## How it works
 
-A developer builds each focused agent to do a single task from a single request, written in plain language, and describes what the agent does.
-For each request, search uses those descriptions to find the right agent, so no one has to know which agent to ask.
-Agents build on each other in chat or a harness: a follow-up request can go to a different agent, which already knows what was said before.
+An agent in Tactet is focused: it does a single business task from a single plain-language request. Search finds the right agent for each request, using the descriptions that developers write. Agents build on each other within a conversation, in chat or a harness.
 
-[an ordinary subtitle under the heading, as three separate lines]
+[an ordinary subtitle under the heading, one paragraph; links: "focused" to focused-agents.html, "Search" to search.html, "build on each other" to conversation.html]
 
 [figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Focused agents".
-Left arrows: "Build, validate, publish agents" and "Describe what each agent does" (Inventory: Reports stock levels by product and site. Purchase orders: Raises a PO with an approved vendor.)
-Right arrows: "How many 7731s does Berlin have on the shelf?" (Inventory: Berlin has 42 units, below its reorder point of 60.) and "Buy more from Acme." (Purchase orders: Buy 18 units of 7731 from Acme for Berlin? Two choices under the question, Approve (chosen) and Cancel. Purchase orders: Done. PO-5519 is raised.)]
+Left arrows: "Build, validate, publish agents" and "Describe what each agent does" (Travel desk: Arranges flights and hotels for work travel, within company policy. Expenses: Files an expense claim and sends it to the manager for approval.)
+Right arrows: "Book my trip for Tuesday's meeting in New York" (Travel desk: UA1191 and one hotel night come to $1,240. Book it? Two choices under the question, Book (chosen) and Hold. Travel desk: Booked.) and "Now get it paid back." (Expenses: Filed $1,240 for the New York trip. Sent to your manager.) The amount and the city are highlighted in the answers.]
 
 > NOTE, NOT ON THE PAGE. 2026-12-12: the hero was split in two (Ram). Headline "Thousands of AI agents that work as one" is Claude's line, accepted by Ram. The lead under it, the labels in the scale figure, and the source line are Claude's drafts, built from Ram's paragraph in content/ui.txt. The subtitle under "How it works" carries the meaning of the old hero's lines and the definition of a focused agent (Ram: as a subtitle, not selling; the "Create a few today" line is dropped). Numbers: "30 to 50 tools" is Anthropic's documentation as quoted on the docs page Why search; the percentages are the "Right agent in the result" column of the Test results table on the docs page Search quality (ranges cover the catalogs of that size). Links: Anthropic's documentation -> docs/search/why-search.html; our search tests -> docs/search/search-quality.html. The page already has a later section titled "How the platform works"; one of the two titles is to change. Title tag and og:title unchanged (the tagline); meta description and og:description follow the new hero.
 
 ## Create agents with AI-assisted development
 
-A development environment is built into the platform. Explain the agentic workflow of a single task, and AI writes a focused agent based on your enterprise systems and allowlist. Then refine, validate and publish it. Try the Build with AI demo.
+A development environment is built into the platform. Explain the agentic workflow of a single task, and interactively build a focused agent with AI. Try the Build with AI demo.
 
 [figure, titled "An agent is defined in JSON with Python expressions. The 20 built-in commands cover workflow and agentic features.": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
-
-## Search matches each request to the agent built to handle it
-
-A request finds the right agent, even among thousands, using the descriptions you write. This solves the [selection problem] that limits every agent harness. See [Search quality].
-
-[figure: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Payslips, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 97.2%, 96.2%, 90.7%. Row "Top-1 accuracy": 89.0%, 89.8%, 76.5%. Row "Top-1 with reranking": 96.1%, 94.1%, 87.7%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
 ## An agent backbone for your enterprise
 
@@ -54,7 +48,7 @@ Conversations are already built into the platform, and a chat window only displa
 
 [two small cards: Browser chat. Tactet UI, or build your own with AI. Link: Demo: Chat with agents. | Chat apps. Slack or Microsoft Teams, through a bot. Link: Chat integrations]
 
-[figure: one conversation, two agents. User: "Book my trip for Tuesday's meeting in New York". Travel desk: "UA1191 and one hotel night come to $1,240. Book it?" with two choices in the same bubble, Book (chosen) and Hold, and a Submit button. Travel desk: "Booked." User: "Now get it paid back." Reimbursements: "Filed $1,240 for the New York trip. Sent to your manager." The amount and the city are highlighted in the answers. Line under the conversation: "Reimbursements was never told the amount or the city."]
+[no figure here since 2026-12-13: the trip example moved into the "How it works" figure; the text is on the left and the two small cards on the right]
 
 ### Agent harness
 
@@ -68,11 +62,11 @@ Two calls connect your agentic application to every agent in the backbone: searc
 
 Link: Writing an orchestrator
 
-## How the platform works
+## Platform architecture
 
-The platform has two parts: a stateless agent server in your organization that runs the agents, and a cloud service behind it that provides state, search and reporting. Run a standalone agent server for a few hundred users, or scale out in a load-balanced cluster for thousands of users. The agent server is source-available.
+The platform has two parts: a stateless agent server in your organization that runs the agents, and a cloud service behind it that provides state, search and reporting. The agent server is source-available.
 
-[figure: the architecture diagram. Your organization (Browser, Slack · Teams, Claude Code, REST client; agent server cluster; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Unchanged.]
+[figure: the architecture diagram. Your organization (Browser, Slack · Teams, Claude Code, REST client; the box "Agent server" with "Standalone or cluster" under its name, linked to How the platform scales; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Unchanged.]
 
 ## Built for enterprise operations
 
@@ -175,3 +169,5 @@ Integrate at three levels: through the REST API, with hooks that run your code a
 > NOTE, NOT ON THE PAGE. 2026-12-04: hero example is Inventory then Purchase orders again (Ram approved). Rule now: the right agent must be the first match, several matches are fine, and a request shares no keyword with the agent's title or description. Live demo: "How many 7731s does Berlin have on the shelf?" -> inventory first of three (17 of 17 runs); "Buy more from Acme." -> purchase_orders first of four (3 of 3), and the PO took item 7731 and Berlin from the conversation. Descriptions and answers are Claude's drafts, approved by Ram. The note of 2026-12-03 above describes the replaced Onboarding example.
 >
 > NOTE, NOT ON THE PAGE. Section "An agent backbone for your enterprise" (2026-12-09): the concept is Ram's (Tactet is the backbone; everything that reaches it is thin). Heading, subtitle and the own-application text are Ram's edits; the subtitle has no link. Conversation: "and a chat window only displays them" and "The agents are written separately, and the conversation connects them" are Claude's, written without negatives as Ram asked. The section stays in its place, after search.
+
+> NOTE, NOT ON THE PAGE. 2026-12-13 (Ram): the section "Search matches each request to the agent built to handle it" was removed from the home page; the hero and "How it works" carry search. Its figure moved to the Search page. The section backgrounds after it were swapped so they still alternate.

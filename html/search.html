@@ -72,8 +72,21 @@
         <h2>What search returns</h2>
         <p>Search returns up to three agents, with the best match first, in under a&nbsp;second. It matches by meaning: a request and a description do not need to share any words, or even a&nbsp;language. A user is offered only the agents that the user&rsquo;s <a href="docs/access-control/groups.html">groups</a> allow.</p>
       </div>
+      <div class="fa" role="img" aria-label="A request, Why did I get less money in March?, above a field of agent names that fades out at the bottom. One agent, Payslips, is picked. Below it, three results at three catalog sizes. With 100 agents: recall 97.2 percent, top-1 accuracy 89.0 percent, top-1 with reranking 96.1 percent. With 1,000 agents: recall 96.2 percent, top-1 accuracy 89.8 percent, top-1 with reranking 94.1 percent. With 10,000 agents: recall 90.7 percent, top-1 accuracy 76.5 percent, top-1 with reranking 87.7 percent. Beside these, on its own: latency, less than 1 second.">
+        <div class="fa-ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.500 4.500"/></svg>Why did I get less money in&nbsp;March?</div>
+        <div class="fa-grid"><span>Vacation request</span><span>Invoice status</span><span class="hit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Payslips</span><span>Inventory</span><span>Part reorder</span><span>Ticket summary</span><span>Travel desk</span><span>Leave balance</span><span>Order status</span><span>Supplier lookup</span><span>Purchase orders</span><span>Contract review</span><span>Inventory count</span><span>Price check</span><span>Shipment tracking</span><span>Expense filing</span><span>Badge access</span><span>Asset request</span><span>Benefits enrollment</span><span>Onboarding</span><span>Timesheet</span><span>Credit check</span><span>Returns</span><span>Quote builder</span><span>Password reset</span><span>Room booking</span><span>Vendor onboarding</span><span>Budget check</span><span>Warranty lookup</span><span>Policy lookup</span><span>Incident report</span><span>Change request</span><span>Stock transfer</span><span>Delivery slot</span><span>Refund status</span><span>Lead lookup</span><span>Renewal quote</span><span>Training record</span><span>Safety check</span><span>Meeting notes</span><span>Shift roster</span><span>Tax form</span><span>Fleet booking</span><span>Access review</span><span>Price update</span><span>Shift swap</span><span>Customer lookup</span><span>Claim status</span><span>Parts catalog</span><span>Audit request</span><span>Visitor pass</span></div>
+        <div class="fa-foot">
+          <div class="fa-stats">
+            <i></i><strong>100 <em>agents</em></strong><strong>1,000 <em>agents</em></strong><strong>10,000 <em>agents</em></strong>
+            <span>Recall</span><b>97.2%</b><b>96.2%</b><b>90.7%</b>
+            <span>Top&#8209;1 accuracy</span><b>89.0%</b><b>89.8%</b><b>76.5%</b>
+            <span>Top&#8209;1 with reranking</span><b>96.1%</b><b>94.1%</b><b>87.7%</b>
+          </div>
+          <div class="fa-speed"><b>&lt;&nbsp;1&nbsp;second</b><span>Latency</span></div>
+        </div>
+      </div>
       <div class="fw-text">
-        <p>Search is tested with up to 10,000 agents. With 1,000 agents, the right agent is among those returned for 96.2% of requests, and it comes first for 89.8%. With 10,000 agents, it is among those returned for 90.7%, and it comes first for 76.5%. <a href="docs/search/search-quality.html">Search&nbsp;quality</a> has the full results, and <a href="docs/search/why-search.html">The selection&nbsp;problem</a> explains why the methods that agent harnesses use today do not reach these&nbsp;numbers.</p>
+        <p>The figure shows a request that finds one agent among many. Under it are the results of our tests with 100, 1,000 and 10,000 agents. Recall is how often the right agent is among those returned, and top-1 accuracy is how often it comes first. <a href="docs/search/search-quality.html">Search&nbsp;quality</a> has the full results, and <a href="docs/search/why-search.html">The selection&nbsp;problem</a> explains why the methods that agent harnesses use today do not reach these&nbsp;numbers.</p>
       </div>
     </div>
   </section>
@@ -85,7 +98,7 @@
         <p>Reranking is an option, and it is off by default. When search returns two or three agents, a reranking model compares the request with the title and the description of each one, and moves the best match to first&nbsp;place.</p>
       </div>
       <div class="fw-text">
-        <p>With reranking, the right agent comes first for 94.1% of requests with 1,000 agents, against 89.8% without it. With 10,000 agents, it comes first for 87.7%, against 76.5%. Reranking only changes the order, so the right agent is among those returned exactly as often as before.</p>
+        <p>The last row of the figure shows the effect. With 1,000 agents, the right agent comes first for 94.1% of requests, against 89.8% without reranking. Reranking only changes the order, so recall stays the&nbsp;same.</p>
         <p>Reranking adds about 0.15 seconds to a typical search. It sends the request, with the titles and descriptions of the agents found, to another company; see <a href="docs/security/data-privacy.html#who-else-can-see-it">Data&nbsp;privacy</a>. <a href="docs/search/search-settings.html#reranking">Search settings</a> shows how to turn it&nbsp;on.</p>
       </div>
     </div>
