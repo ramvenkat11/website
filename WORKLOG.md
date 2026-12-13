@@ -5052,3 +5052,6 @@ Hero figure: Purchase orders now asks "Buy 18 units of 7731 from Acme for Berlin
 
 ## 2026-12-12 Home: approval shown as choices, not a typed "Yes."
 Ram: the "Yes." was not obvious; use the earlier hero image (commit de05db3: question, Book/Hold pills, Submit). Hero figure: Approve (chosen) / Cancel pills under the Purchase orders question (.as-opts). Conversation figure: Book (chosen) / Hold pills and a Submit button inside the Travel desk bubble (.cx-opts); the user "Yes." bubble is gone. aria-labels and content/pages/index.md updated. Nine widths light and dark, overflow 0; pills made smaller on phones so Approve clears the rail at 320. Local only. Next: Ram decides.
+
+## 2026-12-12 Hero box: three trial versions of "Focused agents" plus the definition
+Ram wants the middle box to say "Focused agents" and the definition, inside the box. Made three trial pages in the scratchpad (hero-option-a/b/c.html, not in the project): a = full sentence, b = two short sentences, c = two ticked lines. Rendered at 1280, 700, 375, 320 light and dark, overflow 0. html/index.html not changed for this. Next: Ram picks one.
