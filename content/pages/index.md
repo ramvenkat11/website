@@ -40,33 +40,9 @@ A development environment is built into the platform. Explain the agentic workfl
 
 ## An agent backbone for your enterprise
 
-Your agents run in one central place, in your organization. Whatever you use to reach them is a thin layer on top.
+Your agents run in one central place: a stateless agent server in your organization, with a cloud service behind it for state, search and reporting. Whatever you use to reach them is a thin layer on top. Conversations are built into the platform, so agents build on each other from any client.
 
-### Conversation
-
-Conversations are already built into the platform, and a chat window only displays them. Each request in a conversation finds its own agent. Agents using different models build on each other through shared LLM message history and variables, within that conversation.
-
-[two small cards: Browser chat. Tactet UI, or build your own with AI. Link: Demo: Chat with agents. | Chat apps. Slack or Microsoft Teams, through a bot. Link: Chat integrations]
-
-[no figure here since 2026-12-13: the trip example moved into the "How it works" figure; the text is on the left and the two small cards on the right]
-
-### Agent harness
-
-One skill connects your harness to every agent. Keep the harness for the thinking, and give the repeatable work to focused agents: they run the same steps every time, outside your context window. Credentials stay on the server.
-
-Link: Focused agents vs skills
-
-### Your own application
-
-Two calls connect your agentic application to every agent in the backbone: search and execAgent. Your application owns the interface and the flow, and Tactet finds and runs the agents behind it.
-
-Link: Writing an orchestrator
-
-## Platform architecture
-
-The platform has two parts: a stateless agent server in your organization that runs the agents, and a cloud service behind it that provides state, search and reporting. The agent server is source-available.
-
-[figure: the architecture diagram. Your organization (Browser, Slack · Teams, Claude Code, REST client; the box "Agent server" with "Standalone or cluster" under its name, linked to How the platform scales; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Unchanged.]
+[figure: the architecture diagram. Your organization (four client tiles; the box "Agent server" with "Standalone or cluster" under its name; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. Two client tiles changed on 2026-12-13. "Claude Code" is now "Agent harness" (links to Focused agents vs skills), with "Claude Code · Codex" under it (links to the docs section Skill integration); its chip is still tactet-skill. "REST client" is now "Your own application" (links to Writing an orchestrator); its chip is still REST API. Link in the subtitle: "build on each other" to conversation.html.]
 
 ## Built for enterprise operations
 
@@ -171,3 +147,5 @@ Integrate at three levels: through the REST API, with hooks that run your code a
 > NOTE, NOT ON THE PAGE. Section "An agent backbone for your enterprise" (2026-12-09): the concept is Ram's (Tactet is the backbone; everything that reaches it is thin). Heading, subtitle and the own-application text are Ram's edits; the subtitle has no link. Conversation: "and a chat window only displays them" and "The agents are written separately, and the conversation connects them" are Claude's, written without negatives as Ram asked. The section stays in its place, after search.
 
 > NOTE, NOT ON THE PAGE. 2026-12-13 (Ram): the section "Search matches each request to the agent built to handle it" was removed from the home page; the hero and "How it works" carry search. Its figure moved to the Search page. The section backgrounds after it were swapped so they still alternate.
+
+> NOTE, NOT ON THE PAGE. 2026-12-13 (Ram): the old sections "An agent backbone for your enterprise" (Conversation text, Browser chat and Chat apps cards, Agent harness and Your own application cards) and "Platform architecture" were merged into one section with the backbone title, a new subtitle (Claude draft) and the architecture figure with two client tiles renamed. The old two sections were removed at his word.

@@ -168,62 +168,22 @@
       </div>
     </div>
   </section>
-  <section class="section" id="use">
+  <section class="section" id="backbone">
     <div class="container">
       <div class="section-head center">
         <h2>An agent backbone for your&nbsp;enterprise</h2>
-        <p>Your agents run in one central place, in your organization. Whatever you use to reach them is a thin layer on&nbsp;top.</p>
-      </div>
-      <div class="u1">
-        <div class="u1-text">
-          <h3>Conversation</h3>
-          <p>Conversations are already built into the platform, and a chat window only displays them. Each request in a conversation finds its own agent. Agents using different models <a href="conversation.html">build on each other</a> through shared LLM message history and variables, within that&nbsp;conversation.</p>
-        </div>
-        <div class="u1-apps">
-            <article class="way mini">
-              <h3>Browser chat</h3>
-              <p><a href="docs/gui/index.html">Tactet&nbsp;UI</a>, or <a href="docs/gui/building-a-ui-with-an-ai-assistant.html">build your own with&nbsp;AI</a></p>
-              <a class="way-link" href="demo-search.html">Demo: Chat with agents</a>
-            </article>
-            <article class="way mini">
-              <h3>Chat apps</h3>
-              <p>Slack or Microsoft&nbsp;Teams, through a&nbsp;bot</p>
-              <a class="way-link" href="docs/chat-integrations/index.html">Chat integrations</a>
-            </article>
-          </div>
-      </div>
-      <div class="u23">
-        <article class="pcard">
-          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.500"/><path d="m7 10 3 2.500L7 15"/><path d="M12.500 15H17"/></svg></div>
-          <h3>Agent harness</h3>
-          <p>One skill connects your harness to every agent. Keep the harness for the thinking, and give the repeatable work to focused agents: they run the same steps every time, outside your context window. Credentials stay on the&nbsp;server.</p>
-          <a class="way-link" href="harness.html">Focused agents vs&nbsp;skills</a>
-        </article>
-        <article class="pcard">
-          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4c-2.500 0-1.500 4-4 4 2.500 0 1.500 4 4 4"/><path d="M16 4c2.500 0 1.500 4 4 4-2.500 0-1.500 4-4 4"/><path d="M4 17h16"/><path d="m17 14 3 3-3 3"/></svg></div>
-          <h3>Your own application</h3>
-          <p>Two calls connect your agentic application to every agent in the backbone: <code>search</code> and <code>execAgent</code>. Your application owns the interface and the flow, and Tactet finds and runs the agents behind&nbsp;it.</p>
-          <a class="way-link" href="docs/rest-api/writing-an-orchestrator.html">Writing an orchestrator</a>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section class="section soft" id="user-interfaces">
-    <div class="container">
-      <div class="section-head center">
-        <h2>Platform&nbsp;architecture</h2>
-        <p>The platform has two parts: a stateless agent server in your organization that runs the agents, and a cloud service behind it that provides state, search and reporting. The agent server is source&#8209;available.</p>
+        <p>Your agents run in one central place: a stateless agent server in your organization, with a cloud service behind it for state, search and reporting. Whatever you use to reach them is a thin layer on top. Conversations are built into the platform, so agents <a href="conversation.html">build on each other</a> from any&nbsp;client.</p>
       </div>
       <div class="ui-fig">
-      <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has two parts: an agent server in your organization, which also serves the UI, and a cloud service, which is shared or dedicated. The parts are drawn in the same dark color. A browser running the UI, used by users and developers, Slack or Teams, Claude Code and your own REST client send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls enterprise systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server is stateless and async: an encrypted link connects it to the cloud service, which provides state, search and reports.">
+      <aside class="arch cc-arch hero-arch" aria-label="The Tactet agent platform has two parts: an agent server in your organization, which also serves the UI, and a cloud service, which is shared or dedicated. The parts are drawn in the same dark color. A browser running the UI, used by users and developers, Slack or Teams, an agent harness such as Claude Code or Codex, and your own application send requests to the Tactet agent server in your organization, which runs standalone or as a cluster. Under the agent server are two links, pip and GitHub, to the two ways of installing it. The agent server runs the agents and calls enterprise systems and local LLMs inside the enterprise, and external LLMs outside it. The agent server is stateless and async: an encrypted link connects it to the cloud service, which provides state, search and reports.">
           <div class="arch-flow">
             <div class="arch-org">
             <span class="arch-org-lbl">Your organization</span>
             <div class="cc-clients">
               <div class="arch-node cc-cc cc-ui"><strong><a href="docs/gui/index.html">Browser</a></strong><div class="arch-chips cc-skill cc-roles"><span><a href="docs/access-control/users-and-roles.html">User &middot; Developer</a></span></div></div>
               <div class="arch-node cc-cc"><strong class="cc-pair-box"><a class="cc-pair" href="docs/chat-integrations/index.html">Slack<span class="cc-sep"> &middot; </span>Teams</a></strong><div class="arch-chips cc-skill"><span><a href="docs/chat-integrations/index.html">Bot</a></span></div></div>
-              <div class="arch-node cc-cc"><strong><a href="docs/skill-integration/index.html">Claude&nbsp;Code</a></strong><div class="arch-chips cc-skill"><span><a href="https://github.com/tactet-ai/tactet-skill" target="_blank" rel="noopener">tactet-skill</a></span></div></div>
-              <div class="arch-node cc-cc"><strong><a href="docs/rest-api/clients.html">REST client</a></strong><div class="arch-chips cc-skill"><span><a href="docs/rest-api/overview.html">REST&nbsp;API</a></span></div></div>
+              <div class="arch-node cc-cc"><strong><a href="harness.html">Agent harness</a></strong><span class="cc-ex"><a href="docs/skill-integration/index.html">Claude&nbsp;Code &middot; Codex</a></span><div class="arch-chips cc-skill"><span><a href="https://github.com/tactet-ai/tactet-skill" target="_blank" rel="noopener">tactet-skill</a></span></div></div>
+              <div class="arch-node cc-cc"><strong><a href="docs/rest-api/writing-an-orchestrator.html">Your own application</a></strong><div class="arch-chips cc-skill"><span><a href="docs/rest-api/overview.html">REST&nbsp;API</a></span></div></div>
             </div>
             <div class="cc-join" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
             <div class="arch-link cc-down" aria-hidden="true"></div>
@@ -263,7 +223,7 @@
     </div>
   </section>
 
-  <section class="section" id="platform">
+  <section class="section soft" id="platform">
     <div class="container">
       <div class="section-head center">
         <h2>Built for enterprise&nbsp;operations</h2>
