@@ -5064,3 +5064,6 @@ Ram chose option A and dropped "in plain language". html/index.html hero box lab
 ## 2026-12-12 Focused agents lead matches the hero box; link removed from the home title
 html/focused-agents.html lead, meta description and og:description now start "A Tactet agent does a single task from a single request, written in plain language." (md copy too). Home h1: "focused" is plain text again (.hero-claim a style removed); index.md note updated. Text-only, no renders. Open: hero line 3 ("Create a few today, and scale to thousands later.") is to be replaced by a value line; three options offered to Ram.
 - Hero line 3 discussion: Ram thinking aloud ("business workflows become something users ask for in English, observed by you in real time"); he confirmed observation is real time. Nothing applied yet.
+
+## 2026-12-12 Differentiating value, written to content/ui.txt for Ram to edit
+Agreed with Ram: the differentiating value is that thousands of separate AI agents work as one system with nothing wired between them (others: an LLM choosing from a tool list fails long before hundreds; multi-agent frameworks need wiring that changes with each agent). One line, short paragraph, contrast and four ideas written to content/ui.txt (the file was empty) at his request. Next: he edits it; then we work out how to place it in the hero. Hero line 3 is still unchanged.
