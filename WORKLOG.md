@@ -5142,3 +5142,11 @@ html/legal/privacy.html section 4: added "Agent descriptions are transmitted to 
 
 ## 2026-12-14 Data privacy docs page: descriptions go to model providers
 docsrc/security/data-privacy.html, "Who else can see it": added "To index agents and to search them, the cloud service sends agent descriptions to several third-party LLM and model providers." No vendor named. Docs rebuilt. The reranking paragraph under it still names Jev and TypeSafe; asked Ram whether that stays. Not deployed.
+
+## 2026-12-14 Reranking made transparent (docs and search page)
+Ram: reranking "just happens behind the scenes"; change now; search-alone figures disappear.
+- Docs: removed the `rerank` option (rest-api/search, chat-integrations/ai-prompts, system-management/agent-servers `search.rerank`, search/search-settings section and key). how-matching-works "Reranking" rewritten as a step of search. describing-an-agent, what-tactet-provides, data-privacy: no option, no vendor (Jev/TypeSafe gone); data-privacy says descriptions, and each request with the titles found, go to several third-party LLM and model providers.
+- search-quality: "Right agent first" is the with-reranking figure everywhere; section "Reranking two or three results" removed; bullets rewritten (position-before-recall bullet dropped because it no longer holds; "about a third of the gap"; tags 94.1 to 99.3; languages 91.7 to 93.9 vs 95.5; advice 2% to 6%). gen/figures.py scaling chart now three lines. md copy synced, removed data kept in a note.
+- html/search.html: figure has two rows (recall, top-1 = with reranking), aria-label and meta/og description updated, section kept as "Reranking puts the right agent first" without comparison, vendor or option. content/pages/search.md synced.
+- Rendered .fa and the scaling chart at nine widths light/dark, overflow 0; looked at 1280 light, 700 light, 375 dark (fa) and 1280 light, 375 dark (chart).
+State: built (146 pages, 36 examples valid), not deployed. Open for Ram: "no model call"/"does not use an LLM" claims for search (harness.html, what-tactet-provides line 21 and 73); legal privacy sentence names descriptions only; search-quality method bullet says requests went to the live service while first-place figures came from a separate reranking run; whether the search page keeps its reranking section.
