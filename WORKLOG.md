@@ -5136,3 +5136,6 @@ Ram: section 2 must change completely; bring back the old hero lines; the focuse
 
 ## 2026-12-14 Home hero rework, discussion only
 Ram edited content/pages/index.md: hero title "An agent backbone for your enterprise", new lead, section 5 retitled "How it fits in your organization". He wants the hero to say how Tactet is better than skills in a harness, section 2 unchanged, search probably back as section 3, and to downplay "an LLM cannot" in favor of statelessness, tokens and latency. Plan and three questions given; no page edited. Next: his answers (hero figure, scale figure placement, small line, scope of the new rule).
+
+## 2026-12-14 Privacy policy: agent descriptions go to model providers
+html/legal/privacy.html section 4: added "Agent descriptions are transmitted to multiple third-party LLM and model providers as necessary to index agents and perform searches." No provider named (Ram). Last Updated set to December 14, 2026. Not deployed. Open: policy promises an email notice for material changes; titles and the request (reranking) are not named in the new sentence.
