@@ -5161,3 +5161,6 @@ State: built, not deployed. Open: latency figures on Search quality were measure
 
 ## 2026-12-14 Descriptions no longer leave Google
 Ram: remove all mention of descriptions going to LLM vendors. Removed the sentence added today from html/legal/privacy.html (date check below) and from docsrc/security/data-privacy.html; docs rebuilt. Left: legal section 4 still lists "agent indexing" among functions that use third-party AI providers (pre-existing; flagged). Not deployed.
+
+## 2026-12-14 Privacy policy: third-party AI providers line removed
+Ram: "Remove that whole line. No third party AI providers." Removed the first paragraph of section 4 of html/legal/privacy.html; Last Updated set to December 14, 2026. Flagged, not changed: section 5 list item "artificial intelligence services;" and the section 4 heading. Not deployed.
