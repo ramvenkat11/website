@@ -6,9 +6,9 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 [small line above the title: "A complete platform for focused AI agents"]
 
-# Thousands of AI agents that work as one
+# An agent backbone for your enterprise
 
-An LLM cannot pick the right tool from a list of hundreds. Tactet's search finds the right agent among thousands.
+Create your agentic backbone with many independent agents that each focus on a single business task. Each agent takes a request and produces a response in natural langauge. Search picks the right agent for each user request. Conversations let multiple agents build on each other.
 
 [figure: one scale with two lanes. The scale is "Number of tools or agents": 50, 100, 1,000, 10,000.
 Lane "One agent, many tools" ("An LLM picks"): a solid bar up to 50, then a broken red line to the end, with the label "Picking degrades past 30 to 50 tools".
@@ -38,9 +38,9 @@ A development environment is built into the platform. Explain the agentic workfl
 
 [figure, titled "An agent is defined in JSON with Python expressions. The 20 built-in commands cover workflow and agentic features.": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
-## An agent backbone for your enterprise
+## How it fits in your organization
 
-Your agents run in one central place: a stateless agent server in your organization, with a cloud service behind it for state, search and reports. Whatever you use to reach them is a thin layer on top. Conversations are built into the platform, so agents build on each other from any client.
+Your agents run in a stateless agent server in your organization. The server uses a cloud service for state, search and reports. Conversations are built into the platform, so agents build on each other from any client.
 
 [figure: the architecture diagram. Your organization (four client tiles; the box "Agent server" with "Standalone or cluster" under its name; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. The client tiles are Browser, Chat apps (with "Slack · Teams" under the name), Agent harness and Your own application. Three client tiles changed on 2026-12-13. "Claude Code" is now "Agent harness" (links to Focused agents vs skills), with "Claude Code · Codex" under it (links to the docs section Skill integration); its chip is still tactet-skill. "REST client" is now "Your own application" (links to Writing an orchestrator); its chip is still REST API. Link in the subtitle: "build on each other" to conversation.html.]
 

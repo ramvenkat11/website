@@ -32,13 +32,13 @@ Every percentage is a share of the requests that remain once the faulty requests
 
 | Catalog | Agents | How much the agents overlap | Right agent in the result | Right agent first | Right agent not returned |
 |---|---|---|---|---|---|
-| A university | 50 | Low | 99.4% | 95.1% | 0.6% |
-| A clinic group | 50 | Medium | 98.2% | 93.3% | 1.8% |
-| A software company | 100 | Medium | 98.6% | 92.4% | 1.4% |
-| A large corporation | 100 | Medium | 96.8% | 91.2% | 3.2% |
-| A retailer | 100 | High | 97.2% | 89.0% | 2.8% |
-| Fifty business areas | 1,000 | High | 96.2% | 89.8% | 3.8% |
-| A general internet assistant | 10,000 | Very high | 90.7% | 76.5% | 9.3% |
+| A university | 50 | Low | 99.4% | 98.2% | 0.6% |
+| A clinic group | 50 | Medium | 98.2% | 96.6% | 1.8% |
+| A software company | 100 | Medium | 98.6% | 95.8% | 1.4% |
+| A large corporation | 100 | Medium | 96.8% | 95.5% | 3.2% |
+| A retailer | 100 | High | 97.2% | 96.1% | 2.8% |
+| Fifty business areas | 1,000 | High | 96.2% | 94.1% | 3.8% |
+| A general internet assistant | 10,000 | Very high | 90.7% | 87.7% | 9.3% |
 
 > NOTE, NOT ON THE PAGE. 2026-12-08 (Ram): the columns "Right agent second" and "Right agent third" are removed from the page ("Top 1 is what matters"). Their figures, search alone: A university 3.5% and 0.8%; A clinic group 4.3% and 0.6%; A software company 4.5% and 1.7%; A large corporation 4.4% and 1.2%; A retailer 6.9% and 1.3%; Fifty business areas 5.0% and 1.4%; A general internet assistant 10.2% and 4.0%.
 
@@ -48,7 +48,7 @@ Every percentage is a share of the requests that remain once the faulty requests
 
 - How much the agents overlap decides the results, not how many agents there are. The 1,000 agents of fifty unrelated businesses score like a catalog of 100.
 - Recall degrades only marginally: it does not go below 90% even at 10,000 agents. This is the primary difference between selection by an LLM and our search.
-- Overlap costs position before it costs recall. As agents overlap more, the right agent moves to second or third place more often than it drops out of the result.
+- The right agent comes first for 94% to 98% of requests on the business catalogs, and for 88% at 10,000 agents.
 
 > NOTE, NOT ON THE PAGE. Section "What the results show" above.
 
@@ -58,7 +58,9 @@ Every percentage is a share of the requests that remain once the faulty requests
 
 > NOTE, NOT ON THE PAGE. Removed "In the vast majority of cases, the right agent comes first": it does not hold at 10,000 agents (76.5%).
 
-## Reranking two or three results
+> NOTE, NOT ON THE PAGE. 2026-12-14 (Ram: reranking becomes transparent, "it just happens behind the scenes"; the search-alone figures disappear). The section "Reranking two or three results" below is removed from the page and kept here as data, down to the next heading. On the page, every "Right agent first" figure is now the figure with reranking: the Test results table, the scaling chart (three lines), the tag tables, the languages summary and the advice section. Sentences changed to follow: the third bullet of "What the results show" (the old one, position before recall, does not hold with reranking: second or third 1.0% to 2.9%, not returned 0.6% to 9.3%); scaling "about a third of the gap" (2.2 of 6.4 points first, 2.1 of 5.5 recall); tags "from 94.1% to 99.3%"; languages "comes first for 91.7% to 93.9%, against 95.5% in English"; advice "about nine times in ten" and "2% to 6%".
+
+## Reranking two or three results (removed from the page)
 
 When search returns two or three agents, a reranking model can pick the best one among them. The model sees the request and the title and description of each agent search returned. The agent it picks moves to first place, and the others keep search's order. When search returns one agent or none, nothing changes. Reranking is an option, and it is off by default. Turn it on with rerank in the search options; see [Search settings].
 
@@ -138,12 +140,12 @@ Search fails to find the right agent in a small percentage of cases, as the last
 
 To see what size alone does, we cut the general internet assistant catalog down to 2,000, 3,000 and so on up to 9,000 agents. Each size was sent the requests of its own agents. The agents, the requests and the settings are the same at every size.
 
-[Figure: line chart, catalog size from 2,000 to 10,000 agents against percentage of requests. Four lines: Right agent in the result; Right agent first, with reranking; Right agent first; One agent returned, wrong.]
+[Figure: line chart, catalog size from 2,000 to 10,000 agents against percentage of requests. Three lines: Right agent in the result; Right agent first; One agent returned, wrong.]
 
 - There is no cliff. The results fall smoothly as the catalog grows.
 - A larger catalog does not make a single wrong agent more common. It stays below 1% of requests at every size.
-- Size is only half of the story. At 2,000 agents this catalog is already well below the 1,000-agent business catalog. That difference is about half of the gap at 10,000, and it comes from the kind of catalog: the same jobs repeated on different subjects.
-- Reranking holds up as the catalog grows. It puts the right agent first for 91.9% of requests at 2,000 agents and 87.7% at 10,000, about 10 points above search alone at every size.
+- Size is only part of the story. At 2,000 agents this catalog is already below the 1,000-agent business catalog. That difference is about a third of the gap at 10,000, and it comes from the kind of catalog: the same jobs repeated on different subjects.
+- The right agent comes first for 91.9% of requests at 2,000 agents and 87.7% at 10,000.
 
 > NOTE, NOT ON THE PAGE. Section "How search scales with catalog size" above.
 
@@ -175,7 +177,7 @@ The figures behind the chart above. Every percentage is a share of the requests 
 
 ## Search latency
 
-We timed 100 requests on each catalog, one at a time, from a machine on our office network. The office is on the East Coast of the United States, close to the Google Cloud region that hosts the cloud service. The 95th percentile was under 0.4 seconds on the catalogs of up to 100 agents, about 0.5 seconds at 1,000 agents and about 0.6 seconds at 10,000 agents. Reranking adds about 0.15 seconds in a typical search, and under 0.25 seconds at the 95th percentile, when search returns two or three agents. During the beta, we claim only that a search takes under a second.
+We timed 100 requests on each catalog, one at a time, from a machine on our office network. The office is on the East Coast of the United States, close to the Google Cloud region that hosts the cloud service. The 95th percentile was under 0.4 seconds on the catalogs of up to 100 agents, about 0.5 seconds at 1,000 agents and about 0.6 seconds at 10,000 agents. During the beta, we claim only that a search takes under a second.
 
 > NOTE, NOT ON THE PAGE. Section "Search latency" added 2026-12-08 (Ram): one paragraph only. Ram removed the longer section "How fast search is" from the docs page on 2026-12-03. Its table and bullets are kept below and are not on the page. 2026-12-08 (Ram): the paragraph reports the 95th percentile, not the slowest request: 342 to 394 ms up to 100 agents, 503 ms at 1,000, 613 ms at 10,000. The slowest request was 656 ms.
 
@@ -215,8 +217,7 @@ Fifty business areas, 1,000 agents:
 |  | Without tags | One tag per business |
 |---|---|---|
 | Right agent in the result | 96.2% | 99.8% |
-| Right agent first | 89.8% | 98.3% |
-| Right agent first, with reranking | 94.1% | 99.3% |
+| Right agent first | 94.1% | 99.3% |
 | One agent returned | 58.6% | 87.1% |
 | Two agents returned | 14.1% | 8.3% |
 | Three agents returned | 27.3% | 4.6% |
@@ -227,8 +228,7 @@ A general internet assistant, 10,000 agents:
 |  | Without tags | One tag per area (about 400 agents) | One tag per domain (20 agents) |
 |---|---|---|---|
 | Right agent in the result | 90.7% | 94.4% | 97.1% |
-| Right agent first | 76.5% | 81.9% | 88.6% |
-| Right agent first, with reranking | 87.7% | 92.0% | 95.8% |
+| Right agent first | 87.7% | 92.0% | 95.8% |
 | One agent returned | 31.9% | 40.4% | 58.3% |
 | Two agents returned | 15.2% | 16.8% | 17.0% |
 | Three agents returned | 52.8% | 42.7% | 24.5% |
@@ -236,11 +236,10 @@ A general internet assistant, 10,000 agents:
 
 ### How tags help
 
-- In a catalog that serves several businesses, most wrong answers are another business’s agent. In the fifty business areas catalog, a tag per business raises right agent first from 89.8% to 98.3%, because it takes the other businesses’ agents out of the search.
+- In a catalog that serves several businesses, most wrong answers are another business’s agent. In the fifty business areas catalog, a tag per business raises right agent first from 94.1% to 99.3%, because it takes the other businesses’ agents out of the search.
 - Distinct agents matter more than a small tag. Both tests end with 20 agents in a tag. The 20 agents of one business do different jobs, and the tag removes nearly all the errors. The 20 agents of one internet domain do the same kinds of job on nearly identical material, and choosing between them stays hard.
 - A tag does not have to be small to help. A tag of about 400 agents recovers about half of what a tag of 20 agents recovers.
 - Within a tag, search is sure more often and wrong less often. It returns a single agent far more often, so fewer users are asked to choose, and a single wrong agent becomes rarer.
-- Tags and reranking add up. With both, the right agent comes first for 99.3% of requests with a tag per business, and 95.8% with a tag per internet domain.
 
 > NOTE, NOT ON THE PAGE. Rows "Right agent first, with Jev" added 2026-12-08 (jev_more.py; page_figures_jev.json). The "Without tags" figures are the Jev figures of the first Jev table (fifty business areas 94.1%, 10,000 agents 87.7%). With a tag and Jev, right agent second / third: per business 0.5 / 0.0, per area 1.8 / 0.6, per domain 1.1 / 0.3.
 
@@ -260,10 +259,9 @@ A general internet assistant, 10,000 agents:
 
 We ran the large corporation catalog in five more languages: Spanish, German, French, Mandarin and Japanese. An LLM translated every agent's title and description and every request. We searched each catalog with requests in its own language. We also searched across languages, in both directions: English with Spanish, English with German, and pairs of languages that are spoken side by side in the same region, namely German and French, French and Spanish, and Mandarin and Japanese.
 
-- A catalog searched in its own language scores close to English. The right agent is in the result for 95.0% to 96.6% of requests, against 96.8% in English.
+- A catalog searched in its own language scores close to English. The right agent is in the result for 95.0% to 96.6% of requests, against 96.8% in English. It comes first for 91.7% to 93.9% of requests, against 95.5% in English.
 - The language of the catalog matters more than the language of the request. An English catalog asked in Spanish or German has the right agent in the result for about 96% of requests, as often as a Spanish or German catalog asked in its own language. A Spanish or German catalog asked in English loses five to seven points of recall.
 - Two languages other than English can be mixed. The right agent is in the result for 92.4% to 95.2% of requests. A catalog asked in a neighboring language loses up to three points of recall against the same catalog asked in its own language.
-- Reranking works across languages. It raises right agent first by 2.4 to 5.0 points for every pair of languages, against 4.3 points in English.
 
 > NOTE, NOT ON THE PAGE. Ram removed the languages table from the docs page on 2026-12-08; the page gives a summary instead. The data is kept here.
 
@@ -306,11 +304,11 @@ The sections above say what search does. This section says what to do about it w
 
 ### The number of results is search’s confidence
 
-When search returns one agent, that agent is right at least 97 times in 100 on every catalog, 10,000 agents included. When search returns two or three agents, the right agent is usually among them, but on the business catalogs it is first only about three times in four. With reranking, it is first about nine times in ten.
+When search returns one agent, that agent is right at least 97 times in 100 on every catalog, 10,000 agents included. When search returns two or three agents, the right agent is usually among them, and on the business catalogs it is first about nine times in ten.
 
 So the search behavior (see Search settings) is the main control over how often a wrong agent runs:
 
-- **Run the best match** (the default) never asks the user to choose. It runs a wrong agent for 5% to 11% of requests on the business catalogs, and for 2% to 6% with reranking.
+- **Run the best match** (the default) never asks the user to choose. It runs a wrong agent for 2% to 6% of requests on the business catalogs.
 - **Run only a lone match** runs a wrong agent for at most 1% of requests on every catalog, 10,000 agents included. The user chooses for 24% to 41% of requests on the business catalogs.
 
 Run only a lone match where a wrong run is costly, such as when the agent takes an action.

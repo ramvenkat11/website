@@ -14,16 +14,6 @@
 <h2>Follow-ups</h2>
 <p>A follow-up is a request typed into a conversation that already exists. A client can search it like a new request and keep the agent that answered last as a fallback or among the choices, or it can keep the whole conversation on the agent that answered last. See <a href="how-matching-works.html#follow-ups">Follow-ups</a>.</p>
 
-<h2>Reranking</h2>
-<p>Reranking is an option of the search call, and it is off by default. With reranking on, when a search finds two or three agents, a second model compares the request with the titles and descriptions of those agents and picks the best match. That agent moves to first place, and the others keep their order. A search that finds one agent or none is not reranked.</p>
-<p><a href="search-quality.html#reranking-two-or-three-results">Search quality</a> shows how often the right agent comes first with and without it.</p>
-<ul>
-  <li><strong>In the UI</strong>, set <code>search.rerank</code> to <code>true</code> in <code>uiConfig</code>; see <a href="#the-ui">The UI</a> below.</li>
-  <li><strong>In your own client</strong>, send <code>"rerank": true</code> in the <a href="../rest-api/search.html"><code>search</code></a> call.</li>
-</ul>
-<p>Reranking adds about 0.15 seconds to a typical search. If it takes too long or fails, the results come back in search order, so a search does not fail because of reranking.</p>
-<p>With reranking on, the request and the titles and descriptions of the two or three agents are sent to a reranking service that another company runs. <a href="../security/data-privacy.html#who-else-can-see-it">Data privacy</a> names the service; read it before you turn reranking on.</p>
-
 <h2>The UI</h2>
 <p>The UI reads its behavior from the <code>uiConfig</code> object of the <a href="../system-management/agent-servers.html#the-ui-s-settings">agent server configuration</a> it is served by, so each agent server in an account can behave differently. By default the best match runs at once, and a follow-up is searched again with the previous agent as the fallback. A change takes effect when the agent server restarts and each user reloads the UI.</p>
 <div class="tablewrap"><table class="fields">
@@ -31,7 +21,6 @@
 <tbody>
 <tr><td><code>search.searchBehavior</code></td><td>What the UI does with the matches of a new search.</td><td><code>executeTopMatch</code></td></tr>
 <tr><td><code>search.followupBehavior</code></td><td>What the UI does with the matches of a follow-up in a conversation.</td><td><code>executeTopMatch</code></td></tr>
-<tr><td><code>search.rerank</code></td><td>Whether the UI asks for <a href="#reranking">reranking</a> with every search.</td><td><code>false</code></td></tr>
 <tr><td><code>search.maxResults</code></td><td>The most agents a search returns to the UI, from 1 to 3.</td><td><code>3</code></td></tr>
 <tr><td><code>search.tag</code></td><td>The <a href="tags.html">tag</a> the UI sends with every search, follow-ups included. Empty searches every tag.</td><td><code>""</code></td></tr>
 </tbody></table></div>
@@ -52,7 +41,7 @@
 <tr><td><code>showResults</code></td><td>Show the matches, with the previous agent offered alongside them. The user chooses.</td></tr>
 <tr><td><code>executePrevious</code></td><td>Always run the previous agent. Nothing is searched.</td></tr>
 </tbody></table></div>
-<p><code>search.rerank</code> and <code>search.maxResults</code> are sent with the search call only when they are set. When one is left out, the search call's own default applies: no reranking, and up to three agents.</p>
+<p><code>search.maxResults</code> is sent with the search call only when it is set. When it is left out, the search call's own default applies: up to three agents.</p>
 
 <h2>Your own client</h2>
 <p>The <a href="../rest-api/search.html"><code>search</code></a> call returns only the ranked matches. What a chat integration, a <a href="../skill-integration/overview.html">Tactet skill</a> or a client of your own runs is its choice. A bot that always runs the best match feels like a conversation. One that shows the matches feels like a search page. Either works, as long as it stays consistent.</p>

@@ -680,8 +680,7 @@ def _search_results():
 SCALE_SIZES = [2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000]
 SCALE_SERIES = [
     ("Right agent in the result", "var(--blue)", [94.1, 93.5, 92.8, 92.4, 91.9, 91.7, 91.3, 91.0, 90.7]),
-    ("Right agent first, with reranking", "#7c3aed", [91.9, 91.3, 90.4, 89.8, 89.3, 88.9, 88.5, 88.1, 87.7]),
-    ("Right agent first", "var(--teal)", [82.8, 81.1, 79.9, 79.3, 78.8, 78.1, 77.4, 76.9, 76.5]),
+    ("Right agent first", "var(--teal)", [91.9, 91.3, 90.4, 89.8, 89.3, 88.9, 88.5, 88.1, 87.7]),
     ("One agent returned, wrong", "#d97706", [0.8, 0.8, 0.9, 0.9, 0.8, 0.9, 0.9, 0.9, 0.9]),
 ]
 SCALE_PLOT_LEFT = 64
@@ -689,9 +688,9 @@ SCALE_PLOT_RIGHT = 648
 SCALE_PLOT_TOP = 64
 SCALE_PLOT_BOTTOM = 344
 SCALE_Y_TICKS = [0, 20, 40, 60, 80, 100]
-SCALE_LEGEND_XY = [(64, 16), (290, 16), (64, 38), (290, 38)]
-SCALE_FIRST_LABEL = [(0, -14, "middle"), (-10, 4, "end"), (0, 15, "middle"), (0, -13, "middle")]
-SCALE_LAST_LABEL_DY = [-5, 5, 0, 0]
+SCALE_LEGEND_XY = [(64, 16), (290, 16), (64, 38)]
+SCALE_FIRST_LABEL = [(0, -14, "middle"), (-10, 4, "end"), (0, -13, "middle")]
+SCALE_LAST_LABEL_DY = [-5, 5, 0]
 SCALE_FIRST_POINT_INSET = 40
 
 

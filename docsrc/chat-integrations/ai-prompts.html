@@ -43,7 +43,7 @@ CONNECTING A PERSON  (run once per person, no password is ever handled by the bo
 FINDING AN AGENT
   POST BASE/api/exec/search
     in : { "request": "the person's question" }        at least 8 characters
-         optional: "tag": "...", "rerank": true, "maxResults": 1 to 3
+         optional: "tag": "...", "maxResults": 1 to 3
     out: { "success": true,
            "searchResults": [ { "agentName": "...", "agentTitle": "..." } ] }
   Up to three results, best first. You decide what to do with them: run the first

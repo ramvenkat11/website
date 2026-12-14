@@ -31,7 +31,7 @@ A subagent is the closest thing in a harness to a Tactet agent. In Claude Code, 
 
 **What stays the same as a skill.** A subagent is still a model that follows instructions, so the model decides the steps on every run. The harness model chooses a subagent by reading the descriptions of all of them, and those descriptions take up context. A subagent is a file that is installed with the harness: in a project, for a user, or through a plugin. It works with the tools and the permission rules of the user’s session, and it can be given a different model, but only a Claude model.
 
-**A Tactet agent.** It also runs outside the harness context and returns only its result. Its steps are fixed and validated before it is published. Search finds it, and search itself does not use an LLM. The harness picks among at most three agents by title. It runs on the agent server, with credentials that stay there, and each of its LLM steps names its own model, from any vendor.
+**A Tactet agent.** It also runs outside the harness context and returns only its result. Its steps are fixed and validated before it is published. Search finds it. The harness picks among at most three agents by title. It runs on the agent server, with credentials that stay there, and each of its LLM steps names its own model, from any vendor.
 
 The sections below compare Tactet agents with skills. Each point applies to subagents as well, except where it concerns what fills the main context.
 
@@ -40,13 +40,13 @@ The sections below compare Tactet agents with skills. Each point applies to suba
 
 ## Accuracy at scale
 
-High-quality search. There can be thousands of workflows, and a harness has two ways to choose among them. The model can read every description, but a model’s accuracy drops sharply as the list grows. Or the harness can search the list first with keyword matching, such as regex or BM25, which matches words and not meaning. Tactet does neither. Its semantic search matches a request to an agent’s description by meaning, and search itself does not use an LLM. This is what lets a single Tactet skill replace a skill for each workflow. Tactet tests the search and publishes the results: with 1,000 agents, the right agent came first for 94.1% of 10,000 requests and was among the agents returned for 96.2%. Even with 10,000 agents, it was among the agents returned for 90.7%.
+High-quality search. There can be thousands of workflows, and a harness has two ways to choose among them. The model can read every description, but a model’s accuracy drops sharply as the list grows. Or the harness can search the list first with keyword matching, such as regex or BM25, which matches words and not meaning. Tactet does neither. Its semantic search matches a request to an agent’s description by meaning. This is what lets a single Tactet skill replace a skill for each workflow. Tactet tests the search and publishes the results: with 1,000 agents, the right agent came first for 94.1% of 10,000 requests and was among the agents returned for 96.2%. Even with 10,000 agents, it was among the agents returned for 90.7%.
 
 ## Cost
 
 A small context. With a skill for each workflow, the harness context holds the skills, the tool definitions, the steps the model writes and every intermediate result. With Tactet, it holds the Tactet skill and each agent’s result.
 
-Tokens only where the task needs them. Search itself does not use an LLM. In an agent, API calls, database calls and flow control use no LLM either. Only an llm command spends tokens.
+Tokens only where the task needs them. In an agent, API calls, database calls and flow control use no LLM. Only an llm command spends tokens.
 
 A model for each step. In a harness, a skill runs on the harness’s model. Claude Code can give a subagent a different model, but only a Claude model, and other harnesses may not have subagents. In an agent, each llm command names the best or the cheapest model for its task, from any vendor or one that the organization hosts.
 
@@ -70,7 +70,7 @@ Publish once. A new or corrected agent is available to every user on the next re
 
 | | A skill for each workflow | An agent for each workflow |
 |---|---|---|
-| Selection | The model picks from a list that grows with every skill | Search finds the agent, without an LLM |
+| Selection | The model picks from a list that grows with every skill | Search finds the agent |
 | Tokens | Workflow generated again on every run | No tokens spent generating the workflow |
 | Context | Context fills with steps and results | Context holds only the result |
 | Model upgrades | Each workflow needs a retest when the model changes | Workflows do not change when the harness model changes |

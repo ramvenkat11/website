@@ -6,17 +6,9 @@ Choosing the right agent is the weak point of every agent harness, and the choic
 
 Search returns up to three agents, with the best match first, in under a second. It matches by meaning: a request and a description do not need to share any words, or even a language. A user is offered only the agents that the user’s groups allow.
 
-[figure, moved here from the home page on 2026-12-13: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Pay stubs, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 97.2%, 96.2%, 90.7%. Row "Top-1 accuracy": 89.0%, 89.8%, 76.5%. Row "Top-1 with reranking": 96.1%, 94.1%, 87.7%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
+[figure, moved here from the home page on 2026-12-13: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Pay stubs, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 97.2%, 96.2%, 90.7%. Row "Top-1 accuracy": 96.1%, 94.1%, 87.7%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
 The figure shows a request that finds one agent among many. Under it are the results of our tests with 100, 1,000 and 10,000 agents. Recall is how often the right agent is among those returned, and top-1 accuracy is how often it comes first. Search quality has the full results, and The selection problem explains why the methods that agent harnesses use today do not reach these numbers.
-
-## Reranking puts the right agent first more often
-
-Reranking is part of search, not a separate call. When search returns two or three agents, a reranking model compares the request with the title and the description of each one, and moves the best match to first place.
-
-The last row of the figure shows the effect. With 1,000 agents, the right agent comes first for 94.1% of requests, against 89.8% without reranking. Reranking only changes the order, so recall stays the same.
-
-Reranking adds about 0.15 seconds to a typical search. We currently use Jev for reranking: the request, with the titles and descriptions of the agents found, is sent to that service; see Data privacy. Reranking is off by default, and Search settings shows how to turn it on.
 
 ## What a client does with the results
 
@@ -28,7 +20,7 @@ Search only finds the matching agents. The client decides what happens next:
 
 The search call is the same from the Tactet UI, a bot, an agent harness or a custom client. See Search settings.
 
-Search returns each agent with its title. When a client shows the matches, a user or an agent harness chooses among them by title, so the title has to tell the agent apart from similar agents. When a client runs the best match with reranking on, the title matters less, because the reranking model also reads the description. See The title.
+Search returns each agent with its title. When a client shows the matches, a user or an agent harness chooses among them by title, so the title has to tell the agent apart from similar agents. When a client runs the best match, the title matters less. See The title.
 
 ## The description is what search matches against
 
@@ -44,7 +36,7 @@ Tags divide an account's agents into pools, such as one for the help desk and an
 
 ## How it works
 
-Search builds a semantic index from the description of each agent, and matches each request against that index. With reranking on, a second model then orders the two or three agents found. How matching works has the details.
+Search builds a semantic index from the description of each agent, and matches each request against that index. How matching works has the details.
 
 ## Ask for something, in your own words
 
@@ -69,3 +61,5 @@ The search section of the documentation covers how matching works, describing an
 > NOTE, NOT ON THE PAGE. 2026-12-09 (Ram: "search page must include reranking section… rewrite this page"): new lead that starts from the selection problem; top-1 figures added to "What search returns"; new section "Reranking puts the right agent first more often" (figures from Search quality: 94.1/89.8 at 1,000, 87.7/76.5 at 10,000; 0.15 s); the title paragraph says the title matters less with reranking; "How it works" mentions the second model. The description section, the demo and "Where to read more" are unchanged. Jev is not named (only Data privacy names it).
 >
 > NOTE, NOT ON THE PAGE. 2026-12-13 (Ram): the search figure moved here from the home page, into "What search returns". The two paragraphs that listed the same numbers in words were rewritten by Claude to explain the figure instead (what recall and top-1 accuracy mean; one reranking pair kept).
+
+> NOTE, NOT ON THE PAGE. 2026-12-14 (Ram: reranking becomes transparent, "it just happens behind the scenes"; search-alone figures disappear): the figure lost its search-alone row and "Top-1 accuracy" is now the figure with reranking; the comparison, the vendor name and "off by default" are gone; the meta description says "puts the right agent first".
