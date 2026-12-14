@@ -5158,3 +5158,6 @@ Ram: remove every "search uses no LLM" line ("Our search should just be a blackb
 - Docs: how-matching-works "Reranking" section removed; describing-an-agent, search-quality (semantic search, latency), what-tactet-provides (no model call, request sent), data-privacy (request sent) cleaned. The word reranking is on no page. search-quality.md synced.
 - Rendered the two harness figures at nine widths light/dark, overflow 0; looked at 1280 light and 375 dark of each.
 State: built, not deployed. Open: latency figures on Search quality were measured without reranking; skill-integration/overview still says search costs no model tokens (true for the customer); legal date change.
+
+## 2026-12-14 Descriptions no longer leave Google
+Ram: remove all mention of descriptions going to LLM vendors. Removed the sentence added today from html/legal/privacy.html (date check below) and from docsrc/security/data-privacy.html; docs rebuilt. Left: legal section 4 still lists "agent indexing" among functions that use third-party AI providers (pre-existing; flagged). Not deployed.
