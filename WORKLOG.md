@@ -5150,3 +5150,11 @@ Ram: reranking "just happens behind the scenes"; change now; search-alone figure
 - html/search.html: figure has two rows (recall, top-1 = with reranking), aria-label and meta/og description updated, section kept as "Reranking puts the right agent first" without comparison, vendor or option. content/pages/search.md synced.
 - Rendered .fa and the scaling chart at nine widths light/dark, overflow 0; looked at 1280 light, 700 light, 375 dark (fa) and 1280 light, 375 dark (chart).
 State: built (146 pages, 36 examples valid), not deployed. Open for Ram: "no model call"/"does not use an LLM" claims for search (harness.html, what-tactet-provides line 21 and 73); legal privacy sentence names descriptions only; search-quality method bullet says requests went to the live service while first-place figures came from a separate reranking run; whether the search page keeps its reranking section.
+
+## 2026-12-14 Search as a black box
+Ram: remove every "search uses no LLM" line ("Our search should just be a blackbox"); remove the reranking section from the search page; all requests are reranked and only reranked results reported; reranking no longer goes to an outside vendor.
+- html/harness.html + harness.md: five text places and two aria-labels lose the no-LLM claim; the "search / No LLM" row leaves the step figure; summary table "Search finds the agent".
+- html/search.html + search.md: reranking section removed, the word is gone, meta/og description lose the reranking sentence.
+- Docs: how-matching-works "Reranking" section removed; describing-an-agent, search-quality (semantic search, latency), what-tactet-provides (no model call, request sent), data-privacy (request sent) cleaned. The word reranking is on no page. search-quality.md synced.
+- Rendered the two harness figures at nine widths light/dark, overflow 0; looked at 1280 light and 375 dark of each.
+State: built, not deployed. Open: latency figures on Search quality were measured without reranking; skill-integration/overview still says search costs no model tokens (true for the customer); legal date change.
