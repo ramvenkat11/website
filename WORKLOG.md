@@ -5164,3 +5164,6 @@ Ram: remove all mention of descriptions going to LLM vendors. Removed the senten
 
 ## 2026-12-14 Privacy policy: third-party AI providers line removed
 Ram: "Remove that whole line. No third party AI providers." Removed the first paragraph of section 4 of html/legal/privacy.html; Last Updated set to December 14, 2026. Flagged, not changed: section 5 list item "artificial intelligence services;" and the section 4 heading. Not deployed.
+
+## 2026-12-15 Privacy policy warning: documentation only
+Ram: "Only for documentation." The warning in section 4 of html/legal/privacy.html now reads "Do not submit sensitive personal information through documentation questions." (Build with AI runs on Google.) Not deployed.
