@@ -5170,3 +5170,13 @@ Ram: "Only for documentation." The warning in section 4 of html/legal/privacy.ht
 
 ## 2026-12-16 Search returns a single agent: website impact listed
 Ram: search returns one agent or none; a follow-up with no match says no matches (no fallback to the last agent); compare only against premier LLMs in his new tests; encourage users to build their own UIs; docs later. Gave the page-by-page list (home hero figure, search page, harness, conversation, demo-search, gettingstarted, why/index own-UI mentions). Nothing edited; waiting for the new test figures and a go-ahead.
+
+## 2026-12-16 Single-result search on web pages (not the home page)
+Ram: make the changes possible now; home page later; figures wait for his new tests.
+- conversation.html + md: follow-up with no match tells the user nothing matched; the search-behavior paragraph replaced by the own-UI paragraph (Tactet UI is a reference implementation for developers and administrators; end users get your own UI on the REST API; chat app and harness users create their own integration token; you can still build a UI for them); demo sentence: runs the agent search finds or says nothing matched.
+- demo-search.html + md: "two or three matches" item and UI behavior note replaced.
+- search.html + md: lead "returns the one agent that matches a request, or none"; meta/og description; client section rewritten (runs the agent or says nothing matched, then the own-UI paragraph; Search settings link dropped); overlap "can go to either of them".
+- harness.html + md: "harness runs it"; "can only run a published agent"; Tactet skill calls and the two-calls figure (text and aria) say the matching agent.
+- Rendered .hn-seq at nine widths light/dark (overflow 0; looked at 1280 light, 320 dark) and the search client section at 1280 and 375 (looked at 1280).
+- Scratchpad renderer was cleared; rewrote startchrome.sh and shot2.mjs.
+Left: figures and numbers on search.html and harness.html (old tests), "Build two or three agents" on Get started (about building, not search), home page, docs, the Tactet skill and demo UI (other projects).
