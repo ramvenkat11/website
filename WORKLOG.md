@@ -5201,3 +5201,6 @@ Ram: "fix each one of the above" (list given the same day), home page excluded.
 - Web: search.html figure = one row "At least as good as a premier LLM" 85.4/86.8/87.0 at 100/500/1,000 (Retailer catalogs, as good + better), paragraph, aria; harness.html accuracy paragraph, option label "Cost and time grow with the list", cards 87.0% and "< 1 s", caption, aria; md copies synced.
 - Built 146 pages, 36 examples valid, all internal links and anchors resolve (404.html root links excepted). Rendered .fa and .hn-art at nine widths light/dark and the docs figure at four, overflow 0; looked at 1280 light and 375 dark of the two web figures and 1280 light of the docs figure.
 Assumed: the search response keeps the searchResults list (one item or empty). Left: content/pages/docs/search-quality-goals.md (no docs page uses it), Anthropic "selection gets less reliable" lines in the skill docs, home page, measured premier-model time.
+
+## 2026-12-16 Search quality: Ram lead applied, models named
+Applied the lead Ram wrote in content/pages/docs/search-quality.md (grammar tidied) and named the models on the docs page: Fable 5.2, GPT 5.2, GPT 6.1 Terra, Gemini 4 Hydrogen, Claude models. md regenerated, built. why-search and what-tactet-provides still say "premier model"; web pages say "a premier LLM".
