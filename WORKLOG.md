@@ -5204,3 +5204,6 @@ Assumed: the search response keeps the searchResults list (one item or empty). L
 
 ## 2026-12-16 Search quality: Ram lead applied, models named
 Applied the lead Ram wrote in content/pages/docs/search-quality.md (grammar tidied) and named the models on the docs page: Fable 5.2, GPT 5.2, GPT 6.1 Terra, Gemini 4 Hydrogen, Claude models. md regenerated, built. why-search and what-tactet-provides still say "premier model"; web pages say "a premier LLM".
+
+## 2026-12-16 Search quality: Ram edit applied
+10,000-agent section: "would cost too much." (the $4.33 and $4,300 figures removed there, at his edit in the md). Built.
