@@ -96,7 +96,7 @@
 <p>Prompt caching does not lower these costs. A user may only be offered the agents that the user's <a href="../access-control/groups.html">groups</a> allow, so the list of agents sent with a request depends on who is asking, and on the tag when a search is limited to one. The application that calls the model has to build that list for each request, and each request is charged at the uncached price. Tactet search applies groups and tags itself, as part of every search.</p>
 
 <h2>A catalog of 10,000 agents</h2>
-<p>We ran the 10,000-agent test a little differently, because sending the whole catalog to Fable on every request would cost too much: about $4.33 a search, or about $4,300 for this test.</p>
+<p>We ran the 10,000-agent test a little differently, because sending the whole catalog to Fable on every request would cost too much.</p>
 <ul>
   <li><strong>The catalog.</strong> A general internet assistant for the public: 25 areas, such as travel, health, personal finance and software, with 20 domains in each and 20 agents in each domain. Descriptions are 12 to 50 words.</li>
   <li><strong>The requests.</strong> 996 requests, written the same way as for the other catalogs: the writer saw only a one-line description of what the assistant covers, listed 50 kinds of people who would use it and wrote 20 requests for each, in their own words. The writer was OpenAI's GPT 6.1 Terra.</li>
