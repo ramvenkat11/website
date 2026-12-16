@@ -5180,3 +5180,6 @@ Ram: make the changes possible now; home page later; figures wait for his new te
 - Rendered .hn-seq at nine widths light/dark (overflow 0; looked at 1280 light, 320 dark) and the search client section at 1280 and 375 (looked at 1280).
 - Scratchpad renderer was cleared; rewrote startchrome.sh and shot2.mjs.
 Left: figures and numbers on search.html and harness.html (old tests), "Build two or three agents" on Get started (about building, not search), home page, docs, the Tactet skill and demo UI (other projects).
+
+## 2026-12-16 Own-UI paragraph points to building a UI with AI
+search.html, conversation.html and md copies: the own-UI paragraph now says an AI coding assistant can write the UI from the agent server API, linking docs/gui/building-a-ui-with-an-ai-assistant.html (replaces the REST API link). Not deployed.
