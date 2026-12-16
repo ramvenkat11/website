@@ -145,10 +145,10 @@
     <div class="container">
       <div class="section-head">
         <h2>A follow-up can go to a different agent</h2>
-        <p>A follow-up in a conversation is searched like a new request. If it belongs to another agent, that agent runs next with the conversation&rsquo;s state already in place. If no new agent matches a follow-up, the agent that answered last answers again.</p>
+        <p>A follow-up in a conversation is searched like a new request. If it belongs to another agent, that agent runs next with the conversation&rsquo;s state already in place. If no agent matches a follow-up, the user is told that nothing&nbsp;matched.</p>
       </div>
       <div class="fw-text">
-        <p>What a client does with the matches depends on its <a href="docs/search/search-settings.html">search behavior</a>. By default the UI runs the best match immediately. It can be set to run only a single match, or always show the matches, including the last agent that ran. The user chooses among the matches by their&nbsp;titles.</p>
+        <p>The Tactet&nbsp;UI is a reference implementation. Developers and administrators work in it: it is where agents are built, tested and published, and where the account is run. For end users, build a UI of your own, shaped to how your organization uses its agents and carrying your own brand. An AI coding assistant can write it from the agent server&rsquo;s API; see <a href="docs/gui/building-a-ui-with-an-ai-assistant.html">Build your own&nbsp;UI</a>. Users who reach agents from a chat app or an agent harness need no new UI: each user creates an <a href="docs/chat-integrations/integration-tokens.html">integration token</a> in the Tactet&nbsp;UI and gives it to the bot or the harness. You can still build a UI for&nbsp;them.</p>
         <p>The client always decides which agent runs next. An agent cannot run another agent. A request with several parts is coordinated from outside: an agent harness with the Tactet skill splits the request, sends each part through search and <code>execAgent</code> in the same conversation, and combines the results into one answer. See <a href="docs/agent-execution/building-on-each-other.html">Agents building on each other</a>.</p>
       </div>
     </div>
@@ -159,7 +159,7 @@
       <div class="section-head">
         <span class="kicker">Live demo</span>
         <h2>Ask for something, then follow up</h2>
-        <p>The <a href="demo-search.html">Chat with agents</a> demo runs in a live Tactet account with 200 agents, from human resources and finance to engineering and sales. Ask for something, then ask a follow-up and watch the conversation move to another agent that knows what the first one found. It is configured to run an agent automatically if the agent server returns a single match. Otherwise, it shows the options.</p>
+        <p>The <a href="demo-search.html">Chat with agents</a> demo runs in a live Tactet account with 200 agents, from human resources and finance to engineering and sales. Ask for something, then ask a follow-up and watch the conversation move to another agent that knows what the first one found. Each request runs the agent that search finds, or the demo says that nothing&nbsp;matched.</p>
       </div>
     </div>
   </section>

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Search settings — Tactet docs</title>
-<meta name="description" content="A search returns the agents that match a request, best first. What a client does with those matches, run the best one at once or show them for the user to ch…">
+<meta name="description" content="A search returns the agent that matches a request, or no agent. A client runs that agent, or tells the user that nothing matched. A client can limit its sear…">
 <link rel="canonical" href="https://tactet.com/docs/search/search-settings.html">
 <meta property="og:title" content="Search settings — Tactet docs">
-<meta property="og:description" content="A search returns the agents that match a request, best first. What a client does with those matches, run the best one at once or show them for the user to ch…">
+<meta property="og:description" content="A search returns the agent that matches a request, or no agent. A client runs that agent, or tells the user that nothing matched. A client can limit its sear…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/search/search-settings.html">
 <meta property="og:image" content="https://tactet.com/images/og16.png">
@@ -68,58 +68,26 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../search/index.html'>Search</a></div>
     <article class="docs-article">
       <h1>Search settings</h1>
-      <p class="lead">A search returns the agents that match a request, best first. What a client does with those matches, run the best one at once or show them for the user to choose from, is the client's own behavior, not an account setting. The UI takes it from the agent server's configuration; a client of your own decides for itself.</p>
+      <p class="lead">A search returns the agent that matches a request, or no agent. A client runs that agent, or tells the user that nothing matched. A client can limit its searches to one tag.</p>
 
-<h2 id="what-a-client-can-do-with-the-matches">What a client can do with the matches</h2>
-<p>A search returns one, two or three agents, or none; see <a href="how-matching-works.html">How matching works</a>. The client then chooses how to act:</p>
-<div class="tablewrap"><table class="fields data">
-<thead><tr><th>Behavior</th><th>What happens</th></tr></thead>
-<tbody>
-<tr><td>Run the best match</td><td>The top agent runs at once. The fastest path, and it never asks the user to choose.</td></tr>
-<tr><td>Run only a lone match</td><td>A single match runs at once. When two or three come back, they are offered as a choice.</td></tr>
-<tr><td>Show the matches</td><td>The matches are always shown and the user chooses. Nothing runs until the user chooses.</td></tr>
-</tbody></table></div>
-<p>When nothing matches, the client says so rather than running anything.</p>
-
-<h2 id="follow-ups">Follow-ups</h2>
-<p>A follow-up is a request typed into a conversation that already exists. A client can search it like a new request and keep the agent that answered last as a fallback or among the choices, or it can keep the whole conversation on the agent that answered last. See <a href="how-matching-works.html#follow-ups">Follow-ups</a>.</p>
+<h2 id="what-a-client-does-with-the-result">What a client does with the result</h2>
+<p>When search returns an agent, the client runs it with <a href="../rest-api/running-agents.html"><code>execAgent</code></a>. When search returns no agent, the client says so and runs nothing. A follow-up in a conversation is searched the same way; see <a href="how-matching-works.html#follow-ups">Follow-ups</a>.</p>
 
 <h2 id="the-ui">The UI</h2>
-<p>The UI reads its behavior from the <code>uiConfig</code> object of the <a href="../system-management/agent-servers.html#the-ui-s-settings">agent server configuration</a> it is served by, so each agent server in an account can behave differently. By default the best match runs at once, and a follow-up is searched again with the previous agent as the fallback. A change takes effect when the agent server restarts and each user reloads the UI.</p>
+<p>The UI reads its settings from the <code>uiConfig</code> object of the <a href="../system-management/agent-servers.html#the-ui-s-settings">agent server configuration</a> it is served by, so each agent server in an account can behave differently. A change takes effect when the agent server restarts and each user reloads the UI.</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Key</th><th>What it sets</th><th>Default</th></tr></thead>
 <tbody>
-<tr><td><code>search.searchBehavior</code></td><td>What the UI does with the matches of a new search.</td><td><code>executeTopMatch</code></td></tr>
-<tr><td><code>search.followupBehavior</code></td><td>What the UI does with the matches of a follow-up in a conversation.</td><td><code>executeTopMatch</code></td></tr>
-<tr><td><code>search.maxResults</code></td><td>The most agents a search returns to the UI, from 1 to 3.</td><td><code>3</code></td></tr>
 <tr><td><code>search.tag</code></td><td>The <a href="tags.html">tag</a> the UI sends with every search, follow-ups included. Empty searches every tag.</td><td><code>""</code></td></tr>
 </tbody></table></div>
-<p>The values of <code>search.searchBehavior</code>, for a new search:</p>
-<div class="tablewrap"><table class="fields">
-<thead><tr><th>Value</th><th>What happens</th></tr></thead>
-<tbody>
-<tr><td><code>executeTopMatch</code></td><td>Run the best match. The default.</td></tr>
-<tr><td><code>executeOnlyMatch</code></td><td>Run only a lone match.</td></tr>
-<tr><td><code>showResults</code></td><td>Show the matches, even when only one matched.</td></tr>
-</tbody></table></div>
-<p>The values of <code>search.followupBehavior</code>, for a follow-up in a conversation. The previous agent is the one that answered last:</p>
-<div class="tablewrap"><table class="fields">
-<thead><tr><th>Value</th><th>What happens</th></tr></thead>
-<tbody>
-<tr><td><code>executeTopMatch</code></td><td>Run the best match. When nothing matches, the previous agent runs. The default.</td></tr>
-<tr><td><code>executeOnlyMatch</code></td><td>Run only a lone match. When two or three come back, the user chooses, with the previous agent offered alongside them. When nothing matches, the previous agent runs.</td></tr>
-<tr><td><code>showResults</code></td><td>Show the matches, with the previous agent offered alongside them. The user chooses.</td></tr>
-<tr><td><code>executePrevious</code></td><td>Always run the previous agent. Nothing is searched.</td></tr>
-</tbody></table></div>
-<p><code>search.maxResults</code> is sent with the search call only when it is set. When it is left out, the search call's own default applies: up to three agents.</p>
 
 <h2 id="your-own-client">Your own client</h2>
-<p>The <a href="../rest-api/search.html"><code>search</code></a> call returns only the ranked matches. What a chat integration, a <a href="../skill-integration/overview.html">Tactet skill</a> or a client of your own runs is its choice. A bot that always runs the best match feels like a conversation. One that shows the matches feels like a search page. Either works, as long as it stays consistent.</p>
+<p>The <a href="../rest-api/search.html"><code>search</code></a> call is the same from a chat integration, a <a href="../skill-integration/overview.html">Tactet skill</a> or a client of your own. Send a tag with the call to search only that tag.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../search/tags.html'><small>Previous</small>Tags</a><a class=next href='../search/search-quality.html'><small>Next</small>Search quality</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-a-client-can-do-with-the-matches'>What a client can do with the matches</a></li><li class=l2><a href='#follow-ups'>Follow-ups</a></li><li class=l2><a href='#the-ui'>The UI</a></li><li class=l2><a href='#your-own-client'>Your own client</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-a-client-does-with-the-result'>What a client does with the result</a></li><li class=l2><a href='#the-ui'>The UI</a></li><li class=l2><a href='#your-own-client'>Your own client</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

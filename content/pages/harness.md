@@ -31,7 +31,7 @@ A subagent is the closest thing in a harness to a Tactet agent. In Claude Code, 
 
 **What stays the same as a skill.** A subagent is still a model that follows instructions, so the model decides the steps on every run. The harness model chooses a subagent by reading the descriptions of all of them, and those descriptions take up context. A subagent is a file that is installed with the harness: in a project, for a user, or through a plugin. It works with the tools and the permission rules of the user’s session, and it can be given a different model, but only a Claude model.
 
-**A Tactet agent.** It also runs outside the harness context and returns only its result. Its steps are fixed and validated before it is published. Search finds it. The harness picks among at most three agents by title. It runs on the agent server, with credentials that stay there, and each of its LLM steps names its own model, from any vendor.
+**A Tactet agent.** It also runs outside the harness context and returns only its result. Its steps are fixed and validated before it is published. Search finds it, and the harness runs it. It runs on the agent server, with credentials that stay there, and each of its LLM steps names its own model, from any vendor.
 
 The sections below compare Tactet agents with skills. Each point applies to subagents as well, except where it concerns what fills the main context.
 
@@ -40,7 +40,7 @@ The sections below compare Tactet agents with skills. Each point applies to suba
 
 ## Accuracy at scale
 
-High-quality search. There can be thousands of workflows, and a harness has two ways to choose among them. The model can read every description, but a model’s accuracy drops sharply as the list grows. Or the harness can search the list first with keyword matching, such as regex or BM25, which matches words and not meaning. Tactet does neither. Its semantic search matches a request to an agent’s description by meaning. This is what lets a single Tactet skill replace a skill for each workflow. Tactet tests the search and publishes the results: with 1,000 agents, the right agent came first for 94.1% of 10,000 requests and was among the agents returned for 96.2%. Even with 10,000 agents, it was among the agents returned for 90.7%.
+High-quality search. There can be thousands of workflows, and a harness has two ways to choose among them. The model can read every description, but then it reads the whole list for every request, and the tokens and the seconds that this takes grow with the list. Or the harness can search the list first with keyword matching, such as regex or BM25, which matches words and not meaning. Tactet does neither. Its semantic search matches a request to an agent’s description by meaning. This is what lets a single Tactet skill replace a skill for each workflow. Tactet tests the search and publishes the results: with 1,000 agents, the answer from search was as good as, or better than, the answer of a premier LLM for 87.0% of requests, and that LLM read every description for every request.
 
 ## Cost
 
@@ -55,7 +55,7 @@ A model for each step. In a harness, a skill runs on the harness’s model. Clau
 
 Access is managed on the server. Not every user can have access to every enterprise system. With a skill for each workflow, each user’s machine needs a route and a credential for every system that the skills reach. Agent gateways were created to solve this: a gateway sits between the harnesses and the enterprise systems, handles the credentials, decides which user may call which tool, and records every call. Tactet takes the same place and also runs the agents. A user’s machine holds one revocable token for the agent server, and credentials for enterprise systems stay in a secret vault. Groups decide which agents each user can find and run.
 
-Which systems are called is decided when an agent is published. In a harness, the model decides at run time what to call, within that user’s access. A harness with the Tactet skill can only choose which published agent runs.
+Which systems are called is decided when an agent is published. In a harness, the model decides at run time what to call, within that user’s access. A harness with the Tactet skill can only run a published agent.
 
 Every run is recorded. Tactet records who ran which agent, which version ran, how long it took, the result and the LLM cost. Session telemetry from a harness has to be collected separately.
 
@@ -90,7 +90,7 @@ For example: a Tactet agent returns inventory data as a CSV, and a local skill l
 
 ## How the Tactet skill works
 
-The Tactet skill makes two calls on the organization’s agent server. search takes the user’s request and returns the matching agents, each with its title. The harness reads the titles and chooses the agent that fits. execAgent runs that agent and returns its output. When nothing matches, the harness answers as it normally would.
+The Tactet skill makes two calls on the organization’s agent server. search takes the user’s request and returns the matching agent. execAgent runs that agent and returns its output. When nothing matches, the harness answers as it normally would.
 
 Each user signs in with their own integration token, so every run appears under that user’s name.
 

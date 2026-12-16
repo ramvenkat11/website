@@ -24,7 +24,7 @@ $ git clone https://github.com/tactet-ai/ui.git
 <tr><td><code>src/shared/orvalFetcher.ts</code></td><td>The fetcher: the single function every generated call goes through.</td></tr>
 </tbody></table></div>
 <p>A function has the name of the last part of its path. <code>/api/exec/search</code> is <code>search()</code>, and <code>getSearchUrl()</code> returns the path. A function takes the request model of its endpoint and returns the response model, so the compiler rejects a field the endpoint does not declare.</p>
-<x-code lang="ts" title="Search, then run the best match">
+<x-code lang="ts" title="Search, then run the agent">
 import { search, execAgent } from "./orval/tactet";
 import type { ExecuteAgentModel } from "./orval/tactet.schemas";
 
@@ -109,7 +109,7 @@ export async function fetcher<T>(url: string, options: RequestInit = {}): Promis
 <tr><td>Rename, pin, delete</td><td><code>setConversationTitle()</code>, <code>setPinned()</code>, <code>deleteConversation()</code></td><td><code>BaseResponseModel</code></td></tr>
 <tr><td>Sign out</td><td><code>logout()</code></td><td><code>BaseResponseModel</code></td></tr>
 </tbody></table></div>
-<p>When the page loads, the Tactet UI calls <code>getAccountName()</code> and then <code>getUserProfile()</code>. A profile means the user is signed in. No profile means the sign-in form is shown. Search returns up to three agents with the best match first, and an empty list when no agent matches.</p>
+<p>When the page loads, the Tactet UI calls <code>getAccountName()</code> and then <code>getUserProfile()</code>. A profile means the user is signed in. No profile means the sign-in form is shown. Search returns the one agent that matches, or an empty list when no agent matches.</p>
 
 <h2>Streaming with the generated types</h2>
 <p>The generated <code>execAgent()</code> waits for the whole response, so it does not suit a streamed run. For a stream, the Tactet UI calls <code>fetch</code> itself. It keeps the generated path and the generated request type, so the body is still checked by the compiler.</p>
@@ -170,10 +170,9 @@ and models in openapi.json. Do not invent endpoints, fields or values.
     cookie on every call, and never store a token in the page.
   - When a response has status 401, show the sign-in form, then repeat the call.
   - Every response has "success". When it is false, show error.message to the user.
-  - For each request the user types, call /api/exec/search. It returns up to three
-    agents, best match first. Run the first with /api/exec/execAgent, or show the list
-    and let the user choose. When the list is empty, say that no agent covers the
-    request.
+  - For each request the user types, call /api/exec/search. It returns the one
+    agent that matches, or an empty list. Run that agent with /api/exec/execAgent.
+    When the list is empty, say that no agent covers the request.
   - Put the request in inputs.request. Leave convid out to start a conversation, and
     pass the convid of the last response to continue one.
   - Call execAgent with "stream": true and read the response line by line. Show progress

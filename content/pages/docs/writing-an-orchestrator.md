@@ -11,7 +11,7 @@ An agent harness with the Tactet skill already works this way; see What the skil
 
 1. **Take the request and the user's token.** Send the integration token on every call, so that each agent runs as that user. See Authentication.
 2. **Split the request.** Ask the LLM to split the request into parts, in the order in which they must run. Each part is a request that one agent can handle, at least 8 characters long. You can also write an agent in Tactet to do this and call that agent.
-3. **Search each part.** Send each part to `search`. The `search` calls can run in parallel. Each call returns up to three agents, best first. The first agent is the pick, and the others are the alternates. See [search quality] to decide whether to use alternates.
+3. **Search each part.** Send each part to `search`. The `search` calls can run in parallel. Each call returns the one agent that matches the part, or no agent.
 4. **Run the parts in order.** Call `execAgent` for each part, with the agent's name and the part under `inputs.request`. The first call starts a conversation and returns its `convid`. Send that `convid` with every later call, so that each agent builds on what the earlier agents left in the conversation. See Agents building on each other.
 5. **Combine the results.** Give the LLM the user's request and the output of each agent, and ask it to write one answer. You can also use another agent in Tactet for this and call that agent.
 6. **Keep the conversation.** Keep the `convid` and send it with the user's next request. Tactet stores the conversation; see Conversations. Alternatively, set the [transient] flag to `true` in the `execAgent` calls so that this conversation does not appear in the user's conversation history.
@@ -21,14 +21,14 @@ An agent harness with the Tactet skill already works this way; see What the skil
 
 An orchestrator can send its plan to the user and wait for approval before it runs any agent. Search runs no agent, so nothing has happened in any system at this point.
 
-A plan lists each part of the request, the agent picked for it and the alternates. For the request "Book my trip to Tuesday's meeting in New York and get me reimbursed", a plan looks like this:
+A plan lists each part of the request and the agent picked for it. For the request "Book my trip to Tuesday's meeting in New York and get me reimbursed", a plan looks like this:
 
-| Part | Agent picked | Alternates |
-|---|---|---|
-| 1. Book a trip to New York for Tuesday's meeting | Travel desk | Executive travel |
-| 2. Get reimbursed for the trip | Expenses | Expense policy, Corporate cards |
+| Part | Agent picked |
+|---|---|
+| 1. Book a trip to New York for Tuesday's meeting | Travel desk |
+| 2. Get reimbursed for the trip | Expenses |
 
-The user approves the plan, or picks an alternate for a part. The orchestrator then runs the agents that the user chose.
+When the user approves the plan, the orchestrator runs the agents.
 
 ## When no agent matches a part
 

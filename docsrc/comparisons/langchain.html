@@ -26,7 +26,7 @@
 <p>With Fleet, an agent usually starts with the user who needs it. They describe a routine task in plain language and Fleet builds the agent. It can then be shared with colleagues, and a central team can publish one for the whole workspace to run (<a href="https://www.langchain.com/blog/introducing-langsmith-fleet" target="_blank" rel="noopener">launch post</a>).</p>
 
 <h2>How a request reaches the right agent</h2>
-<p>In Tactet, search decides. Every agent that search can find carries a plain-language description of its task and its boundaries; a request is matched against all of them, and the client runs the best match or lets the user choose. When nothing fits, search returns no agent instead of improvising an answer.</p>
+<p>In Tactet, search decides. Every agent that search can find carries a plain-language description of its task and its boundaries; a request is matched against all of them, and the client runs the agent that matches. When nothing fits, search returns no agent instead of improvising an answer.</p>
 <p>Agents written by different developers need no knowledge of each other. A follow-up in the same conversation can run a different agent, which reads what the previous one produced.</p>
 <p>In LangChain, a developer or a user decides. An application built with the frameworks has its own entry point, and its developer decides which agents it contains and how work moves between them. LangChain documents <a href="https://docs.langchain.com/oss/python/langchain/multi-agent" target="_blank" rel="noopener">patterns</a> for that, including subagents, handoffs and a router.</p>
 <p>In Fleet, each agent has a name and a user chooses it, in chat or by @mentioning its Slack handle.</p>

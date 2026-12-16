@@ -45,9 +45,9 @@ A naming scheme can be short: one standard prompt name, such as chat, for every 
 
 ## A follow-up can go to a different agent
 
-A follow-up in a conversation is searched like a new request. If it belongs to another agent, that agent runs next with the conversation’s state already in place. If no new agent matches a follow-up, the agent that answered last answers again.
+A follow-up in a conversation is searched like a new request. If it belongs to another agent, that agent runs next with the conversation’s state already in place. If no agent matches a follow-up, the user is told that nothing matched.
 
-What a client does with the matches depends on its search behavior. By default the UI runs the best match immediately. It can be set to run only a single match, or always show the matches, including the last agent that ran. The user chooses among the matches by their titles.
+The Tactet UI is a reference implementation. Developers and administrators work in it: it is where agents are built, tested and published, and where the account is run. For end users, build a UI of your own, shaped to how your organization uses its agents and carrying your own brand. An AI coding assistant can write it from the agent server’s API; see Build your own UI. Users who reach agents from a chat app or an agent harness need no new UI: each user creates an integration token in the Tactet UI and gives it to the bot or the harness. You can still build a UI for them.
 
 The client always decides which agent runs next. An agent cannot run another agent. A request with several parts is coordinated from outside: an agent harness with the Tactet skill splits the request, sends each part through search and execAgent in the same conversation, and combines the results into one answer. See Agents building on each other.
 
@@ -56,7 +56,7 @@ Live demo
 
 ## Ask for something, then follow up
 
-The Chat with agents demo runs in a live Tactet account with 200 agents, from human resources and finance to engineering and sales. Ask for something, then ask a follow-up and watch the conversation move to another agent that knows what the first one found. It is configured to run an agent automatically if the agent server returns a single match. Otherwise, it shows the options.
+The Chat with agents demo runs in a live Tactet account with 200 agents, from human resources and finance to engineering and sales. Ask for something, then ask a follow-up and watch the conversation move to another agent that knows what the first one found. Each request runs the agent that search finds, or the demo says that nothing matched.
 
 
 ## Where to read more

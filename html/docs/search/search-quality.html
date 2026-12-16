@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Search quality — Tactet docs</title>
-<meta name="description" content="The selection problem explains why the methods that Claude Code and other agent harnesses use to choose a tool fail as the number of tools grows. Tactet solv…">
+<meta name="description" content="This page describes our testing methodology for search and the test results. Our primary goal was to compare search&#x27;s match with a premier LLM&#x27;s. As of this …">
 <link rel="canonical" href="https://tactet.com/docs/search/search-quality.html">
 <meta property="og:title" content="Search quality — Tactet docs">
-<meta property="og:description" content="The selection problem explains why the methods that Claude Code and other agent harnesses use to choose a tool fail as the number of tools grows. Tactet solv…">
+<meta property="og:description" content="This page describes our testing methodology for search and the test results. Our primary goal was to compare search&#x27;s match with a premier LLM&#x27;s. As of this …">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/search/search-quality.html">
 <meta property="og:image" content="https://tactet.com/images/og16.png">
@@ -68,178 +68,166 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../search/index.html'>Search</a></div>
     <article class="docs-article">
       <h1>Search quality</h1>
-      <p class="lead"><a href="why-search.html">The selection problem</a> explains why the methods that Claude Code and other agent harnesses use to choose a tool fail as the number of tools grows. Tactet solves that problem with search, even among thousands of focused agents. This page explains how search works in Tactet, how we test it, and what the tests show with up to 10,000 agents.</p>
+      <p class="lead">This page describes our testing methodology for search and the test results. Our primary goal was to compare search's match with a premier LLM's. As of this writing, Fable 5.2 was the most advanced model from Anthropic, and we compared our match against Fable's. GPT 5.2 was the judge. This testing was conducted on December 16, 2026. We will be constantly updating this page with the latest results.</p>
 
-<h2 id="semantic-search">Semantic search</h2>
-<p>Tactet builds an index on the meaning of each agent's description. A request is compared against this index to pick the right agent. Search takes under a second to respond with the results.</p>
-
-<h2 id="how-we-test-search">How we test search</h2>
-<p>We built seven catalogs of agents. Each agent has a title and a description of two to five sentences.</p>
+<h2 id="the-catalogs">The catalogs</h2>
+<p>We compared search with Fable 5.2 on eight catalogs, from 50 to 1,000 agents.</p>
 <div class="tablewrap"><table class="fields">
-<thead><tr><th>Catalog</th><th>What it imitates</th><th>Agents</th><th>Requests</th></tr></thead>
+<thead><tr><th>Catalog</th><th>Agents</th><th>What it imitates</th><th>Description length (words)</th></tr></thead>
 <tbody>
-<tr><td>A university</td><td>One campus: admissions, financial aid, degree audits, research compliance, facilities</td><td>50</td><td>500</td></tr>
-<tr><td>A clinic group</td><td>A group of medical clinics: front desk, insurance and billing, orders, clinical quality and compliance</td><td>50</td><td>500</td></tr>
-<tr><td>A software company</td><td>The internal agents of one software company</td><td>100</td><td>2,000</td></tr>
-<tr><td>A large corporation</td><td>The departments of one large corporation</td><td>100</td><td>1,000</td></tr>
-<tr><td>A retailer</td><td>A retailer's supply chain and merchandising</td><td>100</td><td>1,000</td></tr>
-<tr><td>Fifty business areas</td><td>50 different kinds of organizations, 20 agents each</td><td>1,000</td><td>10,000</td></tr>
-<tr><td>A general internet assistant</td><td>25 areas of everyday life, 500 domains, 20 agents each</td><td>10,000</td><td>29,959</td></tr>
+<tr><td>Campus</td><td>50</td><td>One campus: admissions, financial aid, degree audits, research compliance, facilities</td><td>50 to 82</td></tr>
+<tr><td>Clinic</td><td>50</td><td>A group of medical clinics: front desk, insurance and billing, orders, clinical quality and compliance</td><td>19 to 34</td></tr>
+<tr><td>Retailer 100</td><td>100</td><td>A large US retailer, all its departments</td><td>25 to 69</td></tr>
+<tr><td>Supply chain 100</td><td>100</td><td>A retailer's supply chain and merchandising</td><td>9 to 13</td></tr>
+<tr><td>Large corporation</td><td>100</td><td>One large corporation, all its departments</td><td>9 to 33</td></tr>
+<tr><td>Software company</td><td>100</td><td>One software company, all its internal teams</td><td>48 to 68</td></tr>
+<tr><td>Retailer 500</td><td>500</td><td>A large US retailer, all its departments</td><td>15 to 80</td></tr>
+<tr><td>Retailer 1,000</td><td>1,000</td><td>A large US retailer, all its departments</td><td>10 to 80</td></tr>
 </tbody></table></div>
-<ul>
-  <li>A first LLM writes the agents: name, title and description. It also writes a set number of requests for each agent, as an end user would ask them.</li>
-  <li>Every request is sent to the live search service, with the code and the settings we ship. Search returns zero, one, two or three agents for a request.</li>
-  <li>For every request, a second frontier LLM from a different vendor decides which answers are right. It sees the request and every agent in play: the agents search returned, plus the agent the request was written for. It sees only their titles and descriptions, in random order, with nothing showing where each came from. It marks every agent that could properly handle the request. An agent that would only partly help, or that does a neighboring job, is not marked. Search's answer counts as right when the agent it returned was marked.</li>
-  <li>Requests that the judge found no agent could handle, including the agent they were written for, are left out of the results. Such a request does not fit even the agent it was written for, so the first LLM wrote it wrongly. These were 0.3% to 2.4% of the requests, depending on the catalog.</li>
-  <li>We report each catalog separately. The catalogs differ on purpose in how much their agents overlap, so we do not add them into one figure.</li>
-</ul>
+<p>Each agent has a title and a description, like a real published agent. In the Software company catalog the title is the agent's short name.</p>
 
-<h2 id="test-results">Test results</h2>
-<p>Every percentage is a share of the requests that remain once the faulty requests are left out. Recall is the share of requests with the right agent in the result.</p>
+<h3 id="the-retailer-catalogs">The Retailer catalogs</h3>
+<p>The three Retailer catalogs cover the whole business of a large US retailer: buying, inventory planning, distribution centers, transportation, stores, pricing and promotions, online orders, customer service, finance, HR, marketing, real estate, IT support, legal, payments, a marketplace for outside sellers, fresh food and sustainability.</p>
+<p>Claude models wrote their descriptions. Each one follows the same rules:</p>
+<ul>
+  <li><strong>One task.</strong> A description names one business task, not several.</li>
+  <li><strong>What it acts on, and whose side it is on.</strong> "Purchase orders we place with vendors" and "orders customers place with us" are different things, and the description says which one it means.</li>
+  <li><strong>What it does not do.</strong> Many descriptions end with what the agent does not handle, such as "It does not create new purchase orders".</li>
+</ul>
+<p>Every description then went through two checks by Google's Gemini 4 Hydrogen:</p>
+<ol>
+  <li><strong>Clarity.</strong> Gemini read each description on its own. It failed the description if the task, the thing it acts on or the side was missing, if the description could be read as two different tasks, or if it held more than one task.</li>
+  <li><strong>Overlap.</strong> For each agent, Gemini looked at the 10 agents with the most similar descriptions. It tried to write a request that would be a core job of both. A pair overlaps when Gemini found such a request twice, from each side or in two separate checks.</li>
+</ol>
+<p>Failed descriptions were rewritten and the whole catalog was checked again. We repeated this until every description passed both checks.</p>
+
+<h3 id="the-other-catalogs">The other catalogs</h3>
+<p>The other five catalogs were written earlier, without these rules, and were not rewritten. Many of their agents overlap: a third to two thirds of the agents share a core job with another agent. We ran the same overlap check on them to measure it.</p>
+
+<h2 id="the-requests">The requests</h2>
+<p>Each catalog has about 1,000 requests (980 to 1,000). OpenAI's GPT 5.2 wrote them without seeing any agent. It was given only the one line in the "What it imitates" column. It first listed about 50 kinds of people who would use an internal assistant there, such as a store manager or a financial aid officer. It then wrote 20 requests for each of them, in their own words.</p>
+<p>Because the writer never saw the catalog, the requests do not borrow wording from the descriptions. Some ask for things no agent in the catalog does. The two smaller Retailer catalogs share the Retailer 1,000 requests.</p>
+
+<h2 id="the-comparison">The comparison</h2>
+<p>For every request, two answers were compared:</p>
+<ul>
+  <li><strong>Tactet search</strong> returned the one agent it picked, or no agent when it found that none of the catalog's agents can handle the request.</li>
+  <li><strong>Anthropic's Fable 5.2</strong> read every title and description in the catalog and named the one agent that fits the request best, or answered that no agent fits.</li>
+</ul>
+<p>Where the two answers differed, OpenAI's GPT 5.2 judged them. For each agent either side named, the judge saw the request and that agent's title and description, and answered whether the agent does the main part of what the request asks. An answer counts as better when the judge accepted it and rejected the other one. When the judge accepted both or rejected both, the two answers count as equally good.</p>
+<p>The tests have no answer key. Where the two answers agree, they count as equally good and the judge does not look at them.</p>
+<p>All requests in each catalog are counted, including those that no agent fits.</p>
+
+<h2 id="results">Results</h2>
+<p>Catalogs are in order of size. "Agents that overlap" is the share of the catalog's agents that share a core job with at least one other agent; the number of overlapping pairs is in brackets. The three columns that follow add up to "Equal in all", and the last three columns add up to 100%.</p>
 <div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>Agents</th><th>How much the agents overlap</th><th>Right agent in the result</th><th>Right agent first</th><th>Right agent not returned</th></tr></thead>
+<thead><tr><th>Catalog</th><th>Agents</th><th>Agents that overlap (pairs)</th><th>Same agent</th><th>Both said no agent fits</th><th>Different answers, judged equal</th><th>Equal in all</th><th>Search's answer was better</th><th>Fable's answer was better</th></tr></thead>
 <tbody>
-<tr><td>A university</td><td>50</td><td>Low</td><td>99.4%</td><td>98.2%</td><td>0.6%</td></tr>
-<tr><td>A clinic group</td><td>50</td><td>Medium</td><td>98.2%</td><td>96.6%</td><td>1.8%</td></tr>
-<tr><td>A software company</td><td>100</td><td>Medium</td><td>98.6%</td><td>95.8%</td><td>1.4%</td></tr>
-<tr><td>A large corporation</td><td>100</td><td>Medium</td><td>96.8%</td><td>95.5%</td><td>3.2%</td></tr>
-<tr><td>A retailer</td><td>100</td><td>High</td><td>97.2%</td><td>96.1%</td><td>2.8%</td></tr>
-<tr><td>Fifty business areas</td><td>1,000</td><td>High</td><td>96.2%</td><td>94.1%</td><td>3.8%</td></tr>
-<tr><td>A general internet assistant</td><td>10,000</td><td>Very high</td><td>90.7%</td><td>87.7%</td><td>9.3%</td></tr>
+<tr><td>Campus</td><td>50</td><td>36% (13)</td><td>61.1%</td><td>8.9%</td><td>9.6%</td><td><strong>79.6%</strong></td><td>13.5%</td><td>6.9%</td></tr>
+<tr><td>Clinic</td><td>50</td><td>66% (22)</td><td>56.2%</td><td>16.9%</td><td>7.9%</td><td><strong>81.0%</strong></td><td>10.1%</td><td>8.9%</td></tr>
+<tr><td>Retailer 100</td><td>100</td><td>0% (0)</td><td>36.4%</td><td>39.1%</td><td>1.7%</td><td><strong>77.2%</strong></td><td>8.2%</td><td>14.6%</td></tr>
+<tr><td>Supply chain 100</td><td>100</td><td>45% (28)</td><td>28.6%</td><td>34.4%</td><td>3.9%</td><td><strong>66.9%</strong></td><td>13.0%</td><td>20.1%</td></tr>
+<tr><td>Large corporation</td><td>100</td><td>59% (47)</td><td>43.8%</td><td>24.4%</td><td>5.9%</td><td><strong>74.1%</strong></td><td>15.1%</td><td>10.8%</td></tr>
+<tr><td>Software company</td><td>100</td><td>36% (21)</td><td>30.4%</td><td>38.0%</td><td>3.0%</td><td><strong>71.4%</strong></td><td>13.5%</td><td>15.1%</td></tr>
+<tr><td>Retailer 500</td><td>500</td><td>0% (0)</td><td>48.4%</td><td>22.0%</td><td>4.4%</td><td><strong>74.8%</strong></td><td>12.0%</td><td>13.2%</td></tr>
+<tr><td>Retailer 1,000</td><td>1,000</td><td>0% (0)</td><td>51.9%</td><td>17.3%</td><td>6.0%</td><td><strong>75.2%</strong></td><td>11.8%</td><td>13.0%</td></tr>
+</tbody></table></div>
+<p>The same results, as search's answer compared with Fable's:</p>
+<div class="tablewrap"><table class="fields nums">
+<thead><tr><th>Catalog</th><th>As good</th><th>Better</th><th>Worse</th></tr></thead>
+<tbody>
+<tr><td>Campus</td><td>79.6%</td><td>13.5%</td><td>6.9%</td></tr>
+<tr><td>Clinic</td><td>81.0%</td><td>10.1%</td><td>8.9%</td></tr>
+<tr><td>Retailer 100</td><td>77.2%</td><td>8.2%</td><td>14.6%</td></tr>
+<tr><td>Supply chain 100</td><td>66.9%</td><td>13.0%</td><td>20.1%</td></tr>
+<tr><td>Large corporation</td><td>74.1%</td><td>15.1%</td><td>10.8%</td></tr>
+<tr><td>Software company</td><td>71.4%</td><td>13.5%</td><td>15.1%</td></tr>
+<tr><td>Retailer 500</td><td>74.8%</td><td>12.0%</td><td>13.2%</td></tr>
+<tr><td>Retailer 1,000</td><td>75.2%</td><td>11.8%</td><td>13.0%</td></tr>
 </tbody></table></div>
 
 <h2 id="what-the-results-show">What the results show</h2>
 <ul>
-  <li>How much the agents overlap decides the results, not how many agents there are. The 1,000 agents of fifty unrelated businesses score like a catalog of 100.</li>
-  <li>Recall degrades only marginally: it does not go below 90% even at 10,000 agents. This is the primary difference between selection by an LLM and our search.</li>
-  <li>The right agent comes first for 94% to 98% of requests on the business catalogs, and for 88% at 10,000 agents.</li>
+  <li>Search's answer was as good as or better than Fable's on 79.9% to 93.1% of the requests, and on 85% or more in six of the eight catalogs. Fable read every agent description for every request.</li>
+  <li>Catalog size did not lower it: the Retailer catalogs score about the same at 100, 500 and 1,000 agents.</li>
+  <li>Overlapping agents did not lower it either. Search did best against Fable on the Campus, Clinic and Large corporation catalogs, where a third to two thirds of the agents overlap.</li>
 </ul>
 
-<h2 id="how-many-agents-search-returns">How many agents search returns</h2>
-<p>Search returns one agent when it is sure, and two or three when it is not. Every percentage is a share of all the requests sent to that catalog.</p>
+<h2 id="what-a-premier-model-would-cost-per-search">What a premier model would cost per search</h2>
+<p>To pick an agent the way Fable did in this test, a premier model has to read the whole catalog for every request. At Anthropic's published prices for Fable 5.2 on December 16, 2026 ($8 per million input tokens and $40 per million output tokens), one search costs:</p>
 <div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>Agents</th><th>One agent returned</th><th>Two agents returned</th><th>Three agents returned</th><th>No agent returned</th></tr></thead>
+<thead><tr><th>Catalog</th><th>Agents</th><th>Catalog size</th><th>Cost per search</th></tr></thead>
 <tbody>
-<tr><td>A university</td><td>50</td><td>76.4%</td><td>10.2%</td><td>13.4%</td><td>0.0%</td></tr>
-<tr><td>A clinic group</td><td>50</td><td>65.4%</td><td>17.6%</td><td>17.0%</td><td>0.0%</td></tr>
-<tr><td>A software company</td><td>100</td><td>67.2%</td><td>13.3%</td><td>19.4%</td><td>0.1%</td></tr>
-<tr><td>A large corporation</td><td>100</td><td>69.8%</td><td>14.1%</td><td>15.3%</td><td>0.8%</td></tr>
-<tr><td>A retailer</td><td>100</td><td>58.7%</td><td>20.3%</td><td>20.9%</td><td>0.1%</td></tr>
-<tr><td>Fifty business areas</td><td>1,000</td><td>58.6%</td><td>14.1%</td><td>27.3%</td><td>0.0%</td></tr>
-<tr><td>A general internet assistant</td><td>10,000</td><td>31.9%</td><td>15.2%</td><td>52.8%</td><td>0.1%</td></tr>
+<tr><td>Retailer 100</td><td>100</td><td>about 9,000 tokens</td><td>$0.08</td></tr>
+<tr><td>Retailer 1,000</td><td>1,000</td><td>about 57,000 tokens</td><td>$0.46</td></tr>
+<tr><td>A general internet assistant</td><td>10,000</td><td>about 540,000 tokens</td><td>$4.33</td></tr>
 </tbody></table></div>
-<ul>
-  <li>How often search returns a single agent follows how much the agents overlap, not how many there are. The retailer, with 100 agents, and the fifty business areas, with 1,000, both get a single agent for about 59% of requests.</li>
-  <li>On every catalog, search returns two agents for 10% to 20% of requests. What changes is how often it returns three: 13% on the easiest catalog, 53% on the hardest.</li>
-</ul>
+<p>Each cost includes about 200 output tokens for the model's answer and its thinking.</p>
+<p>Prompt caching does not lower these costs. A user may only be offered the agents that the user's <a href="../access-control/groups.html">groups</a> allow, so the list of agents sent with a request depends on who is asking, and on the tag when a search is limited to one. The application that calls the model has to build that list for each request, and each request is charged at the uncached price. Tactet search applies groups and tags itself, as part of every search.</p>
 
-<h2 id="when-search-does-not-return-the-right-agent">When search does not return the right agent</h2>
-<p>Search fails to find the right agent in a small percentage of cases, as the last column of the Test results table shows. This section expands on that column to show what search returns in those cases.</p>
+<h2 id="a-catalog-of-10-000-agents">A catalog of 10,000 agents</h2>
+<p>We ran the 10,000-agent test a little differently, because sending the whole catalog to Fable on every request would cost too much: about $4.33 a search, or about $4,300 for this test.</p>
+<ul>
+  <li><strong>The catalog.</strong> A general internet assistant for the public: 25 areas, such as travel, health, personal finance and software, with 20 domains in each and 20 agents in each domain. Descriptions are 12 to 50 words.</li>
+  <li><strong>The requests.</strong> 996 requests, written the same way as for the other catalogs: the writer saw only a one-line description of what the assistant covers, listed 50 kinds of people who would use it and wrote 20 requests for each, in their own words. The writer was OpenAI's GPT 6.1 Terra.</li>
+  <li><strong>The check.</strong> For every request, Tactet search returned one agent or no agent. Where it returned an agent, GPT 5.2 saw the request and that agent's title and description, and answered whether the agent does the main part of what the request asks.</li>
+</ul>
 <div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>No agent returned</th><th>One agent returned, wrong</th><th>Two agents returned, both wrong</th><th>Three agents returned, all wrong</th><th>Total</th></tr></thead>
+<thead><tr><th>Of 996 requests</th><th>Requests</th><th>Share</th></tr></thead>
 <tbody>
-<tr><td>A university</td><td>0.0%</td><td>0.2%</td><td>0.0%</td><td>0.4%</td><td>0.6%</td></tr>
-<tr><td>A clinic group</td><td>0.0%</td><td>0.6%</td><td>0.0%</td><td>1.2%</td><td>1.8%</td></tr>
-<tr><td>A software company</td><td>0.0%</td><td>0.6%</td><td>0.1%</td><td>0.7%</td><td>1.4%</td></tr>
-<tr><td>A large corporation</td><td>0.8%</td><td>1.0%</td><td>0.4%</td><td>1.0%</td><td>3.2%</td></tr>
-<tr><td>A retailer</td><td>0.1%</td><td>0.5%</td><td>0.1%</td><td>2.1%</td><td>2.8%</td></tr>
-<tr><td>Fifty business areas</td><td>0.0%</td><td>0.3%</td><td>0.3%</td><td>3.2%</td><td>3.8%</td></tr>
-<tr><td>A general internet assistant</td><td>0.1%</td><td>0.9%</td><td>0.7%</td><td>7.6%</td><td>9.3%</td></tr>
+<tr><td>Agent returned, judged able to handle the request</td><td>656</td><td>65.9%</td></tr>
+<tr><td>Agent returned, judged not able to</td><td>88</td><td>8.8%</td></tr>
+<tr><td>No agent returned</td><td>252</td><td>25.3%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>996</strong></td><td><strong>100%</strong></td></tr>
 </tbody></table></div>
-<ul>
-  <li>Search almost never returns nothing for a request that has an agent.</li>
-  <li>A single wrong agent stays at or below 1% of requests on every catalog, whatever the size.</li>
-  <li>What grows with size and overlap is the miss with three agents returned. For those requests, search has already shown that it is unsure by returning a choice.</li>
-</ul>
+<p>When search returned an agent, the judge accepted it for 88.2% of the requests. Where search returned no agent, there is nothing for the judge to check without reading all 10,000 agents.</p>
 
-<h2 id="how-search-scales-with-catalog-size">How search scales with catalog size</h2>
-<p>To see what size alone does, we cut the general internet assistant catalog down to 2,000, 3,000 and so on up to 9,000 agents. Each size was sent the requests of its own agents. The agents, the requests and the settings are the same at every size.</p>
-<figure class="fig"><svg viewBox="0 0 720 392" role="img" aria-label="Line chart of search results by catalog size, from 2,000 to 10,000 agents. Right agent in the result: 94.1% at 2,000, 93.5% at 3,000, 92.8% at 4,000, 92.4% at 5,000, 91.9% at 6,000, 91.7% at 7,000, 91.3% at 8,000, 91.0% at 9,000, 90.7% at 10,000; Right agent first: 91.9% at 2,000, 91.3% at 3,000, 90.4% at 4,000, 89.8% at 5,000, 89.3% at 6,000, 88.9% at 7,000, 88.5% at 8,000, 88.1% at 9,000, 87.7% at 10,000; One agent returned, wrong: 0.8% at 2,000, 0.8% at 3,000, 0.9% at 4,000, 0.9% at 5,000, 0.8% at 6,000, 0.9% at 7,000, 0.9% at 8,000, 0.9% at 9,000, 0.9% at 10,000" xmlns="http://www.w3.org/2000/svg"><defs><marker id="search-scaling-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--faint)"/></marker><marker id="search-scaling-arr-r" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10 z" fill="var(--faint)"/></marker></defs><path d="M64,344.0 L648,344.0" fill="none" stroke="var(--line)" stroke-width="1"/><text x="52" y="344.0" text-anchor="end" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">0%</text><path d="M64,288.0 L648,288.0" fill="none" stroke="var(--line)" stroke-width="1"/><text x="52" y="288.0" text-anchor="end" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">20%</text><path d="M64,232.0 L648,232.0" fill="none" stroke="var(--line)" stroke-width="1"/><text x="52" y="232.0" text-anchor="end" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">40%</text><path d="M64,176.0 L648,176.0" fill="none" stroke="var(--line)" stroke-width="1"/><text x="52" y="176.0" text-anchor="end" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">60%</text><path d="M64,120.0 L648,120.0" fill="none" stroke="var(--line)" stroke-width="1"/><text x="52" y="120.0" text-anchor="end" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">80%</text><path d="M64,64.0 L648,64.0" fill="none" stroke="var(--line)" stroke-width="1"/><text x="52" y="64.0" text-anchor="end" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">100%</text><text x="104.0" y="362" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">2,000</text><text x="172.0" y="362" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">3,000</text><text x="240.0" y="362" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">4,000</text><text x="308.0" y="362" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">5,000</text><text x="376.0" y="362" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">6,000</text><text x="444.0" y="362" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">7,000</text><text x="512.0" y="362" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">8,000</text><text x="580.0" y="362" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">9,000</text><text x="648.0" y="362" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="500" fill="var(--muted)">10,000</text><text x="376.0" y="384" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-weight="600" fill="var(--muted)">Agents in the catalog</text><path d="M64,16 h22" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linecap="round"/><circle cx="75" cy="16" r="4" fill="var(--blue)"/><text x="94" y="16" text-anchor="start" dominant-baseline="middle" font-size="12.5" font-weight="600" fill="var(--ink)">Right agent in the result</text><polyline points="104.0,80.5 172.0,82.2 240.0,84.2 308.0,85.3 376.0,86.7 444.0,87.2 512.0,88.4 580.0,89.2 648.0,90.0" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="104.0" cy="80.5" r="4" fill="var(--blue)"/><circle cx="172.0" cy="82.2" r="4" fill="var(--blue)"/><circle cx="240.0" cy="84.2" r="4" fill="var(--blue)"/><circle cx="308.0" cy="85.3" r="4" fill="var(--blue)"/><circle cx="376.0" cy="86.7" r="4" fill="var(--blue)"/><circle cx="444.0" cy="87.2" r="4" fill="var(--blue)"/><circle cx="512.0" cy="88.4" r="4" fill="var(--blue)"/><circle cx="580.0" cy="89.2" r="4" fill="var(--blue)"/><circle cx="648.0" cy="90.0" r="4" fill="var(--blue)"/><text x="104.0" y="66.52000000000004" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="600" fill="var(--ink)">94.1%</text><text x="660.0" y="85.03999999999999" text-anchor="start" dominant-baseline="middle" font-size="12" font-weight="600" fill="var(--ink)">90.7%</text><path d="M290,16 h22" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"/><circle cx="301" cy="16" r="4" fill="var(--teal)"/><text x="320" y="16" text-anchor="start" dominant-baseline="middle" font-size="12.5" font-weight="600" fill="var(--ink)">Right agent first</text><polyline points="104.0,86.7 172.0,88.4 240.0,90.9 308.0,92.6 376.0,94.0 444.0,95.1 512.0,96.2 580.0,97.3 648.0,98.4" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="104.0" cy="86.7" r="4" fill="var(--teal)"/><circle cx="172.0" cy="88.4" r="4" fill="var(--teal)"/><circle cx="240.0" cy="90.9" r="4" fill="var(--teal)"/><circle cx="308.0" cy="92.6" r="4" fill="var(--teal)"/><circle cx="376.0" cy="94.0" r="4" fill="var(--teal)"/><circle cx="444.0" cy="95.1" r="4" fill="var(--teal)"/><circle cx="512.0" cy="96.2" r="4" fill="var(--teal)"/><circle cx="580.0" cy="97.3" r="4" fill="var(--teal)"/><circle cx="648.0" cy="98.4" r="4" fill="var(--teal)"/><text x="94.0" y="90.68" text-anchor="end" dominant-baseline="middle" font-size="12" font-weight="600" fill="var(--ink)">91.9%</text><text x="660.0" y="103.44" text-anchor="start" dominant-baseline="middle" font-size="12" font-weight="600" fill="var(--ink)">87.7%</text><path d="M64,38 h22" fill="none" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/><circle cx="75" cy="38" r="4" fill="#d97706"/><text x="94" y="38" text-anchor="start" dominant-baseline="middle" font-size="12.5" font-weight="600" fill="var(--ink)">One agent returned, wrong</text><polyline points="104.0,341.8 172.0,341.8 240.0,341.5 308.0,341.5 376.0,341.8 444.0,341.5 512.0,341.5 580.0,341.5 648.0,341.5" fill="none" stroke="#d97706" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="104.0" cy="341.8" r="4" fill="#d97706"/><circle cx="172.0" cy="341.8" r="4" fill="#d97706"/><circle cx="240.0" cy="341.5" r="4" fill="#d97706"/><circle cx="308.0" cy="341.5" r="4" fill="#d97706"/><circle cx="376.0" cy="341.8" r="4" fill="#d97706"/><circle cx="444.0" cy="341.5" r="4" fill="#d97706"/><circle cx="512.0" cy="341.5" r="4" fill="#d97706"/><circle cx="580.0" cy="341.5" r="4" fill="#d97706"/><circle cx="648.0" cy="341.5" r="4" fill="#d97706"/><text x="104.0" y="328.76" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="600" fill="var(--ink)">0.8%</text><text x="660.0" y="341.48" text-anchor="start" dominant-baseline="middle" font-size="12" font-weight="600" fill="var(--ink)">0.9%</text></svg><figcaption>Search results by catalog size</figcaption></figure>
-<ul>
-<li>There is no cliff. The results fall smoothly as the catalog grows.</li>
-<li>A larger catalog does not make a single wrong agent more common. It stays below 1% of requests at every size.</li>
-<li>Size is only part of the story. At 2,000 agents this catalog is already below the 1,000-agent business catalog. That difference is about a third of the gap at 10,000, and it comes from the kind of catalog: the same jobs repeated on different subjects.</li>
-  <li>The right agent comes first for 91.9% of requests at 2,000 agents and 87.7% at 10,000.</li>
-</ul>
+<h2 id="search-in-other-languages">Search in other languages</h2>
+<p>We translated the Large corporation catalog into Spanish, German, French, Chinese and Japanese: every agent's title and description, and 1,000 requests, each written for one agent. We searched each catalog with requests in its own language, and across languages in both directions. A result is right when search returned the agent the request was written for, or another agent that the judge found able to handle the request.</p>
+<p>With the catalog and the requests in the same language, search was right for 96.5% to 97.5% of the requests in the five languages, against 97.3% in English. Across languages it was right for 93.0% to 96.2%, with one exception: a Spanish or German catalog asked in English was right for about 89%, because search returned no agent for about 10% of those requests. An English catalog asked in Spanish or German was right for 95.2%. We also sent each catalog 41 requests that no agent handles, and search returned no agent for all of them but one.</p>
 
-<h2 id="search-latency">Search latency</h2>
-<p>We timed 100 requests on each catalog, one at a time, from a machine on our office network. The office is on the East Coast of the United States, close to the Google Cloud region that hosts the cloud service. The 95th percentile was under 0.4 seconds on the catalogs of up to 100 agents, about 0.5 seconds at 1,000 agents and about 0.6 seconds at 10,000 agents. During the beta, we claim only that a search takes under a second.</p>
-
-<h2 id="search-within-a-tag">Search within a tag</h2>
-<p>A <a href="tags.html">tag</a> groups agents, and a search can be limited to one tag. We tested what that does to the results on the two largest catalogs.</p>
-<p>We gave each agent in a catalog a tag. Every request was then sent to the live search service and searched only the tag of the agent it was written for, the way an application that serves one part of the catalog would search. The comparison is the same requests without tags. The rows about the right agent are shares of the requests that remain once the faulty requests are left out; the rows about how many agents are returned are shares of all requests.</p>
-<ul>
-<li><strong>Fifty business areas</strong> (1,000 agents): one tag per business, so 50 tags of 20 agents each.</li>
-<li><strong>A general internet assistant</strong> (10,000 agents), tested twice: one tag per area, so 25 tags of about 400 agents each, and then one tag per domain, so 500 tags of 20 agents each.</li>
-</ul>
-<p>Fifty business areas, 1,000 agents:</p>
+<h2 id="how-long-a-tactet-search-takes">How long a Tactet search takes</h2>
+<p>We timed 100 requests on each catalog, one at a time, from our office network on the East Coast of the United States.</p>
 <div class="tablewrap"><table class="fields nums">
-<thead><tr><th></th><th>Without tags</th><th>One tag per business</th></tr></thead>
+<thead><tr><th>Catalog</th><th>Agents</th><th>Median</th><th>95th percentile</th><th>Slowest</th></tr></thead>
 <tbody>
-<tr><td>Right agent in the result</td><td>96.2%</td><td>99.8%</td></tr>
-<tr><td>Right agent first</td><td>94.1%</td><td>99.3%</td></tr>
-<tr><td>One agent returned</td><td>58.6%</td><td>87.1%</td></tr>
-<tr><td>Two agents returned</td><td>14.1%</td><td>8.3%</td></tr>
-<tr><td>Three agents returned</td><td>27.3%</td><td>4.6%</td></tr>
-<tr><td>One agent returned, wrong</td><td>0.3%</td><td>0.1%</td></tr>
-</tbody>
-</table></div>
-<p>A general internet assistant, 10,000 agents:</p>
+<tr><td>Campus</td><td>50</td><td>360 ms</td><td>485 ms</td><td>555 ms</td></tr>
+<tr><td>Clinic</td><td>50</td><td>339 ms</td><td>437 ms</td><td>541 ms</td></tr>
+<tr><td>Retailer 100</td><td>100</td><td>339 ms</td><td>416 ms</td><td>478 ms</td></tr>
+<tr><td>Supply chain 100</td><td>100</td><td>340 ms</td><td>462 ms</td><td>525 ms</td></tr>
+<tr><td>Large corporation</td><td>100</td><td>346 ms</td><td>487 ms</td><td>559 ms</td></tr>
+<tr><td>Software company</td><td>100</td><td>335 ms</td><td>493 ms</td><td>573 ms</td></tr>
+<tr><td>Retailer 500</td><td>500</td><td>370 ms</td><td>480 ms</td><td>528 ms</td></tr>
+<tr><td>Retailer 1,000</td><td>1,000</td><td>373 ms</td><td>473 ms</td><td>509 ms</td></tr>
+<tr><td>A general internet assistant</td><td>10,000</td><td>493 ms</td><td>639 ms</td><td>682 ms</td></tr>
+</tbody></table></div>
+<p>Up to 1,000 agents, a typical search takes about 0.35 seconds. At 10,000 agents it takes about 0.5 seconds, and every one of the 100 requests took less than 0.7 seconds.</p>
+
+<h2 id="how-long-a-premier-model-would-take-per-search">How long a premier model would take per search</h2>
+<p>These are estimates. Anthropic does not publish response times for Fable 5.2, and we have not timed it yet. Each request is uncached, so the model reads the whole catalog every time, and Fable always thinks before it answers.</p>
 <div class="tablewrap"><table class="fields nums">
-<thead><tr><th></th><th>Without tags</th><th>One tag per area (about 400 agents)</th><th>One tag per domain (20 agents)</th></tr></thead>
+<thead><tr><th>Part of one search</th><th>100 agents</th><th>1,000 agents</th><th>10,000 agents</th></tr></thead>
 <tbody>
-<tr><td>Right agent in the result</td><td>90.7%</td><td>94.4%</td><td>97.1%</td></tr>
-<tr><td>Right agent first</td><td>87.7%</td><td>92.0%</td><td>95.8%</td></tr>
-<tr><td>One agent returned</td><td>31.9%</td><td>40.4%</td><td>58.3%</td></tr>
-<tr><td>Two agents returned</td><td>15.2%</td><td>16.8%</td><td>17.0%</td></tr>
-<tr><td>Three agents returned</td><td>52.8%</td><td>42.7%</td><td>24.5%</td></tr>
-<tr><td>One agent returned, wrong</td><td>0.9%</td><td>0.8%</td><td>0.7%</td></tr>
-</tbody>
-</table></div>
-<h3 id="how-tags-help">How tags help</h3>
+<tr><td>Network and queueing</td><td>0.3 to 0.5 s</td><td>0.3 to 0.5 s</td><td>0.3 to 0.5 s</td></tr>
+<tr><td>Reading the catalog</td><td>about 1 s</td><td>3 to 5 s</td><td>30 to 60 s</td></tr>
+<tr><td>Thinking and the answer, low effort</td><td>2 to 4 s</td><td>2 to 4 s</td><td>2 to 4 s</td></tr>
+<tr><td>Thinking and the answer, default effort</td><td>10 to 25 s</td><td>10 to 25 s</td><td>10 to 25 s</td></tr>
+<tr><td><strong>Total, low effort</strong></td><td><strong>3 to 5 s</strong></td><td><strong>6 to 10 s</strong></td><td><strong>33 to 65 s</strong></td></tr>
+<tr><td><strong>Total, default effort</strong></td><td><strong>11 to 27 s</strong></td><td><strong>13 to 30 s</strong></td><td><strong>40 to 85 s</strong></td></tr>
+</tbody></table></div>
+
+<h2 id="limits">Limits</h2>
 <ul>
-<li>In a catalog that serves several businesses, most wrong answers are another business&rsquo;s agent. In the fifty business areas catalog, a tag per business raises right agent first from 94.1% to 99.3%, because it takes the other businesses&rsquo; agents out of the search.</li>
-<li>Distinct agents matter more than a small tag. Both tests end with 20 agents in a tag. The 20 agents of one business do different jobs, and the tag removes nearly all the errors. The 20 agents of one internet domain do the same kinds of jobs on nearly identical material, and choosing between them stays hard.</li>
-<li>A tag does not have to be small to help. A tag of about 400 agents recovers about half of what a tag of 20 agents recovers.</li>
-<li>Within a tag, search is sure more often and wrong less often. It returns a single agent far more often, so fewer users are asked to choose, and a single wrong agent becomes rarer.</li>
+  <li>The tests are synthetic. Real catalogs are written by many authors.</li>
+  <li>The judge is itself a model.</li>
+  <li>The 10,000-agent catalog was not compared with Fable, so its results are not in the comparison table.</li>
 </ul>
-
-<h2 id="across-languages">Across languages</h2>
-<p>We ran the large corporation catalog in five more languages: Spanish, German, French, Mandarin and Japanese. An LLM translated every agent's title and description and every request. We searched each catalog with requests in its own language. We also searched across languages, in both directions: English with Spanish, English with German, and pairs of languages that are spoken side by side in the same region, namely German and French, French and Spanish, and Mandarin and Japanese.</p>
-<ul>
-<li>A catalog searched in its own language scores close to English. The right agent is in the result for 95.0% to 96.6% of requests, against 96.8% in English. It comes first for 91.7% to 93.9% of requests, against 95.5% in English.</li>
-<li>The language of the catalog matters more than the language of the request. An English catalog asked in Spanish or German has the right agent in the result for about 96% of requests, as often as a Spanish or German catalog asked in its own language. A Spanish or German catalog asked in English loses five to seven points of recall.</li>
-<li>Two languages other than English can be mixed. The right agent is in the result for 92.4% to 95.2% of requests. A catalog asked in a neighboring language loses up to three points of recall against the same catalog asked in its own language.</li>
-</ul>
-
-<h2 id="what-the-results-mean-for-your-agents">What the results mean for your agents</h2>
-<p>The sections above say what search does. This section says what to do about it when you build a catalog of agents and decide how users reach them.</p>
-
-<h3 id="the-number-of-results-is-search-s-confidence">The number of results is search&rsquo;s confidence</h3>
-<p>When search returns one agent, that agent is right at least 97 times out of 100 on every catalog, 10,000 agents included. When search returns two or three agents, the right agent is usually among them, and on the business catalogs it is first about nine times out of ten.</p>
-<p>So the search behavior (see <a href="search-settings.html">Search settings</a>) is the main control over how often a wrong agent runs:</p>
-<ul>
-  <li><strong>Run the best match</strong> (the default) never asks the user to choose. It runs a wrong agent for 2% to 6% of requests on the business catalogs.</li>
-  <li><strong>Run only a lone match</strong> runs a wrong agent for at most 1% of requests on every catalog, 10,000 agents included. The user chooses for 24% to 41% of requests on the business catalogs.</li>
-</ul>
-<p>Run only a lone match where a wrong run is costly, such as when the agent takes an action.</p>
-
-<h3 id="one-agent-that-takes-the-subject-beats-many-look-alike-agents">One agent that takes the subject beats many look-alike agents</h3>
-<p>Agents that do the same job on different subjects are the ones search confuses. Before publishing one agent for each product line, region or brand, consider a single agent that takes the subject from the request. Where separate agents are needed, see <a href="describing-an-agent.html#overlapping-agents">Overlapping agents</a>.</p>
-
-<h3 id="tag-along-the-line-that-separates-users">Tag along the line that separates users</h3>
-<p>A tag pays most when it separates agents that do similar jobs for different users. When one account serves several businesses, business units or applications, give each its own tag, and have its UI, skill or client search that tag.</p>
-
-<h3 id="describe-agents-in-english-when-users-ask-in-several-languages">Describe agents in English when users ask in several languages</h3>
-<p>The language of the catalog matters more than the language of the request, so an English catalog serves users in other languages best. We tested this on one catalog, with Spanish and German.</p>
-
-<h2 id="future-direction">Future direction</h2>
-<p>We will keep improving our indexing and search techniques, for both search results and speed, and we will update this page with new results. We will also add search parameters that let users balance precision against recall.</p>
+<p>As we said before, LLMs wrote these descriptions and requests. When we spot-checked a few of the answers that the judge thought search got wrong, we found that search had the better answer in at least 50% of them. We also found that the requests sounded as if an LLM had written them: they were overly complex. We think that in real life, with descriptions and requests written by people, search will perform even better than these results show. Please let us know what you find.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../search/search-settings.html'><small>Previous</small>Search settings</a><a class=next href='../development/index.html'><small>Next</small>Development process</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#semantic-search'>Semantic search</a></li><li class=l2><a href='#how-we-test-search'>How we test search</a></li><li class=l2><a href='#test-results'>Test results</a></li><li class=l2><a href='#what-the-results-show'>What the results show</a></li><li class=l2><a href='#how-many-agents-search-returns'>How many agents search returns</a></li><li class=l2><a href='#when-search-does-not-return-the-right-agent'>When search does not return the right agent</a></li><li class=l2><a href='#how-search-scales-with-catalog-size'>How search scales with catalog size</a></li><li class=l2><a href='#search-latency'>Search latency</a></li><li class=l2><a href='#search-within-a-tag'>Search within a tag</a></li><li class=l3><a href='#how-tags-help'>How tags help</a></li><li class=l2><a href='#across-languages'>Across languages</a></li><li class=l2><a href='#what-the-results-mean-for-your-agents'>What the results mean for your agents</a></li><li class=l3><a href='#the-number-of-results-is-search-s-confidence'>The number of results is search&rsquo;s confidence</a></li><li class=l3><a href='#one-agent-that-takes-the-subject-beats-many-look-alike-agents'>One agent that takes the subject beats many look-alike agents</a></li><li class=l3><a href='#tag-along-the-line-that-separates-users'>Tag along the line that separates users</a></li><li class=l3><a href='#describe-agents-in-english-when-users-ask-in-several-languages'>Describe agents in English when users ask in several languages</a></li><li class=l2><a href='#future-direction'>Future direction</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#the-catalogs'>The catalogs</a></li><li class=l3><a href='#the-retailer-catalogs'>The Retailer catalogs</a></li><li class=l3><a href='#the-other-catalogs'>The other catalogs</a></li><li class=l2><a href='#the-requests'>The requests</a></li><li class=l2><a href='#the-comparison'>The comparison</a></li><li class=l2><a href='#results'>Results</a></li><li class=l2><a href='#what-the-results-show'>What the results show</a></li><li class=l2><a href='#what-a-premier-model-would-cost-per-search'>What a premier model would cost per search</a></li><li class=l2><a href='#a-catalog-of-10-000-agents'>A catalog of 10,000 agents</a></li><li class=l2><a href='#search-in-other-languages'>Search in other languages</a></li><li class=l2><a href='#how-long-a-tactet-search-takes'>How long a Tactet search takes</a></li><li class=l2><a href='#how-long-a-premier-model-would-take-per-search'>How long a premier model would take per search</a></li><li class=l2><a href='#limits'>Limits</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

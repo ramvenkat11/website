@@ -93,12 +93,11 @@ approve requests or modify HR records.</code></pre></figure>
 <p>The description is submitted from the agent's page, after the agent is published. Indexing takes 15 to 30 seconds, and the agent is searchable as soon as it completes. If indexing fails, the reason is shown and the <a href="../system-management/audit-log.html">audit log</a> keeps the record. A new description replaces the old index entry. Removing the description takes the agent out of search without deleting the agent.</p>
 
 <h2 id="overlapping-agents">Overlapping agents</h2>
-<p>When two agents cover overlapping ground, a request in that territory returns both. With the default <a href="search-settings.html">search behavior</a> the higher-ranked agent runs; with a behavior that offers choices, the user chooses. The overlap may be intended. If it is accidental, sharpen the descriptions: say what each agent is <em>for</em> and what each leaves to the other.</p>
+<p>When two agents cover overlapping ground, a request in that territory can go to either of them. The overlap may be intended. If it is accidental, sharpen the descriptions: say what each agent is <em>for</em> and what each leaves to the other.</p>
 
 <h2 id="the-title">The title</h2>
-<p>Search returns each matching agent with its name and its title, not its description. When search returns more than one agent, a user who is offered the matches reads the titles and chooses one. An agent harness reads the titles and chooses for the user.</p>
-<p>When a client runs the best match, the title matters less, because a user or a harness then does not choose by title.</p>
-<p>Please write the title as a line that <strong>names the task in the words a user would use</strong>, so that a user or a harness can choose between agents by title alone. <em>Request vacation days and follow the approval</em> and <em>Check remaining vacation days</em> can be told apart. <em>HR agent</em> and <em>HR assistant</em> cannot.</p>
+<p>Search returns the matching agent with its name and its title, not its description. A client shows the title to the user as the name of the agent that answered.</p>
+<p>Please write the title as a line that <strong>names the task in the words a user would use</strong>, so that a user can tell from the title alone what the agent does. <em>Request vacation days and follow the approval</em> and <em>Check remaining vacation days</em> can be told apart. <em>HR agent</em> and <em>HR assistant</em> cannot.</p>
 
 <h2 id="the-api">The API</h2>
 <p>Describing an agent is available through the <a href="../rest-api/overview.html">REST API</a>.</p>

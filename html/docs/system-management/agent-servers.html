@@ -115,10 +115,7 @@
   <span class=key>&quot;apiTimeoutSeconds&quot;</span>: <span class=num>90</span>,
   <span class=key>&quot;toastDurationSeconds&quot;</span>: <span class=num>10</span>,
   <span class=key>&quot;search&quot;</span>: {
-    <span class=key>&quot;tag&quot;</span>: <span class=str>&quot;&quot;</span>,
-    <span class=key>&quot;searchBehavior&quot;</span>: <span class=str>&quot;executeTopMatch&quot;</span>,
-    <span class=key>&quot;followupBehavior&quot;</span>: <span class=str>&quot;executeTopMatch&quot;</span>,
-    <span class=key>&quot;maxResults&quot;</span>: <span class=num>3</span>
+    <span class=key>&quot;tag&quot;</span>: <span class=str>&quot;&quot;</span>
   }
 }</code></pre></figure>
 <div class="tablewrap"><table class="fields">
@@ -127,9 +124,6 @@
 <tr><td><code>apiTimeoutSeconds</code></td><td>Timeout, in seconds, for REST calls from the UI. Keep it well above 30: submitting a description indexes the agent, which takes 15 to 30 seconds.</td><td><code>90</code></td></tr>
 <tr><td><code>toastDurationSeconds</code></td><td>How long a notification stays visible in the UI, in seconds.</td><td><code>10</code></td></tr>
 <tr><td><code>search.tag</code></td><td>The <a href="../search/tags.html">tag</a> the UI sends with every search, follow-ups included. Empty searches every tag.</td><td><code>""</code></td></tr>
-<tr><td><code>search.searchBehavior</code></td><td>What the UI does with the matches of a new search; see <a href="../search/search-settings.html#the-ui">Search settings</a>.</td><td><code>executeTopMatch</code></td></tr>
-<tr><td><code>search.followupBehavior</code></td><td>What the UI does with the matches of a follow-up in a conversation.</td><td><code>executeTopMatch</code></td></tr>
-<tr><td><code>search.maxResults</code></td><td>The most agents a search returns to the UI, from 1 to 3.</td><td><code>3</code></td></tr>
 </tbody></table></div>
 
 <h2 id="startup-errors">Startup errors</h2>

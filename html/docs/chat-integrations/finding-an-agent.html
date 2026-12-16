@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Finding an agent — Tactet docs</title>
-<meta name="description" content="The bot calls search with the user&#x27;s request. The call returns up to three matching agents, best first, and the bot decides what to do with them.">
+<meta name="description" content="The bot calls search with the user&#x27;s request. The call returns the one agent that matches, or no agent.">
 <link rel="canonical" href="https://tactet.com/docs/chat-integrations/finding-an-agent.html">
 <meta property="og:title" content="Finding an agent — Tactet docs">
-<meta property="og:description" content="The bot calls search with the user&#x27;s request. The call returns up to three matching agents, best first, and the bot decides what to do with them.">
+<meta property="og:description" content="The bot calls search with the user&#x27;s request. The call returns the one agent that matches, or no agent.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/chat-integrations/finding-an-agent.html">
 <meta property="og:image" content="https://tactet.com/images/og16.png">
@@ -68,31 +68,13 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../chat-integrations/index.html'>Chat integrations</a></div>
     <article class="docs-article">
       <h1>Finding an agent</h1>
-      <p class="lead">The bot calls <code>search</code> with the user's request. The call returns up to three matching agents, best first, and the bot decides what to do with them.</p>
+      <p class="lead">The bot calls <code>search</code> with the user's request. The call returns the one agent that matches, or no agent.</p>
 
 <figure class=code data-lang=json><div class=bar><span>The response</span></div><pre><code>{ &quot;success&quot;: true,
   &quot;searchResults&quot;: [ { &quot;agentName&quot;: &quot;hr_policy&quot;, &quot;agentTitle&quot;: &quot;HR policies and entitlements&quot; } ] }</code></pre></figure>
 
-<h2 id="what-to-do-with-the-results">What to do with the results</h2>
-<p>Search returns only the matches. What the bot does with them is the bot's own <a href="../search/search-settings.html">search behavior</a>, not an account setting. Choose one approach and stick to it.</p>
-<div class="tablewrap"><table class="fields data">
-<thead><tr><th>Approach</th><th>What the bot does</th></tr></thead>
-<tbody>
-<tr><td>Run the best match</td><td>Run the first result.</td></tr>
-<tr><td>Run only a lone match</td><td>Run the result when there is exactly one. Otherwise show the list.</td></tr>
-<tr><td>Show the matches</td><td>Show the list and let the user choose.</td></tr>
-<tr><td>Keep the conversation's agent<br><small>for a follow-up</small></td><td>Keep using the agent already in the conversation.</td></tr>
-</tbody></table></div>
-<p>A bot that always runs the best match feels like a conversation, at the cost of never offering a choice when the match is uncertain. A bot that shows the matches feels like a search page. Either works, as long as the bot is consistent.</p>
-
-<h2 id="letting-the-user-choose">Letting the user choose</h2>
-<p>When the bot shows the results, show them as buttons: one button per agent, labeled with the agent title. Search returns at most three, so the buttons fit in a single row.</p>
-<p>Letting the user choose works only when the bot does three things.</p>
-<ul>
-  <li><strong>Carry the request, not only the choice.</strong> Running an agent needs the request, and a click only says which agent. Put a short identifier in the button and keep the request in your own store. A chat application limits how much a button can carry, and a request can be longer than that.</li>
-  <li><strong>Replace the message once the user has chosen.</strong> Otherwise the buttons stay live, and a second click starts a second conversation on the same request. Showing which agent was chosen is also clearer.</li>
-  <li><strong>Accept the click only from the user who asked.</strong> In a channel anybody can click. A click from another user would run that request under their account and put it in their history.</li>
-</ul>
+<h2 id="what-to-do-with-the-result">What to do with the result</h2>
+<p>Run the agent that search returns; see <a href="running-an-agent.html">Running an agent</a>. A request inside a conversation that already exists is searched the same way.</p>
 
 <h2 id="when-nothing-matches">When nothing matches</h2>
 <p>An empty result means no agent covers that request. Tell the user so. No directory of agents is needed: users ask, and the answer tells them whether an agent exists. See <a href="../search/how-matching-works.html">How matching works</a>.</p>
@@ -103,7 +85,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../chat-integrations/integration-tokens.html'><small>Previous</small>Integration tokens</a><a class=next href='../chat-integrations/running-an-agent.html'><small>Next</small>Running an agent</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-to-do-with-the-results'>What to do with the results</a></li><li class=l2><a href='#letting-the-user-choose'>Letting the user choose</a></li><li class=l2><a href='#when-nothing-matches'>When nothing matches</a></li><li class=l2><a href='#short-requests'>Short requests</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-to-do-with-the-result'>What to do with the result</a></li><li class=l2><a href='#when-nothing-matches'>When nothing matches</a></li><li class=l2><a href='#short-requests'>Short requests</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

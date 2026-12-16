@@ -4,23 +4,17 @@ Choosing the right agent is the weak point of every agent harness, and the choic
 
 ## What search returns
 
-Search returns up to three agents, with the best match first, in under a second. It matches by meaning: a request and a description do not need to share any words, or even a language. A user is offered only the agents that the user’s groups allow.
+Search returns the one agent that matches a request, or none, in under a second. It matches by meaning: a request and a description do not need to share any words, or even a language. A user is offered only the agents that the user’s groups allow.
 
-[figure, moved here from the home page on 2026-12-13: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Pay stubs, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. Row "Recall": 97.2%, 96.2%, 90.7%. Row "Top-1 accuracy": 96.1%, 94.1%, 87.7%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
+[figure, moved here from the home page on 2026-12-13: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Pay stubs, is picked. Under it, a small table. Columns: 100 agents, 500 agents, 1,000 agents. One row, "At least as good as a premier LLM": 85.4%, 86.8%, 87.0%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
-The figure shows a request that finds one agent among many. Under it are the results of our tests with 100, 1,000 and 10,000 agents. Recall is how often the right agent is among those returned, and top-1 accuracy is how often it comes first. Search quality has the full results, and The selection problem explains why the methods that agent harnesses use today do not reach these numbers.
+The figure shows a request that finds one agent among many. Under it are the results of our tests on a retailer’s catalog of 100, 500 and 1,000 agents: how often the answer from search was as good as, or better than, the answer of a premier LLM that read every description for every request. Search quality has the full results, including a catalog of 10,000 agents. The selection problem shows what choosing with an LLM costs in tokens and time.
 
-## What a client does with the results
+## What a client does with the result
 
-Search only finds the matching agents. The client decides what happens next:
+A client runs the agent that search returns, or tells the user that nothing matched. The search call is the same from the Tactet UI, a bot, an agent harness or a client of your own.
 
-- run the best match at once,
-- run a single match at once and offer a choice when there are two or three,
-- or always show the matches and let the user choose.
-
-The search call is the same from the Tactet UI, a bot, an agent harness or a custom client. See Search settings.
-
-Search returns each agent with its title. When a client shows the matches, a user or an agent harness chooses among them by title, so the title has to tell the agent apart from similar agents. When a client runs the best match, the title matters less. See The title.
+The Tactet UI is a reference implementation. Developers and administrators work in it: it is where agents are built, tested and published, and where the account is run. For end users, build a UI of your own, shaped to how your organization uses its agents and carrying your own brand. An AI coding assistant can write it from the agent server’s API; see Build your own UI. Users who reach agents from a chat app or an agent harness need no new UI: each user creates an integration token in the Tactet UI and gives it to the bot or the harness. You can still build a UI for them.
 
 ## The description is what search matches against
 
@@ -28,7 +22,7 @@ A developer describes each agent in plain language after publishing it. Most maj
 
 [figure: The description of the Travel desk agent. Unchanged.]
 
-A description should be written with the user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as "calls the travel API and summarizes the JSON", matches poorly because users do not ask for a mechanism. The check that runs when a description is submitted returns it to the developer with an explanation of what to change. When two agents accidentally overlap, a request in their shared area returns both. More precise descriptions separate them. See Describing an agent.
+A description should be written with the user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as "calls the travel API and summarizes the JSON", matches poorly because users do not ask for a mechanism. The check that runs when a description is submitted returns it to the developer with an explanation of what to change. When two agents accidentally overlap, a request in their shared area can go to either of them. More precise descriptions separate them. See Describing an agent.
 
 A description is not the request a developer gives to Build with AI. That request is written for the AI that writes the agent, and it says how the agent works: the systems it calls and the steps it takes. A description is written for search, and it says what the agent does for the user, in the words a user would use.
 
@@ -63,3 +57,5 @@ The search section of the documentation covers how matching works, describing an
 > NOTE, NOT ON THE PAGE. 2026-12-13 (Ram): the search figure moved here from the home page, into "What search returns". The two paragraphs that listed the same numbers in words were rewritten by Claude to explain the figure instead (what recall and top-1 accuracy mean; one reranking pair kept).
 
 > NOTE, NOT ON THE PAGE. 2026-12-14 (Ram: reranking becomes transparent, "it just happens behind the scenes"; search-alone figures disappear): the figure lost its search-alone row and "Top-1 accuracy" is now the figure with reranking; the comparison, the vendor name and "off by default" are gone; the meta description says "puts the right agent first".
+
+> NOTE, NOT ON THE PAGE. 2026-12-16 (Ram: search returns one agent; new tests in content/search_tests2.md). Figure numbers are "as good" plus "better" for the three Retailer catalogs: 77.2+8.2, 74.8+12.0, 75.2+11.8. The 10,000-agent catalog was not compared with the premier model, so it is not in the figure.

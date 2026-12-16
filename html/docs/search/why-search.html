@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>The selection problem — Tactet docs</title>
-<meta name="description" content="Choosing the right tool, skill or subagent is the weak point of every agent harness, and the choice gets worse as their number grows. Harnesses such as Claud…">
+<meta name="description" content="An agent harness has two ways to choose among many tools, skills or agents: the model reads every description, or the model searches the descriptions by keyw…">
 <link rel="canonical" href="https://tactet.com/docs/search/why-search.html">
 <meta property="og:title" content="The selection problem — Tactet docs">
-<meta property="og:description" content="Choosing the right tool, skill or subagent is the weak point of every agent harness, and the choice gets worse as their number grows. Harnesses such as Claud…">
+<meta property="og:description" content="An agent harness has two ways to choose among many tools, skills or agents: the model reads every description, or the model searches the descriptions by keyw…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/search/why-search.html">
 <meta property="og:image" content="https://tactet.com/images/og16.png">
@@ -68,7 +68,7 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../search/index.html'>Search</a></div>
     <article class="docs-article">
       <h1>The selection problem</h1>
-      <p class="lead">Choosing the right tool, skill or subagent is the weak point of every agent harness, and the choice gets worse as their number grows. Harnesses such as Claude Code work around this in two ways: the model reads every description, or the model searches the descriptions by keyword. Neither holds up as the number grows. This page describes those methods, shows where they fail, and explains how Tactet's search solves the problem among thousands of focused agents.</p>
+      <p class="lead">An agent harness has two ways to choose among many tools, skills or agents: the model reads every description, or the model searches the descriptions by keyword. Reading every description costs tokens and time on every request, and both grow with the number of agents. Keyword search misses a request that shares no words with a description. This page describes both methods and what Tactet does instead.</p>
 
 <h2 id="how-agent-harnesses-choose-today">How agent harnesses choose today</h2>
 <p>An agent harness, such as Claude Code, has the same task as Tactet: a user makes a request, and one of many tools or skills has to be chosen for it. Harnesses use two methods.</p>
@@ -76,22 +76,20 @@
   <li><strong>The model reads every description.</strong> Claude Code loads the description of every <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">skill</a> into the model's context, and the model decides which skill applies. To keep the list small, Claude Code cuts each description at 1,536 characters.</li>
   <li><strong>The model searches by keyword.</strong> When there are too many tools to load into the context, the harness holds the tool definitions back, and the model searches for the tool it needs. Claude's <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool" target="_blank" rel="noopener">tool search tool</a> has two forms: regex, where the model writes a pattern, and BM25, where the model writes a query in natural language. Both match the words in the names, descriptions and arguments of the tools, and a search returns five tools unless the model asks for more. <a href="https://code.claude.com/docs/en/agent-sdk/tool-search" target="_blank" rel="noopener">Claude Code</a> turns tool search on by default. <a href="https://docs.github.com/en/copilot/concepts/agents/copilot-cli/tool-search" target="_blank" rel="noopener">GitHub Copilot CLI</a> and <a href="https://kiro.dev/docs/mcp/tool-search/" target="_blank" rel="noopener">Kiro</a> document a similar search over the names and descriptions of tools.</li>
 </ul>
-<p>Anthropic's documentation gives the reason for tool search: Claude's ability to pick the right tool degrades once there are more than 30 to 50 tools.</p>
-<p>Both methods fail as the number of tools, skills or agents grows. The next two sections explain why.</p>
 
 <h2 id="why-keyword-search-does-not-work">Why keyword search does not work</h2>
 <p>Keyword search matches words rather than interpreting meaning, context, or intent. It can miss relevant results that use synonyms, paraphrases, or related concepts, and return irrelevant results when a word has multiple meanings. For conceptual or natural-language queries, it often has lower recall than semantic search.</p>
 <p>A request and a description are both short, and they often share no words. A user asks "Why did I get less money in March?", and the agent that answers is described as showing pay stubs and deductions. A search on words finds nothing in common between the two.</p>
 <p>In a harness, the model writes the pattern or the query. The model has to guess the words that the author of each tool used. When it guesses differently, the tool is not found, and the model does not learn that the tool exists.</p>
 
-<h2 id="why-selection-by-an-llm-does-not-scale">Why selection by an LLM does not scale</h2>
-<p>A platform can give a model every agent's description and let the model choose. A model understands meaning, but it cannot scale beyond a small number of agents. Independent studies have measured the drop on lists of tools, which a model selects in the same way as agents.</p>
+<h2 id="what-selection-by-an-llm-costs">What selection by an LLM costs</h2>
+<p>A platform can give a model every agent's description and let the model choose. We tested this with a premier model, and it chose about as well as Tactet's search; see <a href="search-quality.html">Search quality</a>. But the model has to read the whole catalog of agents for every request.</p>
 <ul>
-  <li>The <a href="https://arxiv.org/abs/2505.10570" target="_blank" rel="noopener">LongFuncEval</a> study found that performance drops by up to 85%: "we observe a performance drop of 7% to 85% as the number of tools increases."</li>
-  <li>The <a href="https://arxiv.org/abs/2505.03275" target="_blank" rel="noopener">RAG-MCP</a> study gave the model every tool description, and the model selected the right tool 13.62% of the time.</li>
-  <li>The <a href="https://arxiv.org/abs/2410.11710" target="_blank" rel="noopener">MTU-Bench</a> study reports the same decline as the number of tools increases.</li>
+  <li><strong>Cost.</strong> At the published prices of the model we tested, one search costs about $0.08 with 100 agents, $0.46 with 1,000 agents and $4.33 with 10,000 agents.</li>
+  <li><strong>Time.</strong> We estimate 3 to 5 seconds for one search with 100 agents and 6 to 10 seconds with 1,000 agents, at the model's lowest thinking effort. A Tactet search takes about 0.35 seconds with up to 1,000 agents and about 0.5 seconds with 10,000.</li>
+  <li><strong>Access.</strong> A user may only be offered the agents that the user's <a href="../access-control/groups.html">groups</a> allow. The application that calls the model has to build the list of agents for each request, and each request is charged at the uncached price.</li>
 </ul>
-<p>Even for a small set of agents, selection by an LLM spends tokens on the whole list for every request, and typically takes several seconds.</p>
+<p><a href="search-quality.html#what-a-premier-model-would-cost-per-search">Search quality</a> has the figures behind these numbers.</p>
 
 <h2 id="what-tactet-uses">What Tactet uses</h2>
 <p>Tactet builds an index on the meaning of each agent's description, and compares each request against this index. <a href="how-matching-works.html">How matching works</a> describes what a search returns. <a href="search-quality.html">Search quality</a> shows how we test the search and what the tests show.</p>
@@ -101,15 +99,12 @@
   <li>Anthropic, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool" target="_blank" rel="noopener">Tool search tool</a>. Describes the regex and BM25 forms of tool search, what they match and how many tools a search returns.</li>
   <li>Anthropic, <a href="https://code.claude.com/docs/en/agent-sdk/tool-search" target="_blank" rel="noopener">Tool search in Claude Code</a> and <a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">Skills</a>. Describe when tool search is on and how skill descriptions are loaded.</li>
   <li>GitHub, <a href="https://docs.github.com/en/copilot/concepts/agents/copilot-cli/tool-search" target="_blank" rel="noopener">Tool search in Copilot CLI</a>, and Kiro, <a href="https://kiro.dev/docs/mcp/tool-search/" target="_blank" rel="noopener">Tool Search</a>. Describe a search over the names and descriptions of tools.</li>
-  <li>"RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation", <a href="https://arxiv.org/abs/2505.03275" target="_blank" rel="noopener">arXiv 2505.03275</a>, 2025. Measures how a model's tool selection falls when the model is given every tool description.</li>
-  <li>"LongFuncEval: Measuring the effectiveness of long context models for function calling", <a href="https://arxiv.org/abs/2505.10570" target="_blank" rel="noopener">arXiv 2505.10570</a>, 2025. Measures the drop in function calling as the number of tools increases.</li>
-  <li>"MTU-Bench: A Multi-granularity Tool-Use Benchmark for Large Language Models", <a href="https://arxiv.org/abs/2410.11710" target="_blank" rel="noopener">arXiv 2410.11710</a>, 2024. Reports declines in tool use as the number of tools increases.</li>
 </ul>
 
     </article>
     <nav class=prevnext><a class=prev href='../search/index.html'><small>Previous</small>Search</a><a class=next href='../search/describing-an-agent.html'><small>Next</small>Describing an agent</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#how-agent-harnesses-choose-today'>How agent harnesses choose today</a></li><li class=l2><a href='#why-keyword-search-does-not-work'>Why keyword search does not work</a></li><li class=l2><a href='#why-selection-by-an-llm-does-not-scale'>Why selection by an LLM does not scale</a></li><li class=l2><a href='#what-tactet-uses'>What Tactet uses</a></li><li class=l2><a href='#sources'>Sources</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#how-agent-harnesses-choose-today'>How agent harnesses choose today</a></li><li class=l2><a href='#why-keyword-search-does-not-work'>Why keyword search does not work</a></li><li class=l2><a href='#what-selection-by-an-llm-costs'>What selection by an LLM costs</a></li><li class=l2><a href='#what-tactet-uses'>What Tactet uses</a></li><li class=l2><a href='#sources'>Sources</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

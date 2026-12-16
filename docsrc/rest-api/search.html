@@ -1,8 +1,7 @@
-<p class="lead"><code>POST /api/exec/search</code> does over the API what the search box does in the UI. It returns the agents that match a request, best first, and leaves the running to the caller.</p>
+<p class="lead"><code>POST /api/exec/search</code> does over the API what the search box does in the UI. It returns the agent that matches a request, and leaves the running to the caller.</p>
 
 <h2>The request</h2>
 <p><code>request</code> is the user's text, at least 8 characters. <code>tag</code> is optional: leave it out, or send an empty string, to search every tag, or name a tag to search only that tag. See <a href="../search/tags.html">Tags</a>.</p>
-<p><code>maxResults</code> is optional: the most agents to return, from 1 to 3.</p>
 <x-code lang="bash">
 $ curl -s -X POST http://127.0.0.1:9020/api/exec/search \
     -H "Authorization: Bearer $TACTET_SERVICE_KEY" -H "Content-Type: application/json" \
@@ -12,7 +11,7 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/search \
 </x-code>
 
 <h2>The response</h2>
-<p><code>searchResults</code> holds zero, one, two or three agents, best first, and only agents that the caller's <a href="../access-control/groups.html">groups</a> allow the caller to run; <a href="../search/how-matching-works.html">How matching works</a> says when each happens. Each agent carries its <code>agentName</code>, which <code>execAgent</code> takes, and its <code>agentTitle</code>, which a user or an LLM reads to choose among the matches; see <a href="../search/describing-an-agent.html#the-title">The title</a>. An empty list means nothing matched. Say so to the user and run nothing. What to do with two or three matches, run the first or offer the choice, is the client's own <a href="../search/search-settings.html">search behavior</a>.</p>
+<p><code>searchResults</code> holds the one agent that matches, or is empty when nothing matched. Search returns only an agent that the caller's <a href="../access-control/groups.html">groups</a> allow the caller to run; see <a href="../search/how-matching-works.html">How matching works</a>. The agent carries its <code>agentName</code>, which <code>execAgent</code> takes, and its <code>agentTitle</code>, which a client shows to the user; see <a href="../search/describing-an-agent.html#the-title">The title</a>. When the list is empty, say so to the user and run nothing.</p>
 
 <h2>Running the match</h2>
 <p>Search runs nothing. Take the chosen <code>agentName</code> and call <a href="running-agents.html"><code>execAgent</code></a> with the same request under <code>inputs.request</code>. For a follow-up, send the request to search again and pass the conversation's <code>convid</code> to <code>execAgent</code>, whichever agent matched.</p>

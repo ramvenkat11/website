@@ -666,13 +666,11 @@ def _encryption():
 
 @figure("search-results")
 def _search_results():
-    f = Fig("search-results", 200, "One agent, two or three, or none")
-    f.box(20, 40, 200, 110, "one agent", "the request clearly belongs to it", kind="ok")
-    f.text(120, 128, "runs at once (default)", size=11, anchor="middle")
-    f.box(260, 40, 200, 110, "two or three", "overlap or an ambiguous request", kind="card")
-    f.text(360, 128, "the user picks", size=11, anchor="middle")
-    f.box(500, 40, 200, 110, "none", "outside every description", kind="soft")
-    f.text(600, 128, "nothing runs", size=11, anchor="middle")
+    f = Fig("search-results", 200, "One agent, or none")
+    f.box(20, 40, 330, 110, "one agent", "a description covers the request", kind="ok")
+    f.text(185, 128, "runs at once", size=11, anchor="middle")
+    f.box(370, 40, 330, 110, "none", "outside every description", kind="soft")
+    f.text(535, 128, "nothing runs", size=11, anchor="middle")
     f.text(20, 178, "Semantic matching answers in under a second; the description is the only input a developer controls.", size=11)
     return f.render()
 
