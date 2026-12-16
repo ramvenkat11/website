@@ -5167,3 +5167,6 @@ Ram: "Remove that whole line. No third party AI providers." Removed the first pa
 
 ## 2026-12-15 Privacy policy warning: documentation only
 Ram: "Only for documentation." The warning in section 4 of html/legal/privacy.html now reads "Do not submit sensitive personal information through documentation questions." (Build with AI runs on Google.) Not deployed.
+
+## 2026-12-16 Search returns a single agent: website impact listed
+Ram: search returns one agent or none; a follow-up with no match says no matches (no fallback to the last agent); compare only against premier LLMs in his new tests; encourage users to build their own UIs; docs later. Gave the page-by-page list (home hero figure, search page, harness, conversation, demo-search, gettingstarted, why/index own-UI mentions). Nothing edited; waiting for the new test figures and a go-ahead.
