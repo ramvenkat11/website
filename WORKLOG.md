@@ -5183,3 +5183,6 @@ Left: figures and numbers on search.html and harness.html (old tests), "Build tw
 
 ## 2026-12-16 Own-UI paragraph points to building a UI with AI
 search.html, conversation.html and md copies: the own-UI paragraph now says an AI coding assistant can write the UI from the agent server API, linking docs/gui/building-a-ui-with-an-ai-assistant.html (replaces the REST API link). Not deployed.
+
+## 2026-12-16 search_tests2.md reviewed
+Read content/search_tests2.md; gave points. Ram decided: with/without no-fit requests, state no ground truth, descriptions on another page, latency measured later, no vendor figures on the website, a short "real life will be better" paragraph, caching argument = access groups make every request uncached. Nothing edited.
