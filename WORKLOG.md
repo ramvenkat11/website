@@ -5213,3 +5213,6 @@ Catalogs section now says nine catalogs, 50 to 10,000; the general internet assi
 
 ## 2026-12-16 Search quality restructured for quick reading
 Ram: content/search_tests2.md is information only; the page must deliver the message quality, scale, speed. New order: his lead, "The results in brief" (quality, scale, speed, cost), Quality (one table with an "As good or better" column), Scale (Retailer 100/500/1,000 and the 10,000 check), Speed, cost and time of a premier model, Other languages, How we tested (catalogs with the 10,000 row, requests, comparison, full results), Limits and his closing paragraph. md regenerated; built; links resolve. Rendered at 1280 and 375 (overflow 0), looked at the top of the page at 1280.
+
+## 2026-12-17 New test results carried in
+content/search_tests2.md updated: 10,000-agent catalog compared with Fable like the rest (86.8% as good or better), real costs ($0.08, $0.51, $6.39). Search quality page: brief, quality table (nine rows), scale, cost table, how-we-tested and limits updated; md synced. why-search costs, what-tactet-provides "50 to 10,000". search.html figure columns now 100 / 1,000 / 10,000 (85.4, 87.0, 86.8) with paragraph, aria and md. Built; .fa rendered at nine widths light/dark, overflow 0.
