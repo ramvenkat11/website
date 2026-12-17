@@ -5234,3 +5234,6 @@ userMessage row now in the generated settings table on agent-servers; all 15 key
 
 ## 2026-12-17 Rebuilt after the result code comment changed
 Generated result code table on rest-api/running-agents now reads "Conversation is unknown or expired, answers were sent when no question is waiting for them, or the agent was updated since it asked". No stale text left from content/prompt2.txt. Built, examples and links pass.
+
+## 2026-12-17 Audit after single-result search: leftovers fixed
+Ram decisions: title is a helpful text, not used in search (your-first-agent, describing-an-agent say "Search matches on the description alone"); development.html sentence "When search returns more than one agent..." removed (+md); what-is-tactet "runs the matching agent"; search.html lead now argues from prohibitive cost and the keyword-search subset (+md); focused-agents figure: tool-side Scale row and its aria-label clause removed (+md), left card now has two rows against three. Anthropic skill statements on the two skill-integration pages stay (Ram: true, because Claude Code picks a subset by keyword search to save cost). Home page untouched. Built; .fq rendered nine widths light/dark overflow 0, looked at 1280 light and 375 dark.
