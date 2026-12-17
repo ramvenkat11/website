@@ -19,7 +19,7 @@ In a harness, the model writes the pattern or the query. The model has to guess 
 
 ## What selection by an LLM costs
 
-A platform can give a model every agent's description and let the model choose. We tested this with a premier model, and it chose about as well as Tactet's search; see [Search quality]. But the model has to read the whole catalog of agents for every request.
+A platform can give a model every agent's description and let the model choose. We tested this with a frontier model, and it chose about as well as Tactet's search; see [Search quality]. But the model has to read the whole catalog of agents for every request.
 
 - **Cost.** At the published prices of the model we tested, one search costs $0.08 with 100 agents, $0.51 with 1,000 agents and $6.39 with 10,000 agents.
 - **Time.** We estimate 3 to 5 seconds for one search with 100 agents and 6 to 10 seconds with 1,000 agents, at the model's lowest thinking effort. A Tactet search takes about 0.35 seconds with up to 1,000 agents and about 0.5 seconds with 10,000.

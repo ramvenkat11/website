@@ -1,6 +1,6 @@
 # Search quality
 
-This page describes our testing methodology for search and the test results. Our primary goal was to compare search's match with a premier LLM's. As of this writing, Fable 5.2 was the most advanced model from Anthropic, and we compared our match against Fable's. GPT 5.2 was the judge. This testing was conducted on December 16, 2026. We will be constantly updating this page with the latest results.
+This page describes our testing methodology for search and the test results. Our primary goal was to compare search's match with a frontier LLM's. As of this writing, Fable 5.2 was the most advanced model from Anthropic, and we compared our match against Fable's. GPT 5.2 was the judge. This testing was conducted on December 16, 2026. We will be constantly updating this page with the latest results.
 
 ## The results in brief
 
@@ -52,9 +52,9 @@ We timed 100 requests on each catalog, one at a time, from our office network on
 
 With up to 1,000 agents, a typical search takes about 0.35 seconds. With 10,000 agents it takes about 0.5 seconds, and every one of the 100 requests took less than 0.7 seconds.
 
-## What a premier model would cost per search
+## What a frontier model would cost per search
 
-To pick an agent the way Fable did in this test, a premier model has to read the whole catalog for every request. At Anthropic's published prices for Fable 5.2 on December 16, 2026 ($8 per million input tokens and $40 per million output tokens), one search costs:
+To pick an agent the way Fable did in this test, a frontier model has to read the whole catalog for every request. At Anthropic's published prices for Fable 5.2 on December 16, 2026 ($8 per million input tokens and $40 per million output tokens), one search costs:
 
 | Catalog | Agents | Catalog size | Cost per search |
 |---|---|---|---|
@@ -66,7 +66,7 @@ These are real costs, from Anthropic's own token counts for each catalog.
 
 Prompt caching does not lower these costs. A user may only be offered the agents that the user's [groups] allow, so the list of agents sent with a request depends on who is asking, and on the tag when a search is limited to one. The application that calls the model has to build that list for each request, and each request is charged at the uncached price. Tactet search applies groups and tags itself, as part of every search.
 
-## How long a premier model would take per search
+## How long a frontier model would take per search
 
 These are estimates. Anthropic does not publish response times for Fable 5.2, and we have not timed it yet. Each request is uncached, so the model reads the whole catalog every time, and Fable always thinks before it answers.
 
@@ -152,11 +152,11 @@ All requests in each catalog are counted, including those that no agent fits.
 - The judge is itself a model.
 
 As we said before, LLMs wrote these descriptions and requests. When we spot-checked a few of the answers that the judge thought search got wrong, we found that search had the better answer in at least 50% of them. We also found that the requests sounded as if an LLM had written them: they were overly complex, not how humans would write them. We think that in real life, with descriptions and requests written by people, search will perform even better than these results show.
-> NOTE, NOT ON THE PAGE. 2026-12-16 (Ram): the page was rewritten from content/search_tests2.md, the new tests of single-result search against a premier model. The lead is Ram's text of 2026-12-16 (grammar tidied), and the models are named on this page at his word the same day: Fable 5.2 (compared), GPT 5.2 (requests and judge), GPT 6.1 Terra (10,000-agent requests), Gemini 4 Hydrogen (description checks), Claude models (Retailer descriptions). Web pages still say "a premier LLM". The caching paragraph is Ram's argument: access groups make every request uncached. The last paragraph is Ram's text. The "Total" columns of the two result tables are left out (always 100%). Cross-language results added the same day as two paragraphs (Ram: "just a short paragraph"); the two tables are in content/search_tests2.md. Catalog sizes 2,000 to 9,000 will not be tested. Not on the page yet: results without the requests that no agent fits (later, if needed); measured response time of the premier model (the table is an estimate). The old page and its data are kept in content/search-quality-old-tests.md.
+> NOTE, NOT ON THE PAGE. 2026-12-16 (Ram): the page was rewritten from content/search_tests2.md, the new tests of single-result search against a frontier model. The lead is Ram's text of 2026-12-16 (grammar tidied), and the models are named on this page at his word the same day: Fable 5.2 (compared), GPT 5.2 (requests and judge), GPT 6.1 Terra (10,000-agent requests), Gemini 4 Hydrogen (description checks), Claude models (Retailer descriptions). Web pages still say "a frontier LLM". The caching paragraph is Ram's argument: access groups make every request uncached. The last paragraph is Ram's text. The "Total" columns of the two result tables are left out (always 100%). Cross-language results added the same day as two paragraphs (Ram: "just a short paragraph"); the two tables are in content/search_tests2.md. Catalog sizes 2,000 to 9,000 will not be tested. Not on the page yet: results without the requests that no agent fits (later, if needed); measured response time of the frontier model (the table is an estimate). The old page and its data are kept in content/search-quality-old-tests.md.
 
-> NOTE, NOT ON THE PAGE. 2026-12-16 (Ram: "write this important page in a way that people can read quickly, easily and get the core message: that our search is high quality, it scales, it's fast"; content/search_tests2.md is information only, not the structure). Order is now: lead, The results in brief, Quality, Scale, Speed, cost and time of a premier model, Other languages, How we tested, Limits. The column "As good or better" is "as good" plus "better".
+> NOTE, NOT ON THE PAGE. 2026-12-16 (Ram: "write this important page in a way that people can read quickly, easily and get the core message: that our search is high quality, it scales, it's fast"; content/search_tests2.md is information only, not the structure). Order is now: lead, The results in brief, Quality, Scale, Speed, cost and time of a frontier model, Other languages, How we tested, Limits. The column "As good or better" is "as good" plus "better".
 
-> NOTE, NOT ON THE PAGE. 2026-12-17: tests updated in content/search_tests2.md. The 10,000-agent catalog is now compared with Fable like the others (69.6 / 17.3 / 13.1; the file gives 86.8% as good or better, from unrounded figures). Costs are real, from Anthropic's token counts: $0.08, $0.51, $6.39. The premier model's response time is still an estimate.
+> NOTE, NOT ON THE PAGE. 2026-12-17: tests updated in content/search_tests2.md. The 10,000-agent catalog is now compared with Fable like the others (69.6 / 17.3 / 13.1; the file gives 86.8% as good or better, from unrounded figures). Costs are real, from Anthropic's token counts: $0.08, $0.51, $6.39. The frontier model's response time is still an estimate.
 
 > NOTE, NOT ON THE PAGE. 2026-12-17 (Ram, edits in this file): removed the Software company title sentence, the two Gemini checks (clarity, overlap) and the rewriting loop, the paragraph on the other five catalogs, "We did not run the overlap check on it", the sentence on Fable receiving the 10,000-agent catalog in one call, and "Please let us know what you find"; added "not how humans would write them". Gemini is no longer named on the page.
 

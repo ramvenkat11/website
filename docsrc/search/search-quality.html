@@ -1,4 +1,4 @@
-<p class="lead">This page describes our testing methodology for search and the test results. Our primary goal was to compare search's match with a premier LLM's. As of this writing, Fable 5.2 was the most advanced model from Anthropic, and we compared our match against Fable's. GPT 5.2 was the judge. This testing was conducted on December 16, 2026. We will be constantly updating this page with the latest results.</p>
+<p class="lead">This page describes our testing methodology for search and the test results. Our primary goal was to compare search's match with a frontier LLM's. As of this writing, Fable 5.2 was the most advanced model from Anthropic, and we compared our match against Fable's. GPT 5.2 was the judge. This testing was conducted on December 16, 2026. We will be constantly updating this page with the latest results.</p>
 
 <h2>The results in brief</h2>
 <ul>
@@ -49,8 +49,8 @@
 </tbody></table></div>
 <p>With up to 1,000 agents, a typical search takes about 0.35 seconds. With 10,000 agents it takes about 0.5 seconds, and every one of the 100 requests took less than 0.7 seconds.</p>
 
-<h2>What a premier model would cost per search</h2>
-<p>To pick an agent the way Fable did in this test, a premier model has to read the whole catalog for every request. At Anthropic's published prices for Fable 5.2 on December 16, 2026 ($8 per million input tokens and $40 per million output tokens), one search costs:</p>
+<h2>What a frontier model would cost per search</h2>
+<p>To pick an agent the way Fable did in this test, a frontier model has to read the whole catalog for every request. At Anthropic's published prices for Fable 5.2 on December 16, 2026 ($8 per million input tokens and $40 per million output tokens), one search costs:</p>
 <div class="tablewrap"><table class="fields nums">
 <thead><tr><th>Catalog</th><th>Agents</th><th>Catalog size</th><th>Cost per search</th></tr></thead>
 <tbody>
@@ -61,7 +61,7 @@
 <p>These are real costs, from Anthropic's own token counts for each catalog.</p>
 <p>Prompt caching does not lower these costs. A user may only be offered the agents that the user's <a href="../access-control/groups.html">groups</a> allow, so the list of agents sent with a request depends on who is asking, and on the tag when a search is limited to one. The application that calls the model has to build that list for each request, and each request is charged at the uncached price. Tactet search applies groups and tags itself, as part of every search.</p>
 
-<h2>How long a premier model would take per search</h2>
+<h2>How long a frontier model would take per search</h2>
 <p>These are estimates. Anthropic does not publish response times for Fable 5.2, and we have not timed it yet. Each request is uncached, so the model reads the whole catalog every time, and Fable always thinks before it answers.</p>
 <div class="tablewrap"><table class="fields nums">
 <thead><tr><th>Part of one search</th><th>100 agents</th><th>1,000 agents</th><th>10,000 agents</th></tr></thead>

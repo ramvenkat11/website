@@ -161,6 +161,78 @@ they are allowed to see, so the application calling the model has to filter the 
 user's access groups, and by tag when a search is limited to one, before it builds every request.
 Tactet search applies access groups and tags itself, as part of every search.
 
+## A cheaper model
+
+We repeated the comparison on all nine catalogs with Anthropic's lowest-priced model, Claude Haiku 5.5.
+Haiku got the same catalogs, requests and instructions as Fable, and OpenAI's gpt-5.2 judged every
+difference the same way. For the 10,000-agent catalog, Haiku, like Fable, received the whole catalog
+and all 996 requests in one call.
+
+**Haiku compared with Fable**
+
+| Catalog | Agents | Same agent | Both said no agent fits | Different answers, judged equal | Equal in all | Haiku answer was better | Fable answer was better | Total |
+|---|---|---|---|---|---|---|---|---|
+| Campus | 50 | 76.8% | 5.3% | 5.5% | **87.6%** | 3.8% | 8.6% | 100% |
+| Clinic | 50 | 62.5% | 17.0% | 7.2% | **86.7%** | 4.3% | 9.0% | 100% |
+| Retailer 100 | 100 | 35.6% | 45.7% | 1.9% | **83.2%** | 5.6% | 11.2% | 100% |
+| Supply chain 100 | 100 | 26.3% | 48.3% | 2.8% | **77.4%** | 8.4% | 14.2% | 100% |
+| Large corporation | 100 | 50.7% | 29.6% | 4.1% | **84.4%** | 5.2% | 10.4% | 100% |
+| Software company | 100 | 32.9% | 47.7% | 1.9% | **82.5%** | 4.6% | 12.9% | 100% |
+| Retailer 500 | 500 | 52.6% | 21.7% | 3.4% | **77.7%** | 7.5% | 14.8% | 100% |
+| Retailer 1,000 | 1,000 | 56.7% | 14.8% | 4.9% | **76.4%** | 8.0% | 15.6% | 100% |
+| A general internet assistant | 10,000 | 13.6% | 37.9% | 5.9% | **57.4%** | 3.2% | 39.4% | 100% |
+
+**Fable and Haiku, each compared with Tactet search**
+
+| Catalog | Agents | Equally good: Fable | Equally good: Haiku | Search answer was better: Fable | Search answer was better: Haiku | Model's answer was better: Fable | Model's answer was better: Haiku |
+|---|---|---|---|---|---|---|---|
+| Campus | 50 | 79.6% | 78.1% | 13.5% | 16.4% | 6.9% | 5.5% |
+| Clinic | 50 | 81.0% | 77.7% | 10.1% | 13.7% | 8.9% | 8.6% |
+| Retailer 100 | 100 | 77.2% | 78.0% | 8.2% | 10.7% | 14.6% | 11.3% |
+| Supply chain 100 | 100 | 66.9% | 69.6% | 13.0% | 14.1% | 20.1% | 16.3% |
+| Large corporation | 100 | 74.1% | 72.5% | 15.1% | 18.4% | 10.8% | 9.1% |
+| Software company | 100 | 71.4% | 68.7% | 13.5% | 18.5% | 15.1% | 12.8% |
+| Retailer 500 | 500 | 74.8% | 75.7% | 12.0% | 15.4% | 13.2% | 8.9% |
+| Retailer 1,000 | 1,000 | 75.2% | 71.8% | 11.8% | 17.3% | 13.0% | 10.9% |
+| A general internet assistant | 10,000 | 69.6% | 41.6% | 17.3% | 48.6% | 13.1% | 9.8% |
+
+**How often Haiku and Fable gave the same answer**
+
+| Catalog | Agents | Same agent | Both said no agent fits | Same answer in all | Different agents | Haiku said none, Fable named an agent | Fable said none, Haiku named an agent | Total |
+|---|---|---|---|---|---|---|---|---|
+| Campus | 50 | 76.8% | 5.3% | **82.1%** | 9.9% | 1.2% | 6.8% | 100% |
+| Clinic | 50 | 62.5% | 17.0% | **79.5%** | 12.6% | 1.5% | 6.4% | 100% |
+| Retailer 100 | 100 | 35.6% | 45.7% | **81.3%** | 3.0% | 4.9% | 10.8% | 100% |
+| Supply chain 100 | 100 | 26.3% | 48.3% | **74.6%** | 4.3% | 4.3% | 16.8% | 100% |
+| Large corporation | 100 | 50.7% | 29.6% | **80.3%** | 8.4% | 1.9% | 9.4% | 100% |
+| Software company | 100 | 32.9% | 47.7% | **80.6%** | 3.5% | 3.8% | 12.1% | 100% |
+| Retailer 500 | 500 | 52.6% | 21.7% | **74.3%** | 7.7% | 3.6% | 14.4% | 100% |
+| Retailer 1,000 | 1,000 | 56.7% | 14.8% | **71.5%** | 10.3% | 5.1% | 13.1% | 100% |
+| A general internet assistant | 10,000 | 13.6% | 37.9% | **51.5%** | 8.1% | 38.0% | 2.4% | 100% |
+
+- Up to 1,000 agents, Haiku was a little worse than Fable. Its answer was as good as or better than
+  Fable's on 84.4% to 91.4% of the requests, depending on the catalog.
+- Up to 1,000 agents, search's answer was better than Haiku's a little more often than it was better
+  than Fable's. At 10,000 agents, search's answer was better than Haiku's on 48.6% of the requests,
+  against 17.3% for Fable.
+- Up to 1,000 agents, Haiku and Fable gave the same answer on 71.5% to 82.1% of the requests. Most of
+  the other requests are ones where Haiku named an agent and Fable said no agent fits.
+- At 10,000 agents, Haiku answered that no agent fits for 756 of the 996 requests, against 402 for
+  Fable and 252 for search. It named an agent for about 30 of every 100 requests at the start of its
+  answer, and for 10 of every 100 at the end. Even at the start, that is about half as often as
+  Fable. Haiku cannot read 10,000 agent descriptions and pick from them.
+
+At Anthropic's published prices for Haiku 5.5 ($0.10 per million input tokens and $0.50 per million
+output tokens for prompts up to 100,000 tokens, five times that above), one search costs:
+
+| Catalog | Agents | Haiku cost per search | Fable cost per search |
+|---|---|---|---|
+| Retailer 100 | 100 | $0.001 | $0.08 |
+| Retailer 1,000 | 1,000 | $0.006 | $0.51 |
+| A general internet assistant | 10,000 | $0.40 | $6.39 |
+
+These use the same token counts as the Fable costs above.
+
 ## Search in other languages
 
 We translated the large corporation catalog into Spanish, German, French, Chinese and Japanese:

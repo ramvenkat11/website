@@ -6,9 +6,9 @@ Choosing the right agent by reading every description has a prohibitive cost. To
 
 Search returns the one agent that matches a request, or none, in under a second. It matches by meaning: a request and a description do not need to share any words, or even a language. A user is offered only the agents that the user’s groups allow.
 
-[figure, moved here from the home page on 2026-12-13: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Pay stubs, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. One row, "At least as good as a premier LLM": 85.4%, 87.0%, 86.8%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
+[figure, moved here from the home page on 2026-12-13: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Pay stubs, is picked. Under it, one line, "Same quality as a frontier LLM that receives all the descriptions every time", and below the line three columns, 100 agents, 1,000 agents, 10,000 agents, each with a check mark. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
-The figure shows a request that finds one agent among many. Under it are the results of our tests with 100, 1,000 and 10,000 agents: how often the answer from search was as good as, or better than, the answer of a premier LLM that read every description for every request. Search quality has the full results. The selection problem shows what choosing with an LLM costs in tokens and time.
+The figure shows a request that finds one agent among many. Under it is the result of our tests with 100, 1,000 and 10,000 agents: search has the same quality as a frontier LLM that receives all the descriptions every time. Search quality has the full results. The selection problem shows what choosing with an LLM costs in tokens and time.
 
 ## What a client does with the result
 

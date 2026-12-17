@@ -110,10 +110,6 @@ RULES YOU MUST FOLLOW
   - Never log a token, never put one in a URL, never post one into a channel.
   - An answer is markdown. Convert it to the chat application's own format.
   - image parts are base64. Upload them using the chat application's file API.
-  - When you show search results, show one button per agent. Put a short id in the button
-    and keep the question in your own store, because a button carries little and a question
-    can be long. Replace the message once somebody chooses, so a second click cannot start
-    a second conversation. Accept the click only from the person who asked.
   - When a request returns unknownConversation, reuse the message you already posted for
     the retry. Do not post a second one.
 </x-code>
@@ -139,8 +135,6 @@ Write a Slack bot in <your language> using the reference above.
     a multiline input, chooseOne to a static select, chooseMany to a multi select.
   - Slack has no masked input. When an agent asks for a password, do not collect it in a
     Slack form: tell the person to answer in the Tactet UI.
-  - Show search results as buttons in a message, one per agent, and update that message once
-    somebody chooses.
   - Convert markdown to Slack mrkdwn. Bold is *text*, links are <url|label>.
   - Upload image parts with files.uploadV2 and post them in the thread.
 </x-code>
