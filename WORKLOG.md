@@ -5216,3 +5216,6 @@ Ram: content/search_tests2.md is information only; the page must deliver the mes
 
 ## 2026-12-17 New test results carried in
 content/search_tests2.md updated: 10,000-agent catalog compared with Fable like the rest (86.8% as good or better), real costs ($0.08, $0.51, $6.39). Search quality page: brief, quality table (nine rows), scale, cost table, how-we-tested and limits updated; md synced. why-search costs, what-tactet-provides "50 to 10,000". search.html figure columns now 100 / 1,000 / 10,000 (85.4, 87.0, 86.8) with paragraph, aria and md. Built; .fa rendered at nine widths light/dark, overflow 0.
+
+## 2026-12-17 Search quality: Ram edits applied
+From his edits in content/pages/docs/search-quality.md: Gemini checks, other-catalogs paragraph, Software company title sentence, one-call sentence and "Please let us know" removed; "not how humans would write them" added. Built. Flagged: overlap column and the Quality bullet now have no account of how overlap was measured.
