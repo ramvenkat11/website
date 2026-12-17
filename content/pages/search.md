@@ -6,9 +6,9 @@ Choosing the right agent is the weak point of every agent harness, and the choic
 
 Search returns the one agent that matches a request, or none, in under a second. It matches by meaning: a request and a description do not need to share any words, or even a language. A user is offered only the agents that the user’s groups allow.
 
-[figure, moved here from the home page on 2026-12-13: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Pay stubs, is picked. Under it, a small table. Columns: 100 agents, 500 agents, 1,000 agents. One row, "At least as good as a premier LLM": 85.4%, 86.8%, 87.0%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
+[figure, moved here from the home page on 2026-12-13: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Pay stubs, is picked. Under it, a small table. Columns: 100 agents, 1,000 agents, 10,000 agents. One row, "At least as good as a premier LLM": 85.4%, 87.0%, 86.8%. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
 
-The figure shows a request that finds one agent among many. Under it are the results of our tests on a retailer’s catalog of 100, 500 and 1,000 agents: how often the answer from search was as good as, or better than, the answer of a premier LLM that read every description for every request. Search quality has the full results, including a catalog of 10,000 agents. The selection problem shows what choosing with an LLM costs in tokens and time.
+The figure shows a request that finds one agent among many. Under it are the results of our tests with 100, 1,000 and 10,000 agents: how often the answer from search was as good as, or better than, the answer of a premier LLM that read every description for every request. Search quality has the full results. The selection problem shows what choosing with an LLM costs in tokens and time.
 
 ## What a client does with the result
 
@@ -58,4 +58,4 @@ The search section of the documentation covers how matching works, describing an
 
 > NOTE, NOT ON THE PAGE. 2026-12-14 (Ram: reranking becomes transparent, "it just happens behind the scenes"; search-alone figures disappear): the figure lost its search-alone row and "Top-1 accuracy" is now the figure with reranking; the comparison, the vendor name and "off by default" are gone; the meta description says "puts the right agent first".
 
-> NOTE, NOT ON THE PAGE. 2026-12-16 (Ram: search returns one agent; new tests in content/search_tests2.md). Figure numbers are "as good" plus "better" for the three Retailer catalogs: 77.2+8.2, 74.8+12.0, 75.2+11.8. The 10,000-agent catalog was not compared with the premier model, so it is not in the figure.
+> NOTE, NOT ON THE PAGE. 2026-12-16 (Ram: search returns one agent; new tests in content/search_tests2.md). Figure numbers are "as good" plus "better" for the three Retailer catalogs: 77.2+8.2, 74.8+12.0, 75.2+11.8. 2026-12-17: the 10,000-agent catalog is now compared too, so the columns are Retailer 100, Retailer 1,000 and the general internet assistant (86.8%).

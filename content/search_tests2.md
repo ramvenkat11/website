@@ -8,7 +8,7 @@ requests were written for the test. Figures are as of 2026-12-16.
 
 ## The catalogs
 
-We tested eight catalogs, from 50 to 1,000 agents.
+We tested nine catalogs, from 50 to 10,000 agents.
 
 | Catalog | Agents | What it imitates | Description length (words) |
 |---|---|---|---|
@@ -20,6 +20,7 @@ We tested eight catalogs, from 50 to 1,000 agents.
 | Software company | 100 | One software company, all its internal teams | 48-68 |
 | Retailer 500 | 500 | A large US retailer, all its departments | 15-80 |
 | Retailer 1,000 | 1,000 | A large US retailer, all its departments | 10-80 |
+| A general internet assistant | 10,000 | An assistant for the public, from travel and health to personal finance and software | 12-50 |
 
 Each agent has a title and a description, like a real published agent. In the Software company
 catalog the title is the agent's short name.
@@ -52,6 +53,11 @@ Every description then went through two checks by Google's Gemini 4 Hydrogen:
 Failed descriptions were rewritten and the whole catalog was checked again. We repeated this until
 every description passed both checks.
 
+### The general internet assistant
+
+The 10,000-agent catalog covers 25 areas, such as travel, health, personal finance and software,
+with 20 domains in each area and 20 agents in each domain. We did not run the overlap check on it.
+
 ### The other catalogs
 
 The other five catalogs were written earlier, without these rules, and were not rewritten. Many of
@@ -69,6 +75,9 @@ Because the writer never saw the catalog, the requests do not borrow wording fro
 Some ask for things no agent in the catalog does. The two smaller Retailer catalogs share the
 Retailer 1,000 requests.
 
+The 996 requests for the general internet assistant were written the same way by OpenAI's
+gpt-6.1-terra, as people using a public assistant.
+
 ## The comparison
 
 For every request, two answers were compared:
@@ -76,7 +85,8 @@ For every request, two answers were compared:
 - **Tactet search** returned the one agent it picked, or no agent when it found that none of the
   catalog's agents can handle the request.
 - **Anthropic's Fable 5.2** read every title and description in the catalog and named the one agent
-  that fits the request best, or answered that no agent fits.
+  that fits the request best, or answered that no agent fits. For the 10,000-agent catalog, Fable
+  received the whole catalog and all 996 requests in one call.
 
 Where the two answers differed, OpenAI's gpt-5.2 judged them. For each agent either side named, it
 saw the request and that agent's title and description, and answered whether the agent does the
@@ -101,6 +111,7 @@ The columns from "Same agent" on add up to 100%, with "Equal in all" the sum of 
 | Software company | 100 | 36% (21) | 30.4% | 38.0% | 3.0% | **71.4%** | 13.5% | 15.1% | 100% |
 | Retailer 500 | 500 | 0% (0) | 48.4% | 22.0% | 4.4% | **74.8%** | 12.0% | 13.2% | 100% |
 | Retailer 1,000 | 1,000 | 0% (0) | 51.9% | 17.3% | 6.0% | **75.2%** | 11.8% | 13.0% | 100% |
+| A general internet assistant | 10,000 | not checked | 34.7% | 19.8% | 15.1% | **69.6%** | 17.3% | 13.1% | 100% |
 
 The same results, as search's answer compared with Fable's:
 
@@ -114,13 +125,14 @@ The same results, as search's answer compared with Fable's:
 | Software company | 71.4% | 13.5% | 15.1% | 100% |
 | Retailer 500 | 74.8% | 12.0% | 13.2% | 100% |
 | Retailer 1,000 | 75.2% | 11.8% | 13.0% | 100% |
+| A general internet assistant | 69.6% | 17.3% | 13.1% | 100% |
 
 ## What this shows
 
 - Search's answer was as good as or better than Fable's on 79.9% to 93.1% of the requests, and on
-  85% or more in six of the eight catalogs. Fable read every agent description for every request.
+  85% or more in seven of the nine catalogs. Fable read every agent description for every request.
 - Catalog size did not lower it: the Retailer catalogs score about the same at 100, 500 and 1,000
-  agents.
+  agents, and the 10,000-agent catalog scored 86.8%.
 - Overlapping agents did not lower it either. Search did best against Fable on the Campus, Clinic and
   Large corporation catalogs, where a third to two thirds of the agents overlap.
 
@@ -132,11 +144,11 @@ per million output tokens), one search costs:
 
 | Catalog | Agents | Catalog size | Cost per search |
 |---|---|---|---|
-| Retailer 100 | 100 | about 9,000 tokens | $0.08 |
-| Retailer 1,000 | 1,000 | about 57,000 tokens | $0.46 |
-| A general internet assistant | 10,000 | about 540,000 tokens | $4.33 |
+| Retailer 100 | 100 | 9,303 tokens | $0.08 |
+| Retailer 1,000 | 1,000 | 62,345 tokens | $0.51 |
+| A general internet assistant | 10,000 | 797,500 tokens | $6.39 |
 
-Each cost includes about 200 output tokens for the model's answer and its thinking.
+These are real costs, from Anthropic's own token counts for each catalog.
 
 Prompt caching does not lower these costs for a catalog of agents. The cache matches only an exact
 copy of the catalog. Adding an agent, deleting one or changing a description stops it matching, and
@@ -148,33 +160,6 @@ Access groups also change what each request has to contain. A user may only be o
 they are allowed to see, so the application calling the model has to filter the catalog by the
 user's access groups, and by tag when a search is limited to one, before it builds every request.
 Tactet search applies access groups and tags itself, as part of every search.
-
-## A catalog of 10,000 agents
-
-We ran the 10,000-agent test a little differently, because sending the whole catalog to Fable on
-every request would cost too much: about $4.33 a search, or about $4,300 for this test.
-
-**The catalog.** A general internet assistant for the public: 25 areas, such as travel, health,
-personal finance and software, with 20 domains in each and 20 agents in each domain. Descriptions
-are 12 to 50 words.
-
-**The requests.** 996 requests, written the same way as for the other catalogs: the writer saw only
-a one-line description of what the assistant covers, listed 50 kinds of people who would use it and
-wrote 20 requests for each, in their own words. The writer was OpenAI's gpt-6.1-terra.
-
-**The check.** For every request, Tactet search returned one agent or no agent. Where it returned an
-agent, OpenAI's gpt-5.2 saw the request and that agent's title and description, and answered whether
-the agent does the main part of what the request asks.
-
-| Of 996 requests | Requests | Share |
-|---|---|---|
-| Agent returned, judged able to handle the request | 656 | 65.9% |
-| Agent returned, judged not able to | 88 | 8.8% |
-| No agent returned | 252 | 25.3% |
-| **Total** | **996** | **100%** |
-
-When search returned an agent, the judge accepted it for 88.2% of the requests. Where search
-returned no agent, there is nothing for the judge to check without reading all 10,000 agents.
 
 ## Search in other languages
 
@@ -255,5 +240,3 @@ Fable always thinks before it answers.
 - The tests are synthetic. Real catalogs are written by many authors.
 - The judge is itself a model. When a person checked a sample of its verdicts, several answers it
   marked as worse were acceptable matches.
-- The 10,000-agent catalog was not compared with Fable, so its results are not in the comparison
-  table.

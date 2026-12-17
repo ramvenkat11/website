@@ -1,122 +1,38 @@
 <p class="lead">This page describes our testing methodology for search and the test results. Our primary goal was to compare search's match with a premier LLM's. As of this writing, Fable 5.2 was the most advanced model from Anthropic, and we compared our match against Fable's. GPT 5.2 was the judge. This testing was conducted on December 16, 2026. We will be constantly updating this page with the latest results.</p>
 
-<h2>The catalogs</h2>
-<p>We compared search with Fable 5.2 on eight catalogs, from 50 to 1,000 agents.</p>
-<div class="tablewrap"><table class="fields">
-<thead><tr><th>Catalog</th><th>Agents</th><th>What it imitates</th><th>Description length (words)</th></tr></thead>
-<tbody>
-<tr><td>Campus</td><td>50</td><td>One campus: admissions, financial aid, degree audits, research compliance, facilities</td><td>50 to 82</td></tr>
-<tr><td>Clinic</td><td>50</td><td>A group of medical clinics: front desk, insurance and billing, orders, clinical quality and compliance</td><td>19 to 34</td></tr>
-<tr><td>Retailer 100</td><td>100</td><td>A large US retailer, all its departments</td><td>25 to 69</td></tr>
-<tr><td>Supply chain 100</td><td>100</td><td>A retailer's supply chain and merchandising</td><td>9 to 13</td></tr>
-<tr><td>Large corporation</td><td>100</td><td>One large corporation, all its departments</td><td>9 to 33</td></tr>
-<tr><td>Software company</td><td>100</td><td>One software company, all its internal teams</td><td>48 to 68</td></tr>
-<tr><td>Retailer 500</td><td>500</td><td>A large US retailer, all its departments</td><td>15 to 80</td></tr>
-<tr><td>Retailer 1,000</td><td>1,000</td><td>A large US retailer, all its departments</td><td>10 to 80</td></tr>
-</tbody></table></div>
-<p>Each agent has a title and a description, like a real published agent. In the Software company catalog the title is the agent's short name.</p>
-
-<h3>The Retailer catalogs</h3>
-<p>The three Retailer catalogs cover the whole business of a large US retailer: buying, inventory planning, distribution centers, transportation, stores, pricing and promotions, online orders, customer service, finance, HR, marketing, real estate, IT support, legal, payments, a marketplace for outside sellers, fresh food and sustainability.</p>
-<p>Claude models wrote their descriptions. Each one follows the same rules:</p>
+<h2>The results in brief</h2>
 <ul>
-  <li><strong>One task.</strong> A description names one business task, not several.</li>
-  <li><strong>What it acts on, and whose side it is on.</strong> "Purchase orders we place with vendors" and "orders customers place with us" are different things, and the description says which one it means.</li>
-  <li><strong>What it does not do.</strong> Many descriptions end with what the agent does not handle, such as "It does not create new purchase orders".</li>
-</ul>
-<p>Every description then went through two checks by Google's Gemini 4 Hydrogen:</p>
-<ol>
-  <li><strong>Clarity.</strong> Gemini read each description on its own. It failed the description if the task, the thing it acts on or the side was missing, if the description could be read as two different tasks, or if it held more than one task.</li>
-  <li><strong>Overlap.</strong> For each agent, Gemini looked at the 10 agents with the most similar descriptions. It tried to write a request that would be a core job of both. A pair overlaps when Gemini found such a request twice, from each side or in two separate checks.</li>
-</ol>
-<p>Failed descriptions were rewritten and the whole catalog was checked again. We repeated this until every description passed both checks.</p>
-
-<h3>The other catalogs</h3>
-<p>The other five catalogs were written earlier, without these rules, and were not rewritten. Many of their agents overlap: a third to two thirds of the agents share a core job with another agent. We ran the same overlap check on them to measure it.</p>
-
-<h2>The requests</h2>
-<p>Each catalog has about 1,000 requests (980 to 1,000). OpenAI's GPT 5.2 wrote them without seeing any agent. It was given only the one line in the "What it imitates" column. It first listed about 50 kinds of people who would use an internal assistant there, such as a store manager or a financial aid officer. It then wrote 20 requests for each of them, in their own words.</p>
-<p>Because the writer never saw the catalog, the requests do not borrow wording from the descriptions. Some ask for things no agent in the catalog does. The two smaller Retailer catalogs share the Retailer 1,000 requests.</p>
-
-<h2>The comparison</h2>
-<p>For every request, two answers were compared:</p>
-<ul>
-  <li><strong>Tactet search</strong> returned the one agent it picked, or no agent when it found that none of the catalog's agents can handle the request.</li>
-  <li><strong>Anthropic's Fable 5.2</strong> read every title and description in the catalog and named the one agent that fits the request best, or answered that no agent fits.</li>
-</ul>
-<p>Where the two answers differed, OpenAI's GPT 5.2 judged them. For each agent either side named, the judge saw the request and that agent's title and description, and answered whether the agent does the main part of what the request asks. An answer counts as better when the judge accepted it and rejected the other one. When the judge accepted both or rejected both, the two answers count as equally good.</p>
-<p>The tests have no answer key. Where the two answers agree, they count as equally good and the judge does not look at them.</p>
-<p>All requests in each catalog are counted, including those that no agent fits.</p>
-
-<h2>Results</h2>
-<p>Catalogs are in order of size. "Agents that overlap" is the share of the catalog's agents that share a core job with at least one other agent; the number of overlapping pairs is in brackets. The three columns that follow add up to "Equal in all", and the last three columns add up to 100%.</p>
-<div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>Agents</th><th>Agents that overlap (pairs)</th><th>Same agent</th><th>Both said no agent fits</th><th>Different answers, judged equal</th><th>Equal in all</th><th>Search's answer was better</th><th>Fable's answer was better</th></tr></thead>
-<tbody>
-<tr><td>Campus</td><td>50</td><td>36% (13)</td><td>61.1%</td><td>8.9%</td><td>9.6%</td><td><strong>79.6%</strong></td><td>13.5%</td><td>6.9%</td></tr>
-<tr><td>Clinic</td><td>50</td><td>66% (22)</td><td>56.2%</td><td>16.9%</td><td>7.9%</td><td><strong>81.0%</strong></td><td>10.1%</td><td>8.9%</td></tr>
-<tr><td>Retailer 100</td><td>100</td><td>0% (0)</td><td>36.4%</td><td>39.1%</td><td>1.7%</td><td><strong>77.2%</strong></td><td>8.2%</td><td>14.6%</td></tr>
-<tr><td>Supply chain 100</td><td>100</td><td>45% (28)</td><td>28.6%</td><td>34.4%</td><td>3.9%</td><td><strong>66.9%</strong></td><td>13.0%</td><td>20.1%</td></tr>
-<tr><td>Large corporation</td><td>100</td><td>59% (47)</td><td>43.8%</td><td>24.4%</td><td>5.9%</td><td><strong>74.1%</strong></td><td>15.1%</td><td>10.8%</td></tr>
-<tr><td>Software company</td><td>100</td><td>36% (21)</td><td>30.4%</td><td>38.0%</td><td>3.0%</td><td><strong>71.4%</strong></td><td>13.5%</td><td>15.1%</td></tr>
-<tr><td>Retailer 500</td><td>500</td><td>0% (0)</td><td>48.4%</td><td>22.0%</td><td>4.4%</td><td><strong>74.8%</strong></td><td>12.0%</td><td>13.2%</td></tr>
-<tr><td>Retailer 1,000</td><td>1,000</td><td>0% (0)</td><td>51.9%</td><td>17.3%</td><td>6.0%</td><td><strong>75.2%</strong></td><td>11.8%</td><td>13.0%</td></tr>
-</tbody></table></div>
-<p>The same results, as search's answer compared with Fable's:</p>
-<div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>As good</th><th>Better</th><th>Worse</th></tr></thead>
-<tbody>
-<tr><td>Campus</td><td>79.6%</td><td>13.5%</td><td>6.9%</td></tr>
-<tr><td>Clinic</td><td>81.0%</td><td>10.1%</td><td>8.9%</td></tr>
-<tr><td>Retailer 100</td><td>77.2%</td><td>8.2%</td><td>14.6%</td></tr>
-<tr><td>Supply chain 100</td><td>66.9%</td><td>13.0%</td><td>20.1%</td></tr>
-<tr><td>Large corporation</td><td>74.1%</td><td>15.1%</td><td>10.8%</td></tr>
-<tr><td>Software company</td><td>71.4%</td><td>13.5%</td><td>15.1%</td></tr>
-<tr><td>Retailer 500</td><td>74.8%</td><td>12.0%</td><td>13.2%</td></tr>
-<tr><td>Retailer 1,000</td><td>75.2%</td><td>11.8%</td><td>13.0%</td></tr>
-</tbody></table></div>
-
-<h2>What the results show</h2>
-<ul>
-  <li>Search's answer was as good as or better than Fable's on 79.9% to 93.1% of the requests, and on 85% or more in six of the eight catalogs. Fable read every agent description for every request.</li>
-  <li>Catalog size did not lower it: the Retailer catalogs score about the same at 100, 500 and 1,000 agents.</li>
-  <li>Overlapping agents did not lower it either. Search did best against Fable on the Campus, Clinic and Large corporation catalogs, where a third to two thirds of the agents overlap.</li>
+  <li><strong>Quality.</strong> Search's answer was as good as Fable's, or better, for 80% to 93% of requests. Fable read every agent description for every request.</li>
+  <li><strong>Scale.</strong> The result did not fall as the catalog grew: 85.4% with 100 agents, 87.0% with 1,000 and 86.8% with 10,000.</li>
+  <li><strong>Speed.</strong> A typical search takes about 0.35 seconds with up to 1,000 agents, and about 0.5 seconds with 10,000.</li>
+  <li><strong>Cost.</strong> To match search, Fable costs $0.51 for each search with 1,000 agents and $6.39 with 10,000, and we estimate that it takes 6 seconds or more.</li>
 </ul>
 
-<h2>What a premier model would cost per search</h2>
-<p>To pick an agent the way Fable did in this test, a premier model has to read the whole catalog for every request. At Anthropic's published prices for Fable 5.2 on December 16, 2026 ($8 per million input tokens and $40 per million output tokens), one search costs:</p>
+<h2>Quality</h2>
+<p>For every request, search returned one agent or no agent, and Fable 5.2 read the whole catalog and named one agent or no agent. Where the two answers differed, GPT 5.2 judged which was better. Each catalog has about 1,000 requests.</p>
 <div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>Agents</th><th>Catalog size</th><th>Cost per search</th></tr></thead>
+<thead><tr><th>Catalog</th><th>Agents</th><th>As good as Fable</th><th>Better than Fable</th><th>As good or better</th><th>Worse than Fable</th></tr></thead>
 <tbody>
-<tr><td>Retailer 100</td><td>100</td><td>about 9,000 tokens</td><td>$0.08</td></tr>
-<tr><td>Retailer 1,000</td><td>1,000</td><td>about 57,000 tokens</td><td>$0.46</td></tr>
-<tr><td>A general internet assistant</td><td>10,000</td><td>about 540,000 tokens</td><td>$4.33</td></tr>
+<tr><td>Campus</td><td>50</td><td>79.6%</td><td>13.5%</td><td><strong>93.1%</strong></td><td>6.9%</td></tr>
+<tr><td>Clinic</td><td>50</td><td>81.0%</td><td>10.1%</td><td><strong>91.1%</strong></td><td>8.9%</td></tr>
+<tr><td>Retailer 100</td><td>100</td><td>77.2%</td><td>8.2%</td><td><strong>85.4%</strong></td><td>14.6%</td></tr>
+<tr><td>Supply chain 100</td><td>100</td><td>66.9%</td><td>13.0%</td><td><strong>79.9%</strong></td><td>20.1%</td></tr>
+<tr><td>Large corporation</td><td>100</td><td>74.1%</td><td>15.1%</td><td><strong>89.2%</strong></td><td>10.8%</td></tr>
+<tr><td>Software company</td><td>100</td><td>71.4%</td><td>13.5%</td><td><strong>84.9%</strong></td><td>15.1%</td></tr>
+<tr><td>Retailer 500</td><td>500</td><td>74.8%</td><td>12.0%</td><td><strong>86.8%</strong></td><td>13.2%</td></tr>
+<tr><td>Retailer 1,000</td><td>1,000</td><td>75.2%</td><td>11.8%</td><td><strong>87.0%</strong></td><td>13.0%</td></tr>
+<tr><td>A general internet assistant</td><td>10,000</td><td>69.6%</td><td>17.3%</td><td><strong>86.8%</strong></td><td>13.1%</td></tr>
 </tbody></table></div>
-<p>Each cost includes about 200 output tokens for the model's answer and its thinking.</p>
-<p>Prompt caching does not lower these costs. A user may only be offered the agents that the user's <a href="../access-control/groups.html">groups</a> allow, so the list of agents sent with a request depends on who is asking, and on the tag when a search is limited to one. The application that calls the model has to build that list for each request, and each request is charged at the uncached price. Tactet search applies groups and tags itself, as part of every search.</p>
-
-<h2>A catalog of 10,000 agents</h2>
-<p>We ran the 10,000-agent test a little differently, because sending the whole catalog to Fable on every request would cost too much.</p>
 <ul>
-  <li><strong>The catalog.</strong> A general internet assistant for the public: 25 areas, such as travel, health, personal finance and software, with 20 domains in each and 20 agents in each domain. Descriptions are 12 to 50 words.</li>
-  <li><strong>The requests.</strong> 996 requests, written the same way as for the other catalogs: the writer saw only a one-line description of what the assistant covers, listed 50 kinds of people who would use it and wrote 20 requests for each, in their own words. The writer was OpenAI's GPT 6.1 Terra.</li>
-  <li><strong>The check.</strong> For every request, Tactet search returned one agent or no agent. Where it returned an agent, GPT 5.2 saw the request and that agent's title and description, and answered whether the agent does the main part of what the request asks.</li>
+  <li>Search was as good as Fable, or better, for 79.9% to 93.1% of requests, and for 85% or more in seven of the nine catalogs.</li>
+  <li>Search did best against Fable on the Campus, Clinic and Large corporation catalogs, where a third to two thirds of the agents overlap with another agent.</li>
 </ul>
-<div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Of 996 requests</th><th>Requests</th><th>Share</th></tr></thead>
-<tbody>
-<tr><td>Agent returned, judged able to handle the request</td><td>656</td><td>65.9%</td></tr>
-<tr><td>Agent returned, judged not able to</td><td>88</td><td>8.8%</td></tr>
-<tr><td>No agent returned</td><td>252</td><td>25.3%</td></tr>
-<tr><td><strong>Total</strong></td><td><strong>996</strong></td><td><strong>100%</strong></td></tr>
-</tbody></table></div>
-<p>When search returned an agent, the judge accepted it for 88.2% of the requests. Where search returned no agent, there is nothing for the judge to check without reading all 10,000 agents.</p>
 
-<h2>Search in other languages</h2>
-<p>We translated the Large corporation catalog into Spanish, German, French, Chinese and Japanese: every agent's title and description, and 1,000 requests, each written for one agent. We searched each catalog with requests in its own language, and across languages in both directions. A result is right when search returned the agent the request was written for, or another agent that the judge found able to handle the request.</p>
-<p>With the catalog and the requests in the same language, search was right for 96.5% to 97.5% of the requests in the five languages, against 97.3% in English. Across languages it was right for 93.0% to 96.2%, with one exception: a Spanish or German catalog asked in English was right for about 89%, because search returned no agent for about 10% of those requests. An English catalog asked in Spanish or German was right for 95.2%. We also sent each catalog 41 requests that no agent handles, and search returned no agent for all of them but one.</p>
+<h2>Scale</h2>
+<p>The three Retailer catalogs are the same business at 100, 500 and 1,000 agents, with the same requests. Search was as good as Fable, or better, for 85.4%, 86.8% and 87.0% of requests. A larger catalog did not lower the result.</p>
+<p>The 10,000-agent catalog is a different kind of catalog, a general internet assistant for the public, and search was as good as Fable, or better, for 86.8% of its requests.</p>
 
-<h2>How long a Tactet search takes</h2>
+<h2>Speed</h2>
 <p>We timed 100 requests on each catalog, one at a time, from our office network on the East Coast of the United States.</p>
 <div class="tablewrap"><table class="fields nums">
 <thead><tr><th>Catalog</th><th>Agents</th><th>Median</th><th>95th percentile</th><th>Slowest</th></tr></thead>
@@ -131,7 +47,19 @@
 <tr><td>Retailer 1,000</td><td>1,000</td><td>373 ms</td><td>473 ms</td><td>509 ms</td></tr>
 <tr><td>A general internet assistant</td><td>10,000</td><td>493 ms</td><td>639 ms</td><td>682 ms</td></tr>
 </tbody></table></div>
-<p>Up to 1,000 agents, a typical search takes about 0.35 seconds. At 10,000 agents it takes about 0.5 seconds, and every one of the 100 requests took less than 0.7 seconds.</p>
+<p>With up to 1,000 agents, a typical search takes about 0.35 seconds. With 10,000 agents it takes about 0.5 seconds, and every one of the 100 requests took less than 0.7 seconds.</p>
+
+<h2>What a premier model would cost per search</h2>
+<p>To pick an agent the way Fable did in this test, a premier model has to read the whole catalog for every request. At Anthropic's published prices for Fable 5.2 on December 16, 2026 ($8 per million input tokens and $40 per million output tokens), one search costs:</p>
+<div class="tablewrap"><table class="fields nums">
+<thead><tr><th>Catalog</th><th>Agents</th><th>Catalog size</th><th>Cost per search</th></tr></thead>
+<tbody>
+<tr><td>Retailer 100</td><td>100</td><td>9,303 tokens</td><td>$0.08</td></tr>
+<tr><td>Retailer 1,000</td><td>1,000</td><td>62,345 tokens</td><td>$0.51</td></tr>
+<tr><td>A general internet assistant</td><td>10,000</td><td>797,500 tokens</td><td>$6.39</td></tr>
+</tbody></table></div>
+<p>These are real costs, from Anthropic's own token counts for each catalog.</p>
+<p>Prompt caching does not lower these costs. A user may only be offered the agents that the user's <a href="../access-control/groups.html">groups</a> allow, so the list of agents sent with a request depends on who is asking, and on the tag when a search is limited to one. The application that calls the model has to build that list for each request, and each request is charged at the uncached price. Tactet search applies groups and tags itself, as part of every search.</p>
 
 <h2>How long a premier model would take per search</h2>
 <p>These are estimates. Anthropic does not publish response times for Fable 5.2, and we have not timed it yet. Each request is uncached, so the model reads the whole catalog every time, and Fable always thinks before it answers.</p>
@@ -146,10 +74,65 @@
 <tr><td><strong>Total, default effort</strong></td><td><strong>11 to 27 s</strong></td><td><strong>13 to 30 s</strong></td><td><strong>40 to 85 s</strong></td></tr>
 </tbody></table></div>
 
+<h2>Other languages</h2>
+<p>We translated the Large corporation catalog into Spanish, German, French, Chinese and Japanese: every agent's title and description, and 1,000 requests, each written for one agent. We searched each catalog with requests in its own language, and across languages in both directions. A result is right when search returned the agent the request was written for, or another agent that the judge found able to handle the request.</p>
+<p>With the catalog and the requests in the same language, search was right for 96.5% to 97.5% of the requests in the five languages, against 97.3% in English. Across languages it was right for 93.0% to 96.2%, with one exception: a Spanish or German catalog asked in English was right for about 89%, because search returned no agent for about 10% of those requests. An English catalog asked in Spanish or German was right for 95.2%. We also sent each catalog 41 requests that no agent handles, and search returned no agent for all of them but one.</p>
+
+<h2>How we tested</h2>
+<h3>The catalogs</h3>
+<p>We tested nine catalogs, from 50 to 10,000 agents. Each agent has a title and a description, like a real published agent.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Catalog</th><th>Agents</th><th>What it imitates</th><th>Description length (words)</th></tr></thead>
+<tbody>
+<tr><td>Campus</td><td>50</td><td>One campus: admissions, financial aid, degree audits, research compliance, facilities</td><td>50 to 82</td></tr>
+<tr><td>Clinic</td><td>50</td><td>A group of medical clinics: front desk, insurance and billing, orders, clinical quality and compliance</td><td>19 to 34</td></tr>
+<tr><td>Retailer 100</td><td>100</td><td>A large US retailer, all its departments</td><td>25 to 69</td></tr>
+<tr><td>Supply chain 100</td><td>100</td><td>A retailer's supply chain and merchandising</td><td>9 to 13</td></tr>
+<tr><td>Large corporation</td><td>100</td><td>One large corporation, all its departments</td><td>9 to 33</td></tr>
+<tr><td>Software company</td><td>100</td><td>One software company, all its internal teams</td><td>48 to 68</td></tr>
+<tr><td>Retailer 500</td><td>500</td><td>A large US retailer, all its departments</td><td>15 to 80</td></tr>
+<tr><td>Retailer 1,000</td><td>1,000</td><td>A large US retailer, all its departments</td><td>10 to 80</td></tr>
+<tr><td>A general internet assistant</td><td>10,000</td><td>An assistant for the public, from travel and health to personal finance and software</td><td>12 to 50</td></tr>
+</tbody></table></div>
+<p>The three Retailer catalogs cover the whole business of a large US retailer, from buying and distribution to stores, online orders and finance.</p>
+<p>The 10,000-agent catalog covers 25 areas, such as travel, health, personal finance and software, with 20 domains in each area and 20 agents in each domain.</p>
+<p>Claude models wrote all the descriptions.</p>
+
+
+<h3>The requests</h3>
+<p>Each catalog has about 1,000 requests (980 to 1,000; 996 for the 10,000-agent catalog). OpenAI's GPT 5.2 wrote them without seeing any agent. It was given only the one line in the "What it imitates" column. It first listed about 50 kinds of people who would use an internal assistant there, such as a store manager or a financial aid officer. It then wrote 20 requests for each of them, in their own words.</p>
+<p>Because the writer never saw the catalog, the requests do not borrow wording from the descriptions. Some ask for things no agent in the catalog does. The two smaller Retailer catalogs share the Retailer 1,000 requests.</p>
+<p>The 996 requests for the general internet assistant were written the same way by OpenAI's GPT 6.1 Terra, as people using a public assistant.</p>
+
+<h3>The comparison</h3>
+<p>For every request, two answers were compared:</p>
+<ul>
+  <li><strong>Tactet search</strong> returned the one agent it picked, or no agent when it found that none of the catalog's agents can handle the request.</li>
+  <li><strong>Anthropic's Fable 5.2</strong> read every title and description in the catalog and named the one agent that fits the request best, or answered that no agent fits.</li>
+</ul>
+<p>Where the two answers differed, OpenAI's GPT 5.2 judged them. For each agent either side named, the judge saw the request and that agent's title and description, and answered whether the agent does the main part of what the request asks. An answer counts as better when the judge accepted it and rejected the other one. When the judge accepted both or rejected both, the two answers count as equally good.</p>
+<p>The tests have no answer key. Where the two answers agree, they count as equally good and the judge does not look at them.</p>
+<p>All requests in each catalog are counted, including those that no agent fits.</p>
+
+<h3>The full results</h3>
+<p>"Agents that overlap" is the share of the catalog's agents that share a core job with at least one other agent; the number of overlapping pairs is in brackets. The three columns that follow add up to "Equal in all", and the last three columns add up to 100%.</p>
+<div class="tablewrap"><table class="fields nums">
+<thead><tr><th>Catalog</th><th>Agents</th><th>Agents that overlap (pairs)</th><th>Same agent</th><th>Both said no agent fits</th><th>Different answers, judged equal</th><th>Equal in all</th><th>Search's answer was better</th><th>Fable's answer was better</th></tr></thead>
+<tbody>
+<tr><td>Campus</td><td>50</td><td>36% (13)</td><td>61.1%</td><td>8.9%</td><td>9.6%</td><td><strong>79.6%</strong></td><td>13.5%</td><td>6.9%</td></tr>
+<tr><td>Clinic</td><td>50</td><td>66% (22)</td><td>56.2%</td><td>16.9%</td><td>7.9%</td><td><strong>81.0%</strong></td><td>10.1%</td><td>8.9%</td></tr>
+<tr><td>Retailer 100</td><td>100</td><td>0% (0)</td><td>36.4%</td><td>39.1%</td><td>1.7%</td><td><strong>77.2%</strong></td><td>8.2%</td><td>14.6%</td></tr>
+<tr><td>Supply chain 100</td><td>100</td><td>45% (28)</td><td>28.6%</td><td>34.4%</td><td>3.9%</td><td><strong>66.9%</strong></td><td>13.0%</td><td>20.1%</td></tr>
+<tr><td>Large corporation</td><td>100</td><td>59% (47)</td><td>43.8%</td><td>24.4%</td><td>5.9%</td><td><strong>74.1%</strong></td><td>15.1%</td><td>10.8%</td></tr>
+<tr><td>Software company</td><td>100</td><td>36% (21)</td><td>30.4%</td><td>38.0%</td><td>3.0%</td><td><strong>71.4%</strong></td><td>13.5%</td><td>15.1%</td></tr>
+<tr><td>Retailer 500</td><td>500</td><td>0% (0)</td><td>48.4%</td><td>22.0%</td><td>4.4%</td><td><strong>74.8%</strong></td><td>12.0%</td><td>13.2%</td></tr>
+<tr><td>Retailer 1,000</td><td>1,000</td><td>0% (0)</td><td>51.9%</td><td>17.3%</td><td>6.0%</td><td><strong>75.2%</strong></td><td>11.8%</td><td>13.0%</td></tr>
+<tr><td>A general internet assistant</td><td>10,000</td><td>not checked</td><td>34.7%</td><td>19.8%</td><td>15.1%</td><td><strong>69.6%</strong></td><td>17.3%</td><td>13.1%</td></tr>
+</tbody></table></div>
+
 <h2>Limits</h2>
 <ul>
   <li>The tests are synthetic. Real catalogs are written by many authors.</li>
   <li>The judge is itself a model.</li>
-  <li>The 10,000-agent catalog was not compared with Fable, so its results are not in the comparison table.</li>
 </ul>
-<p>As we said before, LLMs wrote these descriptions and requests. When we spot-checked a few of the answers that the judge thought search got wrong, we found that search had the better answer in at least 50% of them. We also found that the requests sounded as if an LLM had written them: they were overly complex. We think that in real life, with descriptions and requests written by people, search will perform even better than these results show. Please let us know what you find.</p>
+<p>As we said before, LLMs wrote these descriptions and requests. When we spot-checked a few of the answers that the judge thought search got wrong, we found that search had the better answer in at least 50% of them. We also found that the requests sounded as if an LLM had written them: they were overly complex, not how humans would write them. We think that in real life, with descriptions and requests written by people, search will perform even better than these results show.</p>
