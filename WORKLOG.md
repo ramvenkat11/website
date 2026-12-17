@@ -5231,3 +5231,6 @@ Answering an ask: rest-api/running-agents (request vs answers, new h3 "A new req
 
 ## 2026-12-17 Rebuilt after s2oserver model update
 userMessage row now in the generated settings table on agent-servers; all 15 keys and default texts in the model match the hand-written table. Still stale: the AgentExecResult comment for unknownConversation in s2oserver/models/schemaobjects.py:214 ("paused on an ask by a different agent"), which feeds the result code table on rest-api/running-agents.
+
+## 2026-12-17 Rebuilt after the result code comment changed
+Generated result code table on rest-api/running-agents now reads "Conversation is unknown or expired, answers were sent when no question is waiting for them, or the agent was updated since it asked". No stale text left from content/prompt2.txt. Built, examples and links pass.
