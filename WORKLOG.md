@@ -5219,3 +5219,6 @@ content/search_tests2.md updated: 10,000-agent catalog compared with Fable like 
 
 ## 2026-12-17 Search quality: Ram edits applied
 From his edits in content/pages/docs/search-quality.md: Gemini checks, other-catalogs paragraph, Software company title sentence, one-call sentence and "Please let us know" removed; "not how humans would write them" added. Built. Flagged: overlap column and the Quality bullet now have no account of how overlap was measured.
+
+## 2026-12-17 Search quality: Retailer line
+Ram edits applied: long Retailer paragraph replaced by one line; "Claude models wrote all the descriptions." Built, md synced.
