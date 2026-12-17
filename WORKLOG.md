@@ -5243,3 +5243,6 @@ Title is pure text shown to the user as the running agent (Ram). describing-an-a
 
 ## 2026-12-17 "Same quality as a premier LLM" replaces percentages on web pages
 Ram: a bare 87.0% beside "at least as good as a premier LLM" reads as 87% as good. search.html figure: statement line "Same quality as a premier LLM that receives all the descriptions every time" over three columns (100 / 1,000 / 10,000 agents) with check marks; paragraph and aria-label follow. harness.html: card "Same quality / as a premier LLM that receives all the descriptions every time", prose sentence and aria-label follow; stats stack in one column at <=560px. CSS: .fa-stats.is-same rules, .hn-stats media rule. md copies synced. Rendered .fa at 12 widths and .hn-art at 14 widths, light and dark, overflow 0; close-ups inspected. Percentages remain only in docs (search-quality, what-tactet-provides sentence).
+
+## 2026-12-17 "premier" -> "frontier"
+Ram: the term for Fable is frontier LLM. Replaced in search-quality (lead, two headings, text), why-search, what-tactet-provides, html/search.html, html/harness.html (text, figure labels, aria-labels) and md copies. Heading anchors changed with it (#what-a-frontier-model-would-cost-per-search); links resolve. Built. content/search_tests2.md (Ram source) not touched.
