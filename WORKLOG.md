@@ -5237,3 +5237,6 @@ Generated result code table on rest-api/running-agents now reads "Conversation i
 
 ## 2026-12-17 Audit after single-result search: leftovers fixed
 Ram decisions: title is a helpful text, not used in search (your-first-agent, describing-an-agent say "Search matches on the description alone"); development.html sentence "When search returns more than one agent..." removed (+md); what-is-tactet "runs the matching agent"; search.html lead now argues from prohibitive cost and the keyword-search subset (+md); focused-agents figure: tool-side Scale row and its aria-label clause removed (+md), left card now has two rows against three. Anthropic skill statements on the two skill-integration pages stay (Ram: true, because Claude Code picks a subset by keyword search to save cost). Home page untouched. Built; .fq rendered nine widths light/dark overflow 0, looked at 1280 light and 375 dark.
+
+## 2026-12-17 Title meaning checked everywhere
+Title is pure text shown to the user as the running agent (Ram). describing-an-agent: dropped "can be told apart" guidance, now "knows which agent is running and what it does". ai-prompts: removed two leftover rules about showing search results as one button per agent. All other title lines already say only "a client shows it as the name of the agent". Built, examples pass.
