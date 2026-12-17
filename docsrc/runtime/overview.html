@@ -23,7 +23,7 @@
 <p>A change is live on the next run, on every agent server, and two agent servers starting the same agent at the same moment run with the same runtime. Only the changed pieces are rebuilt: the allowlist is resolved again when it changes, connection pools are reopened when the pools change, database engines when a database profile changes, and LLM connections when an LLM profile changes.</p>
 <p>Some changes work differently. These changes need a restart of the agent servers:</p>
 <ul>
-  <li><a href="../system-management/agent-servers.html">agent server settings</a>, including the UI's search behavior;</li>
+  <li><a href="../system-management/agent-servers.html">agent server settings</a>, including the UI's search behavior and the <a href="../system-management/agent-servers.html#messages-to-users">messages to users</a>;</li>
   <li>hooks, including <a href="../llm/llm-adapters.html">LLM adapters</a>;</li>
   <li>a rotation of the <a href="../security/license-rotation.html">license key</a> or of the Tactet-managed <a href="../security/encryption.html">encryption key</a>;</li>
   <li>a secret held in an environment variable.</li>

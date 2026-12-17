@@ -1,1 +1,129 @@
-Go through
+From the agent server (search2o), for the website. Two changes: answering an ask in a
+conversation (items 2 to 11), and the texts an agent server sends to users (items 12 to 22).
+Written 2026-12-17.
+
+
+PART ONE: ANSWERING AN ASK
+
+WHAT A REQUEST IS
+
+2. The inputs of an execAgent call hold one of two things:
+   - a request: inputs with a non-empty "request";
+   - answers to an ask: anything else, keyed as in askInput ("ask_" for a plain ask, the
+     branch names for asks inside a parallel command).
+   A request that is empty or only spaces counts as no request. A call that holds a
+   request and answer keys together is a request, and the answers are ignored.
+
+A NEW REQUEST WHILE A QUESTION IS WAITING
+
+3. While a conversation waits for answers to an ask, the user may send a new request
+   instead of answering. It runs as usual, with the same agent or any other agent, in the
+   same conversation, with the earlier turns kept.
+
+4. Once a request that came after the question runs successfully, the question is closed
+   and can never be answered. A conversation has no branches.
+
+5. If that request fails, nothing changes: the question stays open and can still be
+   answered.
+
+6. Not answering is not an error. The run that asked stays as it was recorded, with
+   result code "ask", in the history and in reports.
+
+7. When a new request is sent to the agent that asked, it starts over from the beginning
+   and may ask again. The new question is then the one that can be answered.
+
+ANSWERS THAT ARE REFUSED
+
+8. Answers are refused with result code "unknownConversation" and the message
+   "There is no question waiting for an answer in this conversation." when:
+   - the conversation is not waiting for answers, for example because a later request
+     succeeded;
+   - the answers name a different agent than the one that asked;
+   - there is no convid.
+
+9. Answers sent after the agent that asked was published again are refused as before,
+   with result code "unknownConversation" and the message "This agent has been updated
+   since it asked its questions, so the answers cannot be used. Please start a new
+   conversation."
+
+WHAT WAS REMOVED
+
+10. The refusal "This conversation is waiting for your answers to another agent. Continue
+    it with that agent." no longer exists. Another agent can always run in a conversation.
+    Advice to start a new conversation when the user moves on without answering is no
+    longer needed.
+
+11. The same rules hold for a draft's validation run.
+
+PART TWO: USER MESSAGES
+
+12. The texts an agent server sends to end users can be replaced. The setting is
+    userMessage, in the agent server's settings, next to uiConfig. It holds a text per key.
+    A key left out keeps its default English text.
+
+13. A key that is not on the list in item 16 is refused.
+
+14. The setting belongs to one agent server. Changing it needs an agent server restart.
+
+15. A replaced text is sent exactly as the default would be: in the same place of the same
+    response. A client does not change anything.
+
+16. The keys, their default texts, and when each is sent:
+      agentProblem          "This agent could not complete your request. The problem has
+                            been reported to its developer."
+                            When an agent fails and gives no message of its own.
+      serviceRetry          "The agent could not reach a service it needs. Please try
+                            again in a moment."
+                            When a call to an LLM, a database, an MCP server or an API fails.
+      timeLimit             "This request took longer than this agent's time limit allows."
+                            When a run passes the agent's time limit.
+      costLimit             "This request was stopped because it reached the cost limit set
+                            for this agent."
+                            When a run passes the agent's LLM cost limit.
+      agentStopped          "The agent was stopped."
+                            When the user stops a running agent.
+      conversationExpired   "This conversation has expired. Please start a new one."
+                            When a conversation is unknown or has expired.
+      noOpenQuestion        "There is no question waiting for an answer in this
+                            conversation."
+                            When answers are refused (item 8).
+      agentUpdatedDuringAsk "This agent has been updated since it asked its questions, so
+                            the answers cannot be used. Please start a new conversation."
+                            When an agent was published again after it asked.
+      conversationNotSaved  "This conversation could not be saved. Please try again."
+                            When a run ends but the conversation cannot be saved.
+      systemIssue           "System issue in executing the agent. Please try later."
+                            When a run fails for an unexpected reason.
+      hooksNotLoaded        "This agent server has configuration errors, so it cannot run
+                            agents. Ask your administrator to check its logs."
+                            When the agent server's hooks could not be loaded.
+      noOutput              "Agent executed successfully without an output."
+                            Added to the output when an agent ends successfully without an
+                            output (item 17).
+      agentFailed           "The agent failed"
+                            Progress line sent when a run fails.
+      agentTimedOut         "The agent timed out"
+                            Progress line sent when a run passes the agent's time limit.
+      sessionExpired        "User session has expired. Must login."
+                            Progress line sent when the user's session expires during a run.
+
+17. A run that succeeds without any output now returns one text part holding the noOutput
+    text, and that part is saved in the conversation's history. Before, the output was
+    empty and the UI showed a text of its own.
+
+18. The progress lines for a failed run and a timed-out run no longer include the agent's
+    title and name. Before, they read "<title> (<name>) failed" and
+    "<title> (<name>) timed out".
+
+19. A text saved in a conversation's history, such as noOutput, keeps the wording that
+    applied when the run happened. Changing the setting does not change old conversations.
+
+WHAT THE SETTING DOES NOT COVER
+
+20. Text the agent server passes on from others: the message of a fail command, which is
+    the developer's; a hook's refusal; messages from the cloud.
+
+21. Messages for developers and administrators: validation errors, refusals of
+    configuration and API calls, and the trace of a validation run.
+
+22. The website's own UI texts, which are separate and unchanged.

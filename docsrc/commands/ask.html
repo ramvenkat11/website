@@ -61,7 +61,9 @@
 
 <h2>How a pause works</h2>
 <!--figure:ask-pause-->
-<p>The agent's position, every function, <code>while</code> loop and tool call in progress, is saved with the conversation. The run then ends with a result that tells the client what to ask. The user's next message on the conversation carries the answers. The agent resumes at the same position, and execution continues. Hidden inputs are sent back by the client without being shown. Variables set before the pause keep their values. When several branches of a <code>parallel</code> command ask, the run pauses once, with every branch's questions.</p>
+<p>The agent's position, every function, <code>while</code> loop and tool call in progress, is saved with the conversation. The run then ends with a result that tells the client what to ask. When the user answers, the agent resumes at the same position, and execution continues. Hidden inputs are sent back by the client without being shown. Variables set before the pause keep their values. When several branches of a <code>parallel</code> command ask, the run pauses once, with every branch's questions.</p>
+
+<p>The user may send a new request instead of answering. The request runs as usual, with this agent or any other, in the same conversation. Once it runs successfully, the question is closed and the paused run is never resumed. A new request to the agent that asked starts the agent from the beginning. See <a href="../rest-api/running-agents.html#a-new-request-instead-of-an-answer">A new request instead of an answer</a>.</p>
 
 <h2>The result</h2>
 <p>The result is a dict keyed by input name. It holds every input that the command declares, whether the value came from the request, from the user or from a default. An input without a value holds <code>None</code>.</p>

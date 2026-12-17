@@ -75,7 +75,7 @@
 <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td><code>agentName</code></td><td>The agent to run.</td></tr>
-<tr><td><code>inputs</code></td><td>A JSON object. The agent reads it as <code>sys.inputs</code>. The value under <code>request</code> is what the agent reads as <code>sys.request</code>; the search box sends the user's text there.</td></tr>
+<tr><td><code>inputs</code></td><td>A JSON object. The agent reads it as <code>sys.inputs</code>. The value under <code>request</code> is what the agent reads as <code>sys.request</code>; the search box sends the user's text there. Inputs with a <code>request</code> that is not empty are a request. Any other inputs are <a href="#answering-an-ask">answers to an ask</a>.</td></tr>
 <tr><td><code>convid</code></td><td>Leave it out to start a new conversation. Send the id from an earlier response to continue that conversation.</td></tr>
 <tr><td><code>stream</code></td><td><code>false</code> (the default) returns one response when the agent finishes. <code>true</code> streams the run; see <a href="streaming.html">Streaming</a>.</td></tr>
 <tr><td><code>transient</code></td><td><code>true</code> makes the conversation transient; <code>false</code> makes it a normal conversation. Leave it out and a new conversation is normal, and an existing conversation keeps its setting. See <a href="#transient-conversations">Transient conversations</a>.</td></tr>
@@ -98,9 +98,9 @@
 </tbody></table></div>
 
 <h2 id="result-codes">Result codes</h2>
-<div class=tablewrap><table class=fields><thead><tr><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>success</code></td><td>Agent completed successfully (Not included in error report)</td></tr><tr><td><code>ask</code></td><td>Agent ended in a ask command (Not included in error report)</td></tr><tr><td><code>callFailed</code></td><td>A call to the cloud service failed</td></tr><tr><td><code>failCommand</code></td><td>Agent ended with a fail command</td></tr><tr><td><code>errorInAgent</code></td><td>The agent failed: an error in the agent, a failed call to an outside system, or the LLM cost limit was passed</td></tr><tr><td><code>unknownConversation</code></td><td>Conversation is unknown or expired, or it is paused on an ask by a different agent</td></tr><tr><td><code>timedOut</code></td><td>Agent timed out, based on the max agent runtime setting</td></tr><tr><td><code>stopped</code></td><td>User cancelled the agent execution</td></tr><tr><td><code>mustLogin</code></td><td>Session timed out in the middle of an agent execution</td></tr><tr><td><code>unexpected</code></td><td>An unknown exception was raised in the agent</td></tr></tbody></table></div>
+<div class=tablewrap><table class=fields><thead><tr><th>Value</th><th>Meaning</th></tr></thead><tbody><tr><td><code>success</code></td><td>Agent completed successfully (Not included in error report)</td></tr><tr><td><code>ask</code></td><td>Agent ended in a ask command (Not included in error report)</td></tr><tr><td><code>callFailed</code></td><td>A call to the cloud service failed, including saving the conversation after a run that succeeded</td></tr><tr><td><code>failCommand</code></td><td>Agent ended with a fail command</td></tr><tr><td><code>errorInAgent</code></td><td>The agent failed: an error in the agent, a failed call to an outside system, the LLM cost limit was passed, a hook refused, or the state could not be saved</td></tr><tr><td><code>unknownConversation</code></td><td>Conversation is unknown or expired, answers were sent when no question is waiting for them, or the agent was updated since it asked</td></tr><tr><td><code>timedOut</code></td><td>Agent timed out, based on the max agent runtime setting</td></tr><tr><td><code>stopped</code></td><td>User cancelled the agent execution</td></tr><tr><td><code>mustLogin</code></td><td>Session timed out before or in the middle of an agent execution</td></tr><tr><td><code>unexpected</code></td><td>An unknown exception was raised, before the run started or in the agent, or the agent server&#x27;s hooks could not be loaded</td></tr></tbody></table></div>
 <p>A run that the caller's <a href="../access-control/groups.html">groups</a> do not allow ends with <code>callFailed</code> and the message "This agent does not exist or is not open to you."</p>
-<p><code>success</code> and <code>ask</code> are the two normal endings. Every other code is recorded in the <a href="../reports/errors.html">Agent errors report</a>. A client receives <code>unknownConversation</code> when the conversation is unknown or has expired, when it is paused on an <code>ask</code> by a different agent, or when the agent that asked has been republished since, so the answers can no longer be used. The message says which. Start a new conversation.</p>
+<p><code>success</code> and <code>ask</code> are the two normal endings. Every other code is recorded in the <a href="../reports/errors.html">Agent errors report</a>. A client receives <code>unknownConversation</code> when the conversation is unknown or has expired, and when <a href="#answers-that-are-refused">answers are refused</a>. The message says which.</p>
 
 <h2 id="answering-an-ask">Answering an ask</h2>
 <p>When <code>resultCode</code> is <code>ask</code>, the agent has paused. <code>askInput</code> is a dictionary of <em>blocks</em>. A block is one form: a <code>message</code> to show and <code>inputs</code>, the list of inputs to collect. Each input has a <code>name</code>, a <code>type</code>, a label, a description, the options, a default, whether it is hidden, and whether it is required. The types are <code>str</code>, <code>password</code>, <code>text</code>, <code>chooseOne</code> and <code>chooseMany</code>.</p>
@@ -124,6 +124,24 @@
 <figure class=code data-lang=json><div class=bar><span>Answering two branches at once</span></div><pre><code>{ &quot;agentName&quot;: &quot;city_lookup&quot;, &quot;convid&quot;: &quot;55Di6Y8xy3KKozbwDsUOAc&quot;,
   &quot;inputs&quot;: { &quot;askme&quot;: { &quot;city&quot;: &quot;Paris&quot; }, &quot;askme.2&quot;: { &quot;city&quot;: &quot;Oslo&quot; } } }</code></pre></figure>
 
+<h3 id="a-new-request-instead-of-an-answer">A new request instead of an answer</h3>
+<p>While a conversation waits for answers, the user may send a new request instead. A call whose <code>inputs</code> hold a <code>request</code> that is not empty is a request, and any answer keys sent with it are ignored. A <code>request</code> that is empty or only spaces counts as no request. The new request runs as usual, with the same agent or any other agent, in the same conversation, with the earlier turns kept.</p>
+<ul>
+  <li>When the new request runs successfully, the question is closed and can no longer be answered.</li>
+  <li>When the new request fails, the question stays open and can still be answered.</li>
+  <li>A new request to the agent that asked starts that agent from the beginning. If the agent asks again, the new question is the one to answer.</li>
+</ul>
+<p>Leaving a question unanswered is not an error. The run that asked stays in the history and in reports with the result code <code>ask</code>.</p>
+
+<h3 id="answers-that-are-refused">Answers that are refused</h3>
+<p>Answers are refused with the result code <code>unknownConversation</code>. The message is "There is no question waiting for an answer in this conversation." when:</p>
+<ul>
+  <li>the conversation is not waiting for answers, for example because a later request succeeded;</li>
+  <li>the answers name a different agent than the one that asked;</li>
+  <li>the call has no <code>convid</code>.</li>
+</ul>
+<p>Answers sent after the agent that asked was published again are refused with the message "This agent has been updated since it asked its questions, so the answers cannot be used. Please start a new conversation."</p>
+
 <h2 id="continuing-a-conversation">Continuing a conversation</h2>
 <p>A call with a <code>convid</code> restores the conversation's state before the agent runs: agent and conversation variables and the message history. The agent named in the call does not need to be the one that ran before; a conversation moves from one agent to another, as it does after a follow-up search. A conversation expires when it has not been used for the retention period, unless the user pinned it. See <a href="../support-licensing/account-limits.html">Account limits</a>.</p>
 
@@ -146,7 +164,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../rest-api/authentication.html'><small>Previous</small>Authentication</a><a class=next href='../rest-api/streaming.html'><small>Next</small>Streaming</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#the-request'>The request</a></li><li class=l2><a href='#the-response'>The response</a></li><li class=l2><a href='#result-codes'>Result codes</a></li><li class=l2><a href='#answering-an-ask'>Answering an ask</a></li><li class=l2><a href='#continuing-a-conversation'>Continuing a conversation</a></li><li class=l2><a href='#transient-conversations'>Transient conversations</a></li><li class=l2><a href='#validating-a-draft'>Validating a draft</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#the-request'>The request</a></li><li class=l2><a href='#the-response'>The response</a></li><li class=l2><a href='#result-codes'>Result codes</a></li><li class=l2><a href='#answering-an-ask'>Answering an ask</a></li><li class=l3><a href='#a-new-request-instead-of-an-answer'>A new request instead of an answer</a></li><li class=l3><a href='#answers-that-are-refused'>Answers that are refused</a></li><li class=l2><a href='#continuing-a-conversation'>Continuing a conversation</a></li><li class=l2><a href='#transient-conversations'>Transient conversations</a></li><li class=l2><a href='#validating-a-draft'>Validating a draft</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

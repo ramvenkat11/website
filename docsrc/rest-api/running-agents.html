@@ -5,7 +5,7 @@
 <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td><code>agentName</code></td><td>The agent to run.</td></tr>
-<tr><td><code>inputs</code></td><td>A JSON object. The agent reads it as <code>sys.inputs</code>. The value under <code>request</code> is what the agent reads as <code>sys.request</code>; the search box sends the user's text there.</td></tr>
+<tr><td><code>inputs</code></td><td>A JSON object. The agent reads it as <code>sys.inputs</code>. The value under <code>request</code> is what the agent reads as <code>sys.request</code>; the search box sends the user's text there. Inputs with a <code>request</code> that is not empty are a request. Any other inputs are <a href="#answering-an-ask">answers to an ask</a>.</td></tr>
 <tr><td><code>convid</code></td><td>Leave it out to start a new conversation. Send the id from an earlier response to continue that conversation.</td></tr>
 <tr><td><code>stream</code></td><td><code>false</code> (the default) returns one response when the agent finishes. <code>true</code> streams the run; see <a href="streaming.html">Streaming</a>.</td></tr>
 <tr><td><code>transient</code></td><td><code>true</code> makes the conversation transient; <code>false</code> makes it a normal conversation. Leave it out and a new conversation is normal, and an existing conversation keeps its setting. See <a href="#transient-conversations">Transient conversations</a>.</td></tr>
@@ -32,7 +32,7 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 <h2>Result codes</h2>
 <!--enum:AgentExecResult-->
 <p>A run that the caller's <a href="../access-control/groups.html">groups</a> do not allow ends with <code>callFailed</code> and the message "This agent does not exist or is not open to you."</p>
-<p><code>success</code> and <code>ask</code> are the two normal endings. Every other code is recorded in the <a href="../reports/errors.html">Agent errors report</a>. A client receives <code>unknownConversation</code> when the conversation is unknown or has expired, when it is paused on an <code>ask</code> by a different agent, or when the agent that asked has been republished since, so the answers can no longer be used. The message says which. Start a new conversation.</p>
+<p><code>success</code> and <code>ask</code> are the two normal endings. Every other code is recorded in the <a href="../reports/errors.html">Agent errors report</a>. A client receives <code>unknownConversation</code> when the conversation is unknown or has expired, and when <a href="#answers-that-are-refused">answers are refused</a>. The message says which.</p>
 
 <h2>Answering an ask</h2>
 <p>When <code>resultCode</code> is <code>ask</code>, the agent has paused. <code>askInput</code> is a dictionary of <em>blocks</em>. A block is one form: a <code>message</code> to show and <code>inputs</code>, the list of inputs to collect. Each input has a <code>name</code>, a <code>type</code>, a label, a description, the options, a default, whether it is hidden, and whether it is required. The types are <code>str</code>, <code>password</code>, <code>text</code>, <code>chooseOne</code> and <code>chooseMany</code>.</p>
@@ -61,6 +61,24 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 { "agentName": "city_lookup", "convid": "55Di6Y8xy3KKozbwDsUOAc",
   "inputs": { "askme": { "city": "Paris" }, "askme.2": { "city": "Oslo" } } }
 </x-code>
+
+<h3>A new request instead of an answer</h3>
+<p>While a conversation waits for answers, the user may send a new request instead. A call whose <code>inputs</code> hold a <code>request</code> that is not empty is a request, and any answer keys sent with it are ignored. A <code>request</code> that is empty or only spaces counts as no request. The new request runs as usual, with the same agent or any other agent, in the same conversation, with the earlier turns kept.</p>
+<ul>
+  <li>When the new request runs successfully, the question is closed and can no longer be answered.</li>
+  <li>When the new request fails, the question stays open and can still be answered.</li>
+  <li>A new request to the agent that asked starts that agent from the beginning. If the agent asks again, the new question is the one to answer.</li>
+</ul>
+<p>Leaving a question unanswered is not an error. The run that asked stays in the history and in reports with the result code <code>ask</code>.</p>
+
+<h3>Answers that are refused</h3>
+<p>Answers are refused with the result code <code>unknownConversation</code>. The message is "There is no question waiting for an answer in this conversation." when:</p>
+<ul>
+  <li>the conversation is not waiting for answers, for example because a later request succeeded;</li>
+  <li>the answers name a different agent than the one that asked;</li>
+  <li>the call has no <code>convid</code>.</li>
+</ul>
+<p>Answers sent after the agent that asked was published again are refused with the message "This agent has been updated since it asked its questions, so the answers cannot be used. Please start a new conversation."</p>
 
 <h2>Continuing a conversation</h2>
 <p>A call with a <code>convid</code> restores the conversation's state before the agent runs: agent and conversation variables and the message history. The agent named in the call does not need to be the one that ran before; a conversation moves from one agent to another, as it does after a follow-up search. A conversation expires when it has not been used for the retention period, unless the user pinned it. See <a href="../support-licensing/account-limits.html">Account limits</a>.</p>

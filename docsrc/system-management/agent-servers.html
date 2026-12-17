@@ -60,6 +60,42 @@
 <tr><td><code>search.tag</code></td><td>The <a href="../search/tags.html">tag</a> the UI sends with every search, follow-ups included. Empty searches every tag.</td><td><code>""</code></td></tr>
 </tbody></table></div>
 
+<h2>Messages to users</h2>
+<p>An agent server sends a few texts of its own to end users, for example when a run passes its time limit. The <code>userMessage</code> object replaces any of them, to change the wording or the language. It holds one text per key. A key that is left out keeps its default English text, and a key that is not in the table below is refused. Each agent server configuration has its own <code>userMessage</code>, and a change takes effect when the agent server restarts.</p>
+<x-code lang="jsonc" nocheck>
+"userMessage": {
+  "timeLimit": "This request took too long. Please try a smaller request.",
+  "agentStopped": "Stopped."
+}
+</x-code>
+<p>A replaced text is sent in the same place of the same response as its default, so a client needs no change.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Key</th><th>Default text</th><th>Sent when</th></tr></thead>
+<tbody>
+<tr><td><code>agentProblem</code></td><td>This agent could not complete your request. The problem has been reported to its developer.</td><td>An agent fails and gives no message of its own.</td></tr>
+<tr><td><code>serviceRetry</code></td><td>The agent could not reach a service it needs. Please try again in a moment.</td><td>A call to an LLM, a database, an MCP server or an API fails.</td></tr>
+<tr><td><code>timeLimit</code></td><td>This request took longer than this agent's time limit allows.</td><td>A run passes the agent's time limit.</td></tr>
+<tr><td><code>costLimit</code></td><td>This request was stopped because it reached the cost limit set for this agent.</td><td>A run passes the agent's LLM cost limit.</td></tr>
+<tr><td><code>agentStopped</code></td><td>The agent was stopped.</td><td>The user stops a running agent.</td></tr>
+<tr><td><code>conversationExpired</code></td><td>This conversation has expired. Please start a new one.</td><td>A conversation is unknown or has expired.</td></tr>
+<tr><td><code>noOpenQuestion</code></td><td>There is no question waiting for an answer in this conversation.</td><td>Answers to an ask are <a href="../rest-api/running-agents.html#answers-that-are-refused">refused</a>.</td></tr>
+<tr><td><code>agentUpdatedDuringAsk</code></td><td>This agent has been updated since it asked its questions, so the answers cannot be used. Please start a new conversation.</td><td>An agent was published again after it asked.</td></tr>
+<tr><td><code>conversationNotSaved</code></td><td>This conversation could not be saved. Please try again.</td><td>A run ends but the conversation cannot be saved.</td></tr>
+<tr><td><code>systemIssue</code></td><td>System issue in executing the agent. Please try later.</td><td>A run fails for an unexpected reason.</td></tr>
+<tr><td><code>hooksNotLoaded</code></td><td>This agent server has configuration errors, so it cannot run agents. Ask your administrator to check its logs.</td><td>The agent server's hooks could not be loaded.</td></tr>
+<tr><td><code>noOutput</code></td><td>Agent executed successfully without an output.</td><td>An agent ends successfully without an output. The text is returned as the output.</td></tr>
+<tr><td><code>agentFailed</code></td><td>The agent failed</td><td>Progress line sent when a run fails.</td></tr>
+<tr><td><code>agentTimedOut</code></td><td>The agent timed out</td><td>Progress line sent when a run passes the agent's time limit.</td></tr>
+<tr><td><code>sessionExpired</code></td><td>User session has expired. Must login.</td><td>Progress line sent when the user's session expires during a run.</td></tr>
+</tbody></table></div>
+<p>A text saved in a conversation's history, such as the <code>noOutput</code> text, keeps the wording it had when the run happened. Changing the setting does not change earlier conversations.</p>
+<p>The setting covers the agent server's own texts for end users. These texts stay as they are:</p>
+<ul>
+  <li>text that the agent server passes on: the message of a <a href="../commands/fail.html"><code>fail</code></a> command, which the developer writes, a hook's refusal, and messages from the cloud service;</li>
+  <li>messages for developers and administrators: validation errors, refusals of configuration and API calls, and the trace of a validation run;</li>
+  <li>the texts of the UI.</li>
+</ul>
+
 <h2>Startup errors</h2>
 <p>Problems found at startup are written to the agent server's log. An allowlist entry the agent server cannot import is skipped, and the rest of the allowlist loads. A <a href="../hooks/index.html">hook</a> or an LLM adapter that cannot be loaded stops the agent server from running agents until it is fixed and the agent server restarted.</p>
 
