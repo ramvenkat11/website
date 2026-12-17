@@ -5225,3 +5225,6 @@ Ram edits applied: long Retailer paragraph replaced by one line; "Claude models 
 
 ## 2026-12-17 Search quality: rules removed
 Ram edits applied: the three description rules removed; 10,000-agent paragraph moved above "Claude models wrote all the descriptions." Built, md synced.
+
+## 2026-12-17 Docs updated from content/prompt2.txt (ask answering, userMessage)
+Answering an ask: rest-api/running-agents (request vs answers, new h3 "A new request instead of an answer" and "Answers that are refused", unknownConversation paragraph), reports/index row, commands/ask, development/trace-and-validation, skill-integration/finding-and-running-an-agent (removed "only that agent can run"), chat-integrations/running-an-agent and ai-prompts (unknownConversation after answers = show error.message). User messages: new section "Messages to users" on system-management/agent-servers (15 keys), links from agent-execution/error-handling and runtime/overview. Built, examples and links pass; agent-servers rendered at nine widths light/dark, overflow 0. Open: generated AgentExecResult description and AgentServerModel fields table come from ../s2oserver models and do not yet show the change (old unknownConversation wording, no userMessage row).
