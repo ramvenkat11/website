@@ -1,6 +1,6 @@
 # Search
 
-Choosing the right agent is the weak point of every agent harness, and the choice gets worse as the number of agents grows. Tactet solves this problem with search. A request in plain language finds the agent built to handle it, even among thousands of focused agents, using the descriptions that developers write.
+Choosing the right agent by reading every description has a prohibitive cost. To avoid that cost, an agent harness chooses from a subset that it finds by keyword search. Tactet solves this problem with search. A request in plain language finds the agent built to handle it, even among thousands of focused agents, using the descriptions that developers write.
 
 ## What search returns
 

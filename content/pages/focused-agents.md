@@ -20,7 +20,6 @@ An LLM picks the tool and fills in the arguments
 
 - Input: A name and a schema of arguments.
 - Chosen: By an LLM, from a list of tools.
-- Scale: The choice becomes unreliable as tools are added.
 
 [right panel, highlighted]
 
