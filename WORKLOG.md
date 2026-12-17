@@ -5222,3 +5222,6 @@ From his edits in content/pages/docs/search-quality.md: Gemini checks, other-cat
 
 ## 2026-12-17 Search quality: Retailer line
 Ram edits applied: long Retailer paragraph replaced by one line; "Claude models wrote all the descriptions." Built, md synced.
+
+## 2026-12-17 Search quality: rules removed
+Ram edits applied: the three description rules removed; 10,000-agent paragraph moved above "Claude models wrote all the descriptions." Built, md synced.
