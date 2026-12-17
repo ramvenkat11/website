@@ -5207,3 +5207,6 @@ Applied the lead Ram wrote in content/pages/docs/search-quality.md (grammar tidi
 
 ## 2026-12-16 Search quality: Ram edit applied
 10,000-agent section: "would cost too much." (the $4.33 and $4,300 figures removed there, at his edit in the md). Built.
+
+## 2026-12-16 Search quality: 10,000-agent catalog listed up front
+Catalogs section now says nine catalogs, 50 to 10,000; the general internet assistant is a row of the catalogs table; "The other catalogs" names the five earlier catalogs and the assistant. md synced, built.
