@@ -5210,3 +5210,6 @@ Applied the lead Ram wrote in content/pages/docs/search-quality.md (grammar tidi
 
 ## 2026-12-16 Search quality: 10,000-agent catalog listed up front
 Catalogs section now says nine catalogs, 50 to 10,000; the general internet assistant is a row of the catalogs table; "The other catalogs" names the five earlier catalogs and the assistant. md synced, built.
+
+## 2026-12-16 Search quality restructured for quick reading
+Ram: content/search_tests2.md is information only; the page must deliver the message quality, scale, speed. New order: his lead, "The results in brief" (quality, scale, speed, cost), Quality (one table with an "As good or better" column), Scale (Retailer 100/500/1,000 and the 10,000 check), Speed, cost and time of a premier model, Other languages, How we tested (catalogs with the 10,000 row, requests, comparison, full results), Limits and his closing paragraph. md regenerated; built; links resolve. Rendered at 1280 and 375 (overflow 0), looked at the top of the page at 1280.
