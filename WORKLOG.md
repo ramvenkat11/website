@@ -5252,3 +5252,6 @@ Ram gave the hero message in content/ui.txt and allowed a direct edit. html/inde
 
 ## 2026-12-17 Hero tweaks
 Hero h1 smaller (clamp 22-30px, weight 700). Right card box now titled "Tactet agent platform" with "Focused agents, run centrally in your organization"; aria-label and index.md follow. Rendered at ten widths light/dark, overflow 0.
+
+## 2026-12-18 html/index2.html: home page portrayed from a harness (for comparison)
+Copy of index.html (new hero included) with only the usage portrayal changed. How it works: actor "Agent harness" (terminal icon), one request in two parts ("Book my trip to Tuesday's meeting in New York..." / "...and get me reimbursed."), subtitle says the harness splits and the Tactet skill finds and runs an agent per part; aria-label follows. Backbone: Agent harness tile first and highlighted (new class .cc-lead), then Chat apps, Browser, Your own application; text names the harness first, chat apps and own application after. noindex. Other sections untouched; no md copy. Rendered both figures at 9-10 widths light/dark, overflow 0; close-ups inspected. index.html unchanged by this.
