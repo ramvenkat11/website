@@ -5285,3 +5285,6 @@ Ram: developers always use the browser (separate box); users reach agents from a
 
 ## 2026-12-18 Section 4 figure: REST API on the agent server
 Ram: REST API chip moves to the top edge of the Agent server box (everything connects to it; right-aligned at 579px and below so the phone spine line arrives at it), removed from the last tile; group labels removed; Browser tile has "Developers" inside the box; last tile is "Your own UI/apps". aria-label and index.md follow. index.html only. Rendered at 15 widths light/dark, overflow 0.
+
+## 2026-12-18 Section 4 figure: lines reach the boxes
+Ram saw lines stopping short. The Browser and Your own UI/apps tiles lost their chips, and their connector lines still started 13px lower (room for a chip). Those two lines now start at the tile edge (.cc-join i.full). index.html. Looked at 1280, 860, 700, 580; phone layout (579 and below) uses the spine and was already touching.
