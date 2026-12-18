@@ -5264,3 +5264,6 @@ index.html only. How it works subtitle ends "Conversations are built into the pl
 
 ## 2026-12-18 Figures say "Tactet cloud service"
 Ram: figures on web pages label it Tactet cloud service, not Cloud service. Changed the box label and aria-label in the home architecture figure (index.html, index2.html) and in the pricing figure (pricing.html); index.md figure note follows. Rendered both at ten widths light/dark, overflow 0; looked at 1280, 700, 412, 320. No other web-page figure labels the cloud service. Docs figures (gen/figures.py) not touched.
+
+## 2026-12-18 Hero figure colors matched to the page
+Tactet agent platform box now dark navy (var(--cloud-bg)/--cloud-border, white text, light pills) as in How it works and the architecture figure; harness boxes are white cards with the standard border and shadow. CSS only (.dx-node, .dx-agents, .dx-pills), so index2.html follows. Rendered .dx at 12 widths light/dark, overflow 0; looked at 1280 light and dark, 860, 412, 375, 320.
