@@ -5279,3 +5279,6 @@ Left harness box now holds eight gray skill chips (inventory-skill ... returns-s
 
 ## 2026-12-18 Hero: four skills on the left, one per system
 Ram: undo the many chips; one skill to each system on the border, four in all. Left harness box carries erp-skill, hr-skill, crm-skill, finance-skill on its lower edge, each above its red arrow (finance-skill shortens to fin-skill at 701-980px and at 480px and below, where the columns are narrow). aria-label and index.md follow; index.html and index2.html. Rendered the left card at 19 widths 320-1280 light/dark, overflow 0, no chips touching.
+
+## 2026-12-18 Section 4 figure: Developers and Users
+Ram: developers always use the browser (separate box); users reach agents from a harness, chat or their own UI; "Your own application" not needed. index.html: group labels "Developers" (over Browser) and "Users" (over Agent harness, Chat apps, Your own UI) above the tiles, hidden at 579px and below where tiles reflow; Browser chip now "Developers"; fourth tile "Your own UI" links to Build your own UI. Tile columns now 1.3/1/.85/.85 (shared CSS, index2 also affected). aria-label and index.md follow. Also applied his md wording "You pay only for the cloud service." Open: Ram unsure whether to show the developer browser box at all. index2.html tiles not regrouped.
