@@ -5267,3 +5267,6 @@ Ram: figures on web pages label it Tactet cloud service, not Cloud service. Chan
 
 ## 2026-12-18 Hero figure colors matched to the page
 Tactet agent platform box now dark navy (var(--cloud-bg)/--cloud-border, white text, light pills) as in How it works and the architecture figure; harness boxes are white cards with the standard border and shadow. CSS only (.dx-node, .dx-agents, .dx-pills), so index2.html follows. Rendered .dx at 12 widths light/dark, overflow 0; looked at 1280 light and dark, 860, 412, 375, 320.
+
+## 2026-12-18 Hero platform box like the How it works figure
+Ram: remove agent names; make it like the section 2 image; just say Focused agents. The box now has the navy header "Tactet agent platform" and a field of small shapes with the label "Focused agents" (reuses .as-agent-field and .as-agents-lbl; new .dx-plat rules). The line "run centrally in your organization" left the figure (the lead says it). index.html, index2.html, aria-label, index.md. Rendered 12 widths light/dark, overflow 0.
