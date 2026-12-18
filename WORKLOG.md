@@ -5249,3 +5249,6 @@ Ram: the term for Fable is frontier LLM. Replaced in search-quality (lead, two h
 
 ## 2026-12-17 New home hero: do not expose APIs and MCP directly
 Ram gave the hero message in content/ui.txt and allowed a direct edit. html/index.html hero: h1 "Don't expose your enterprise APIs and MCP servers directly to an agent harness", lead = his two sentences, new two-card figure .dx (Exposed directly / Through focused agents), CTAs kept; scale figure .sc and its note removed from the page (CSS left). Meta and og description: "An LLM cannot pick..." sentence replaced by the new message; title tags and social card untouched. content/pages/index.md hero synced. Rendered .dx at 18 widths 320-1280 light and dark, overflow 0; close-ups inspected; heading checked at 1000/700/412/320. Other home sections still to be adjusted by Ram later. Backup of the previous page in the scratchpad.
+
+## 2026-12-17 Hero tweaks
+Hero h1 smaller (clamp 22-30px, weight 700). Right card box now titled "Tactet agent platform" with "Focused agents, run centrally in your organization"; aria-label and index.md follow. Rendered at ten widths light/dark, overflow 0.
