@@ -5273,3 +5273,6 @@ Ram: remove agent names; make it like the section 2 image; just say Focused agen
 
 ## 2026-12-18 Hero: Ram md edits and skill chip
 Title "Don't expose your enterprise systems directly to an agent harness on every laptop" (his md; "an" added), left card line "Every API and MCP server, from every harness". Figure: "On every laptop" and "One skill" removed; right harness box carries a "tactet-skill" chip on its lower edge like the section 4 tile (links to the GitHub repo). Meta/og first sentence and aria-label follow. index.html, index2.html, index.md. Shape field raised to 420 items so it fills at 700px. Rendered hero at 12 widths light/dark, overflow 0.
+
+## 2026-12-18 Hero: many skills on the left
+Left harness box now holds eight gray skill chips (inventory-skill ... returns-skill) and "+ more", against the single blue tactet-skill chip on the right. aria-label and index.md follow; index.html and index2.html. Rendered .dx at 12 widths light/dark, overflow 0; looked at 1280, 860, 700, 412, 320.
