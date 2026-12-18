@@ -5288,3 +5288,6 @@ Ram: REST API chip moves to the top edge of the Agent server box (everything con
 
 ## 2026-12-18 Section 4 figure: lines reach the boxes
 Ram saw lines stopping short. The Browser and Your own UI/apps tiles lost their chips, and their connector lines still started 13px lower (room for a chip). Those two lines now start at the tile edge (.cc-join i.full). index.html. Looked at 1280, 860, 700, 580; phone layout (579 and below) uses the spine and was already touching.
+
+## 2026-12-18 Home: "a plain-language request"
+Ram md edit: How it works subtitle says "from a plain-language request" (was "a single plain-language request"). Applied to the subtitle and to the same clause in meta description and og:description in index.html. Only difference found by sentence comparison of index.md against the page. index2.html untouched.
