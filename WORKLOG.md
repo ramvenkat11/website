@@ -5276,3 +5276,6 @@ Title "Don't expose your enterprise systems directly to an agent harness on ever
 
 ## 2026-12-18 Hero: many skills on the left
 Left harness box now holds eight gray skill chips (inventory-skill ... returns-skill) and "+ more", against the single blue tactet-skill chip on the right. aria-label and index.md follow; index.html and index2.html. Rendered .dx at 12 widths light/dark, overflow 0; looked at 1280, 860, 700, 412, 320.
+
+## 2026-12-18 Hero: four skills on the left, one per system
+Ram: undo the many chips; one skill to each system on the border, four in all. Left harness box carries erp-skill, hr-skill, crm-skill, finance-skill on its lower edge, each above its red arrow (finance-skill shortens to fin-skill at 701-980px and at 480px and below, where the columns are narrow). aria-label and index.md follow; index.html and index2.html. Rendered the left card at 19 widths 320-1280 light/dark, overflow 0, no chips touching.
