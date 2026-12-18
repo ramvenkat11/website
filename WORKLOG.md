@@ -5258,3 +5258,6 @@ Copy of index.html (new hero included) with only the usage portrayal changed. Ho
 
 ## 2026-12-18 Hero title
 Ram: "Don't expose your enterprise systems directly to an agent harness". Applied to index.html and index2.html h1, the first sentence of meta/og description, and index.md. From here on Ram gives specific instructions for home page changes; make only those.
+
+## 2026-12-18 Home: two section texts from Ram's md edits
+index.html only. How it works subtitle ends "Conversations are built into the platform, so agents can build on each other from any client." Section 4 heading is now "How it fits in your organization" (his md heading) and its text is his: stateless agent server, uses the Tactet cloud service, source-available and free, only the cloud service is paid for. Text-only, no render. Meta description still says "It is an agent backbone for your enterprise" (flagged). index2.html not changed.
