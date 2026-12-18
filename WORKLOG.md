@@ -5255,3 +5255,6 @@ Hero h1 smaller (clamp 22-30px, weight 700). Right card box now titled "Tactet a
 
 ## 2026-12-18 html/index2.html: home page portrayed from a harness (for comparison)
 Copy of index.html (new hero included) with only the usage portrayal changed. How it works: actor "Agent harness" (terminal icon), one request in two parts ("Book my trip to Tuesday's meeting in New York..." / "...and get me reimbursed."), subtitle says the harness splits and the Tactet skill finds and runs an agent per part; aria-label follows. Backbone: Agent harness tile first and highlighted (new class .cc-lead), then Chat apps, Browser, Your own application; text names the harness first, chat apps and own application after. noindex. Other sections untouched; no md copy. Rendered both figures at 9-10 widths light/dark, overflow 0; close-ups inspected. index.html unchanged by this.
+
+## 2026-12-18 Hero title
+Ram: "Don't expose your enterprise systems directly to an agent harness". Applied to index.html and index2.html h1, the first sentence of meta/og description, and index.md. From here on Ram gives specific instructions for home page changes; make only those.
