@@ -5270,3 +5270,6 @@ Tactet agent platform box now dark navy (var(--cloud-bg)/--cloud-border, white t
 
 ## 2026-12-18 Hero platform box like the How it works figure
 Ram: remove agent names; make it like the section 2 image; just say Focused agents. The box now has the navy header "Tactet agent platform" and a field of small shapes with the label "Focused agents" (reuses .as-agent-field and .as-agents-lbl; new .dx-plat rules). The line "run centrally in your organization" left the figure (the lead says it). index.html, index2.html, aria-label, index.md. Rendered 12 widths light/dark, overflow 0.
+
+## 2026-12-18 Hero: Ram md edits and skill chip
+Title "Don't expose your enterprise systems directly to an agent harness on every laptop" (his md; "an" added), left card line "Every API and MCP server, from every harness". Figure: "On every laptop" and "One skill" removed; right harness box carries a "tactet-skill" chip on its lower edge like the section 4 tile (links to the GitHub repo). Meta/og first sentence and aria-label follow. index.html, index2.html, index.md. Shape field raised to 420 items so it fills at 700px. Rendered hero at 12 widths light/dark, overflow 0.
