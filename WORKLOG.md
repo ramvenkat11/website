@@ -5261,3 +5261,6 @@ Ram: "Don't expose your enterprise systems directly to an agent harness". Applie
 
 ## 2026-12-18 Home: two section texts from Ram's md edits
 index.html only. How it works subtitle ends "Conversations are built into the platform, so agents can build on each other from any client." Section 4 heading is now "How it fits in your organization" (his md heading) and its text is his: stateless agent server, uses the Tactet cloud service, source-available and free, only the cloud service is paid for. Text-only, no render. Meta description still says "It is an agent backbone for your enterprise" (flagged). index2.html not changed.
+
+## 2026-12-18 Figures say "Tactet cloud service"
+Ram: figures on web pages label it Tactet cloud service, not Cloud service. Changed the box label and aria-label in the home architecture figure (index.html, index2.html) and in the pricing figure (pricing.html); index.md figure note follows. Rendered both at ten widths light/dark, overflow 0; looked at 1280, 700, 412, 320. No other web-page figure labels the cloud service. Docs figures (gen/figures.py) not touched.
