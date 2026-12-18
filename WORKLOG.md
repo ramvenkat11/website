@@ -5282,3 +5282,6 @@ Ram: undo the many chips; one skill to each system on the border, four in all. L
 
 ## 2026-12-18 Section 4 figure: Developers and Users
 Ram: developers always use the browser (separate box); users reach agents from a harness, chat or their own UI; "Your own application" not needed. index.html: group labels "Developers" (over Browser) and "Users" (over Agent harness, Chat apps, Your own UI) above the tiles, hidden at 579px and below where tiles reflow; Browser chip now "Developers"; fourth tile "Your own UI" links to Build your own UI. Tile columns now 1.3/1/.85/.85 (shared CSS, index2 also affected). aria-label and index.md follow. Also applied his md wording "You pay only for the cloud service." Open: Ram unsure whether to show the developer browser box at all. index2.html tiles not regrouped.
+
+## 2026-12-18 Section 4 figure: REST API on the agent server
+Ram: REST API chip moves to the top edge of the Agent server box (everything connects to it; right-aligned at 579px and below so the phone spine line arrives at it), removed from the last tile; group labels removed; Browser tile has "Developers" inside the box; last tile is "Your own UI/apps". aria-label and index.md follow. index.html only. Rendered at 15 widths light/dark, overflow 0.
