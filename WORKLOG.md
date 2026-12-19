@@ -5291,3 +5291,6 @@ Ram saw lines stopping short. The Browser and Your own UI/apps tiles lost their 
 
 ## 2026-12-18 Home: "a plain-language request"
 Ram md edit: How it works subtitle says "from a plain-language request" (was "a single plain-language request"). Applied to the subtitle and to the same clause in meta description and og:description in index.html. Only difference found by sentence comparison of index.md against the page. index2.html untouched.
+
+## 2026-12-19 Home: Ram md edits (hero card lines, section 3 framework sentences)
+Hero card lines: "Every system from every harness" and "Every workflow runs centrally". Section 3 paragraph gains "An agent is written in the built-in agent framework. The framework is a simple JSON structure with Python expressions and 20 built-in commands." (his wording after seeing my comments and alternatives; "builtin" hyphenated). index.html only; no renders (text-only). Meta/og and aria-labels did not carry these lines.
