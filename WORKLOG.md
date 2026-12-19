@@ -5297,3 +5297,6 @@ Hero card lines: "Every system from every harness" and "Every workflow runs cent
 
 ## 2026-12-19 Hero card lines again
 Ram md: "Every system accessed from every harness" and "All workflows run centrally". index.html.
+
+## 2026-12-19 How it works subtitle
+Ram chose option A: "Each workflow is a focused agent: it does a single business task from a plain-language request." index.html and index.md. Meta/og do not carry this sentence.
