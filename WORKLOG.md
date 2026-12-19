@@ -5294,3 +5294,6 @@ Ram md edit: How it works subtitle says "from a plain-language request" (was "a 
 
 ## 2026-12-19 Home: Ram md edits (hero card lines, section 3 framework sentences)
 Hero card lines: "Every system from every harness" and "Every workflow runs centrally". Section 3 paragraph gains "An agent is written in the built-in agent framework. The framework is a simple JSON structure with Python expressions and 20 built-in commands." (his wording after seeing my comments and alternatives; "builtin" hyphenated). index.html only; no renders (text-only). Meta/og and aria-labels did not carry these lines.
+
+## 2026-12-19 Hero card lines again
+Ram md: "Every system accessed from every harness" and "All workflows run centrally". index.html.
