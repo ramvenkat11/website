@@ -5306,3 +5306,6 @@ New tests: search vs GPT 6.2 Sol and Gemini 4 Hydrogen (consensus / non-consensu
 
 ## 2026-12-19 Docs: Search quality, Ram md edits
 Applied his edits with proofreading: new lead, headline 99.6% / 89.2%, "says there is no match" wording (table headers aligned), Scale bullet and section removed, Gemini Decision paragraph and wrong-answer bullets removed, new Opus paragraph. md regenerated; docs rebuilt.
+
+## 2026-12-19 Docs: Search quality lead rewritten
+Ram: rewrite the intro without changing the message, politely. New lead in docsrc and md; docs rebuilt (meta description follows the lead).
