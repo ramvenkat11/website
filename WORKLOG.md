@@ -5345,3 +5345,6 @@ Ram: heading "The right agent among thousands, in under a second"; the figure ne
 
 ## 2026-12-20 Hero title without "directly"
 Ram: "Don't expose your enterprise systems to an agent harness on every laptop". Applied to h1, meta description, og:description, index.md; left card title "Exposed directly" -> "Exposed" (card and aria-label), as offered and approved ("go").
+
+## 2026-12-20 Hero figure: bottom lines removed, right title
+Ram: remove the line under both cards; make the right point in the top line; chose my point 4 (monitored and controlled). Right card title "Run centrally, monitored and controlled" (was "Through focused agents"); both .dx-foot lines removed; aria-label and index.md follow. Title row gets a two-line min-height at 701-1040px so the two harness boxes line up when the right title wraps. Rendered .dx at 15 widths light/dark, overflow 0.
