@@ -5333,3 +5333,6 @@ Subtitle from his md, paraphrased: "Built-in search is what lets a single skill 
 
 ## 2026-12-19 Home search figure: animation removed
 Ram: remove the animation. Travelling light and pulse removed; the line, the glow and a static ring around the dot stay.
+
+## 2026-12-20 Home search section: tighter subtitle
+Ram: make the subtitle tighter. Now: "Built-in search lets a single skill in an agent harness reach every agent. A request finds the one agent built to handle it. When none matches, search says so, and the harness can rephrase. We tested search against frontier LLMs that read every description for every request. See Search quality." (61 -> 47 words). index.html and index.md.
