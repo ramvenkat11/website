@@ -5336,3 +5336,6 @@ Ram: remove the animation. Travelling light and pulse removed; the line, the glo
 
 ## 2026-12-20 Home search section: tighter subtitle
 Ram: make the subtitle tighter. Now: "Built-in search lets a single skill in an agent harness reach every agent. A request finds the one agent built to handle it. When none matches, search says so, and the harness can rephrase. We tested search against frontier LLMs that read every description for every request. See Search quality." (61 -> 47 words). index.html and index.md.
+
+## 2026-12-20 Home search section: test sentence out of the subtitle
+Ram agreed: the sentence "We tested search against frontier LLMs..." and "See Search quality" leave the subtitle; the figure last line ends with the link "Search quality". The proof line moved outside the role=img element so the link is reachable. index.html, index.md, CSS .sx-proof a.
