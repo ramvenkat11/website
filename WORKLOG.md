@@ -5324,3 +5324,6 @@ Ram chose "show both numbers". html/search.html: figure foot now 99.6% (right wh
 
 ## 2026-12-19 Home: search section back, after the framework section
 Ram: bring the search section back after the framework section, "an amazing section that steals the show". New #search section between #framework-runtime and #backbone: heading "The right agent among 10,000, in under a second", subtitle (links Search, Search quality), figure .sx: request box -> "Search" arrow -> navy panel with 10,000 dots (200x50; 100x100 at 679px and below), one lit dot with pulsing ring labeled "Pay stubs", caption "10,000 agents. Each dot is one."; stats 99.6% / 89.2% / < 1 second; proof line "Checked against frontier LLMs that read every description, 11 catalogs, 11,000 requests". All wording is my draft. Backgrounds swapped after it (#backbone soft, #platform plain). aria-label added; index.md has the section; meta description not changed. Rendered figure at 21 widths 320-1280 light/dark, overflow 0. Backup: scratchpad index_before_search_section_2026-12-19.html. index2.html untouched.
+
+## 2026-12-19 Home search section: smaller large text
+Ram: reduce large text. Stat numbers 38 -> 26px (24 tablet, 22 phone); request box 17 -> 15.5px (15 phone).
