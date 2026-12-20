@@ -5318,3 +5318,6 @@ Ram order: Summary, Catalogs, Methodology (requests, comparison, what we report)
 
 ## 2026-12-19 Docs: Search quality, Catalogs intro
 Ram: rewrite without repeating the lead. Now: "Each agent in a catalog has a title and a description, like a real published agent. Different LLMs wrote the catalogs and the requests."
+
+## 2026-12-19 Web pages follow the new Search quality page
+Ram chose "show both numbers". html/search.html: figure foot now 99.6% (right when search returns an agent) and 89.2% (right when search says there is no match) beside latency; paragraph and aria-label follow. html/harness.html: card has three stats (99.6%, 89.2%, < 1 s), caption "Published tests: 50 to 10,000 agents", sentence and aria-label follow. CSS: .fa-stats.is-two, .hn-stats.is-three. md copies synced. Rendered both figures at 8-11 widths light/dark, overflow 0. Not changed: docs why-search.html and what-tactet-provides.html (old figures), home page (no search figures).
