@@ -5354,3 +5354,6 @@ Ram: no need to say workflow again. Now "Each agent is focused: it does a single
 
 ## 2026-12-20 How it works subtitle: second sentence
 Ram: reword the search sentence now that search has its own section. Now "Developers build an agent and describe what it does, and search matches requests to that description." index.html and index.md.
+
+## 2026-12-20 How it works subtitle: first sentence
+Ram pattern "Each agent is focused on a single business task, which it X from a plain-language request"; X = "carries out" (my choice; alternatives offered: performs, completes, handles). index.html and index.md.
