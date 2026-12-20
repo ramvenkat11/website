@@ -5351,3 +5351,6 @@ Ram: remove the line under both cards; make the right point in the top line; cho
 
 ## 2026-12-20 How it works subtitle without "workflow"
 Ram: no need to say workflow again. Now "Each agent is focused: it does a single business task from a plain-language request." index.html and index.md.
+
+## 2026-12-20 How it works subtitle: second sentence
+Ram: reword the search sentence now that search has its own section. Now "Developers build an agent and describe what it does, and search matches requests to that description." index.html and index.md.
