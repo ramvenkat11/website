@@ -5381,3 +5381,6 @@ New card html/images/og17.png from gen/ogcard.py: "A complete platform to build 
 
 ## 2026-12-20 Search page shortened
 Ram: keep html/search.html, make it shorter, remove redundant parts. Removed section "What search returns" with the .fa figure and numbers (home page carries them), the Tactet UI paragraph (same text on conversation.html), and three sentences on the description check and overlapping agents. "Matches by meaning" moved into "How it works" with a Search quality link. search.md synced. .fa CSS is now unused, left in styles.css. Backup: scratchpad search_before_shorten_2026-12-20.html. Rename of Search quality: Ram rejected "Search testing"-type names; wants a name that says we maintain high standards; options offered, waiting.
+
+## 2026-12-20 Wording: prompts to write an agent vs description written for search
+Ram edited content/pages/search.md; applied to html/search.html (grammar fixed, plus "not saved in the platform" / "stored with the agent") and to docsrc/search/describing-an-agent.html (lead sentence, two bullets, last line). Docs rebuilt. Left for Ram to decide: Build with AI docs and development.html say "your request" for one message to Build with AI, and "prompts" there means the agent prompts.
