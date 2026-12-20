@@ -5378,3 +5378,6 @@ Home hero tag line is now "A complete platform to build and run focused AI agent
 
 ## 2026-12-20 Social card og17.png
 New card html/images/og17.png from gen/ogcard.py: "A complete platform to build / and run focused AI agents", two lines at 72px (widest 977 of 1006). Looked at it. og:image -> og17.png on every web page and in gen/build.py; docs rebuilt; 166 pages reference og17.png, none og16. og16.png left in place, unreferenced. Not deployed; og17.png must be uploaded together with the pages.
+
+## 2026-12-20 Search page shortened
+Ram: keep html/search.html, make it shorter, remove redundant parts. Removed section "What search returns" with the .fa figure and numbers (home page carries them), the Tactet UI paragraph (same text on conversation.html), and three sentences on the description check and overlapping agents. "Matches by meaning" moved into "How it works" with a Search quality link. search.md synced. .fa CSS is now unused, left in styles.css. Backup: scratchpad search_before_shorten_2026-12-20.html. Rename of Search quality: Ram rejected "Search testing"-type names; wants a name that says we maintain high standards; options offered, waiting.
