@@ -5330,3 +5330,6 @@ Ram: reduce large text. Stat numbers 38 -> 26px (24 tablet, 22 phone); request b
 
 ## 2026-12-19 Home search section: Ram subtitle (paraphrased), figure improved
 Subtitle from his md, paraphrased: "Built-in search is what lets a single skill in an agent harness reach every agent. A request in plain language finds the one agent built to handle it. When no agent matches, search says so, and the harness can rephrase the request. We tested search against frontier LLMs that read every agent description for every request. See Search quality." Figure: the blue line now runs from the request box into the panel and ends on the lit dot (dot centered under the request); a point of light travels down the line and the dot pulses on arrival (3.2 s loop, off with reduced motion); dots around the hit glow. aria-label and index.md follow. Rendered #search at 19 widths light/dark, overflow 0.
+
+## 2026-12-19 Home search figure: animation removed
+Ram: remove the animation. Travelling light and pulse removed; the line, the glow and a static ring around the dot stay.
