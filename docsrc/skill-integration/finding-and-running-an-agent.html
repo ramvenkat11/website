@@ -2,7 +2,7 @@
 
 <h2>One skill for all the agents in Tactet</h2>
 <p>Every harness loads the name and description of each installed skill into its context, and chooses among them by reading those descriptions. As of October 2026, Anthropic <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise" target="_blank" rel="noopener">recommends keeping the number small</a>, because selection gets less reliable as the list grows. Its API allows <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">20 skills per request</a>; for more capabilities, it recommends routing requests to different skill sets by task type.</p>
-<p>Tactet does that routing. The skill takes one slot in the harness's list. Behind it, Tactet matches the request against the descriptions of every published agent, with accuracy measured and published at up to ten thousand agents; see <a href="../search/search-quality.html">Search quality</a>. The harness decides whether a request is for the organization's systems at all. Tactet decides which agents fit.</p>
+<p>Tactet does that routing. The skill takes one slot in the harness's list. Behind it, Tactet matches the request against the descriptions of every published agent, with accuracy measured and published with up to ten thousand agents; see <a href="../search/search-quality.html">Search quality</a>. The harness decides whether a request is for the organization's systems at all. Tactet decides which agent fits.</p>
 
 <h2>The two calls</h2>
 <p>The skill uses two calls on the Tactet REST API, the same API the UI and the Slack and Teams bots use.</p>

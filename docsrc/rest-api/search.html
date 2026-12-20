@@ -11,7 +11,7 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/search \
 </x-code>
 
 <h2>The response</h2>
-<p><code>searchResults</code> holds the one agent that matches, or is empty when nothing matched. Search returns only an agent that the caller's <a href="../access-control/groups.html">groups</a> allow the caller to run; see <a href="../search/how-matching-works.html">How matching works</a>. The agent carries its <code>agentName</code>, which <code>execAgent</code> takes, and its <code>agentTitle</code>, which a client shows to the user; see <a href="../search/describing-an-agent.html#the-title">The title</a>. When the list is empty, say so to the user and run nothing.</p>
+<p><code>searchResults</code> holds the one agent that matches, or is empty when nothing matched. Search returns only an agent that the caller's <a href="../access-control/groups.html">groups</a> allow the caller to run; see <a href="../search/how-matching-works.html">How matching works</a>. The agent carries its <code>agentName</code>, which <code>execAgent</code> takes, and its <code>agentTitle</code>, which a client shows to the user, and which is the only way a person, or an agent harness, can tell whether the agent can handle the request; see <a href="../search/describing-an-agent.html#the-title">The title</a>. When the list is empty, say so to the user and run nothing.</p>
 
 <h2>Running the match</h2>
 <p>Search runs nothing. Take the chosen <code>agentName</code> and call <a href="running-agents.html"><code>execAgent</code></a> with the same request under <code>inputs.request</code>. For a follow-up, send the request to search again and pass the conversation's <code>convid</code> to <code>execAgent</code>, whichever agent matched.</p>

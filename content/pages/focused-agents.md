@@ -1,6 +1,6 @@
 # Focused agents
 
-A Tactet agent does a single business task from a single plain-language request.
+A Tactet agent does a single business task from a plain-language request.
 
 
 ## One request, in plain language
@@ -165,4 +165,4 @@ An agent harness with the Tactet skill runs an agent for each part and combines 
 
 > NOTE, NOT ON THE PAGE. Whose words. The sections "What counts as one task", "Why focused agents" and "Requests with several parts" follow the docs page Tactet agents. The lead sentence is Ram's (2026-12-12). Claude's drafts, for Ram to rewrite: every short line, card and figure label on the page.
 
-> NOTE, NOT ON THE PAGE. Title tag: "Focused agents — Tactet". Meta description and og:description: "A Tactet agent does a single business task from a single plain-language request. A developer defines its steps, and the agent is compiled and validated before it is published, so it behaves like a program: dependable, repeatable, bounded and observable."
+> NOTE, NOT ON THE PAGE. Title tag: "Focused agents — Tactet". Meta description and og:description: "A Tactet agent does a single business task from a plain-language request. A developer defines its steps, and the agent is compiled and validated before it is published, so it behaves like a program: dependable, repeatable, bounded and observable."

@@ -1,4 +1,4 @@
-# Home page, version 2 (experiment): html/index2.html
+# Home page: html/index.html
 
 Edit this file. Text in [brackets] describes a figure or cards and is not page text.
 

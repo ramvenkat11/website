@@ -152,7 +152,7 @@ def _architecture():
     f.parts[-1] = f.parts[-1].replace('fill="#fff"', 'fill="rgba(255,255,255,.75)"')
     f.arrow(160, 90, 195, 125)
     f.arrow(160, 220, 195, 185)
-    f.box(500, 100, 200, 110, "Cloud service", "search · state · reports", kind="accent")
+    f.box(500, 100, 200, 110, "Tactet cloud service", "search · state · reports", kind="accent")
     f.arrow(405, 145, 500, 145, both=True)
     f.text(452.5, 165, "sensitive data", size=11, anchor="middle")
     f.text(452.5, 180, "encrypted", size=11, anchor="middle")
@@ -287,7 +287,7 @@ def _assistant_connections():
 
 
 PART_UI = "UI"
-PART_CLOUD = "Cloud service"
+PART_CLOUD = "Tactet cloud service"
 PART_SERVER = "Agent server"
 STEP_TOP = 40
 STEP_HEIGHT = 64
@@ -646,9 +646,9 @@ def _encryption():
     f = Fig("encryption", 250, "Two ways to hold the encryption key")
     f.group(20, 20, 330, 210, "BUILT-IN (DEFAULT)")
     f.box(40, 60, 130, 50, "agent server", kind="dark", size=12)
-    f.box(210, 60, 120, 50, "cloud service", "key per account", kind="accent")
-    f.arrow(170, 78, 210, 78, both=True)
-    f.text(190, 50, "gets the key", size=10.5, anchor="middle")
+    f.box(196, 60, 144, 50, "Tactet cloud service", "key per account", kind="accent", size=12)
+    f.arrow(170, 78, 196, 78, both=True)
+    f.text(183, 50, "gets the key", size=10.5, anchor="middle")
     f.arrow(105, 110, 105, 150)
     f.box(40, 150, 130, 50, "AES-GCM", "encrypts state", kind="card", size=12)
     f.arrow(170, 175, 270, 110, "ciphertext only", dashed=True)
@@ -659,8 +659,8 @@ def _encryption():
     f.text(540, 50, "key by name", size=10.5, anchor="middle")
     f.arrow(455, 110, 455, 150)
     f.box(390, 150, 130, 50, "AES-GCM", "encrypts state", kind="card", size=12)
-    f.box(560, 150, 120, 50, "cloud service", "ciphertext only", kind="accent")
-    f.arrow(520, 175, 560, 175)
+    f.box(546, 150, 144, 50, "Tactet cloud service", "ciphertext only", kind="accent", size=12)
+    f.arrow(520, 175, 546, 175)
     return f.render()
 
 
