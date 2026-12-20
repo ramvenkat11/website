@@ -5339,3 +5339,6 @@ Ram: make the subtitle tighter. Now: "Built-in search lets a single skill in an 
 
 ## 2026-12-20 Home search section: test sentence out of the subtitle
 Ram agreed: the sentence "We tested search against frontier LLMs..." and "See Search quality" leave the subtitle; the figure last line ends with the link "Search quality". The proof line moved outside the role=img element so the link is reachable. index.html, index.md, CSS .sx-proof a.
+
+## 2026-12-20 Home search section: heading and simpler figure
+Ram: heading "The right agent among thousands, in under a second"; the figure need not count 10,000 dots. Field is now a grid of larger dots (16px cells, 14px on phones) fading at the left and right edges, one lit dot under the request with the line, glow and "Pay stubs" chip; caption "Thousands of agents". aria-label and index.md follow. Rendered #search at 16 widths light/dark, overflow 0. Next: Ram wants to work on the hero.
