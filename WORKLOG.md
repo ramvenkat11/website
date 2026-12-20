@@ -5309,3 +5309,6 @@ Applied his edits with proofreading: new lead, headline 99.6% / 89.2%, "says the
 
 ## 2026-12-19 Docs: Search quality lead rewritten
 Ram: rewrite the intro without changing the message, politely. New lead in docsrc and md; docs rebuilt (meta description follows the lead).
+
+## 2026-12-19 Docs: Search quality totals over eleven catalogs
+The three tables now end with "All eleven catalogs" (11,000: 99.6/89.2; consensus 7,973: 99.9/91.8; non-consensus 3,027: 97.5/84.7) from the updated search_testing_llm.md; General internet assistant row moved above the total. md regenerated, docs rebuilt.
