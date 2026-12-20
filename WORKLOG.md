@@ -5348,3 +5348,6 @@ Ram: "Don't expose your enterprise systems to an agent harness on every laptop".
 
 ## 2026-12-20 Hero figure: bottom lines removed, right title
 Ram: remove the line under both cards; make the right point in the top line; chose my point 4 (monitored and controlled). Right card title "Run centrally, monitored and controlled" (was "Through focused agents"); both .dx-foot lines removed; aria-label and index.md follow. Title row gets a two-line min-height at 701-1040px so the two harness boxes line up when the right title wraps. Rendered .dx at 15 widths light/dark, overflow 0.
+
+## 2026-12-20 How it works subtitle without "workflow"
+Ram: no need to say workflow again. Now "Each agent is focused: it does a single business task from a plain-language request." index.html and index.md.
