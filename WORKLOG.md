@@ -5372,3 +5372,6 @@ Ram decisions: (1) why-search: cost figures and time estimates removed, section 
 
 ## 2026-12-20 Hero tag line; commands sentence removed
 Home hero tag line is now "A complete platform to build and run focused AI agents" (Ram picked option 3); title tag, og:title, meta description, og:description and og:image:alt follow; .hv-tag got text-wrap: balance. Removed "The 20 built-in commands cover workflow and agentic features." from the framework figure title and its aria-label. index.md synced. Not changed: the footer line "A complete platform for focused AI agents" on every page, about.html, and the text inside the og image file.
+
+## 2026-12-20 Tag line changed everywhere
+"A complete platform to build and run focused AI agents" now replaces the old line in every web page footer, og:image:alt of every page, about.html (text, meta, og), legal pages, gen/build.py (docs og:image:alt), docsrc/introduction/what-is-tactet.html lead and content/pages/about.md. Docs rebuilt (146 pages), examples and links clean. Footer looked at 1280, 700, 384, 320.
