@@ -5315,3 +5315,6 @@ The three tables now end with "All eleven catalogs" (11,000: 99.6/89.2; consensu
 
 ## 2026-12-19 Docs: Search quality reordered
 Ram order: Summary, Catalogs, Methodology (requests, comparison, what we report), Results (all, consensus, non-consensus, speed), Other languages. md regenerated, docs rebuilt.
+
+## 2026-12-19 Docs: Search quality, Catalogs intro
+Ram: rewrite without repeating the lead. Now: "Each agent in a catalog has a title and a description, like a real published agent. Different LLMs wrote the catalogs and the requests."
