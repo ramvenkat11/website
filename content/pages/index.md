@@ -36,6 +36,16 @@ A development environment is built into the platform. Explain the agentic workfl
 
 [figure, titled "An agent is defined in JSON with Python expressions. The 20 built-in commands cover workflow and agentic features.": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
+## The right agent among thousands, in under a second
+
+Built-in search lets a single skill in an agent harness reach every agent. A request finds the one agent built to handle it. When none matches, search says so, and the harness can rephrase.
+
+[link: "search" to search.html]
+
+[figure: the request "Why did I get less money in March?" in a white box, a blue line labeled "Search" that runs from the request down into a dark panel with a field of dots that fades at the edges (the dots stand for thousands of agents; they are not counted) and ends on one dot. The dot is lit, the dots around it glow, and it is labeled "Pay stubs". Line inside the panel: "Thousands of agents". Under the panel, three results: "99.6%" (right when search returns an agent), "89.2%" (right when search says there is no match), "< 1 second" (for each search). Last line: "Checked against frontier LLMs that read every description · 11 catalogs · 11,000 requests · Search quality" (the last two words link to the docs page Search quality).]
+
+> NOTE, NOT ON THE PAGE. 2026-12-19 (Ram: bring the search section back after the framework section; "come back with an amazing section that steals the show"). Heading, subtitle and figure are Claude's draft. Numbers are from the docs page Search quality. Backgrounds after it were swapped so sections alternate. The page before this change is saved at /private/tmp/claude-501/s/649716813935/scratchpad/index_before_search_section_2026-12-19.html.
+
 ## How it fits in your organization
 
 Your agents run in a stateless agent server in your organization. The agent server uses the Tactet cloud service for state, search and reports. The agent server is source-available and free. You pay only for the cloud service.
