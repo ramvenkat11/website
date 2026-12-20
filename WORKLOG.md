@@ -5342,3 +5342,6 @@ Ram agreed: the sentence "We tested search against frontier LLMs..." and "See Se
 
 ## 2026-12-20 Home search section: heading and simpler figure
 Ram: heading "The right agent among thousands, in under a second"; the figure need not count 10,000 dots. Field is now a grid of larger dots (16px cells, 14px on phones) fading at the left and right edges, one lit dot under the request with the line, glow and "Pay stubs" chip; caption "Thousands of agents". aria-label and index.md follow. Rendered #search at 16 widths light/dark, overflow 0. Next: Ram wants to work on the hero.
+
+## 2026-12-20 Hero title without "directly"
+Ram: "Don't expose your enterprise systems to an agent harness on every laptop". Applied to h1, meta description, og:description, index.md; left card title "Exposed directly" -> "Exposed" (card and aria-label), as offered and approved ("go").
