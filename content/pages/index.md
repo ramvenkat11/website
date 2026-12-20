@@ -36,9 +36,9 @@ A development environment is built into the platform. Explain the agentic workfl
 
 [figure, titled "An agent is defined in JSON with Python expressions. The 20 built-in commands cover workflow and agentic features.": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
-## The right agent among thousands, in under a second
+## Search finds the right agent among thousands
 
-Built-in search lets a single skill in an agent harness reach every agent. A request finds the one agent built to handle it. When none matches, search says so, and the harness can rephrase.
+Built-in search lets a single skill in an agent harness reach every agent. A request returns the one agent built to handle it, in under a second. When none matches, search says so, and the harness can rephrase.
 
 [link: "search" to search.html]
 
