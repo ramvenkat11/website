@@ -5375,3 +5375,6 @@ Home hero tag line is now "A complete platform to build and run focused AI agent
 
 ## 2026-12-20 Tag line changed everywhere
 "A complete platform to build and run focused AI agents" now replaces the old line in every web page footer, og:image:alt of every page, about.html (text, meta, og), legal pages, gen/build.py (docs og:image:alt), docsrc/introduction/what-is-tactet.html lead and content/pages/about.md. Docs rebuilt (146 pages), examples and links clean. Footer looked at 1280, 700, 384, 320.
+
+## 2026-12-20 Social card og17.png
+New card html/images/og17.png from gen/ogcard.py: "A complete platform to build / and run focused AI agents", two lines at 72px (widest 977 of 1006). Looked at it. og:image -> og17.png on every web page and in gen/build.py; docs rebuilt; 166 pages reference og17.png, none og16. og16.png left in place, unreferenced. Not deployed; og17.png must be uploaded together with the pages.
