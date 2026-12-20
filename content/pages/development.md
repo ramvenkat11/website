@@ -11,7 +11,7 @@ The UI includes a complete development environment for agents. An agent goes thr
 
 ## Build with AI
 
-Build with AI writes or modifies an agent from a description of what the agent should do. It works from the same schema that the editor and validation use. It receives your request, the draft with its prompts, the documentation of each profile that the draft uses (not the profile itself), and the account's allowlist, compile rules and system variables. It never sees the organization’s APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.
+Build with AI writes or modifies an agent from the prompts you write. It works from the same schema that the editor and validation use. It receives your prompt, the draft with the agent's prompts, the documentation of each profile that the draft uses (not the profile itself), and the account's allowlist, compile rules and system variables. It never sees the organization’s APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.
 
 Try the Build with AI demo with a description of an agent or one of the examples.
 
