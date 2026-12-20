@@ -5312,3 +5312,6 @@ Ram: rewrite the intro without changing the message, politely. New lead in docsr
 
 ## 2026-12-19 Docs: Search quality totals over eleven catalogs
 The three tables now end with "All eleven catalogs" (11,000: 99.6/89.2; consensus 7,973: 99.9/91.8; non-consensus 3,027: 97.5/84.7) from the updated search_testing_llm.md; General internet assistant row moved above the total. md regenerated, docs rebuilt.
+
+## 2026-12-19 Docs: Search quality reordered
+Ram order: Summary, Catalogs, Methodology (requests, comparison, what we report), Results (all, consensus, non-consensus, speed), Other languages. md regenerated, docs rebuilt.
