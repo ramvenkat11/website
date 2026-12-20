@@ -5357,3 +5357,6 @@ Ram: reword the search sentence now that search has its own section. Now "Develo
 
 ## 2026-12-20 How it works subtitle: first sentence
 Ram pattern "Each agent is focused on a single business task, which it X from a plain-language request"; X = "carries out" (my choice; alternatives offered: performs, completes, handles). index.html and index.md.
+
+## 2026-12-20 Home search heading starts with Search
+"Search finds the right agent among thousands, in under a second". index.html and index.md.
