@@ -6,13 +6,13 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 [small line above the title: "A complete platform for focused AI agents"]
 
-# Don't expose your enterprise systems directly to an agent harness on every laptop
+# Don't expose your enterprise systems to an agent harness on every laptop
 
 Create focused agents that run your business workflows centrally in your organization. A single skill lets the harness find and run the workflow it needs.
 
 [figure: two cards side by side, stacked on phones.
-Card "Exposed directly" (red cross): a box "Agent harness" with four skill chips on its lower edge, one above each system (erp-skill, hr-skill, crm-skill, finance-skill), four dashed red arrows down to four systems: ERP (API), HR (API), CRM (MCP), Finance (MCP). Line under it, in red: "Every system accessed from every harness".
-Card "Through focused agents" (green check): a box "Agent harness" with the chip "tactet-skill" on its lower edge, as in the section 4 figure (links to the skill on GitHub), one blue arrow labeled "Find and run" down to a box with the dark header "Tactet agent platform" and, under it, a field of small shapes with the label "Focused agents", as in the "How it works" figure. Four gray arrows from that box down to the same four systems. Line under it: "All workflows run centrally".]
+Card "Exposed" (red cross): a box "Agent harness" with four skill chips on its lower edge, one above each system (erp-skill, hr-skill, crm-skill, finance-skill), four dashed red arrows down to four systems: ERP (API), HR (API), CRM (MCP), Finance (MCP).
+Card "Run centrally, monitored and controlled" (green check): a box "Agent harness" with the chip "tactet-skill" on its lower edge, as in the section 4 figure (links to the skill on GitHub), one blue arrow labeled "Find and run" down to a box with the dark header "Tactet agent platform" and, under it, a field of small shapes with the label "Focused agents", as in the "How it works" figure. Four gray arrows from that box down to the same four systems. Neither card has a line under it (Ram, 2026-12-20).]
 
 [two buttons under the figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
@@ -20,9 +20,9 @@ Card "Through focused agents" (green check): a box "Agent harness" with the chip
 
 ## How it works
 
-Each workflow is a focused agent: it does a single business task from a plain-language request. Search finds the right agent for each request, using the descriptions that developers write. Conversations are built into the platform, so agents can build on each other from any client.
+Each agent is focused on a single business task, which it carries out from a plain-language request. Developers build an agent and describe what it does, and search matches requests to that description. Conversations are built into the platform, so agents can build on each other from any client.
 
-[an ordinary subtitle under the heading, one paragraph; links: "focused" to focused-agents.html, "Search" to search.html, "build on each other" to conversation.html]
+[an ordinary subtitle under the heading, one paragraph; links: "focused" to focused-agents.html, "search" to search.html, "build on each other" to conversation.html]
 
 [figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Focused agents".
 Left arrows: "Build, validate, publish agents" and "Describe what each agent does" (Travel desk: Arranges flights and hotels for work travel, within company policy. Expenses: Files an expense report and sends it to the manager for approval.)
