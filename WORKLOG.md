@@ -5300,3 +5300,6 @@ Ram md: "Every system accessed from every harness" and "All workflows run centra
 
 ## 2026-12-19 How it works subtitle
 Ram chose option A: "Each workflow is a focused agent: it does a single business task from a plain-language request." index.html and index.md. Meta/og do not carry this sentence.
+
+## 2026-12-19 Docs: Search quality redone from search_testing_llm.md
+New tests: search vs GPT 6.2 Sol and Gemini 4 Hydrogen (consensus / non-consensus), judge Claude Opus 5.5, eleven catalogs, 1,000 requests each. Page order: lead, results in brief, Quality (all-requests table), Scale, Speed (kept; names aligned, "nine catalogs"), Other languages (kept), How we tested (catalogs, requests, comparison, consensus and non-consensus tables). Removed at Ram word: cost and response-time sections, Limits, closing paragraph, description lengths, overlap table. Headline over all 11 catalogs is not in the file: wrote "more than 99%" and "89%" (bounds from the tables: 99.5-99.6 and 89.2-89.3); exact figures needed from Ram. md copy rewritten. Stale neighbours reported, not changed: docsrc/search/why-search.html (cost/time bullets, anchor to removed cost section, "chose about as well"), docsrc/skill-integration/what-tactet-provides.html:22 (79.9% to 93.1%). Backup of old source in scratchpad search-quality_before_2026-12-19.html.
