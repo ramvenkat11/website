@@ -5360,3 +5360,6 @@ Ram pattern "Each agent is focused on a single business task, which it X from a 
 
 ## 2026-12-20 Home search heading starts with Search
 "Search finds the right agent among thousands, in under a second". index.html and index.md.
+
+## 2026-12-20 Home search heading and subtitle reworked
+Heading wrapped; Ram: work on both. Heading "Search finds the right agent among thousands"; the time moved to the subtitle: "Built-in search lets a single skill in an agent harness reach every agent. A request returns the one agent built to handle it, in under a second. When none matches, search says so, and the harness can rephrase." index.html and index.md.
