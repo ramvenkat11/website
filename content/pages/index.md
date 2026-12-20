@@ -4,7 +4,7 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 ## Hero
 
-[small line above the title: "A complete platform for focused AI agents"]
+[small line above the title: "A complete platform to build and run focused AI agents"]
 
 # Don't expose your enterprise systems to an agent harness on every laptop
 
@@ -34,7 +34,7 @@ Right arrows: "Book my trip for Tuesday's meeting in New York" (Travel desk: UA1
 
 A development environment is built into the platform. Explain the agentic workflow of a single task, and interactively build a focused agent with AI. An agent is written in the built-in agent framework. The framework is a simple JSON structure with Python expressions and 20 built-in commands. Try the Build with AI demo.
 
-[figure, titled "An agent is defined in JSON with Python expressions. The 20 built-in commands cover workflow and agentic features.": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
+[figure, titled "An agent is defined in JSON with Python expressions.": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
 ## Search finds the right agent among thousands
 
