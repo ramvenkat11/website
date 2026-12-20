@@ -6,23 +6,21 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 [small line above the title: "A complete platform for focused AI agents"]
 
-# An agent backbone for your enterprise
+# Don't expose your enterprise systems directly to an agent harness on every laptop
 
-Create your agentic backbone with many independent agents that each focus on a single business task. Each agent takes a request and produces a response in natural langauge. Search picks the right agent for each user request. Conversations let multiple agents build on each other.
+Create focused agents that run your business workflows centrally in your organization. A single skill lets the harness find and run the workflow it needs.
 
-[figure: one scale with two lanes. The scale is "Number of tools or agents": 50, 100, 1,000, 10,000.
-Lane "One agent, many tools" ("An LLM picks"): a solid bar up to 50, then a broken red line to the end, with the label "Picking degrades past 30 to 50 tools".
-Lane "Tactet agents" ("Search picks", and under it a small pill with a clock icon: "< 1 second"): a solid blue bar across the whole scale, with 97–98% at 50, 96% at 100, 94% at 1,000 and 88% at 10,000.]
-
-[decided by Ram, 2026-12-13, because an LLM picks one tool, so the like-for-like number is the right agent coming first: the percentages are "Right agent first, with reranking" from the docs page Search quality: 98.2 and 96.6 at 50; 95.8, 95.5 and 96.1 at 100; 94.1 at 1,000; 87.7 at 10,000]
-
-See [the selection problem] and [our search tests].
+[figure: two cards side by side, stacked on phones.
+Card "Exposed directly" (red cross): a box "Agent harness" with four skill chips on its lower edge, one above each system (erp-skill, hr-skill, crm-skill, finance-skill), four dashed red arrows down to four systems: ERP (API), HR (API), CRM (MCP), Finance (MCP). Line under it, in red: "Every system accessed from every harness".
+Card "Through focused agents" (green check): a box "Agent harness" with the chip "tactet-skill" on its lower edge, as in the section 4 figure (links to the skill on GitHub), one blue arrow labeled "Find and run" down to a box with the dark header "Tactet agent platform" and, under it, a field of small shapes with the label "Focused agents", as in the "How it works" figure. Four gray arrows from that box down to the same four systems. Line under it: "All workflows run centrally".]
 
 [two buttons under the figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
+> NOTE, NOT ON THE PAGE. 2026-12-17: new hero (Ram's message in content/ui.txt: "Don't expose enterprise APIs and MCP to your agent harness directly. Instead create focused agents that run your business workflows centrally in your organization. A single skill lets the harness find and run the workflow it needs."). Heading and lead are his lines with small wording changes; the figure and its labels are Claude's draft. The scale figure and "An LLM cannot pick..." are gone. Meta description and og:description: first sentence replaced with the new message; title tag, og:title and the social card are unchanged. The page before this change is saved at /private/tmp/claude-501/s/649716813935/scratchpad/index_before_hero_2026-12-17.html. Other sections are not yet adjusted.
+
 ## How it works
 
-An agent in Tactet is focused: it does a single business task from a single plain-language request. Search finds the right agent for each request, using the descriptions that developers write. Agents build on each other within a conversation, in chat or a harness.
+Each workflow is a focused agent: it does a single business task from a plain-language request. Search finds the right agent for each request, using the descriptions that developers write. Conversations are built into the platform, so agents can build on each other from any client.
 
 [an ordinary subtitle under the heading, one paragraph; links: "focused" to focused-agents.html, "Search" to search.html, "build on each other" to conversation.html]
 
@@ -34,15 +32,15 @@ Right arrows: "Book my trip for Tuesday's meeting in New York" (Travel desk: UA1
 
 ## Create agents with AI-assisted development
 
-A development environment is built into the platform. Explain the agentic workflow of a single task, and interactively build a focused agent with AI. Try the Build with AI demo.
+A development environment is built into the platform. Explain the agentic workflow of a single task, and interactively build a focused agent with AI. An agent is written in the built-in agent framework. The framework is a simple JSON structure with Python expressions and 20 built-in commands. Try the Build with AI demo.
 
 [figure, titled "An agent is defined in JSON with Python expressions. The 20 built-in commands cover workflow and agentic features.": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
 ## How it fits in your organization
 
-Your agents run in a stateless agent server in your organization. The server uses a cloud service for state, search and reports. Conversations are built into the platform, so agents build on each other from any client.
+Your agents run in a stateless agent server in your organization. The agent server uses the Tactet cloud service for state, search and reports. The agent server is source-available and free. You pay only for the cloud service.
 
-[figure: the architecture diagram. Your organization (four client tiles; the box "Agent server" with "Standalone or cluster" under its name; enterprise systems; local LLMs), the cloud service (State · Search · Reports) and external LLMs. The client tiles are Browser, Chat apps (with "Slack · Teams" under the name), Agent harness and Your own application. Three client tiles changed on 2026-12-13. "Claude Code" is now "Agent harness" (links to Focused agents vs skills), with "Claude Code · Codex" under it (links to the docs section Skill integration); its chip is still tactet-skill. "REST client" is now "Your own application" (links to Writing an orchestrator); its chip is still REST API. Link in the subtitle: "build on each other" to conversation.html.]
+[figure: the architecture diagram. Your organization (four client tiles; the box "Agent server" with "Standalone or cluster" under its name; enterprise systems; local LLMs), the box "Tactet cloud service" (State · Search · Reports) and external LLMs. The tiles: Browser (dark, with "Developers" inside the box; links to the UI docs); Agent harness ("Claude Code · Codex", chip tactet-skill); Chat apps ("Slack · Teams", chip Bot); Your own UI/apps (links to Build your own UI, no chip). The chip "REST API" sits on the top edge of the Agent server box, where the lines from all four tiles arrive. No group labels above the tiles. "Your own application" is gone (Ram, 2026-12-18). The subtitle has no links.]
 
 ## Built for enterprise operations
 

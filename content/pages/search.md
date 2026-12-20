@@ -6,9 +6,9 @@ Choosing the right agent by reading every description has a prohibitive cost. To
 
 Search returns the one agent that matches a request, or none, in under a second. It matches by meaning: a request and a description do not need to share any words, or even a language. A user is offered only the agents that the user’s groups allow.
 
-[figure, moved here from the home page on 2026-12-13: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Pay stubs, is picked. Under it, one line, "Same quality as a frontier LLM that receives all the descriptions every time", and below the line three columns, 100 agents, 1,000 agents, 10,000 agents, each with a check mark. At the right end, separated by a line, its own block: "< 1 second", "Latency".]
+[figure, moved here from the home page on 2026-12-13: the request "Why did I get less money in March?" above a field of fifty agent names that fades out at the bottom. One agent, Pay stubs, is picked. Under it, two numbers: "99.6% right when search returns an agent" and "89.2% right when search says there is no match" (Ram, 2026-12-19: show both numbers). Beside them, on its own: "< 1 second", Latency.]
 
-The figure shows a request that finds one agent among many. Under it is the result of our tests with 100, 1,000 and 10,000 agents: search has the same quality as a frontier LLM that receives all the descriptions every time. Search quality has the full results. The selection problem shows what choosing with an LLM costs in tokens and time.
+The figure shows a request that finds one agent among many. Under it is the result of our tests on eleven catalogs of 50 to 10,000 agents, checked against frontier LLMs that receive all the descriptions every time: when search returns an agent, the agent is right for 99.6% of requests, and when search says there is no match, it is right for 89.2%. Search quality has the full results. The selection problem shows what choosing with an LLM costs in tokens and time.
 
 ## What a client does with the result
 

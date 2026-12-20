@@ -233,6 +233,19 @@ output tokens for prompts up to 100,000 tokens, five times that above), one sear
 
 These use the same token counts as the Fable costs above.
 
+## Longer descriptions
+
+The agent descriptions in these tests are short, from 9 to 82 words. Real descriptions can be much
+longer, and a longer description can say more exactly what an agent does and does not do.
+
+With Tactet search, a longer description helps search pick the right agent, and the cost and time of
+each search stay the same.
+
+A model has to read every description in the catalog for every search. If each description were ten
+times longer, the Retailer 1,000 catalog would grow from about 62,000 tokens to about 600,000. That
+is close to the size at which Haiku stopped working in our tests, and one search with Fable would
+cost about $5 instead of $0.51.
+
 ## Search in other languages
 
 We translated the large corporation catalog into Spanish, German, French, Chinese and Japanese:
