@@ -5384,3 +5384,6 @@ Ram: keep html/search.html, make it shorter, remove redundant parts. Removed sec
 
 ## 2026-12-20 Wording: prompts to write an agent vs description written for search
 Ram edited content/pages/search.md; applied to html/search.html (grammar fixed, plus "not saved in the platform" / "stored with the agent") and to docsrc/search/describing-an-agent.html (lead sentence, two bullets, last line). Docs rebuilt. Left for Ram to decide: Build with AI docs and development.html say "your request" for one message to Build with AI, and "prompts" there means the agent prompts.
+
+## 2026-12-20 "Prompt" for Build with AI everywhere
+Ram: "request" is the user request; prompts fit agent building. A message to Build with AI is now "prompt" in docsrc/development/build-with-ai.html (8 places), code-editor, trace-and-validation (3), account-limits, html/development.html + development.md ("from the prompts you write"; "your prompt, the draft with the agent’s prompts"). Where both meanings meet, the agent definition ones are "the agent’s prompts". Docs rebuilt.
