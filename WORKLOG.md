@@ -5387,3 +5387,6 @@ Ram edited content/pages/search.md; applied to html/search.html (grammar fixed, 
 
 ## 2026-12-20 "Prompt" for Build with AI everywhere
 Ram: "request" is the user request; prompts fit agent building. A message to Build with AI is now "prompt" in docsrc/development/build-with-ai.html (8 places), code-editor, trace-and-validation (3), account-limits, html/development.html + development.md ("from the prompts you write"; "your prompt, the draft with the agent’s prompts"). Where both meanings meet, the agent definition ones are "the agent’s prompts". Docs rebuilt.
+
+## 2026-12-20 Phone menu in two rows of three
+styles.css: new @media (max-width: 560px) block after the 366px one: a forced break after "Why Tactet" (.site-nav::after, order 5) so the header menu is Product, Demo, Why Tactet / Docs, Pricing, About; link size 14.5px with 9px padding at all phone widths (the squeezing rules at 440/420/390/366 are overridden). Looked at 600, 580, 561 (one row) and 560, 480, 412, 384, 375, 360, 320 (3+3), dark at 384, docs header at 560, 384, 320. Not deployed.
