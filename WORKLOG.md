@@ -5412,3 +5412,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-21: Added a note under the h1 of html/why.html and html/harness.html (and md copies): for an independent answer, ask Google AI Mode or ChatGPT to read tactet.com. Uses existing .page-hero .note class. Ram does not want Anthropic named there. Checked at 1280 and 700 only. Not deployed.
 
 - 2026-12-21: Note on why.html and harness.html (and md copies) now names Google AI Mode only; ChatGPT dropped at Ram's word. Not deployed.
+
+- 2026-12-21: Focused agents vs skills page removed at Ram's word: menu entry gone from all site pages, legal pages, 404 and gen/build.py (also SITE_PAGES); sitemap entry gone; links removed from index.html (Agent harness label in the architecture figure is plain text now), why.html, focused-agents.html, docsrc/introduction/tactet-agents.html and md copies. content/pages/harness.md kept with a note. Docs rebuilt (145), links bad 22. html/harness.html itself still on disk: rm is denied to me, Ram to run it. Left alone: .hn-* styles in styles.css, the live copy in the bucket. Not deployed.
