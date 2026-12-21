@@ -5430,3 +5430,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-21: Hero text changed again after Ram stated the argument (set workflows; run centrally, securely, repeatably; group access makes per-user skills a maintenance nightmare; test headlines with Why / Why not). h1 "Don't put a copy of your business workflows on every user's laptop"; lead "Run them centrally, securely and repeatably, as focused agents. A single skill lets each user's harness find and run the workflows that their groups allow."; card lines: left x Steps improvised on every laptop, x Skills differ from user to user, dash Access needs an agent gateway; right v Steps fixed, run centrally, v One skill for every user, v Access by group, built in. Meta/og, aria, index.md follow. Not deployed.
 
 - 2026-12-21: Hero card lines per Ram: "Secure access needs an agent gateway" and "Access by user group, built in". Line font 13.5px at 400px and below so the longer line fits. Not deployed.
+
+- 2026-12-21: Hero right card line now "A single skill for your entire organization" (Ram). Not deployed.
