@@ -5410,3 +5410,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-21: "Secrets in agent code" docs page removed on Ram's word (toc entry and 7 links gone, 145 pages). The two files docsrc/security/secrets-in-agent-code.html and html/docs/security/secrets-in-agent-code.html wait for Ram's rm; live bucket copy needs his word at upload.
 
 - 2026-12-21: Added a note under the h1 of html/why.html and html/harness.html (and md copies): for an independent answer, ask Google AI Mode or ChatGPT to read tactet.com. Uses existing .page-hero .note class. Ram does not want Anthropic named there. Checked at 1280 and 700 only. Not deployed.
+
+- 2026-12-21: Note on why.html and harness.html (and md copies) now names Google AI Mode only; ChatGPT dropped at Ram's word. Not deployed.
