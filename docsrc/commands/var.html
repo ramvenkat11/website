@@ -11,7 +11,7 @@
 <p>A name starts with a letter, ends with a letter or a digit, contains only letters, digits and underscores, and is at least two characters long. Python keywords and the names <code>sys</code>, <code>command</code>, <code>result</code>, <code>exc</code>, <code>agent</code>, <code>conv</code>, <code>const</code> and <code>onError</code> cannot be used. See <a href="../agent-definition/variables.html#reserved-names">Variables</a>.</p>
 
 <h2>Values</h2>
-<p>A value is any JSON value. A string in braces is evaluated as a Python expression, and the variable receives the result, whatever its type. Agent and conversation variables are saved with the conversation, so their values must be JSON serializable. Local variables may hold anything.</p>
+<p>A value is any JSON value. A string in braces is evaluated as a Python expression, and the variable receives the result, whatever its type. Agent and conversation variables are saved with the conversation, so their values must be JSON serializable. Local variables may hold anything. When the agent pauses on <code>ask</code>, the local variables of every function in progress are saved with the conversation, so at that moment they must be JSON values too. A tuple, a set or an object in a local variable fails the run.</p>
 
 <h2>Example</h2>
 <x-code lang="jsonc">

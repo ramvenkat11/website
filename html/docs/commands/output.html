@@ -85,7 +85,7 @@
   <li>An object <code>{ "contentType": "text", "text": "..." }</code> is the same text part, written out.</li>
   <li>An object <code>{ "contentType": "image", "data": "&lt;base64&gt;", "mimeType": "image/png" }</code> is an image.</li>
   <li>A <strong>list</strong> appends several parts at once.</li>
-  <li>The <strong>result of an <code>llm</code> command</strong> may be given as the value directly. The answer's text and any images become parts. The <code>streamOutput</code> flag on the <code>llm</code> command does the same thing automatically.</li>
+  <li>The <strong>result of an <code>llm</code> command</strong> is the answer's text, and it may be given as the value directly. Images that the model produces reach the output only with the <code>streamOutput</code> flag on the <code>llm</code> command.</li>
 </ul>
 <p>Output is append-only and keeps its order. It is saved with the conversation, so the user sees the same output again when the conversation is opened later.</p>
 

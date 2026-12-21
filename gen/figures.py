@@ -353,7 +353,7 @@ SYNC_NOTE_LEFT = 500
 @figure("config-sync")
 def _config_sync():
     f = Fig("config-sync", 330, "How a configuration change reaches every agent server",
-            description="An administrator changes the configuration in the UI. The UI sends the change to an agent server, which is stateless and stores it in the "
+            description="A development lead changes the configuration in the UI. The UI sends the change to an agent server, which is stateless and stores it in the "
             "cloud service. The cloud service holds all state. Before every agent run, each agent server asks the cloud service for the time of the latest change, "
             "fetches only what changed, and rebuilds its runtime.")
     server_gap = (SYNC_COLUMN_WIDTH - 3 * SYNC_SERVER_WIDTH) / 2

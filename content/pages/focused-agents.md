@@ -38,7 +38,7 @@ Search matches the request to the description
 
 [three small cards]
 
-**The agent reads the request.** It finds the supplier and the month itself, with an `llm` step or a popular language‑processing library on the [allowlist].
+**The agent reads the request.** The `ask` command finds the supplier and the month in the request, or asks the user for them.
 
 **Search finds the agent.** The request and the description are both plain language, so [search] can match them.
 

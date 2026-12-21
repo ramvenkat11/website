@@ -39,7 +39,7 @@ The time limit and the LLM cost limit cannot be caught or bypassed by the agent'
 - **Developers** set each agent's groups and its time and cost limits.
 - **Development leads** edit the guardrails (allowlist, system variables, compile rules, runtime limits) and the profiles, size the connection pools, and manage secrets, encryption and hooks.
 - **Administrators** manage users, groups and sign-in.
-- **Hooks** are the organization's own code. They run around agent runs and publishing, before LLM and API calls, and when handling conversation state, secrets and encryption keys.
+- **Hooks** are the organization's own code. They run around agent runs, publishing and deletion, before and after LLM calls, before API calls, and when reading secrets and encryption keys.
 - **Users** run agents. Groups decide which agents each user can find and run: an agent is open to everyone, or only to the groups set for it.
 
 Every control has a version, so two people cannot silently overwrite each other. Every change is recorded in the audit log and applies to every agent run that starts after it, on every agent server. Every run is recorded with the user who made the request.

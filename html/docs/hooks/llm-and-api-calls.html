@@ -68,7 +68,7 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../hooks/index.html'>Hooks</a></div>
     <article class="docs-article">
       <h1>LLM and API calls</h1>
-      <p class="lead">These hooks see every LLM call and every <code>api</code> command (<code>db</code> and MCP calls are not covered). <code>beforeLlmCall</code> and <code>beforeApiCall</code> can refuse a call before it is sent. <code>afterLlmCall</code> sees the response and can refuse it, which stops the run; the call has already been made and paid for. They cannot change a call. A refused call stops the agent with the hook's message.</p>
+      <p class="lead">These hooks see every LLM call and every <code>api</code> command (<code>db</code> and MCP calls are not covered). <code>beforeLlmCall</code> and <code>beforeApiCall</code> can refuse a call before it is sent. <code>afterLlmCall</code> sees the response and can refuse it, which stops the run; the call has already been made and paid for. They cannot change a call. A refused call stops the agent with the hook's message. Inside a function that the model called as a tool, a refusal is an ordinary error: it fails the <code>llm</code> command, and <code>onError</code> can handle it.</p>
 <div class="tablewrap"><table class="fields data">
 <thead><tr><th>Hook</th><th>When it is called</th><th>The dict holds</th></tr></thead>
 <tbody>

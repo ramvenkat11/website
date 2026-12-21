@@ -130,7 +130,7 @@
         <p><b>Developers</b> set each agent&rsquo;s groups and its time and cost limits.</p>
         <p><b>Development leads</b> edit the guardrails (allowlist, system variables, compile rules, runtime limits) and the profiles, size the connection pools, and manage secrets, encryption and hooks.</p>
         <p><b>Administrators</b> manage users, groups and sign-in.</p>
-        <p><b>Hooks</b> are the organization&rsquo;s own code. They <a href="docs/hooks/overview.html">run</a> around agent runs and publishing, before LLM and API calls, and when handling conversation state, secrets and encryption keys.</p>
+        <p><b>Hooks</b> are the organization&rsquo;s own code. They <a href="docs/hooks/overview.html">run</a> around agent runs, publishing and deletion, before and after LLM calls, before API calls, and when reading secrets and encryption keys.</p>
         <p><b>Users</b> run agents. <a href="docs/access-control/groups.html">Groups</a> decide which agents each user can find and run: an agent is open to everyone, or only to the groups set for it. See <a href="docs/access-control/users-and-roles.html">Users and roles</a>.</p>
         <p>Every control has a version, so two people cannot silently overwrite each other. Every change is recorded in the <a href="docs/system-management/audit-log.html">audit log</a> and applies to every agent run that starts after it, on every agent server. Every run is <a href="docs/reports/index.html">recorded</a> with the user who made the request.</p>
       </div>

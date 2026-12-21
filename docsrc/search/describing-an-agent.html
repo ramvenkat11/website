@@ -10,7 +10,7 @@ general HR procedures. It can look up the requester's own HR records where
 permitted, such as accrued vacation balance. It cannot make policy exceptions,
 approve requests or modify HR records.
 </x-code>
-<p>A description that only names the mechanism, such as <em>calls the HR API and summarizes the JSON</em>, matches poorly, because users do not ask about mechanisms. Every submitted description is checked for this. A description that does not say what the agent provides to the user comes back with an explanation of what to change.</p>
+<p>A description that only names the mechanism, such as <em>calls the HR API and summarizes the JSON</em>, matches poorly, because users do not ask about mechanisms. Every submitted description is checked. A description with too little in it to index is refused, with a message that asks you to say what a user would ask the agent and what it answers.</p>
 <p>The description written for search is different from the prompts written to <a href="../development/build-with-ai.html">Build with AI</a> to write an agent. The two are written for different readers and do different jobs.</p>
 <ul>
   <li><strong>The prompts to write an agent</strong> are written for the AI that writes the agent. They say how the agent works: the systems it calls, the steps it takes and what it asks the user. They are not saved in the platform.</li>

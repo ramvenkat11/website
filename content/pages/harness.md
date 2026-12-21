@@ -90,7 +90,7 @@ For example: a Tactet agent returns inventory data as a CSV, and a local skill l
 
 ## How the Tactet skill works
 
-The Tactet skill makes two calls on the organization’s agent server. search takes the user’s request and returns the matching agent. execAgent runs that agent and returns its output. When nothing matches, the harness answers as it normally would.
+The Tactet skill makes two calls on the organization’s agent server. search takes the user’s request and returns the matching agent. execAgent runs that agent and returns its output. When no agent comes back, or its title does not fit the request, the harness rephrases the request and searches again, up to six times. If there is still no match, the harness says so and answers as it normally would.
 
 Each user signs in with their own integration token, so every run appears under that user’s name.
 

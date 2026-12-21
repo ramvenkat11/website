@@ -143,7 +143,7 @@
 <ul>
   <li><code>prompts.chat.user must be text, a content part or a list of them, not int.</code></li>
   <li><code>prompts.chat.user item 2 must be text, a content part or a list of them, not int.</code></li>
-  <li><code>prompts.chat.user is an image part without a mimeType.</code></li>
+  <li><code>prompts.chat.user is not a valid content part: ...</code>, followed by what is wrong with the part, such as an image part without a <code>mimeType</code>.</li>
   <li><code>The expression at prompts.chat.system is expected to evaluate to str but it evaluated to int.</code></li>
 </ul>
 <p>To put a number or a structure into a prompt, convert it yourself, for example <code>{ str(count) }</code> or <code>{ json.dumps(order) }</code>. You then decide how it reads.</p>

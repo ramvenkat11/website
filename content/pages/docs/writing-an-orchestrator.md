@@ -32,7 +32,7 @@ When the user approves the plan, the orchestrator runs the agents.
 
 ## When no agent matches a part
 
-`search` returns an empty list for that part. In this case, you can either tell the LLM which part matched no agent and ask it to split the request in a different way, or respond to the user with an error.
+`search` returns a null `agent` for that part. In this case, you can either tell the LLM which part matched no agent and ask it to split the request in a different way, or respond to the user with an error.
 
 ## When an agent asks the user for input
 

@@ -148,7 +148,7 @@ result['facts'].country
 
 <h3>The value an expression produces</h3>
 <p>An expression produces any Python value. Each field expects a type, and a value of the wrong type is an error that names the type the field expected. For example, the <code>timeout</code> of an <code>api</code> command must be a whole number.</p>
-<p>Agent variables and conversation variables are saved with the conversation, so their values must be JSON: a string, a number, a boolean, <code>None</code>, or a list or dict of those. A local variable can hold any value.</p>
+<p>Agent variables and conversation variables are saved with the conversation, so their values must be JSON: a string, a number, a boolean, <code>None</code>, or a list or dict of those. A local variable can hold any value. When the agent pauses on <code>ask</code>, the local variables of every function in progress are saved with the conversation, so at that moment they must be JSON values too. A tuple, a set or an object in a local variable fails the run.</p>
 
 <h3>Errors</h3>
 <p>An expression that raises an error stops the command. The message gives the path of the command and the Python error. An <code>onError</code> block on the command or the function can handle the error instead. Inside that block <code>exc</code> holds the error.</p>

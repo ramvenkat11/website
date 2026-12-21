@@ -71,13 +71,13 @@
       <p class="lead">The bot calls <code>search</code> with the user's request. The call returns the one agent that matches, or no agent.</p>
 
 <figure class=code data-lang=json><div class=bar><span>The response</span></div><pre><code>{ &quot;success&quot;: true,
-  &quot;searchResults&quot;: [ { &quot;agentName&quot;: &quot;hr_policy&quot;, &quot;agentTitle&quot;: &quot;HR policies and entitlements&quot; } ] }</code></pre></figure>
+  &quot;agent&quot;: { &quot;agentName&quot;: &quot;hr_policy&quot;, &quot;agentTitle&quot;: &quot;HR policies and entitlements&quot; } }</code></pre></figure>
 
 <h2 id="what-to-do-with-the-result">What to do with the result</h2>
 <p>Run the agent that search returns; see <a href="running-an-agent.html">Running an agent</a>. A request inside a conversation that already exists is searched the same way.</p>
 
 <h2 id="when-nothing-matches">When nothing matches</h2>
-<p>An empty result means no agent covers that request. Tell the user so. No directory of agents is needed: users ask, and the answer tells them whether an agent exists. See <a href="../search/how-matching-works.html">How matching works</a>.</p>
+<p>A null <code>agent</code> means no agent covers that request. Tell the user so. No directory of agents is needed: users ask, and the answer tells them whether an agent exists. See <a href="../search/how-matching-works.html">How matching works</a>.</p>
 
 <h2 id="short-requests">Short requests</h2>
 <p>A request must be at least eight characters. Treat a shorter one as a greeting rather than showing an error.</p>

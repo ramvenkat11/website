@@ -26,7 +26,7 @@
 <p>When the user approves the plan, the orchestrator runs the agents.</p>
 
 <h2>When no agent matches a part</h2>
-<p><code>search</code> returns an empty list for that part. In this case, you can either tell the LLM which part matched no agent and ask it to split the request in a different way, or respond to the user with an error.</p>
+<p><code>search</code> returns a null <code>agent</code> for that part. In this case, you can either tell the LLM which part matched no agent and ask it to split the request in a different way, or respond to the user with an error.</p>
 
 <h2>When an agent asks the user for input</h2>
 <p><code>execAgent</code> returns the result code <code>ask</code> and the questions. Pass the questions on to the user, send the answers back to the same agent in the same conversation, and continue with the next part when the agent finishes. See <a href="running-agents.html#answering-an-ask">Answering an ask</a>.</p>

@@ -4,7 +4,7 @@
 <!--figure:roles-->
 <ol>
   <li><strong>User</strong>: runs searches, converses with the agents that the user's <a href="groups.html">groups</a> allow, and manages a personal profile.</li>
-  <li><strong>Developer</strong>: creates, validates and publishes agents, and changes an agent's title, tag, run limits and groups; reads all configuration; reads the Agent performance, Agent errors and LLM cost reports; sees and runs all published agents.</li>
+  <li><strong>Developer</strong>: creates, validates and publishes agents, and changes an agent's title, tag, run limits and groups; reads all configuration except the sign-in settings, which only administrators read and change; reads the Agent performance, Agent errors and LLM cost reports; sees and runs all published agents.</li>
   <li><strong>Development lead</strong> (<code>devlead</code> in the API): everything a developer can do, plus changing configuration: the profiles (LLM, API, MCP and database), the guardrails (compile rules, allowlist, system variables, runtime limits) and the Operations pages (agent servers, connection pools, secrets and encryption, hooks). A development lead can also <a href="../security/secrets-in-agent-code.html">use a secret directly in an agent</a>.</li>
   <li><strong>Administrator</strong>: everything a development lead can do, plus users and their roles, groups, service accounts, the sign-in settings on the Authentication page, license and encryption key rotation, freezing the account, and the User usage report.</li>
   <li><strong>Owner</strong>: everything an administrator can do, plus the account's name, deleting the account, invoices and starting the paid service.</li>
@@ -58,5 +58,5 @@
 <tr><td><code>/api/admin/deleteUsers</code></td><td>Administrators and the owner</td><td>Deletes up to 25 users, all or none. Only an owner can delete another owner.</td></tr>
 <tr><td><code>/api/admin/freeze</code></td><td>Administrators and the owner</td><td>Freezes the account.</td></tr>
 <tr><td><code>/api/admin/unfreeze</code></td><td>Administrators and the owner</td><td>Lifts the freeze.</td></tr>
-<tr><td><code>/api/admin/getFrozenInfo</code></td><td>Administrators and the owner</td><td>Says whether the account is frozen, and who froze it and when.</td></tr>
+<tr><td><code>/api/admin/getFrozenInfo</code></td><td>Developers and above</td><td>Says whether the account is frozen, and who froze it and when.</td></tr>
 </tbody></table></div>

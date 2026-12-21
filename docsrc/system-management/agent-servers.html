@@ -28,7 +28,7 @@
 <!--fields:model:AgentServerModel-->
 <p>These settings are read once, at startup, so a change takes effect when the agent server restarts. The <code>logs</code> object is a standard Python logging configuration dictionary. The UI path is the address the bundled UI is served at, such as <code>/ui</code>; leave it empty to serve no UI. The documentation paths can be moved or set to nothing to turn the interactive API documentation off.</p>
 
-<p>An empty <code>routes</code> list, the default, serves all seven groups of calls. Name some of them to serve only those:</p>
+<p>When <code>routes</code> is not set, which is the default, the agent server serves all seven groups of calls. An empty list serves none of them. Name some of them to serve only those:</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Route</th><th>Calls</th></tr></thead>
 <tbody>
@@ -42,7 +42,7 @@
 </tbody></table></div>
 
 <h2>The UI's settings</h2>
-<p>The <code>uiConfig</code> object holds the settings the <a href="../gui/how-the-gui-runs.html">UI</a> reads from the agent server when the page loads. Each agent server configuration has its own, so two agent servers in one account can serve the UI with different search behaviors or a different tag. A key that is missing takes the default below. A change takes effect when the agent server restarts and each user reloads the UI.</p>
+<p>The <code>uiConfig</code> object holds the settings the <a href="../gui/how-the-gui-runs.html">UI</a> reads from the agent server when the page loads. Each agent server configuration has its own, so two agent servers in one account can serve the UI with different timeouts or a different tag. A key that is missing takes the default below. A change takes effect when the agent server restarts and each user reloads the UI.</p>
 <x-code lang="jsonc" nocheck>
 "uiConfig": {
   "apiTimeoutSeconds": 90,

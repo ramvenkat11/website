@@ -128,19 +128,19 @@
   <li>The agent's <a href="../runtime/time-and-cost-bounds.html">LLM cost limit</a>. Exceeding it ends the run after that LLM call, inside an <code>onError</code>, a tool call or a <code>parallel</code> branch alike.</li>
   <li>The agent's <a href="../runtime/time-and-cost-bounds.html">time limit</a>. The run is ended from outside with the result code <code>timedOut</code>.</li>
   <li><code>fail</code>, a stop by the user, and an error from the cloud service.</li>
-  <li>A hook that refuses the run.</li>
+  <li>A hook that refuses the run. Inside a function that the model called as a tool, a refusal by <code>beforeLlmCall</code>, <code>afterLlmCall</code> or <code>beforeApiCall</code> is an ordinary error, which <code>onError</code> can handle.</li>
 </ul>
 
 <h2 id="errors-in-tools">Errors in tools</h2>
 <p>A function the model calls as a tool handles errors like any other function: its commands' <code>onError</code> blocks and its own <code>onError</code> apply. An error that leaves the function is not given to the model. It fails the <code>llm</code> command, like any error in a command, with the model's answer never produced. A tool that should let the model recover catches the error itself and returns a value that says what went wrong.</p>
-<p>A tool on an <a href="../profiles/mcp-servers.html">MCP server</a> is different. An error the server reports as a tool error, or a JSON-RPC error whose code the MCP profile lists as retryable, goes back to the model together with the LLM profile's tool error message, and the model can correct its arguments or stop calling the tool. Any other MCP error fails the <code>llm</code> command.</p>
+<p>A tool on an <a href="../profiles/mcp-servers.html">MCP server</a> is different. An error the server reports as a tool error, or a JSON-RPC error that carries a message and whose code the MCP profile lists as retryable, goes back to the model together with the LLM profile's tool error message, and the model can correct its arguments or stop calling the tool. Any other MCP error fails the <code>llm</code> command.</p>
 <p><code>fail</code> inside a tool ends the run with its message. <code>end</code> is not allowed in a tool. <code>ask</code> pauses the run, and the model's tool loop resumes when the user answers.</p>
 
 <h2 id="errors-in-parallel-branches">Errors in parallel branches</h2>
 <p>When a branch of a <a href="../commands/parallel.html"><code>parallel</code></a> command fails, the command fails with that error, and the function's <code>onError</code> can handle it. When several branches fail, their messages are combined into one. A stop, an LLM cost limit or an <code>ask</code> in any branch takes precedence over the failures of the others, which the trace still records.</p>
 
 <h2 id="what-the-user-sees">What the user sees</h2>
-<p>An error that nothing handled ends the run with the result code <code>errorInAgent</code>. The user reads <em>This agent could not complete your request. The problem has been reported to its developer.</em> When the cause was a timeout or a connection failure on an API, a database or an LLM, the user reads <em>The agent could not reach a service it needs. Please try again in a moment.</em> A <code>fail</code> shows its own message. A run past the time limit or the LLM cost limit says which limit it reached. An administrator can replace these texts; see <a href="../system-management/agent-servers.html#messages-to-users">Messages to users</a>.</p>
+<p>An error that nothing handled ends the run with the result code <code>errorInAgent</code>. The user reads <em>This agent could not complete your request. The problem has been reported to its developer.</em> When a call to an API, a database, an MCP server or an LLM failed, the user reads <em>The agent could not reach a service it needs. Please try again in a moment.</em> A <code>fail</code> shows its own message. A run past the time limit or the LLM cost limit says which limit it reached. A development lead can replace these texts; see <a href="../system-management/agent-servers.html#messages-to-users">Messages to users</a>.</p>
 <p>The conversation state is not saved after a failed run. A follow-up in the same conversation sees the variables, prompts and output as they were before the run.</p>
 
 <h2 id="where-to-look">Where to look</h2>

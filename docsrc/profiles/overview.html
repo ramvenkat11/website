@@ -38,5 +38,5 @@
 <tr><td><code>/api/admin/getAgentConfigPart</code></td><td>Developers and above</td><td>Returns every profile of one kind with its groups, its <code>configVersion</code> and the agents that use it.</td></tr>
 <tr><td><code>/api/admin/upsertAgentConfigPart</code></td><td>Development leads and above</td><td>Adds or updates one profile, and optionally sets its groups.</td></tr>
 <tr><td><code>/api/admin/deleteAgentConfigPart</code></td><td>Development leads and above</td><td>Deletes one profile that no agent uses.</td></tr>
-<tr><td><code>/api/dev/getProfiles</code></td><td>Developers and above</td><td>Returns the name and note of every profile, by kind, for writing agents.</td></tr>
+<tr><td><code>/api/dev/getProfiles</code></td><td>Developers and above</td><td>Returns the name, note and groups of each profile, by kind, for writing agents. A profile that reads a secret this agent server cannot find is left out.</td></tr>
 </tbody></table></div>

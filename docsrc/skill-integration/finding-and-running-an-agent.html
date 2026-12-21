@@ -10,12 +10,12 @@
   <li><a href="../rest-api/search.html"><code>search</code></a> takes the request and returns the matching agent, with its name and title.</li>
   <li><a href="../rest-api/running-agents.html"><code>execAgent</code></a> runs one agent and returns its output, the conversation id, a result code and, when the agent has paused for input, the questions it is asking.</li>
 </ul>
-<p>The search response is the matching agent and nothing more; see <a href="../search/how-matching-works.html">How matching works</a>. The harness runs that agent.</p>
+<p>The search response is the matching agent and nothing more; see <a href="../search/how-matching-works.html">How matching works</a>. The harness reads the title to check that the agent fits the request, and runs it.</p>
 
 <h2>A request, step by step</h2>
 <ol>
   <li>The harness judges from the skill's description that the request is for one of the organization's agents. It sends the request to <code>search</code> as the user wrote it. Tactet refuses a request shorter than eight characters, so a message such as "thanks" is treated as conversation.</li>
-  <li>It runs the agent that search returns. When nothing matches, it says that no internal agent covers the request and answers as it normally would. Tactet never guesses an agent to run.</li>
+  <li>Search returns one agent or no agent. When no agent comes back, or the agent's title does not fit the request, the harness rephrases the request and searches again, up to six searches for one request. If no fitting agent comes back, it says that no internal agent covers the request and answers as it normally would. Otherwise it runs the agent. Tactet never guesses an agent to run.</li>
   <li>It calls <code>execAgent</code> with the user's request as the <code>request</code> input, passing the conversation id from earlier in the same chat if there is one. It remembers the id that comes back, and which agent ran.</li>
   <li>If the agent asks questions, the harness puts them to the user and runs the same agent again, with the same conversation id and the answers as inputs, under the keys the questions arrived under. A password is never collected in the chat: when an agent asks for one, the harness tells the user that the request cannot be completed in the chat. The user may send a new request instead of answering, to the same agent or to another one. Once that request runs successfully, the question is closed.</li>
   <li>It shows the output. Text is shown as it is, and an image is described.</li>

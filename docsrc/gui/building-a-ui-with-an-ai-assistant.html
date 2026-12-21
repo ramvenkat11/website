@@ -32,11 +32,11 @@ async function ask(request: string, convid?: string) {
   const found = await search({ request });
   if (!found.success) return found.error?.message;
 
-  const agents = found.searchResults ?? [];
-  if (agents.length === 0) return "No agent covers this request.";
+  const agent = found.agent;
+  if (!agent) return "No agent covers this request.";
 
   const body: ExecuteAgentModel = {
-    agentName: agents[0].agentName,
+    agentName: agent.agentName,
     inputs: { request },
     ...(convid ? { convid } : {}),
   };
@@ -109,7 +109,7 @@ export async function fetcher<T>(url: string, options: RequestInit = {}): Promis
 <tr><td>Rename, pin, delete</td><td><code>setConversationTitle()</code>, <code>setPinned()</code>, <code>deleteConversation()</code></td><td><code>BaseResponseModel</code></td></tr>
 <tr><td>Sign out</td><td><code>logout()</code></td><td><code>BaseResponseModel</code></td></tr>
 </tbody></table></div>
-<p>When the page loads, the Tactet UI calls <code>getAccountName()</code> and then <code>getUserProfile()</code>. A profile means the user is signed in. No profile means the sign-in form is shown. Search returns the one agent that matches, or an empty list when no agent matches.</p>
+<p>When the page loads, the Tactet UI calls <code>getAccountName()</code> and then <code>getUserProfile()</code>. A profile means the user is signed in. No profile means the sign-in form is shown. Search returns the one agent that matches, or null when no agent matches.</p>
 
 <h2>Streaming with the generated types</h2>
 <p>The generated <code>execAgent()</code> waits for the whole response, so it does not suit a streamed run. For a stream, the Tactet UI calls <code>fetch</code> itself. It keeps the generated path and the generated request type, so the body is still checked by the compiler.</p>
@@ -148,7 +148,7 @@ async function run(body: ExecuteAgentModel, onLine: (line: Line) => void, signal
   }
 }
 </x-code>
-<p>The lines of a stream are not models in the OpenAPI schema, so <code>Line</code> is the one type you declare by hand. Its parts are generated types: a <code>data</code> line carries a <code>ContentPartApi</code>, and the <code>agent</code> line carries an <code>ExecAgentResponseModel</code> with <code>resultCode</code>, <code>convid</code> and <code>askInput</code>. A response that is not a stream, such as status 401 or 422, has an ordinary JSON body with <code>error.message</code>. Aborting the signal closes the connection, which stops the agent. See <a href="../rest-api/streaming.html">Streaming</a> for every line type.</p>
+<p><code>Line</code> is the one type you declare by hand. Each line type is also a model in the OpenAPI schema, such as <code>StreamProgressEnvelope</code>, <code>StreamDataEnvelope</code> and <code>StreamAgentEnvelope</code>, and its parts are generated types: a <code>data</code> line carries a <code>ContentPartApi</code>, and the <code>agent</code> line carries an <code>ExecAgentResponseModel</code> with <code>resultCode</code>, <code>convid</code> and <code>askInput</code>. A response that is not a stream, such as status 401 or 422, has an ordinary JSON body with <code>error.message</code>. Aborting the signal closes the connection, which stops the agent. See <a href="../rest-api/streaming.html">Streaming</a> for every line type.</p>
 <p>In the UI repository, this code is in <code>src/shared/ndjsonStream.ts</code> and <code>src/shared/useJsonStream.ts</code>, and the search page that uses it is <code>src/modules/SearchConversationModule.tsx</code>.</p>
 
 <h2>Instructions to start from</h2>
@@ -171,8 +171,8 @@ and models in openapi.json. Do not invent endpoints, fields or values.
   - When a response has status 401, show the sign-in form, then repeat the call.
   - Every response has "success". When it is false, show error.message to the user.
   - For each request the user types, call /api/exec/search. It returns the one
-    agent that matches, or an empty list. Run that agent with /api/exec/execAgent.
-    When the list is empty, say that no agent covers the request.
+    agent that matches in "agent", or null. Run that agent with /api/exec/execAgent.
+    When "agent" is null, say that no agent covers the request.
   - Put the request in inputs.request. Leave convid out to start a conversation, and
     pass the convid of the last response to continue one.
   - Call execAgent with "stream": true and read the response line by line. Show progress
@@ -194,7 +194,7 @@ and models in openapi.json. Do not invent endpoints, fields or values.
 <ul>
   <li>The request goes in <code>inputs</code> under the name <code>request</code>. The request is not a top-level field.</li>
   <li><code>convid</code> is left out to start a conversation. The field is not set to null and not set to an empty string.</li>
-  <li>An agent that asks needs the same <code>convid</code> on the next call, or the agent starts again from the beginning.</li>
+  <li>An agent that asks needs the same <code>convid</code> on the next call. Answers sent without a <code>convid</code> are refused with <code>unknownConversation</code>.</li>
   <li>A streamed response is read as it arrives. Code that waits for the whole body shows nothing until the run ends.</li>
   <li>A body with an unknown field is rejected with status 422, so a field the assistant invented fails on the first call.</li>
   <li>Request and response types are imported from the generated files. A type that the assistant declared itself for a request or a response is a copy that falls out of step with the server.</li>

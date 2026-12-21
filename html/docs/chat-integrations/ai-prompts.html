@@ -114,9 +114,9 @@ FINDING AN AGENT
     in : { &quot;request&quot;: &quot;the person&#x27;s question&quot; }        at least 8 characters
          optional: &quot;tag&quot;: &quot;...&quot;
     out: { &quot;success&quot;: true,
-           &quot;searchResults&quot;: [ { &quot;agentName&quot;: &quot;...&quot;, &quot;agentTitle&quot;: &quot;...&quot; } ] }
-  One result, or none. Run the agent in searchResults. An empty searchResults means no
-  agent covers that question. Say so.
+           &quot;agent&quot;: { &quot;agentName&quot;: &quot;...&quot;, &quot;agentTitle&quot;: &quot;...&quot; } }
+  One agent, or null. Run the agent in &quot;agent&quot;. A null &quot;agent&quot; means no agent covers
+  that question. Say so.
 
 RUNNING AN AGENT
   POST BASE/api/exec/execAgent
@@ -230,7 +230,7 @@ RULES YOU MUST FOLLOW
   <li><code>unknownConversation</code> after a request means start a new conversation. Code that treats it as a failure shows people an error when a conversation simply expired. After answers to a question, it means the answers were refused, and the bot shows <code>error.message</code>.</li>
   <li>The request goes in <code>inputs</code> under the name <code>request</code>. The request is not a top-level field.</li>
   <li><code>convid</code> is left out to start a conversation. The field is not set to null and not set to an empty string.</li>
-  <li>An agent that asks needs the same <code>convid</code> on the next call, or the agent starts again from the beginning.</li>
+  <li>An agent that asks needs the same <code>convid</code> on the next call. Answers sent without a <code>convid</code> are refused with <code>unknownConversation</code>.</li>
   <li>In Slack, opening a form directly from a message event cannot work. Generated code that does that fails the first time an agent asks for anything.</li>
 </ul>
 

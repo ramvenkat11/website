@@ -26,7 +26,7 @@
 <tr><td><code>set_token_counts</code></td><td>Read the token counts, which the LLM cost report is computed from.</td></tr>
 <tr><td><code>set_assistant_vendor</code></td><td>Read the answer: either tool calls or content. A response with neither is an error.</td></tr>
 </tbody></table></div>
-<p><code>BaseLlmAdapter</code> goes through the message history and calls the four message methods in the order the exchange happened, so an adapter never sorts the history itself. <code>get_error</code> has a working implementation that reads the response's <code>error</code> field; override it when the vendor reports errors differently.</p>
+<p><code>BaseLlmAdapter</code> goes through the message history and calls the four message methods in the order the exchange happened, so an adapter never sorts the history itself. <code>get_error</code> has a working implementation that reads the response's <code>error</code> field, or <code>message</code>, or <code>detail</code>; override it when the vendor reports errors differently.</p>
 
 <h3>LlmAdapter, for anything else</h3>
 <p><code>tactet.llm.llmadapter.LlmAdapter</code> is the bare interface, for a protocol so different that the assembly above does not help. An adapter that extends it implements all five methods: <code>name</code>, <code>description</code>, <code>process_request</code> (an <code>LlmRequestModel</code> in, the request body out), <code>process_response</code> (the response in, an <code>LlmResponseModel</code> out), and <code>get_error</code>.</p>
