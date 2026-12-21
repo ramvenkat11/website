@@ -5432,3 +5432,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-21: Hero card lines per Ram: "Secure access needs an agent gateway" and "Access by user group, built in". Line font 13.5px at 400px and below so the longer line fits. Not deployed.
 
 - 2026-12-21: Hero right card line now "A single skill for your entire organization" (Ram). Not deployed.
+
+- 2026-12-21: Hero right card first line now "LLM workflows with fixed steps run centrally" (Ram). Not deployed.
