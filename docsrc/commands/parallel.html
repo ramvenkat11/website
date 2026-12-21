@@ -6,13 +6,34 @@
 <!--figure:parallel-->
 <h2>Example</h2>
 <x-code lang="jsonc">
-"parallel": {
-  "fetchWeather": { "city": "{ city }" },
-  "fetchEvents":  { "city": "{ city }" }
-},
-"var": {
-  "weather": "{ result.fetchWeather }",
-  "events": "{ result.fetchEvents }"
+"functions": {
+  "fetchWeather": {
+    "args": { "city": {} },
+    "commands": {
+      "api": { "profile": "weather", "path": "{ f'/forecast/{city}' }" },
+      "return": "{ result }"
+    }
+  },
+  "fetchEvents": {
+    "args": { "city": {} },
+    "commands": {
+      "api": { "profile": "events", "path": "{ f'/events/{city}' }" },
+      "return": "{ result }"
+    }
+  },
+  "main": {
+    "commands": {
+      "var": { "city": "{ sys.request }" },
+      "parallel": {
+        "fetchWeather": { "city": "{ city }" },
+        "fetchEvents":  { "city": "{ city }" }
+      },
+      "var.2": {
+        "weather": "{ result.fetchWeather }",
+        "events": "{ result.fetchEvents }"
+      }
+    }
+  }
 }
 </x-code>
 

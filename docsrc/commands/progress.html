@@ -5,8 +5,10 @@
 
 <h2>Example</h2>
 <x-code lang="jsonc">
+"api": { "profile": "ip2location", "queryParams": { "ip": "{ sys.request }" } },
+"var": { "location": "{ result }" },
 "progress": "{ f'Got your location: {location.city_name}, {location.region_name}' }",
-"api": { "profile": "weather", "path": "{ forecastPath }" },
+"api.forecast": { "profile": "weather", "path": "{ f'/points/{location.latitude},{location.longitude}' }" },
 "progress.done": "Found the weather for the next 8 hours"
 </x-code>
 

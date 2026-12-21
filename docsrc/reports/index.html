@@ -16,6 +16,7 @@
 <tr><td><code>failCommand</code></td><td>The agent ended itself with the <code>fail</code> command.</td></tr>
 <tr><td><code>errorInAgent</code></td><td>The agent failed: an error in the agent, a failed call to an LLM, a database, an API or an MCP server, a hook that refused, or a run that passed the agent's <a href="../runtime/time-and-cost-bounds.html">LLM cost limit</a>.</td></tr>
 <tr><td><code>unknownConversation</code></td><td>The conversation could not be found or has expired, or answers to an ask were refused: no question was waiting for them, or the agent that asked has been published again since.</td></tr>
+<tr><td><code>conversationChanged</code></td><td>Another run saved the conversation after this run read it, so the state and memories of this run were not saved. See <a href="../rest-api/running-agents.html#one-run-at-a-time">One run at a time in a conversation</a>.</td></tr>
 <tr><td><code>timedOut</code></td><td>The run exceeded the agent's time limit.</td></tr>
 <tr><td><code>stopped</code></td><td>The user stopped the run.</td></tr>
 <tr><td><code>mustLogin</code></td><td>The session expired before or during the run.</td></tr>

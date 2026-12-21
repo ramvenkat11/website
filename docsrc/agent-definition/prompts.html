@@ -19,7 +19,7 @@
 
 <h2>Fields</h2>
 <!--fields:model:AgentPromptModel-->
-<p>A prompt needs a system text, a user text, or both. An <code>llm</code> command needs a user text, with one exception; see <a href="#what-stays-in-the-history">What stays in the history</a>. A prompt name follows the same rules as other names in an agent: a letter first, then letters, digits and underscores, ending with a letter or a digit, so a name is at least two characters long. The number of prompts in an agent and the length of each text are limited. See <a href="../support-licensing/account-limits.html">Account limits</a>.</p>
+<p>A prompt needs a system text, a user text, or both. An <code>llm</code> command needs a user text, with one exception; see <a href="#what-stays-in-the-history">What stays in the history</a>. A prompt name follows the same rules as other names in an agent: a letter first, then letters, digits and underscores, ending with a letter or a digit. One letter is a valid name. The number of prompts in an agent and the length of each text are limited. See <a href="../support-licensing/account-limits.html">Account limits</a>.</p>
 
 <h2>Where prompts are edited</h2>
 <p>In the UI, an agent's prompts are on the <strong>Prompts</strong> tab of the draft page. <strong>Add prompt</strong> adds one. Prompts change only through a draft: edit them there, validate, and publish. Validation compiles each prompt with the draft, so a prompt that reads a variable the agent never sets is refused before it can run.</p>
@@ -43,7 +43,7 @@
 <p>Prompt texts are stored in the cloud service in plain form. Text that is sensitive belongs in the <a href="const.html">const</a>, which is stored encrypted, and the prompt reads it as <code>{ const.name }</code>.</p>
 <p>The two texts are evaluated at different moments:</p>
 <ul>
-  <li>The <strong>system</strong> text is evaluated on every <code>llm</code> call that uses the prompt, and replaces the previous system text. A system text that reads a variable follows that variable.</li>
+  <li>The <strong>system</strong> text is evaluated once for each <code>llm</code> command that uses the prompt, and replaces the previous system text. A system text that reads a variable follows that variable.</li>
   <li>The <strong>user</strong> text is evaluated once per <code>llm</code> command and added to the history as one user turn. The tool round trips inside that command do not add it again.</li>
   <li>After an agent pauses on <code>ask</code> and resumes, neither text is evaluated again. The <code>llm</code> command continues from where it stopped.</li>
 </ul>
@@ -52,7 +52,7 @@
 <h3>Why a prompt cannot read result</h3>
 <p>A prompt is written outside every command, so at an <code>llm</code> call <code>result</code> is whatever the previous command left there. Reorder the commands, or insert one, and the prompt silently reads something else. Validation therefore refuses a prompt that reads <code>result</code>. Save the value into a variable before the <code>llm</code> command and read that variable in the prompt. Validation checks that the variable is set before every <code>llm</code> call that uses the prompt.</p>
 <x-code lang="jsonc">
-"api": { "profile": "orders", "path": "{ f'/orders/{orderId}' }" },
+"api": { "profile": "orders", "path": "{ f'/orders/{sys.request}' }" },
 "var": { "order": "{ result }" },
 "llm": { "profile": "openai_mini", "prompt": "summary" }
 </x-code>

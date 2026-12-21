@@ -6,7 +6,7 @@
 <h2>Arguments</h2>
 <p><code>args</code> maps each argument name to its type and description. When another function calls this one with <code>func</code>, only the names matter: the arguments arrive as local variables, and an argument the caller omits is <code>None</code>. When the function is offered to an LLM as a tool, the model reads the type and description of each argument, so give every argument both:</p>
 <!--fields:model:FunctionArgModel-->
-<p>An argument name follows the rules for variable names: a letter first, then letters, digits and underscores, ending with a letter or a digit, so a name is at least two characters long. A reserved name such as <code>result</code> or a Python keyword is refused.</p>
+<p>An argument name follows the rules for variable names: a letter first, then letters, digits and underscores, ending with a letter or a digit. One letter is a valid name. A reserved name such as <code>result</code> or a Python keyword is refused.</p>
 
 <h2>Description</h2>
 <p>The description tells the model what the function does and when to call it. It is needed only when the function is used as a tool, and validation treats a function with a description as a tool: the rules for tool functions, such as no <code>end</code>, apply to it.</p>

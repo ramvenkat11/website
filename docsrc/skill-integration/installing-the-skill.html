@@ -45,7 +45,7 @@ python3 skills/tactet/scripts/tactet.py execAgent '{"agentName": "order_status",
 
 <h2>Adapting the skill to your organization</h2>
 <h3>The description</h3>
-<p>The description in <code>SKILL.md</code> is the only thing the harness reads to decide whether a request is for the organization's agents. If it is too broad, general requests go to <code>search</code>; if it is too narrow, requests that should reach an agent never do. Edit its examples to name the kinds of work your agents do, then test several requests that should use the skill and several that should not.</p>
+<p>The description in <code>SKILL.md</code> is the only thing the harness reads to decide whether a request is for the organization's agents. If it is too broad, general requests go to <code>search</code>; if it is too narrow, requests that should reach an agent never do. The description is written for any company. If requests that your agents handle keep going elsewhere, add words to your copy's description that name the kinds of work they do, then test several requests that should use the skill and several that should not.</p>
 <h3>Tag scoping</h3>
 <p><code>search</code> accepts a <a href="../search/tags.html">tag</a> and searches only the agents that carry it. An organization that wants narrower triggers can install two copies of the skill, one for support agents and one for finance agents, each with its own name, its own description, and instructions that pass its tag to <code>search</code>.</p>
 <h3>Long-running agents</h3>

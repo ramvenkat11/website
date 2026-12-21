@@ -5,7 +5,21 @@
 
 <h2>Example</h2>
 <x-code lang="jsonc">
-"return": "{ {'name': row.name, 'total': row.amount * 1.2} }"
+"functions": {
+  "withTax": {
+    "args": { "row": {} },
+    "commands": {
+      "return": "{ {'name': row.name, 'total': row.amount * 1.2} }"
+    }
+  },
+  "main": {
+    "commands": {
+      "db": { "profile": "orders", "sql": "select name, amount from orders order by created_at desc limit 1" },
+      "func": { "name": "withTax", "args": { "row": "{ result[0] }" } },
+      "output": "{ f'{result.name}: {result.total}' }"
+    }
+  }
+}
 </x-code>
 
 <h2>Rules</h2>

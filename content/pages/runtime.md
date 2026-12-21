@@ -16,7 +16,7 @@ An agent must be validated before it can be published. Validation has two parts:
 - **Code written by an LLM is never run.** An LLM acts only through tool calls. It chooses among the functions that the agent provides and supplies their arguments. See Executing code from an LLM.
 - **Python is limited to an allowlist.** The allowlist takes the place of Python's built-ins. A function, class or module is available to an agent only when the allowlist names it. An agent that uses any other name is refused.
 - **Systems are named in profiles.** An agent reaches an API, a database, an MCP server or an LLM only through a profile. Every profile that an agent names must exist. The hosts an agent can reach are the ones set in the profiles.
-- **Credentials stay in the vault.** A definition shows which secrets an agent uses, never their values. Every secret that an agent names must exist. The agent server reads each secret from the secret vault at run time. Developers reach a secret through a profile; reading a secret directly in an agent needs a development lead.
+- **Credentials stay in the vault.** A definition shows which secrets an agent uses, never their values. Every secret that an agent names must exist. The agent server reads each secret from the secret vault at run time. An agent reaches a secret through a profile, or reads it directly.
 
 ### Run with a validation request
 
@@ -25,7 +25,7 @@ An agent must be validated before it can be published. Validation has two parts:
 
 ## At run time
 
-- **Time.** A run that passes its time limit is stopped, and a call in progress is canceled. The user reads: "This request took longer than this agent's time limit allows."
+- **Time.** A run that passes its time limit is stopped, and a call in progress is canceled. By default the user reads: "This request took longer than this agent's time limit allows."
 - **LLM cost.** After every LLM call, the agent server adds the cost of the call to the run's total. When the total passes the limit, the run stops and the user is told why.
 - **Loops and database rows.** Account-wide runtime limits cap how many times a loop may iterate and how many rows a database call may return. A run that passes either one fails.
 - **Connections.** Every LLM call and every `api` command goes through a connection pool that development leads size.
@@ -36,13 +36,13 @@ The time limit and the LLM cost limit cannot be caught or bypassed by the agent'
 
 ## Who sets the controls
 
-- **Developers** set each agent's groups and its time and cost limits.
-- **Development leads** edit the guardrails (allowlist, system variables, compile rules, runtime limits) and the profiles, size the connection pools, and manage secrets, encryption and hooks.
-- **Administrators** manage users, groups and sign-in.
+- **Developers** set each agent's groups and its time and cost limits, and edit the profiles.
+- **Development leads** edit the guardrails (allowlist, system variables, compile rules, runtime limits), size the connection pools, and manage secrets, encryption and hooks.
+- **Administrators** manage users, groups and sign-in, and rotate the encryption key that Tactet manages.
 - **Hooks** are the organization's own code. They run around agent runs, publishing and deletion, before and after LLM calls, before API calls, and when reading secrets and encryption keys.
 - **Users** run agents. Groups decide which agents each user can find and run: an agent is open to everyone, or only to the groups set for it.
 
-Every control has a version, so two people cannot silently overwrite each other. Every change is recorded in the audit log and applies to every agent run that starts after it, on every agent server. Every run is recorded with the user who made the request.
+Every control has a version, so two people cannot silently overwrite each other. Every change is recorded in the audit log and applies to every agent run that starts after it, on every agent server. A change to the hooks or to an agent server's own settings applies when the agent servers restart. Every run is recorded with the user who made the request.
 
 ## What leaves the agent server
 

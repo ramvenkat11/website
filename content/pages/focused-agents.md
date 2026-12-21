@@ -42,7 +42,7 @@ Search matches the request to the description
 
 **Search finds the agent.** The request and the description are both plain language, so [search] can match them.
 
-**Questions come during the run.** An agent can pause with `ask`, most often for approval before a critical action.
+**Questions come during the run.** An agent can pause with `ask`, both for missing inputs and for approval before a critical action.
 
 
 ## Why focused agents
@@ -155,13 +155,12 @@ An agent harness with the Tactet skill runs an agent for each part and combines 
 
 ## Where to read more
 
-- [Focused agents vs skills]: why not just use skills.
 - [Focused agents] in the docs: the full definition.
 - [Why Tactet]: when another tool fits better.
 - [Build with AI demo]: write a focused agent.
 
 
-> NOTE, NOT ON THE PAGE. Links: allowlist -> docs/runtime/allowlist.html; Focused agents vs skills -> harness.html; Search -> search.html; Controlled runtime -> runtime.html; Reports -> docs/reports/index.html; Agent development -> development.html; Conversation -> conversation.html; REST API -> docs/rest-api/overview.html; Tactet agents -> docs/introduction/tactet-agents.html; Why Tactet -> why.html; Build with AI demo -> demo-build.html.
+> NOTE, NOT ON THE PAGE. Links: allowlist -> docs/runtime/allowlist.html; Search -> search.html; Controlled runtime -> runtime.html; Reports -> docs/reports/index.html; Agent development -> development.html; Conversation -> conversation.html; REST API -> docs/rest-api/overview.html; Tactet agents -> docs/introduction/tactet-agents.html; Why Tactet -> why.html; Build with AI demo -> demo-build.html.
 
 > NOTE, NOT ON THE PAGE. Whose words. The sections "What counts as one task", "Why focused agents" and "Requests with several parts" follow the docs page Tactet agents. The lead sentence is Ram's (2026-12-12). Claude's drafts, for Ram to rewrite: every short line, card and figure label on the page.
 

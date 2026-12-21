@@ -13,11 +13,17 @@
 <h2>When state is saved</h2>
 <p>State is saved when a run ends successfully (with <code>end</code>, with <code>return</code> from <code>main</code>, or when <code>main</code> runs its last command) or when it pauses on an <code>ask</code>. It is not saved when the run fails, errors, times out or is stopped, so a follow-up sees the state as it was before the failed run.</p>
 
+<h2>A request or an answer</h2>
+<p>While a conversation waits for answers to an <code>ask</code>, the next call is either a new request or the answers. A call whose <code>inputs</code> hold a <code>request</code> that is not empty starts a new turn, and any answers sent with it are ignored. A call without a request carries the answers to the question that is waiting. See <a href="../rest-api/running-agents.html#a-new-request-instead-of-an-answer">A new request instead of an answer</a>.</p>
+
+<h2>One run at a time</h2>
+<p>When two agents run at the same time in one conversation, only the run that finishes first is saved. The other run fails when it saves its state, with the result code <code>conversationChanged</code>. See <a href="../rest-api/running-agents.html#one-run-at-a-time">One run at a time in a conversation</a>.</p>
+
 <h2>Encryption</h2>
 <p>State is encrypted before it leaves the agent server, and the cloud service never decrypts it. By default Tactet manages the key for your account. A development lead can turn on end-to-end encryption, which keeps the key in your organization. See <a href="../security/encryption.html">Encryption</a> and <a href="../security/end-to-end-encryption.html">End-to-end encryption</a>. For an organization that must keep conversation data in its own environment, a dedicated cloud service will be offered in the future.</p>
 
 <h2>Size limit</h2>
-<p>The encrypted state travels to the cloud service in the request that records the run, and every request to the cloud service is limited to 3 MB. Encryption makes the state a third larger, so the state of a conversation can be up to about 2.2 MB. A larger state is refused, and the user sees &ldquo;This conversation could not be saved. Please try again.&rdquo;</p>
+<p>The encrypted state travels to the cloud service in the request that records the run, and every request to the cloud service is limited to 3 MB. Encryption makes the state a third larger, so the state of a conversation can be up to about 2.2 MB. A larger state is refused, and the user sees, by default, &ldquo;This conversation could not be saved. Please try again.&rdquo;</p>
 
 <h2>Retention</h2>
 <p>A conversation is deleted when it has not been used for the retention period that <a href="../support-licensing/account-limits.html">Account limits</a> gives, counted from the last time an agent ran in the conversation or the conversation was read, whichever is later. A user can pin a conversation to keep it, and can delete a conversation at any time.</p>

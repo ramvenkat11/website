@@ -24,7 +24,8 @@
 <tr><td>MCP servers</td><td>25</td><td>The <a href="../profiles/mcp-servers.html">MCP server</a> profiles that the account can save.</td></tr>
 <tr><td>API profiles</td><td>100</td><td>The <a href="../profiles/api-profiles.html">API profiles</a> that the account can save.</td></tr>
 <tr><td>Database profiles</td><td>100</td><td>The <a href="../profiles/db-profiles.html">database profiles</a> that the account can save.</td></tr>
-<tr><td>Groups per user</td><td>200</td><td>The <a href="../access-control/groups.html">groups</a> that one user or service account can be in.</td></tr>
+<tr><td>Groups per account</td><td>2,000</td><td>The <a href="../access-control/groups.html">groups</a> that one account can have.</td></tr>
+<tr><td>Groups per user</td><td>200</td><td>The groups that one user or service account can be in.</td></tr>
 <tr><td>Groups per agent</td><td>10</td><td>The groups that one agent can be in. An agent can also be open to everyone.</td></tr>
 <tr><td>Group name length</td><td>256&nbsp;characters</td><td>The longest that a group name can be.</td></tr>
 <tr><td>Prompts per agent</td><td>10</td><td>The <a href="../agent-definition/prompts.html">prompts</a> that one agent can have.</td></tr>
@@ -51,32 +52,19 @@
 <tr><td>Agent indexing</td><td>30</td><td>30</td><td>Agents indexed so that search can find them.</td></tr>
 <tr><td>Searches</td><td>300</td><td>300</td><td>Searches for an agent.</td></tr>
 <tr><td>AI assistance</td><td>100</td><td>100</td><td>Prompts to <a href="../development/build-with-ai.html">Build with AI</a>, questions <a href="asking-the-docs.html">asked of the docs</a>, and agent descriptions submitted for search.</td></tr>
-<tr><td>Conversation state</td><td>600</td><td>600</td><td>Saving and restoring a conversation. A run usually does both, so this allowance is twice the allowance for agent runs.</td></tr>
 <tr><td>Memory lookups</td><td>300</td><td>300</td><td>Lookups of long-term memory, at most one for each run.</td></tr>
 <tr><td>Reports</td><td>200</td><td>1,000</td><td>Requests for a report.</td></tr>
 <tr><td>Everything else</td><td>10,000</td><td>10,000</td><td>All other calls, including every call that the UI makes.</td></tr>
 </tbody></table></div>
-<p>The last four allowances exist to stop a runaway script. They follow from the first four, so normal use does not reach them.</p>
+<p>The last three allowances exist to stop a runaway script. They follow from the first four, so normal use does not reach them.</p>
 <p>At the limit:</p>
 <ul>
   <li><strong>Free.</strong> The account is stopped at its allowance until the next month.</li>
   <li><strong>Paid.</strong> Use beyond the allowance is charged as overage. The account is stopped at twice its allowance, so a runaway script cannot run up an unlimited bill.</li>
 </ul>
 
-<h2>Agent run limits</h2>
-<p>A new draft starts with these defaults, and a developer can change them for each agent. See <a href="../runtime/time-and-cost-bounds.html">Time and cost limits</a>.</p>
-<div class="tablewrap"><table class="fields">
-<thead><tr><th>Limit</th><th>Default</th><th>What it means</th></tr></thead>
-<tbody>
-<tr><td>Time limit</td><td>60&nbsp;seconds</td><td>How long one run of an agent may take.</td></tr>
-<tr><td>LLM cost limit</td><td>$1.00</td><td>How much one run of an agent may spend on LLM calls.</td></tr>
-</tbody></table></div>
-
 <h2>Search requests</h2>
-<p>A search request can be up to 10,000 characters, and all of it is kept. Search uses the first 1,000 characters to find the agent.</p>
+<p>A search request can be up to 10,000 characters, and all of it is kept. Search uses the first 200 characters to find the agent.</p>
 
 <h2>When a change takes effect</h2>
-<ul>
-  <li>A change to a limit reaches every agent server within 15 minutes.</li>
-  <li>A change of plan takes effect within 5 minutes. So does a suspension, when it is applied or lifted.</li>
-</ul>
+<p>A change of plan takes effect within 5 minutes. So does a suspension, when it is applied or lifted.</p>

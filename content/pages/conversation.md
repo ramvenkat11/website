@@ -49,7 +49,7 @@ A follow-up in a conversation is searched like a new request. If it belongs to a
 
 The Tactet UI is a reference implementation. Developers and administrators work in it: it is where agents are built, tested and published, and where the account is run. For end users, build a UI of your own, shaped to how your organization uses its agents and carrying your own brand. An AI coding assistant can write it from the agent server’s API; see Build your own UI. Users who reach agents from a chat app or an agent harness need no new UI: each user creates an integration token in the Tactet UI and gives it to the bot or the harness. You can still build a UI for them.
 
-The client always decides which agent runs next. An agent cannot run another agent. A request with several parts is coordinated from outside: an agent harness with the Tactet skill splits the request, sends each part through search and execAgent in the same conversation, and combines the results into one answer. See Agents building on each other.
+The client always decides which agent runs next. An agent cannot run another agent. A request with several parts is coordinated from outside: an agent harness with the Tactet skill splits the request, sends each part through search and execAgent, and combines the results into one answer. Parts that build on each other run in order in the same conversation. Parts that do not depend on each other run in parallel, each in a conversation of its own. See Agents building on each other.
 
 Live demo
 

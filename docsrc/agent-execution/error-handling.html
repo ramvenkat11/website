@@ -3,7 +3,7 @@
 <h2>Where errors come from</h2>
 <ul>
   <li><strong>Expressions.</strong> A name that is not set, a missing dict key, an index out of range, a wrong type. The message names the command's path and the Python error: <code>Could not evaluate the Python expression at main.commands.var: 'phone'</code>. A field that evaluates to the wrong type is refused the same way: <code>The expression at prompts.chat.system is expected to evaluate to str but it evaluated to int.</code></li>
-  <li><strong><code>api</code>.</strong> A path, header or query parameter the API profile does not allow, a timeout, or a connection failure. The command does not check the HTTP status code: a 404 or a 500 is a result for the next command to test.</li>
+  <li><strong><code>api</code>.</strong> A path, header or query parameter the API profile does not allow, a timeout, or a connection failure. The command does not check the HTTP status code. A response with status 404 or 500 is a result like any other: the response body, or the status code as a number when the body is empty.</li>
   <li><strong><code>db</code>.</strong> An unknown profile, a timeout, a connection or SQL error, or more rows than the account's row limit.</li>
   <li><strong><code>llm</code>.</strong> A vendor error that survives the retries, a request that cannot be built, more tools than the profile allows, or an answer of the wrong shape for structured output.</li>
   <li><strong><code>ask</code>.</strong> A failure of the LLM call that an <code>ask</code> with a profile makes to read values from the request.</li>
@@ -17,6 +17,7 @@
 <h2>onError on a command</h2>
 <p><code>api</code>, <code>db</code>, <code>llm</code> and <code>ask</code> accept an <code>onError</code> block. When the command raises, <code>exc</code> is set to the exception, the block's commands run, and the function continues with the command after the failed one. The failed command produced no result, so the block sets a variable the rest of the function can rely on:</p>
 <x-code lang="jsonc">
+"var": { "city": "{ sys.request }" },
 "api": {
   "profile": "weather",
   "path": "{ f'/forecast/{city}' }",
@@ -74,7 +75,7 @@
 <p>When a branch of a <a href="../commands/parallel.html"><code>parallel</code></a> command fails, the command fails with that error, and the function's <code>onError</code> can handle it. When several branches fail, their messages are combined into one. A stop, an LLM cost limit or an <code>ask</code> in any branch takes precedence over the failures of the others, which the trace still records.</p>
 
 <h2>What the user sees</h2>
-<p>An error that nothing handled ends the run with the result code <code>errorInAgent</code>. The user reads <em>This agent could not complete your request. The problem has been reported to its developer.</em> When a call to an API, a database, an MCP server or an LLM failed, the user reads <em>The agent could not reach a service it needs. Please try again in a moment.</em> A <code>fail</code> shows its own message. A run past the time limit or the LLM cost limit says which limit it reached. A development lead can replace these texts; see <a href="../system-management/agent-servers.html#messages-to-users">Messages to users</a>.</p>
+<p>An error that nothing handled ends the run with the result code <code>errorInAgent</code>. A Python exception that the agent server did not expect, raised inside a command, ends the run with the result code <code>unexpected</code>. By default the user reads <em>This agent could not complete your request. The problem has been reported to its developer.</em> When a call to an API, a database, an MCP server or an LLM failed, the user reads <em>The agent could not reach a service it needs. Please try again in a moment.</em> A <code>fail</code> shows its own message. A run past the time limit or the LLM cost limit says which limit it reached. A development lead can replace these texts; see <a href="../system-management/agent-servers.html#messages-to-users">Messages to users</a>.</p>
 <p>The conversation state is not saved after a failed run. A follow-up in the same conversation sees the variables, prompts and output as they were before the run.</p>
 
 <h2>Where to look</h2>

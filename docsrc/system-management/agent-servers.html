@@ -48,16 +48,18 @@
   "apiTimeoutSeconds": 90,
   "toastDurationSeconds": 10,
   "search": {
-    "tag": ""
+    "tag": "",
+    "confirmRun": false
   }
 }
 </x-code>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Key</th><th>Meaning</th><th>Default</th></tr></thead>
 <tbody>
-<tr><td><code>apiTimeoutSeconds</code></td><td>Timeout, in seconds, for REST calls from the UI. Keep it well above 30: submitting a description indexes the agent, which takes 15 to 30 seconds.</td><td><code>90</code></td></tr>
+<tr><td><code>apiTimeoutSeconds</code></td><td>Timeout, in seconds, for REST calls from the UI. Keep it well above 60: submitting a description indexes the agent, which can take a minute or more.</td><td><code>90</code></td></tr>
 <tr><td><code>toastDurationSeconds</code></td><td>How long a notification stays visible in the UI, in seconds.</td><td><code>10</code></td></tr>
 <tr><td><code>search.tag</code></td><td>The <a href="../search/tags.html">tag</a> the UI sends with every search, follow-ups included. Empty searches every tag.</td><td><code>""</code></td></tr>
+<tr><td><code>search.confirmRun</code></td><td>When true, the UI names the agent that search returned and runs it only after the user confirms.</td><td><code>false</code></td></tr>
 </tbody></table></div>
 
 <h2>Messages to users</h2>

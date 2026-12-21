@@ -628,8 +628,8 @@ def _conversation_state():
 @figure("roles")
 def _roles():
     f = Fig("roles", 266, "Five roles; each includes the ones below it")
-    roles = [("User", "search, converse, own profile", "soft"), ("Developer", "+ agents, agent reports, read configuration", "card"),
-             ("Development lead", "+ profiles, system settings, secrets in agents", "card"),
+    roles = [("User", "search, converse, own profile", "soft"), ("Developer", "+ agents, profiles, agent reports, read settings", "card"),
+             ("Development lead", "+ system settings", "card"),
              ("Administrator", "+ users, groups, sign-in, license, usage report", "dark"), ("Account owner", "+ owner role, billing", "accent")]
     for i, (a, b, k) in enumerate(roles):
         w = 380 + i * 75

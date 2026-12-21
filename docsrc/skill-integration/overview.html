@@ -9,8 +9,8 @@
 <tbody>
 <tr><td>Where a workflow lives</td><td>In instructions Claude interprets on each run</td><td>In a fixed, validated, versioned agent that runs on your server</td></tr>
 <tr><td>What enters Claude's context</td><td>The instructions, every step Claude writes, every intermediate result</td><td>The skill's instructions, the name and title of the matching agent, each agent's output</td></tr>
-<tr><td>Model tokens per run</td><td>Finding the skill, loading it, and a model call for each step Claude writes</td><td>One skill and two calls by Claude, plus the agent's <code>llm</code> steps; search and other commands cost none</td></tr>
-<tr><td>What the model work costs</td><td>Claude usage for every step</td><td>Claude usage for the two calls; each <code>llm</code> step at the price of its model, or no per-token charge on a model you host</td></tr>
+<tr><td>Model tokens per run</td><td>Finding the skill, loading it, and a model call for each step Claude writes</td><td>One skill and its calls to <code>search</code> and <code>execAgent</code> by Claude, plus the agent's <code>llm</code> steps; search and other commands cost none</td></tr>
+<tr><td>What the model work costs</td><td>Claude usage for every step</td><td>Claude usage for the skill's calls; each <code>llm</code> step at the price of its model, or no per-token charge on a model you host</td></tr>
 <tr><td>When the harness's model changes</td><td>Each skill is due for a retest</td><td>One skill is due for a retest</td></tr>
 <tr><td>Models a step can use</td><td>Claude models</td><td>Any vendor's, or one you host with Ollama, vLLM or SGLang, chosen per step in a profile</td></tr>
 <tr><td>What a laptop holds</td><td>A route and a credential for each system, or for the MCP server in front of it</td><td>One revocable token for the agent server</td></tr>
@@ -23,4 +23,4 @@
 <h2>What stays with Claude</h2>
 <p>The agent harness keeps the agentic loop. It <a href="finding-and-running-an-agent.html">splits a request into parts</a>, sends each through <code>search</code> and <code>execAgent</code>, decides the order and the conditions from the results, and composes one answer.</p>
 <p>A support engineer types: <em>Has order 48812 shipped? If not, open a ticket with the warehouse.</em> Claude runs the order-lookup agent, reads "not shipped", then finds and runs the warehouse-ticket agent in the same conversation. Tactet did each step inside the organization. Claude decided the order and the condition.</p>
-<p>Claude also keeps everything it does without Tactet: files, code, and requests nobody has built an agent for. When nothing fits, search returns no agent instead of guessing. Claude rephrases the request and searches again, up to six searches for one request, and then answers as it normally would.</p>
+<p>Claude also keeps everything it does without Tactet: files, code, and requests nobody has built an agent for. When nothing fits, search returns no agent instead of guessing. Claude rephrases the request and searches again, up to three searches for one request, and then answers as it normally would.</p>

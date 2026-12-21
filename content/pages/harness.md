@@ -1,5 +1,7 @@
 # Focused agents vs skills
 
+> NOTE. Ram, 2026-12-21: the page html/harness.html was removed from the site, with its menu entry and every link to it. This file keeps its points.
+
 A business workflow reads or changes one or more enterprise systems and takes an action that a user understands: check an order, open a ticket, approve an expense. An agent harness, such as Claude Code, can carry out these workflows for a user. The usual way to give a harness a workflow is to write a skill or a subagent for it.
 
 Tactet uses focused agents instead. Each workflow is an agent that runs on the organization’s agent server, and one skill, the Tactet skill, connects the harness to every published agent. It works in any harness that supports the Agent Skills standard. This page compares the two ways.
@@ -90,7 +92,7 @@ For example: a Tactet agent returns inventory data as a CSV, and a local skill l
 
 ## How the Tactet skill works
 
-The Tactet skill makes two calls on the organization’s agent server. search takes the user’s request and returns the matching agent. execAgent runs that agent and returns its output. When no agent comes back, or its title does not fit the request, the harness rephrases the request and searches again, up to six times. If there is still no match, the harness says so and answers as it normally would.
+The Tactet skill makes two calls on the organization’s agent server. search takes the user’s request and returns the matching agent. execAgent runs that agent and returns its output. When no agent comes back, the harness rephrases the request and searches again, up to three searches for one request. If there is still no match, the harness says so and answers as it normally would.
 
 Each user signs in with their own integration token, so every run appears under that user’s name.
 

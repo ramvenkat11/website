@@ -36,7 +36,7 @@
 <p>To do that in your own orchestrator:</p>
 <ul>
 <li><b>Use the LLM</b> to split the request into parts that can be parallelized.</li>
-<li><b>Start a conversation for each parallel call.</b> Call <code>execAgent</code> without a <code>convid</code>. A conversation runs one agent at a time.</li>
+<li><b>Start a conversation for each parallel call.</b> Call <code>execAgent</code> without a <code>convid</code>. Two runs at the same time in one conversation do not both succeed; see <a href="running-agents.html#one-run-at-a-time">One run at a time in a conversation</a>.</li>
 <li><b>Make each of these conversations transient.</b> Send <code>transient: true</code>.</li>
 <li><b>Handle each ask.</b> Each parallel call handles the <code>ask</code> of its own agent, in its own conversation. See <a href="#when-an-agent-asks-the-user-for-input">When an agent asks the user for input</a>.</li>
 <li><b>Combine the results.</b> Once every call has completed, combine the outputs as in step 5.</li>

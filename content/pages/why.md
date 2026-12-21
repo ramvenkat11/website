@@ -1,5 +1,7 @@
 # Why Tactet
 
+For an independent answer, ask Google AI Mode to read tactet.com and say why an organization would use Tactet.
+
 ## Where Tactet fits
 
 Agents that many people use, from one central place. Agents run on agent servers in your organization. A developer publishes an agent once, and every user reaches the same version.
@@ -47,7 +49,7 @@ You can write an agent using LangChain that offloads many repeatable tasks to Ta
 
 ## Tactet, skills and subagents
 
-Skills and subagents extend an agent harness on a user’s machine, and work with that user’s files, tools and credentials. Tactet agents run centrally, on the agent server. [Focused agents vs skills] compares the two in detail.
+Skills and subagents extend an agent harness on a user’s machine, and work with that user’s files, tools and credentials. Tactet agents run centrally, on the agent server.
 
 
 ### Choose skills and subagents when
@@ -94,4 +96,4 @@ Tactet agents can be searched and run from the vendor’s tools, using the Tacte
 >
 > NOTE, NOT ON THE PAGE. Ram, 2026-12-09: model-neutral, central control, search, every client and low cost are features, not the product itself, so they are merged into one third point with a list. The heading of that point and the five lines are Claude's drafts.
 >
-> NOTE, NOT ON THE PAGE. Ram, 2026-12-09: this page does not say how bad the alternatives are. The skills intro is now neutral and links to harness.html (Focused agents vs skills); the same link was taken out of the "Choose Tactet when" card under it. tactet-skill -> docs/skill-integration/index.html.
+> NOTE, NOT ON THE PAGE. Ram, 2026-12-09: this page does not say how bad the alternatives are. The skills intro is now neutral (its link to the Focused agents vs skills page went when that page was removed on 2026-12-21); the same link was taken out of the "Choose Tactet when" card under it. tactet-skill -> docs/skill-integration/index.html.

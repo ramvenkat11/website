@@ -35,7 +35,7 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 <p><code>success</code> and <code>ask</code> are the two normal endings. A run that started and failed is recorded in the <a href="../reports/errors.html">Agent errors report</a>. A call that is refused before the run starts, such as one that ends with <code>unknownConversation</code>, is returned to the caller and is not recorded. A client receives <code>unknownConversation</code> when the conversation is unknown or has expired, and when <a href="#answers-that-are-refused">answers are refused</a>. The message says which.</p>
 
 <h2>Answering an ask</h2>
-<p>When <code>resultCode</code> is <code>ask</code>, the agent has paused. <code>askInput</code> is a dictionary of <em>blocks</em>. A block is one form: a <code>message</code> to show and <code>inputs</code>, the list of inputs to collect. Each input has a <code>name</code>, a <code>type</code>, a label, a description, the options, a default, whether it is hidden, and whether it is required. The types are <code>str</code>, <code>password</code>, <code>text</code>, <code>chooseOne</code> and <code>chooseMany</code>.</p>
+<p>When <code>resultCode</code> is <code>ask</code>, the agent has paused. <code>askInput</code> is a dictionary of <em>blocks</em>. A block is one form: a <code>message</code> to show and <code>inputs</code>, the list of inputs to collect. Each input has a <code>name</code>, a <code>type</code>, a label, a description, the options, a default, and whether it is required. The types are <code>str</code>, <code>password</code>, <code>text</code>, <code>chooseOne</code> and <code>chooseMany</code>.</p>
 <p>An agent that asked outside a <code>parallel</code> command sends one block, under the key <code>ask_</code>. An agent whose <code>parallel</code> branches asked sends one block per branch, keyed by the branch's name in the command, such as <code>askme</code> and <code>askme.2</code>. A branch that ran a <code>parallel</code> command of its own nests its blocks under its key. A block is distinguished from a nested group by its <code>inputs</code> value, which is a list.</p>
 <x-code lang="json" title="An ask outside a parallel command">
 { "success": true, "convid": "7mMA1nl1QmwwGw1teIQe3r", "agentName": "travel_booking",
@@ -45,9 +45,9 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
       "message": "A few details to book the trip:",
       "inputs": [
         { "name": "departure", "type": "str", "label": "Departure city", "description": "",
-          "options": [], "default": null, "hidden": false, "required": true },
+          "options": [], "default": null, "required": true },
         { "name": "seat", "type": "chooseOne", "label": "Seat", "description": "",
-          "options": ["aisle", "window"], "default": "aisle", "hidden": false, "required": true } ] } } }
+          "options": ["aisle", "window"], "default": "aisle", "required": true } ] } } }
 </x-code>
 <p>Collect the answers. Then call <code>execAgent</code> again with the same <code>agentName</code> and <code>convid</code>, and the answers as <code>inputs</code> under the same keys: one dictionary of input name to answer per block. The agent resumes at the <code>ask</code> command, or at every paused branch when the blocks came from a <code>parallel</code> command. Answers sent without their block key are not applied, and the same ask is returned again. An empty answer to a required input also brings the ask back, with the inputs that still have no value. The pause survives any delay while the conversation lasts: the answers may arrive the next day, from another client.</p>
 <x-code lang="bash">
@@ -56,7 +56,7 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
     -d '{"agentName": "travel_booking", "convid": "'$CONVID'",
          "inputs": {"ask_": {"departure": "Boston", "seat": "aisle"}}}'
 </x-code>
-<p>Two blocks from a <code>parallel</code> command can be answered together or one at a time: the agent asks again for the blocks it did not receive, and keeps the answers it did. A hidden input is sent back unchanged, inside its block.</p>
+<p>Two blocks from a <code>parallel</code> command can be answered together or one at a time: the agent asks again for the blocks it did not receive, and keeps the answers it did.</p>
 <x-code lang="json" title="Answering two branches at once">
 { "agentName": "city_lookup", "convid": "55Di6Y8xy3KKozbwDsUOAc",
   "inputs": { "askme": { "city": "Paris" }, "askme.2": { "city": "Oslo" } } }
@@ -72,13 +72,13 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 <p>Leaving a question unanswered is not an error. The run that asked stays in the history and in reports with the result code <code>ask</code>.</p>
 
 <h3>Answers that are refused</h3>
-<p>Answers are refused with the result code <code>unknownConversation</code>. The message is "There is no question waiting for an answer in this conversation." when:</p>
+<p>Answers are refused with the result code <code>unknownConversation</code>. The default message is "There is no question waiting for an answer in this conversation." when:</p>
 <ul>
   <li>the conversation is not waiting for answers, for example because a later request succeeded;</li>
   <li>the answers name a different agent than the one that asked;</li>
   <li>the call has no <code>convid</code>.</li>
 </ul>
-<p>Answers sent after the agent that asked was published again are refused with the message "This agent has been updated since it asked its questions, so the answers cannot be used. Please start a new conversation."</p>
+<p>Answers sent after the agent that asked was published again are refused with the default message "This agent has been updated since it asked its questions, so the answers cannot be used. Please start a new conversation."</p>
 
 <h2>Continuing a conversation</h2>
 <p>A call with a <code>convid</code> restores the conversation's state before the agent runs: agent and conversation variables and the message history. The agent named in the call does not need to be the one that ran before; a conversation moves from one agent to another, as it does after a follow-up search. A conversation expires when it has not been used for the retention period, unless the user pinned it. See <a href="../support-licensing/account-limits.html">Account limits</a>.</p>
@@ -92,9 +92,12 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 </ul>
 <p>An orchestrator that runs agents in parallel does two things:</p>
 <ul>
-<li>It starts a new conversation for each parallel call by leaving out <code>convid</code>. A conversation runs one agent at a time.</li>
+<li>It starts a new conversation for each parallel call by leaving out <code>convid</code>. See <a href="#one-run-at-a-time">One run at a time in a conversation</a>.</li>
 <li>It handles an agent that pauses on <code>ask</code>. The response carries the questions and the <code>convid</code>. The orchestrator answers the questions on that conversation, or drops that branch. See <a href="#answering-an-ask">Answering an ask</a>.</li>
 </ul>
+
+<h2 id="one-run-at-a-time">One run at a time in a conversation</h2>
+<p>Run one agent at a time in a conversation. The agent server does not refuse a second run that starts while another run is in progress in the same conversation, but only the run that finishes first is saved. The other run completes, so its effects on outside systems happen. It then fails when it saves the conversation's state, with the result code <code>conversationChanged</code>: its state and memories are not saved, and it returns no output. The user reads <em>This conversation changed while the agent was running, so its result was not saved. Please try again.</em> Start a new conversation for each run that must happen at the same time as another.</p>
 
 <h2>Validating a draft</h2>
 <p><code>POST /api/dev/validateDraftStream</code> runs a developer's draft against its validation request, with tracing on. The request names the <code>draftid</code> and takes the same <code>inputs</code> and <code>stream</code> fields. The response adds <code>validationSuccess</code>, <code>validationErrors</code> and <code>runtimeError</code> to the fields above. The UI's validation view is this call with <code>stream: true</code>. An ask during validation arrives as the same blocks, and a call with <code>followup: true</code> and the answers in <code>inputs</code> continues the run.</p>

@@ -49,7 +49,7 @@ A common workflow is to run the user request as several parts in parallel. An ag
 To do that in your own orchestrator:
 
 - **Use the LLM** to split the request into parts that can be parallelized.
-- **Start a conversation for each parallel call.** Call `execAgent` without a `convid`. A conversation runs one agent at a time.
+- **Start a conversation for each parallel call.** Call `execAgent` without a `convid`. Two runs at the same time in one conversation do not both succeed; see One run at a time in a conversation.
 - **Make each of these conversations transient.** Send `transient: true`.
 - **Handle each ask.** Each parallel call handles the `ask` of its own agent, in its own conversation. See When an agent asks the user for input.
 - **Combine the results.** Once every call has completed, combine the outputs as in step 5.

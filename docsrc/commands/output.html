@@ -1,4 +1,4 @@
-<p class="lead">Appends to the agent's output. Output is streamed to the user as the agent writes it. An agent that runs to answer a request should write output; without it the user sees <em>Agent executed successfully without an output.</em></p>
+<p class="lead">Appends to the agent's output. Output is streamed to the user as the agent writes it. An agent that runs to answer a request should write output; without it the user sees, by default, <em>Agent executed successfully without an output.</em></p>
 
 <h2>Value</h2>
 <!--fields:command:output-->
@@ -17,10 +17,13 @@
 
 <h2>Example</h2>
 <x-code lang="jsonc">
+"db": { "profile": "orders", "sql": "select id, total from orders where status = 'open'" },
+"var": { "orders": "{ result }" },
 "output": "{ f'Found **{len(orders)}** open orders.' }",
+"api": { "profile": "charts", "path": "/open-orders/base64" },
 "output.chart": {
   "contentType": "image",
-  "data": "{ chart }",
+  "data": "{ result }",
   "mimeType": "image/png"
 }
 </x-code>

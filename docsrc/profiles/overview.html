@@ -1,6 +1,6 @@
 <p class="lead">Agents reach enterprise systems and LLMs through profiles. A profile is a named connection to one system: a REST API, a database, an MCP server or an LLM. Commands in an agent name the profile, and the profile holds the details.</p>
 
-<p>An <code>llm</code> command says <code>"profile": "openai_mini"</code>, and the LLM profile of that name holds the URL, the headers, the model and the prices. Development leads edit profiles in the UI, developers read them, and a saved profile reaches every agent server before its next run.</p>
+<p>An <code>llm</code> command says <code>"profile": "openai_mini"</code>, and the LLM profile of that name holds the URL, the headers, the model and the prices. Developers edit profiles in the UI, and a saved profile reaches every agent server before its next run.</p>
 
 <h2>The four kinds</h2>
 <div class="tablewrap"><table class="fields">
@@ -36,7 +36,7 @@
 <thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><code>/api/admin/getAgentConfigPart</code></td><td>Developers and above</td><td>Returns every profile of one kind with its groups, its <code>configVersion</code> and the agents that use it.</td></tr>
-<tr><td><code>/api/admin/upsertAgentConfigPart</code></td><td>Development leads and above</td><td>Adds or updates one profile, and optionally sets its groups.</td></tr>
-<tr><td><code>/api/admin/deleteAgentConfigPart</code></td><td>Development leads and above</td><td>Deletes one profile that no agent uses.</td></tr>
+<tr><td><code>/api/admin/upsertAgentConfigPart</code></td><td>Developers and above</td><td>Adds or updates one profile, and optionally sets its groups.</td></tr>
+<tr><td><code>/api/admin/deleteAgentConfigPart</code></td><td>Developers and above</td><td>Deletes one profile that no agent uses.</td></tr>
 <tr><td><code>/api/dev/getProfiles</code></td><td>Developers and above</td><td>Returns the name, note and groups of each profile, by kind, for writing agents. A profile that reads a secret this agent server cannot find is left out.</td></tr>
 </tbody></table></div>

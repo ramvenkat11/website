@@ -84,7 +84,7 @@ An agent names the systems it calls and the prompts it sends. The connection det
 
 [figure: A complete agent beside the three things it names]
 
-A profile is shared by every agent that names it. A secret is read from the vault by name, so its value appears in neither the profile nor the agent. Developers reach secrets through profiles; reading a secret directly in an agent needs a development lead. A prompt’s system and user text are written like any other string: plain text, or a Python expression that reads the agent’s variables.
+A profile is shared by every agent that names it. A secret is read from the vault by name, so its value appears in neither the profile nor the agent. An agent reaches a secret through a profile, or reads it directly. A prompt’s system and user text are written like any other string: plain text, or a Python expression that reads the agent’s variables.
 
 The agent runtime handles everything the agent does not specify: credentials, connections to enterprise systems, streaming, conversation state, pauses for a user’s answer, and the time and cost limits for every run.
 

@@ -4,8 +4,8 @@
 <!--figure:roles-->
 <ol>
   <li><strong>User</strong>: runs searches, converses with the agents that the user's <a href="groups.html">groups</a> allow, and manages a personal profile.</li>
-  <li><strong>Developer</strong>: creates, validates and publishes agents, and changes an agent's title, tag, run limits and groups; reads all configuration except the sign-in settings, which only administrators read and change; reads the Agent performance, Agent errors and LLM cost reports; sees and runs all published agents.</li>
-  <li><strong>Development lead</strong> (<code>devlead</code> in the API): everything a developer can do, plus changing configuration: the profiles (LLM, API, MCP and database), the guardrails (compile rules, allowlist, system variables, runtime limits) and the Operations pages (agent servers, connection pools, secrets and encryption, hooks). A development lead can also <a href="../security/secrets-in-agent-code.html">use a secret directly in an agent</a>.</li>
+  <li><strong>Developer</strong>: creates, validates and publishes agents, and changes an agent's title, tag, run limits and groups; creates, changes and deletes the profiles (LLM, API, MCP and database); reads all configuration except the sign-in settings, which only administrators read and change; reads the Agent performance, Agent errors and LLM cost reports; sees and runs all published agents.</li>
+  <li><strong>Development lead</strong> (<code>devlead</code> in the API): everything a developer can do, plus changing the system settings: the guardrails (compile rules, allowlist, system variables, runtime limits) and the Operations pages (agent servers, connection pools, secrets and encryption, hooks).</li>
   <li><strong>Administrator</strong>: everything a development lead can do, plus users and their roles, groups, service accounts, the sign-in settings on the Authentication page, license and encryption key rotation, freezing the account, and the User usage report.</li>
   <li><strong>Owner</strong>: everything an administrator can do, plus the account's name, deleting the account, invoices and starting the paid service.</li>
 </ol>
@@ -13,7 +13,7 @@
 <p>A program that calls the API on its own behalf is a <a href="service-accounts.html">service account</a>: a user with a key instead of a password, and with its own role, any except owner.</p>
 
 <h2>What a developer reads and a development lead changes</h2>
-<p>A developer can open and read every Profiles, Guardrails and Operations page; the fields are disabled. Saving or deleting a profile, or changing a system setting, needs a development lead or above; a developer who tries through the API is refused with "Must be a devlead or admin to perform this action." The sign-in settings need an administrator.</p>
+<p>A developer creates, changes and deletes profiles. A developer can also open and read every Guardrails and Operations page; the fields are disabled. Changing a system setting needs a development lead or above; a developer who tries through the API is refused with "Must be a devlead or admin to perform this action." The sign-in settings need an administrator.</p>
 
 <h2>Permissions</h2>
 <div class="tablewrap"><table class="fields nums">
@@ -23,10 +23,10 @@
 <tr><td>Create, validate, publish and describe agents</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
 <tr><td>Change an agent's groups</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
 <tr><td>View the Agent performance, Agent errors and LLM cost reports</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
-<tr><td>Read the profiles and system settings</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>Create, change and delete profiles</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>Read the system settings, other than sign-in</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
 <tr><td>See the account's list of groups</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td><td>✔</td></tr>
-<tr><td>Change the profiles and system settings, other than sign-in</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td></tr>
-<tr><td>Use a secret directly in an agent</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td></tr>
+<tr><td>Change the system settings, other than sign-in</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td><td>✔</td></tr>
 <tr><td>Create, rename and delete groups</td><td>✖</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td></tr>
 <tr><td>Manage users, their roles and their groups</td><td>✖</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td></tr>
 <tr><td>Change the sign-in settings</td><td>✖</td><td>✖</td><td>✖</td><td>✔</td><td>✔</td></tr>
@@ -37,7 +37,7 @@
 </tbody></table></div>
 
 <h2>Adding users</h2>
-<p>An administrator adds users by email address, up to 25 at a time, and can give the new users <a href="groups.html">groups</a>. Each new user receives an email saying they were added. The user then clicks <strong>New user / Forgot password</strong> on the sign-in dialog, enters that email address, receives a one-time code, and chooses a password. No password or code travels in the added-user email. If the account restricts email addresses to a domain, only addresses in that domain can be added.</p>
+<p>An administrator adds users by email address, up to 25 at a time, and can give the new users <a href="groups.html">groups</a>. Each new user receives an email saying they were added, unless the administrator chooses not to send it. Only an owner can add a user with the owner role. The user then clicks <strong>New user / Forgot password</strong> on the sign-in dialog, enters that email address, receives a one-time code, and chooses a password. No password or code travels in the added-user email. If the account restricts email addresses to a domain, only addresses in that domain can be added.</p>
 
 <h2>Removing users</h2>
 <p>A deleted user cannot sign in and cannot be restored. The user's name stays on everything the user published. Nobody can delete themselves, and only an owner can delete another owner.</p>
@@ -50,10 +50,10 @@
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>/api/admin/addUsers</code></td><td>Administrators and the owner</td><td>Adds up to 25 users with a role and, optionally, groups. When any address is rejected, nobody is added: the reply is HTTP 422, and the message gives one line per rejected address with the reason.</td></tr>
+<tr><td><code>/api/admin/addUsers</code></td><td>Administrators and the owner</td><td>Adds up to 25 users with a role and, optionally, groups. Set <code>sendEmail</code> to false to add them without the email. Adding an owner needs an owner. When any address is rejected, nobody is added: the reply is HTTP 422, and the message gives one line per rejected address with the reason.</td></tr>
 <tr><td><code>/api/admin/getUsers</code></td><td>Administrators and the owner</td><td>Returns the users, with the role and groups of each. Service accounts have their own list.</td></tr>
 <tr><td><code>/api/admin/getUser</code></td><td>Administrators and the owner</td><td>Returns one user.</td></tr>
-<tr><td><code>/api/admin/updateRole</code></td><td>Administrators and the owner</td><td>Changes a user's role. Granting the owner role, or changing an owner's role, needs an owner.</td></tr>
+<tr><td><code>/api/admin/updateRole</code></td><td>Administrators and the owner</td><td>Changes the role of 1 to 25 users. Granting the owner role, or changing an owner's role, needs an owner.</td></tr>
 <tr><td><code>/api/admin/updateUserGroups</code></td><td>Administrators and the owner</td><td>Replaces the groups of 1 to 25 users or service accounts.</td></tr>
 <tr><td><code>/api/admin/deleteUsers</code></td><td>Administrators and the owner</td><td>Deletes up to 25 users, all or none. Only an owner can delete another owner.</td></tr>
 <tr><td><code>/api/admin/freeze</code></td><td>Administrators and the owner</td><td>Freezes the account.</td></tr>

@@ -121,8 +121,7 @@ type Line =
   | { type: "progress"; value: string }
   | { type: "data"; value: ContentPartApi }
   | { type: "agent"; value: ExecAgentResponseModel }
-  | { type: "noop" }
-  | { type: "end" };
+  | { type: "noop" };
 
 async function run(body: ExecuteAgentModel, onLine: (line: Line) => void, signal: AbortSignal) {
   const res = await fetch(BASE + getExecAgentUrl(), {

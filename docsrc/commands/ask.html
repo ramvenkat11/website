@@ -8,7 +8,7 @@
 <!--fields:model:AskInputModel-->
 
 <h2>Taking values from the request</h2>
-<p>Name an LLM profile in <code>profile</code>. The command then makes one LLM call that reads the values of the inputs from the request, before it asks the user anything. Without <code>profile</code>, the command makes no LLM call and always asks the user.</p>
+<p>Name an LLM profile in <code>profile</code>. The command then makes one LLM call that reads the values of the inputs from the request, before it asks the user anything. Without <code>profile</code>, the command makes no LLM call and asks the user for every input, as long as at least one input is required.</p>
 
 <x-code lang="jsonc">
 "ask": {
@@ -43,7 +43,7 @@
   <li>For a <code>str</code> or <code>text</code> input: a text that is not empty.</li>
   <li>For a <code>chooseOne</code> input: a text that is one of the options.</li>
   <li>For a <code>chooseMany</code> input: a list that holds only options. One value outside the options drops the whole list.</li>
-  <li>A <code>password</code> input and a hidden input are never read from the text.</li>
+  <li>A <code>password</code> input is never read from the text.</li>
   <li>An input with a <code>default</code>, for which the LLM found nothing, takes its default.</li>
 </ul>
 <p>An input whose value is not kept counts as an input without a value.</p>
@@ -55,13 +55,13 @@
   <li>When the command pauses, the user is shown every input that still has no value, required or not. Inputs that already have a value are not shown.</li>
   <li>Values that were found or answered are kept across the pause. The LLM is not called again when the user answers.</li>
   <li>The command asks again by itself while a required input has no value, so an agent does not wrap an <code>ask</code> in a <code>while</code> command. An empty answer to a required input is not accepted: no answer, a text that is empty or only spaces, or an empty list.</li>
-  <li>An input that is not required and is left empty is not asked for again.</li>
+  <li>Only a required input makes the command ask again. An input that is not required never does, whether or not it has a value.</li>
   <li>A password answer is not kept across a pause. When the command asks again, the password input is shown again.</li>
 </ul>
 
 <h2>How a pause works</h2>
 <!--figure:ask-pause-->
-<p>The agent's position, every function, <code>while</code> loop and tool call in progress, is saved with the conversation. The run then ends with a result that tells the client what to ask. When the user answers, the agent resumes at the same position, and execution continues. Hidden inputs are sent back by the client without being shown. Variables set before the pause keep their values. When several branches of a <code>parallel</code> command ask, the run pauses once, with every branch's questions.</p>
+<p>The agent's position, every function, <code>while</code> loop and tool call in progress, is saved with the conversation. The run then ends with a result that tells the client what to ask. When the user answers, the agent resumes at the same position, and execution continues. Variables set before the pause keep their values. When several branches of a <code>parallel</code> command ask, the run pauses once, with every branch's questions.</p>
 
 <p>The user may send a new request instead of answering. The request runs as usual, with this agent or any other, in the same conversation. Once it runs successfully, the question is closed and the paused run is never resumed. A new request to the agent that asked starts the agent from the beginning. See <a href="../rest-api/running-agents.html#a-new-request-instead-of-an-answer">A new request instead of an answer</a>.</p>
 

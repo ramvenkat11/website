@@ -56,8 +56,6 @@ A focused agent does not call another agent. Work that spans several tasks is th
 - **In a conversation.** A user makes one request after another. Each request is matched to its own agent, and each agent builds on what earlier agents left in the conversation. See Agents building on each other.
 - **With an orchestrator.** An agent harness with the Tactet skill splits a request into parts, runs an agent for each part, and combines the results. A custom orchestrator can be built on the REST API.
 
-Focused agents vs skills compares focused agents with skills in an agent harness.
-
 > NOTE, NOT ON THE PAGE. Applied to docsrc/introduction/tactet-agents.html on 2026-12-02. Keep this file and the page in the same words.
 >
 > NOTE, NOT ON THE PAGE. Kept word for word from the current page: the opening paragraph, the "clear boundaries" paragraph, the "does not" list and the five examples. Everything else is new.

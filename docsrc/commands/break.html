@@ -5,8 +5,9 @@
 
 <h2>Example</h2>
 <x-code lang="jsonc">
+"db": { "profile": "hiring", "sql": "select name, score from candidates" },
 "for": {
-  "iter": "{ candidates }",
+  "iter": "{ result }",
   "loopVar": "cand",
   "do": {
     "var": { "match": "{ cand }" },

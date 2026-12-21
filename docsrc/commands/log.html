@@ -6,7 +6,8 @@
 
 <h2>Example</h2>
 <x-code lang="jsonc">
-"log": "{ f'Order {orderId} placed by {sys.userEmail}' }",
+"var": { "orderId": "{ sys.request }" },
+"log": "{ f'Order {orderId} placed' }",
 "log.audit": {
   "name": "audit",
   "level": "warning",

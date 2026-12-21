@@ -2,6 +2,8 @@
 
 <p>Paste the reference instructions, then the instructions for your chat application, and let the assistant work. Both are written to be pasted as they are.</p>
 
+<p>The REST calls that a bot makes are tested with every release of Tactet. The Slack and Microsoft Teams instructions in this section follow each vendor's documentation and have not been tested by us against Slack or Teams. If an instruction does not work, <a href="../support-licensing/support.html">contact us</a>.</p>
+
 <h2>The reference instructions</h2>
 <x-code lang="text" title="The contract">
 You are writing a chat bot that connects a chat application to Tactet. Use only the
@@ -65,6 +67,9 @@ RUNNING AN AGENT
                                   after answers: they were refused; show error.message
       mustLogin                   the token no longer works; forget it and run
                                   CONNECTING A PERSON again
+      conversationChanged         another run in this conversation finished first, so this
+                                  result was not saved; show error.message. Never run two
+                                  agents at the same time in one conversation
       failCommand, errorInAgent, callFailed, timedOut, stopped, unexpected
                                   failed; tell the person, using error.message when present
 
@@ -77,12 +82,11 @@ ASKING THE PERSON FOR INPUT
       { "<key>": { "message": "shown above the fields",
                    "inputs": [ { "name": "...", "type": "...", "label": "...",
                                  "description": "...", "options": [], "default": null,
-                                 "hidden": false, "required": true } ] } }
+                                 "required": true } ] } }
   The key is "ask_" for an ordinary ask. When the agent asked from several
   parallel branches there is one block per branch, keyed by the branch name;
   a value whose "inputs" is not a list is a nested group of blocks.
   type is one of str, password, text, chooseOne, chooseMany.
-  A hidden input is not shown to the person. Send it back unchanged.
   Mark an input whose "required" is true. An empty answer to a required input
   brings the ask back, with the inputs that still have no value.
   Show each block as its own form section. Collect the answers and call
@@ -120,7 +124,8 @@ Write a Slack bot in <your language> using the reference above.
 
   - Use Socket Mode, so the bot needs no public address and can run inside a private
     network next to the agent server.
-  - Verify Slack's request signature on every event.
+  - If the bot receives events over HTTP instead of Socket Mode, verify Slack's request
+    signature on every event.
   - Respond to app mentions and direct messages.
   - Reply in a thread. Key the conversation record on team id, channel id and thread_ts.
   - On first use by a person, run the connect flow. Post the button and the code in a
@@ -136,14 +141,15 @@ Write a Slack bot in <your language> using the reference above.
   - Slack has no masked input. When an agent asks for a password, do not collect it in a
     Slack form: tell the person to answer in the Tactet UI.
   - Convert markdown to Slack mrkdwn. Bold is *text*, links are <url|label>.
-  - Upload image parts with files.uploadV2 and post them in the thread.
+  - Upload image parts with files.getUploadURLExternal and files.completeUploadExternal,
+    which the Slack SDKs wrap as uploadV2, and post them in the thread.
 </x-code>
 
 <h2>The instructions for Microsoft Teams</h2>
 <x-code lang="text" title="Microsoft Teams">
 Write a Microsoft Teams bot in <your language> using the reference above.
 
-  - Use the Bot Framework. The bot needs a public HTTPS endpoint, or a tunnel into the
+  - Use the Teams SDK. The bot needs a public HTTPS endpoint, or a tunnel into the
     network where the agent server runs.
   - Respond to messages in channels and in one-on-one chats.
   - Key the conversation record on the Teams conversation id and the reply chain id.

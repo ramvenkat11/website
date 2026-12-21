@@ -8,11 +8,11 @@
 <p>The response body is the command's result, available as <code>result</code> in the next command. A JSON response is parsed into a Python object. A text response is returned as a string, and a binary response as bytes. A response labeled JSON, or without a content type, that is not valid UTF-8 is returned as a base64 string. An empty body returns the HTTP status code as a number instead. The command does not check the status code. A timeout or a connection failure raises an error, which <code>onError</code> can catch.</p>
 
 <h2>Example</h2>
-<x-code lang="jsonc" title="Look up the caller's location, then the hourly forecast">
+<x-code lang="jsonc" title="Look up the location of the IP address in the request, then the forecast">
 "api": {
   "profile": "ip2location",
   "queryParams": {
-    "ip": "{ result }"
+    "ip": "{ sys.request }"
   }
 },
 "var": {
@@ -27,6 +27,6 @@
 <h2>Rules</h2>
 <ul>
   <li>Only <code>GET</code>, <code>POST</code>, <code>PUT</code> and <code>DELETE</code> are supported.</li>
-  <li>Keep credentials out of the agent code. Put them in the API profile, as the <code>ip2location</code> profile in the example does with its key. Developers do not have access to secrets, so only a development lead can read one in the agent code with <code>sys.secret[...]</code>. See <a href="../security/secrets-in-agent-code.html">Secrets in agent code</a>.</li>
+  <li>Keep credentials out of the agent code. Put them in the API profile, as the <code>ip2location</code> profile in the example does with its key. The agent server then uses the credential to make the call, and the agent never receives it.</li>
   <li>Timeouts default to the connection pool's settings. <code>timeout</code> overrides the default for this call.</li>
 </ul>

@@ -37,7 +37,6 @@
           <a class="navlink" href="runtime.html">Controlled runtime</a>
           <a class="navlink" href="search.html">Search</a>
           <a class="navlink" href="conversation.html" aria-current="page">Conversation</a>
-          <a class="navlink" href="harness.html">Focused agents vs skills</a>
         </div>
       </details>
       <details class="nav-menu">
@@ -77,7 +76,7 @@
         <div class="cv" aria-label="One conversation across two independent agents, with four notes. Search matches the first request to the Travel desk agent, which asks for confirmation before booking. The platform saves the conversation&rsquo;s state when the agent ends. A second request is matched to the Expenses agent, which continues the same conversation and files the trip expenses.">
           <div class="cv-title">Conversation</div>
           <div class="turn-user r2">Book my trip for Tuesday&rsquo;s meeting in New&nbsp;York</div>
-          <aside class="cv-note r2"><b><a href="search.html">Discovery</a></b>Search matched the request to the Travel desk agent, and the UI ran it automatically. The request had no conversation ID, so a new, empty conversation started.</aside>
+          <aside class="cv-note r2"><b><a href="search.html">Discovery</a></b>Search matched the request to the Travel desk agent, and the UI ran it automatically. The UI can also be set to confirm with the user before running an agent. The request had no conversation ID, so a new, empty conversation started.</aside>
           <div class="turn-agent r3">
             <div class="msg ask" aria-label="The agent asks before booking"><span class="by"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Travel desk</span>
               <span class="q">UA1191 and one hotel night come to $1,240. <b>Book it?</b></span>
@@ -149,7 +148,7 @@
       </div>
       <div class="fw-text">
         <p>The Tactet&nbsp;UI is a reference implementation. Developers and administrators work in it: it is where agents are built, tested and published, and where the account is run. For end users, build a UI of your own, shaped to how your organization uses its agents and carrying your own brand. An AI coding assistant can write it from the agent server&rsquo;s API; see <a href="docs/gui/building-a-ui-with-an-ai-assistant.html">Build your own&nbsp;UI</a>. Users who reach agents from a chat app or an agent harness need no new UI: each user creates an <a href="docs/chat-integrations/integration-tokens.html">integration token</a> in the Tactet&nbsp;UI and gives it to the bot or the harness. You can still build a UI for&nbsp;them.</p>
-        <p>The client always decides which agent runs next. An agent cannot run another agent. A request with several parts is coordinated from outside: an agent harness with the Tactet skill splits the request, sends each part through search and <code>execAgent</code> in the same conversation, and combines the results into one answer. See <a href="docs/agent-execution/building-on-each-other.html">Agents building on each other</a>.</p>
+        <p>The client always decides which agent runs next. An agent cannot run another agent. A request with several parts is coordinated from outside: an agent harness with the Tactet skill splits the request, sends each part through search and <code>execAgent</code>, and combines the results into one answer. Parts that build on each other run in order in the same conversation. Parts that do not depend on each other run in parallel, each in a conversation of its own. See <a href="docs/agent-execution/building-on-each-other.html">Agents building on each other</a>.</p>
       </div>
     </div>
   </section>
