@@ -5401,3 +5401,8 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - Command page examples: 16 made complete; checked with the cloud compiler via scratchpad compile_examples.py (36 examples, 2 syntax-only fragments left: python-expressions dynamic strings, prompts llm one-liner).
 - Third-party fact check by two subagents (web pages, docs); all outside links resolve.
 - Built 146 pages, examples 0 invalid, links "bad 23". Not deployed. Two temp files html/docs/access-control/_roles_light.html/_roles_dark.html need Ram's rm before any upload.
+
+## 2026-12-21 Outdated review: second round of answers
+- memory.html: store/delete before an ask pause is not applied (rule added). streaming.html and gui TypeScript sample: `end` line removed; last line is `agent`/`draft`, then the connection closes. account-limits.html: Conversation state allowance row removed ("last three allowances"), "Agent run limits" section removed (Ram: remove configurable items; defaults now stated in runtime/time-and-cost-bounds.html). build-with-ai.html says sys.exists again (Ram: standardize on sys.exists; s2oserver draft_help.txt still teaches hasattr).
+- harness.html untouched: Ram is thinking of removing the page. Review file down to 4 points (secrets page, skill password, harness page, which limits are "configurable").
+- Temp _roles files removed by Ram. Built 146, examples 0 invalid, links bad 23. Not deployed.
