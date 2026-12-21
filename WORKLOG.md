@@ -5408,3 +5408,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - Temp _roles files removed by Ram. Built 146, examples 0 invalid, links bad 23. Not deployed.
 - 2026-12-21: skill password wording aligned with the skill (harness collects a password the way it collects any password, never as plain chat text) in skill-integration/finding-and-running-an-agent.html and what-tactet-provides.html. Review file now 4 open points (secrets page, harness page, limits reading, Search quality name).
 - 2026-12-21: "Secrets in agent code" docs page removed on Ram's word (toc entry and 7 links gone, 145 pages). The two files docsrc/security/secrets-in-agent-code.html and html/docs/security/secrets-in-agent-code.html wait for Ram's rm; live bucket copy needs his word at upload.
+
+- 2026-12-21: Added a note under the h1 of html/why.html and html/harness.html (and md copies): for an independent answer, ask Google AI Mode or ChatGPT to read tactet.com. Uses existing .page-hero .note class. Ram does not want Anthropic named there. Checked at 1280 and 700 only. Not deployed.
