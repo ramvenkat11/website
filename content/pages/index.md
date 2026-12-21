@@ -6,17 +6,19 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 [small line above the title: "A complete platform to build and run focused AI agents"]
 
-# Don't expose your enterprise systems to an agent harness on every laptop
+# Don't put a copy of your business workflows on every user's laptop
 
-Create focused agents that run your business workflows centrally in your organization. A single skill lets the harness find and run the workflow it needs.
+Run them centrally, securely and repeatably, as focused agents. A single skill lets each user's harness find and run the workflows that their groups allow.
 
-[figure: two cards side by side, stacked on phones.
-Card "Exposed" (red cross): a box "Agent harness" with four skill chips on its lower edge, one above each system (erp-skill, hr-skill, crm-skill, finance-skill), four dashed red arrows down to four systems: ERP (API), HR (API), CRM (MCP), Finance (MCP).
-Card "Run centrally, monitored and controlled" (green check): a box "Agent harness" with the chip "tactet-skill" on its lower edge, as in the section 4 figure (links to the skill on GitHub), one blue arrow labeled "Find and run" down to a box with the dark header "Tactet agent platform" and, under it, a field of small shapes with the label "Focused agents", as in the "How it works" figure. Four gray arrows from that box down to the same four systems. Neither card has a line under it (Ram, 2026-12-20).]
+[figure: two cards side by side, stacked on phones. Each card has a title, three marked lines, and a drawing.
+Card "Skills on every laptop": red cross "Steps improvised on every laptop"; red cross "Skills differ from user to user"; amber dash "Secure access needs an agent gateway". Drawing: a box "Agent harness" with three skill chips on its lower edge (order-skill, leave-skill, quote-skill), three dashed red arrows down to a bar with a dashed outline, "Agent gateway", and three dashed red arrows on to three systems: ERP (API), HR (API), CRM (MCP).
+Card "Focused agents, run centrally": green check "Validated, model-neutral workflows"; green check "A single skill for your entire organization"; green check "Access by user group, built in". Drawing: a box "Agent harness" with the chip "tactet-skill" (links to the skill on GitHub), one blue arrow labeled "Find and run" down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to the same systems.]
 
 [two buttons under the figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
 > NOTE, NOT ON THE PAGE. 2026-12-17: new hero (Ram's message in content/ui.txt: "Don't expose enterprise APIs and MCP to your agent harness directly. Instead create focused agents that run your business workflows centrally in your organization. A single skill lets the harness find and run the workflow it needs."). Heading and lead are his lines with small wording changes; the figure and its labels are Claude's draft. The scale figure and "An LLM cannot pick..." are gone. Meta description and og:description: first sentence replaced with the new message; title tag, og:title and the social card are unchanged. The page before this change is saved at /private/tmp/claude-501/s/649716813935/scratchpad/index_before_hero_2026-12-17.html. Other sections are not yet adjusted.
+
+> NOTE, NOT ON THE PAGE. 2026-12-21: hero reworked after Google AI Mode called the old figure a strawman that ignored gateways and OAuth. Ram's brief: the heading is the issue people have, without the word skills and without preaching; problem then solution in two cards, with the agent gateway inside the problem card (a three-card version, without a gateway / with a gateway / Tactet, was tried and merged the same day). Heading and lead (later the same day) are Claude's wording of Ram's statement: "You have set business workflows. Run them centrally, securely and repeatably instead of moving them to every user's laptops. Each user has access to different workflows based on their group"; sending different skills to different users is a maintenance nightmare. The earlier lead was Ram's "Create focused agents that run your business workflows centrally in your organization. A single skill lets the harness find and run the workflow it needs." Card titles, the six marked lines and the workflow skill names (were erp-skill, hr-skill, crm-skill, finance-skill) are Claude's, shown to Ram for review; Old heading: "Don't expose your enterprise systems to an agent harness on every laptop"; old cards: "Exposed" and "Run centrally, monitored and controlled", with four systems (Finance dropped to fit three cards).
 
 ## How it works
 
@@ -32,7 +34,9 @@ Right arrows: "Book my trip for Tuesday's meeting in New York" (Travel desk: UA1
 
 ## Create agents with AI-assisted development
 
-A development environment is built into the platform. Explain the agentic workflow of a single task, and interactively build a focused agent with AI. An agent is written in the built-in agent framework. The framework is a simple JSON structure with Python expressions and 20 built-in commands. Try the Build with AI demo.
+A development environment is built into the platform. Explain the agentic workflow of a single task, and interactively build a focused agent with AI. An agent is written in the built-in agent framework. The framework is a simple JSON structure with Python expressions and 20 built-in commands. This fixed structure is what makes AI dependable at writing an agent: an LLM fills it in the same way it fills in a tool call. Try the Build with AI demo.
+
+> NOTE, NOT ON THE PAGE. 2026-12-21 (Ram): the sentence "This fixed structure is what makes AI dependable…" answers the objection to JSON with Python in strings. The principle is Ram's; the wording is Claude's.
 
 [figure, titled "An agent is defined in JSON with Python expressions.": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
