@@ -5438,3 +5438,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-21: Hero right card first line shortened to "LLM workflows with fixed steps" (the title already says "run centrally"). Not deployed.
 
 - 2026-12-21: Hero right card first line now "Validated LLM workflows with fixed steps" (Ram: the point is that they are validated). Not deployed.
+
+- 2026-12-21: Hero right card first line now "Validated, model-neutral workflows" (Ram). Not deployed.
