@@ -5407,3 +5407,4 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - harness.html untouched: Ram is thinking of removing the page. Review file down to 4 points (secrets page, skill password, harness page, which limits are "configurable").
 - Temp _roles files removed by Ram. Built 146, examples 0 invalid, links bad 23. Not deployed.
 - 2026-12-21: skill password wording aligned with the skill (harness collects a password the way it collects any password, never as plain chat text) in skill-integration/finding-and-running-an-agent.html and what-tactet-provides.html. Review file now 4 open points (secrets page, harness page, limits reading, Search quality name).
+- 2026-12-21: "Secrets in agent code" docs page removed on Ram's word (toc entry and 7 links gone, 145 pages). The two files docsrc/security/secrets-in-agent-code.html and html/docs/security/secrets-in-agent-code.html wait for Ram's rm; live bucket copy needs his word at upload.
