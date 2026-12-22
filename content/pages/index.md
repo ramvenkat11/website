@@ -6,17 +6,25 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 [small line above the title: "A complete platform to build and run focused AI agents"]
 
-# Why should every user's laptop be improvising your business workflows?
+# The secure alternative to laptops improvising business workflows against your APIs
 
-Run them centrally, securely and repeatably, as focused agents. A single skill lets each user's harness find and run the workflows that their groups allow.
+Focused agents run your workflows centrally and repeatably. A single skill lets each user's harness find and run the agents that their groups allow.
 
 [figure: two cards side by side, stacked on phones. Each card has a title, three marked lines, and a drawing.
-Card "Skills on every laptop": red cross "Steps improvised by the LLM on every laptop"; red cross "Skills differ from user to user"; amber dash "Secure access needs an agent gateway". Drawing: a box "Agent harness" with three skill chips on its lower edge (order-skill, leave-skill, quote-skill), three dashed red arrows down to a bar with a dashed outline, "Agent gateway", and three dashed red arrows on to three systems: ERP (API), HR (API), CRM (MCP).
-Card "Focused agents, run centrally": green check "Validated, model-neutral workflows"; green check "A single skill for your entire organization"; green check "Access by user group, built in". Drawing: a box "Agent harness" with the chip "tactet-skill" (links to the skill on GitHub), one blue arrow labeled "Find and run" down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to the same systems.]
+Card "Skills on every laptop": red cross "Steps improvised by the LLM on every run"; red cross "Skill selection degrades with scale"; amber dash "Secure access needs an agent gateway". Drawing: a box "Agent harness" with three skill chips on its lower edge (order-skill, leave-skill, quote-skill), three dashed red arrows down to a bar with a dashed outline, "Agent gateway", and three dashed red arrows on to three systems: ERP (API), HR (API), CRM (MCP).
+Card "Focused agents, run centrally": green check "Validated, model-neutral, repeatable workflows"; green check "Search that stays accurate at scale"; green check "Access by user group, built in". Drawing: a box "Agent harness" with the chip "tactet-skill" (links to the skill on GitHub), one blue arrow labeled "Find and run" down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to the same systems.]
 
 [two buttons under the figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
 > NOTE, NOT ON THE PAGE. 2026-12-17: new hero (Ram's message in content/ui.txt: "Don't expose enterprise APIs and MCP to your agent harness directly. Instead create focused agents that run your business workflows centrally in your organization. A single skill lets the harness find and run the workflow it needs."). Heading and lead are his lines with small wording changes; the figure and its labels are Claude's draft. The scale figure and "An LLM cannot pick..." are gone. Meta description and og:description: first sentence replaced with the new message; title tag, og:title and the social card are unchanged. The page before this change is saved at /private/tmp/claude-501/s/649716813935/scratchpad/index_before_hero_2026-12-17.html. Other sections are not yet adjusted.
+
+> NOTE, NOT ON THE PAGE. 2026-12-22 (later): right line of the second row is now "Search that stays accurate at scale" (Claude's wording of Ram's "Search X", kept short because the search section says the rest). Ram: the search tests are being rejudged, so no figure and no "better than LLMs" here yet.
+
+> NOTE, NOT ON THE PAGE. 2026-12-22: second row of the cards changed (Ram). Left "Skills differ from user to user" -> "Skill selection degrades with scale" (distribution is solved or coming, so the line moved to selection accuracy). Right "A single skill for your entire organization" -> "Built-in search that does not degrade with scale" (his words). Evidence for the left line: RAG-MCP and LongFuncEval papers, measured on tools; to re-read before going live.
+
+> NOTE, NOT ON THE PAGE. 2026-12-22 (latest): heading is now "The secure alternative to laptops improvising business workflows against your APIs". Ram's line ("…from APIs"), ending reworded by Claude. Ram's reason: the previous line, "…giving every laptop access to your APIs", is answered by a gateway alone; improvising is what a gateway leaves open.
+
+> NOTE, NOT ON THE PAGE. 2026-12-22 (later): heading is now "The secure alternative to giving every laptop access to your APIs" (Ram's line; security leads because it is the top enterprise criterion). Lead reworded by Claude to open with focused agents and to drop "securely", which the heading now carries.
 
 > NOTE, NOT ON THE PAGE. 2026-12-22: heading is now Ram's own line, "Why should every user's laptop be improvising your business workflows?" (he did not want "AI rollout" said so explicitly). Lead back to "Run them centrally…".
 
