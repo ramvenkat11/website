@@ -5538,3 +5538,7 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home "How it works": clause removed
 - "which it carries out from a plain-language request" removed from the How it works text (Ram). The same clause is removed from the meta description and og:description, which now read "Each agent is focused on a single business task and is created with AI-assisted development." md follows. Text-only, not re-rendered. Not deployed.
+
+## 2026-12-22 Home search section: subtitle no longer harness-only
+- Subtitle is now "Built-in search gives every client one way to reach every agent. A request returns the one agent built to handle it, in under a second. When none matches, search says so, and the request can be rephrased." (Claude's draft, picked by Ram). md follows. Text-only, not re-rendered. Not deployed.
+- Open: the section's figure still shows 99.6% and 89.2% from tests Ram says are being rejudged.
