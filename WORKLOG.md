@@ -5452,3 +5452,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-22: Hero heading rounds continue (no page change). Ram: I was not applying earlier rules. All his hero rules are now in one memory list; next lines are checked against it. Open: security-first heading in the "alternative to" form.
 
 - 2026-12-22: Home hero heading now "The secure alternative to giving every laptop access to your APIs" (Ram); lead "Focused agents run your business workflows centrally and repeatably. A single skill lets…"; meta description, og:description, content/pages/index.md follow. Rendered nine widths light and dark. Not deployed. Open: left card order (security first) and its second line "Skills differ from user to user".
+
+- 2026-12-22: Home hero heading now "The secure alternative to laptops improvising business workflows against your APIs" (Ram; a gateway alone answered the previous line). Meta description, og:description, content/pages/index.md follow. Rendered nine widths light and dark. Not deployed. Next: the three lines on each card.
