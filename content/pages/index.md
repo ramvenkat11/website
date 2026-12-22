@@ -8,7 +8,7 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 # The secure alternative to laptops improvising business workflows against your APIs
 
-Focused agents run your workflows centrally and repeatably. A single skill lets each user's harness find and run the agents that their groups allow.
+Focused agents run your workflows centrally. A single skill lets each user's harness find and run the agents that their groups allow.
 
 [figure: two cards side by side, stacked on phones. Each card has a title, three marked lines, and a drawing.
 Card "Skills on every laptop": red cross "Steps improvised by the LLM on every run"; red cross "Skill selection degrades with scale"; amber dash "Secure access needs an agent gateway". Drawing: a box "Agent harness" with three skill chips on its lower edge (order-skill, leave-skill, quote-skill), three dashed red arrows down to a bar with a dashed outline, "Agent gateway", and three dashed red arrows on to three systems: ERP (API), HR (API), CRM (MCP).
