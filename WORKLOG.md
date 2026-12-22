@@ -5487,3 +5487,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - The "REST API" chip on the Agent server box is now two chips, "Developer API" and "User API" (Ram). Both keep the old link, docs/rest-api/overview.html; Ram to say if they should point elsewhere. The docs do not use these two names yet.
 - styles.css: under 580px the chips stack at the right of the box's top edge and the box gets 48px top padding; under 400px the chips are 11px.
 - Aria-label and content/pages/index.md figure description updated. Rendered nine widths light and dark. Not deployed.
+
+## 2026-12-22 Home architecture figure: two-API chips reverted
+- At Ram's word the "Developer API" / "User API" chips are gone; the single "REST API" chip, its phone CSS, the aria-label and the md description are back as before. Not deployed.
