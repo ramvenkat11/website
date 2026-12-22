@@ -5532,3 +5532,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home hero drawing: tactet-skill chip removed
 - Ram: the other two clients show no Bot or REST API chip, so the tactet-skill chip under "Agent harness" is gone. The three client boxes are now plain. Aria-label and md follow. The architecture figure lower on the page keeps its tactet-skill and Bot chips. Rendered nine widths light and dark, no problems. Not deployed.
+
+## 2026-12-22 Home hero subtitle: "plain-English request"
+- Subtitle now reads "Any client can find the right agent for a plain-English request and run it in a controlled runtime." (Ram chose "plain-English" over "plain-language" for impact in America). Meta description, og:description and md follow. The rest of the site still says "plain-language"; not changed. Text-only, not re-rendered. Not deployed.
