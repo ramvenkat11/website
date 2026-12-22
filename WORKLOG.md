@@ -5529,3 +5529,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home hero card: first check line
 - Line 1 is now "Agents are model-neutral, repeatable, observable workflows" (Ram's wording; "validated" out, "observable" in). Aria-label and md follow. Same length, not re-rendered. Not deployed.
+
+## 2026-12-22 Home hero drawing: tactet-skill chip removed
+- Ram: the other two clients show no Bot or REST API chip, so the tactet-skill chip under "Agent harness" is gone. The three client boxes are now plain. Aria-label and md follow. The architecture figure lower on the page keeps its tactet-skill and Bot chips. Rendered nine widths light and dark, no problems. Not deployed.
