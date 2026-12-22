@@ -5510,3 +5510,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home hero card: third check line redone
 - Line 3 is now "Each user finds and runs only the agents that their groups allow" (Claude's draft at Ram's request, reusing his earlier subtitle wording). Aria-label and md follow. Shorter than line 2, not re-rendered. Two alternatives offered in chat. Not deployed.
+
+## 2026-12-22 Home hero card: first check line shortened
+- Line 1 is now "Agents are validated, model-neutral, repeatable workflows" (Ram: fit one row). "before they are published" dropped. Aria-label and md follow. Rendered 1280, 700, 412, 320 light: one row at 1280 and 700, two at 412, three at 320. Not deployed.
