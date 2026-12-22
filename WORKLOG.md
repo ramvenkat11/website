@@ -5476,3 +5476,9 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - Right card drawing: row of three boxes "Chat", "REST client", "Agent harness" (tactet-skill chip), three blue arrows, label "Find and run" above the shorter middle arrow. New CSS: .dx-clients, .dx-wires.is-three (styles.css). .dx-wires.is-one rules are now unused. Aria-label and the md figure description follow.
 - Rendered 1280, 1000, 860, 700, 412, 384, 375, 360, 320 light and dark; no overflow or collisions.
 - Heading is open: md has Ram's draft "The secure alternative to skills for your enterprise", the page still has "…laptops improvising business workflows against your APIs". Three title options sent in chat. Not deployed.
+
+## 2026-12-22 Home hero: heading "A secure way to open your enterprise systems to AI"
+- Ram picked the heading (his form, Claude's line). Subtitle lost its last sentence ("A single skill opens the same to an agent harness."). Right card clients reordered and renamed: Agent harness (tactet-skill chip), Chat, Your own apps.
+- html/index.html h1, lead, drawing, aria-label, meta description and og:description updated; content/pages/index.md in step with a note. Title tag, og:title and og17.png not touched.
+- Rendered nine widths, light and dark: heading one row at 700 and up, two rows on phones, three at 320; no overflow.
+- Not deployed. Next: Ram's review of the hero; then Google point 6.
