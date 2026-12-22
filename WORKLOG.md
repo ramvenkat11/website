@@ -5535,3 +5535,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home hero subtitle: "plain-English request"
 - Subtitle now reads "Any client can find the right agent for a plain-English request and run it in a controlled runtime." (Ram chose "plain-English" over "plain-language" for impact in America). Meta description, og:description and md follow. The rest of the site still says "plain-language"; not changed. Text-only, not re-rendered. Not deployed.
+
+## 2026-12-22 Home "How it works": clause removed
+- "which it carries out from a plain-language request" removed from the How it works text (Ram). The same clause is removed from the meta description and og:description, which now read "Each agent is focused on a single business task and is created with AI-assisted development." md follows. Text-only, not re-rendered. Not deployed.
