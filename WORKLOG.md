@@ -5522,3 +5522,7 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home hero card: third check line shortened
 - Line 3 is now "Users run only the agents their groups allow" (Ram: too many words). Aria-label and md follow. Text-only, not re-rendered. Not deployed.
+
+## 2026-12-22 Home hero drawing: one "Find and run" arrow, arrows touch boxes
+- Ram: "Find and run" is common to all three clients, and the arrows did not reach the boxes. The three client lines now start at the boxes, join on a bar and continue as one blue arrow labeled "Find and run" whose tip touches "Tactet agent platform" (.dx-wires.is-three with a b element). Gray arrows below start at the platform box and end on the system boxes (.dx-wires.is-calm i margin 0 0 5px).
+- md figure description updated; aria-label already said the three clients find and run agents. Rendered nine widths light and dark, no gaps or collisions. Not deployed.
