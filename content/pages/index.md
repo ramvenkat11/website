@@ -6,17 +6,18 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 [small line above the title: "A complete platform to build and run focused AI agents"]
 
-# The secure alternative to laptops improvising business workflows against your APIs
+# A safe way to open your enterprise systems to AI
 
-Focused agents run your workflows centrally. A single skill lets each user's harness find and run the agents that their groups allow.
+Focused agents run your workflows centrally. Any client can find the right agent for a plain-English request and run it in a controlled runtime.
 
-[figure: two cards side by side, stacked on phones. Each card has a title, three marked lines, and a drawing.
-Card "Skills on every laptop": red cross "Steps improvised by the LLM on every run"; red cross "Skill selection does not scale"; amber dash "Secure access needs an agent gateway". Drawing: a box "Agent harness" with three skill chips on its lower edge (order-skill, leave-skill, quote-skill), three dashed red arrows down to a bar with a dashed outline, "Agent gateway", and three dashed red arrows on to three systems: ERP (API), HR (API), CRM (MCP).
-Card "Focused agents, run centrally": green check "Validated, model-neutral, repeatable workflows"; green check "Semantic search that scales"; green check "Access by user group". Drawing: a box "Agent harness" with the chip "tactet-skill" (links to the skill on GitHub), one blue arrow labeled "Find and run" down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to the same systems.]
+[figure: one card with three marked lines and a drawing. The left card "Skills on every laptop" and the card title "Focused agents, run centrally" were removed (Ram, 2026-12-22).
+The card: green check "Agents are model-neutral, repeatable, observable workflows"; green check "Semantic search picks the right agent even among thousands"; green check "Users run only the agents their groups allow". Drawing: three boxes in a row, "Agent harness", "Chat" and "Your own apps" (no chips; the tactet-skill chip was removed, Ram, 2026-12-22), three blue lines that join into one blue arrow labeled "Find and run", down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to three systems: ERP (API), HR (API), CRM (MCP).]
 
 [two buttons under the figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
 > NOTE, NOT ON THE PAGE. 2026-12-17: new hero (Ram's message in content/ui.txt: "Don't expose enterprise APIs and MCP to your agent harness directly. Instead create focused agents that run your business workflows centrally in your organization. A single skill lets the harness find and run the workflow it needs."). Heading and lead are his lines with small wording changes; the figure and its labels are Claude's draft. The scale figure and "An LLM cannot pick..." are gone. Meta description and og:description: first sentence replaced with the new message; title tag, og:title and the social card are unchanged. The page before this change is saved at /private/tmp/claude-501/s/649716813935/scratchpad/index_before_hero_2026-12-17.html. Other sections are not yet adjusted.
+
+> NOTE, NOT ON THE PAGE. 2026-12-22: heading is now "A safe way to open your enterprise systems to AI" ("safe" replaced "secure" at Ram's word the same day; Ram gave the form "A/An X way to … AI … enterprise" and picked this line from three by Claude). Subtitle is Ram's, with the sentence about the single skill removed by him. Right card drawing shows three clients in his order: Agent harness, Chat, Your own apps. Title tag, og:title and the social card are unchanged.
 
 > NOTE, NOT ON THE PAGE. 2026-12-22 (Ram, edited here): second row is now "Skill selection does not scale" against "Semantic search that scales". Ram: no claim of better accuracy; search is only marginally better in his tests. The claim is scale.
 
@@ -36,7 +37,7 @@ Card "Focused agents, run centrally": green check "Validated, model-neutral, rep
 
 ## How it works
 
-Each agent is focused on a single business task, which it carries out from a plain-language request. Developers build an agent and describe what it does, and search matches requests to that description. Conversations are built into the platform, so agents can build on each other from any client.
+Each agent is focused on a single business task. Developers build an agent and describe what it does, and search matches requests to that description. Conversations are built into the platform, so agents can build on each other from any client.
 
 [an ordinary subtitle under the heading, one paragraph; links: "focused" to focused-agents.html, "search" to search.html, "build on each other" to conversation.html]
 
@@ -56,7 +57,7 @@ A development environment is built into the platform. Explain the agentic workfl
 
 ## Search finds the right agent among thousands
 
-Built-in search lets a single skill in an agent harness reach every agent. A request returns the one agent built to handle it, in under a second. When none matches, search says so, and the harness can rephrase.
+Built-in search gives every client one way to reach every agent. A request returns the one agent built to handle it, in under a second. When none matches, search says so, and the request can be rephrased.
 
 [link: "search" to search.html]
 
