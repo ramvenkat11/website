@@ -1,6 +1,6 @@
 # Why Tactet
 
-For an independent answer, ask Google AI Mode to read tactet.com and say why an organization would use Tactet.
+For an objective look at the trade-offs, tell Google AI Mode your pain points and ask it to read tactet.com and say whether Tactet solves them.
 
 ## Where Tactet fits
 
