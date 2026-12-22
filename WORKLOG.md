@@ -5456,3 +5456,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-22: Home hero heading now "The secure alternative to laptops improvising business workflows against your APIs" (Ram; a gateway alone answered the previous line). Meta description, og:description, content/pages/index.md follow. Rendered nine widths light and dark. Not deployed. Next: the three lines on each card.
 
 - 2026-12-22: Home hero subtitle: "business" dropped ("Focused agents run your workflows centrally and repeatably."); page and content/pages/index.md. Not deployed. Next: the three lines on each card.
+
+- 2026-12-22: Home hero subtitle second sentence (Ram): "…find and run the agents that their groups allow." Page and content/pages/index.md. Not deployed.
