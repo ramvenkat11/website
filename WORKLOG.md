@@ -5513,3 +5513,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home hero card: first check line shortened
 - Line 1 is now "Agents are validated, model-neutral, repeatable workflows" (Ram: fit one row). "before they are published" dropped. Aria-label and md follow. Rendered 1280, 700, 412, 320 light: one row at 1280 and 700, two at 412, three at 320. Not deployed.
+
+## 2026-12-22 Home hero card: second check line shortened
+- Line 2 is now "Semantic search picks the right agent among thousands" (Ram: "in under a second" removed). Aria-label and md follow. The meta description still says "Search finds the right agent among thousands in under a second" (not part of the request). Text-only, not re-rendered. Not deployed.
