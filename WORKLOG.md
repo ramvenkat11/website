@@ -5448,3 +5448,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-22: Home hero heading is now Ram's line "Why should every user's laptop be improvising your business workflows?"; lead back to "Run them centrally…"; meta description, og:description and content/pages/index.md follow. Rendered nine widths light and dark. Not deployed. Next: Ram reviews the hero; then Google point 6.
 
 - 2026-12-22: Reviewed the home hero as a hostile reader (no page change). Checked facts: skills can be provisioned org-wide on Team and Enterprise, and assigned to groups via plugins on Enterprise (support.claude.com article 13119606); in chat they run in cloud code execution. Reported to Ram that left card line "Skills differ from user to user" and the word "laptop" are exposed; offered replacements. Waiting for his decision.
+
+- 2026-12-22: Hero heading rounds continue (no page change). Ram: I was not applying earlier rules. All his hero rules are now in one memory list; next lines are checked against it. Open: security-first heading in the "alternative to" form.
