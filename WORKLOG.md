@@ -5545,3 +5545,8 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Search tests: rejudging result (Ram)
 - Rejudged to compare search with frontier models: search is 5 to 10% better. Ram will not publish that on the home page (not headline news). No page change. Asked whether the existing 99.6% / 89.2% figures in the home search figure still stand.
+
+## 2026-12-22 Home search section: new two-outcome figure
+- Ram: the dot-field figure was too wide and only said "many agents". Replaced with two cards (max-width 760px): a request that returns "Pay stubs" among dimmed near neighbors with 99.6%, and a request with "No matching agent" with 89.2%; "< 1 second" under both; proof line unchanged. New CSS .sx-duo, .sx-case, .sx-stack, .sx-stat, .sx-time; old .sx-panel/.sx-field/.sx-dots/.sx-hit/.sx-pick/.sx-cap/.sx-stats rules removed (only index.html used them).
+- No-match request "Order lunch for Friday's offsite" and the neighbor names are Claude's drafts; Ram to confirm. Aria-label and md follow.
+- Backups: scratchpad/index_before_search_figure_2026-12-22.html and styles_before_search_figure_2026-12-22.css. Rendered nine widths light and dark, no problems. Not deployed.
