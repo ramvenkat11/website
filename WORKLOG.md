@@ -5519,3 +5519,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home hero card: second check line
 - Line 2 is now "Semantic search picks the right agent even among thousands" (Ram's wording). Aria-label and md follow. Text-only, not re-rendered. Not deployed.
+
+## 2026-12-22 Home hero card: third check line shortened
+- Line 3 is now "Users run only the agents their groups allow" (Ram: too many words). Aria-label and md follow. Text-only, not re-rendered. Not deployed.
