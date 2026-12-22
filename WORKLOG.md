@@ -5470,3 +5470,9 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-22: Home hero cards second row from Ram's edit in content/pages/index.md: left "Skill selection does not scale", right "Semantic search that scales"; page and aria-label updated. Ram: no claim of better accuracy. Not deployed.
 
 - 2026-12-22: Home hero right card third line from Ram's md edit: "Access by user group" (", built in" removed); page and aria-label updated. Not deployed.
+
+## 2026-12-22 Home hero: new subtitle, three clients on the right card
+- Subtitle from Ram's md edit applied to html/index.html: "Focused agents run your workflows centrally. Any client can find the right agent for a user request and run it in a controlled runtime. A single skill opens the same to an agent harness." Meta description and og:description: the older "monitored and controlled" sentence replaced with it.
+- Right card drawing: row of three boxes "Chat", "REST client", "Agent harness" (tactet-skill chip), three blue arrows, label "Find and run" above the shorter middle arrow. New CSS: .dx-clients, .dx-wires.is-three (styles.css). .dx-wires.is-one rules are now unused. Aria-label and the md figure description follow.
+- Rendered 1280, 1000, 860, 700, 412, 384, 375, 360, 320 light and dark; no overflow or collisions.
+- Heading is open: md has Ram's draft "The secure alternative to skills for your enterprise", the page still has "…laptops improvising business workflows against your APIs". Three title options sent in chat. Not deployed.
