@@ -5482,3 +5482,8 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - html/index.html h1, lead, drawing, aria-label, meta description and og:description updated; content/pages/index.md in step with a note. Title tag, og:title and og17.png not touched.
 - Rendered nine widths, light and dark: heading one row at 700 and up, two rows on phones, three at 320; no overflow.
 - Not deployed. Next: Ram's review of the hero; then Google point 6.
+
+## 2026-12-22 Home architecture figure: Developer API and User API chips
+- The "REST API" chip on the Agent server box is now two chips, "Developer API" and "User API" (Ram). Both keep the old link, docs/rest-api/overview.html; Ram to say if they should point elsewhere. The docs do not use these two names yet.
+- styles.css: under 580px the chips stack at the right of the box's top edge and the box gets 48px top padding; under 400px the chips are 11px.
+- Aria-label and content/pages/index.md figure description updated. Rendered nine widths light and dark. Not deployed.
