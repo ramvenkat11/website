@@ -5464,3 +5464,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-22: Home hero right card second line now "Search that stays accurate at scale" (page, aria-label, md). Ram: search tests are being rejudged; no figure in the hero. Not deployed.
 
 - 2026-12-22: Home hero cards (Ram): left first line "Steps improvised by the LLM on every run"; right first line "Validated, model-neutral, repeatable workflows"; aria-label and content/pages/index.md follow. Rendered nine widths light and dark. Not deployed.
+
+- 2026-12-22: Home hero subtitle (Ram): "and repeatably" removed; now "Focused agents run your workflows centrally. A single skill lets each user's harness find and run the agents that their groups allow." Page and md. Not deployed.
