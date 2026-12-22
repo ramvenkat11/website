@@ -5500,3 +5500,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 ## 2026-12-22 Home hero: card title removed
 - "Focused agents, run centrally" removed from the hero card (Ram: no need to repeat it). Aria-label and md description follow. Rendered nine widths light and dark, no problems seen.
 - Ram wants the three check lines longer and clearer; three proposed lines sent in chat, waiting for his pick. Not deployed.
+
+## 2026-12-22 Home hero heading: "safe" for "secure"
+- Heading is now "A safe way to open your enterprise systems to AI" (Ram). h1, meta description, og:description and content/pages/index.md updated. Title tag, og:title and social card unchanged. Text-only, not re-rendered. Not deployed. The three longer check lines are still waiting for his pick.
