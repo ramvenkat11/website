@@ -5468,3 +5468,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-22: Home hero subtitle (Ram): "and repeatably" removed; now "Focused agents run your workflows centrally. A single skill lets each user's harness find and run the agents that their groups allow." Page and md. Not deployed.
 
 - 2026-12-22: Home hero cards second row from Ram's edit in content/pages/index.md: left "Skill selection does not scale", right "Semantic search that scales"; page and aria-label updated. Ram: no claim of better accuracy. Not deployed.
+
+- 2026-12-22: Home hero right card third line from Ram's md edit: "Access by user group" (", built in" removed); page and aria-label updated. Not deployed.
