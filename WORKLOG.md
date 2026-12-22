@@ -5496,3 +5496,7 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - Third check line follows Ram's md edit: "Access agents by user group". Aria-label rewritten for one card; content/pages/index.md figure description follows.
 - Backups before removal: /private/tmp/claude-501/s/649716813935/scratchpad/index_before_left_card_removed_2026-12-22.html and styles_before_left_card_removed_2026-12-22.css.
 - Rendered nine widths light and dark; no overflow. The skills comparison now lives only on the harness page. Not deployed.
+
+## 2026-12-22 Home hero: card title removed
+- "Focused agents, run centrally" removed from the hero card (Ram: no need to repeat it). Aria-label and md description follow. Rendered nine widths light and dark, no problems seen.
+- Ram wants the three check lines longer and clearer; three proposed lines sent in chat, waiting for his pick. Not deployed.
