@@ -5462,3 +5462,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-22: Home hero cards, second row (Ram): left "Skill selection degrades with scale", right "Built-in search that does not degrade with scale"; aria-label and content/pages/index.md follow. Rendered nine widths light and dark. Not deployed. Ram wants the search line stronger ("picks better than LLMs and at scale"); checking it against content/search_testing_llm.md.
 
 - 2026-12-22: Home hero right card second line now "Search that stays accurate at scale" (page, aria-label, md). Ram: search tests are being rejudged; no figure in the hero. Not deployed.
+
+- 2026-12-22: Home hero cards (Ram): left first line "Steps improvised by the LLM on every run"; right first line "Validated, model-neutral, repeatable workflows"; aria-label and content/pages/index.md follow. Rendered nine widths light and dark. Not deployed.
