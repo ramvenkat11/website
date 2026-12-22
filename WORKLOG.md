@@ -5507,3 +5507,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 ## 2026-12-22 Home hero card: two longer check lines (Ram's wording)
 - Line 1: "Agents are model-neutral, repeatable workflows that are validated before they are published" (grammar: "they are" added). Line 2: "Semantic search picks the right agent among thousands in under a second". Line 3 unchanged: "Access agents by user group". Aria-label and content/pages/index.md follow.
 - Rendered nine widths light and dark: line 1 is two rows at 700 and up, three on phones, four at 320; line 2 one row at 700 and up, two on phones, three at 320. No overflow. Not deployed.
+
+## 2026-12-22 Home hero card: third check line redone
+- Line 3 is now "Each user finds and runs only the agents that their groups allow" (Claude's draft at Ram's request, reusing his earlier subtitle wording). Aria-label and md follow. Shorter than line 2, not re-rendered. Two alternatives offered in chat. Not deployed.
