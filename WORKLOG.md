@@ -5442,3 +5442,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-21: Hero right card first line now "Validated, model-neutral workflows" (Ram). Not deployed.
 
 - 2026-12-21: Home hero, left card first line now "Steps improvised by the LLM on every laptop" (page, aria-label, content/pages/index.md). Rendered dark at nine widths; two rows on phones. Not deployed. Next: Ram continues line edits.
+
+- 2026-12-21: Home hero heading now "An AI rollout is not a thousand laptops improvising in your ERP" (Ram: good for now); lead opens "Run your business workflows centrally, securely and repeatably, as focused agents."; meta description, og:description and content/pages/index.md follow. Rendered nine widths light and dark. Not deployed. Next: Ram reviews the hero; then Google point 6.
