@@ -5490,3 +5490,9 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home architecture figure: two-API chips reverted
 - At Ram's word the "Developer API" / "User API" chips are gone; the single "REST API" chip, its phone CSS, the aria-label and the md description are back as before. Not deployed.
+
+## 2026-12-22 Home hero: left card "Skills on every laptop" removed
+- Ram chose to drop the left card. The hero figure is now one centered card, "Focused agents, run centrally" (.dx is one column, max-width 600px). The .is-no, .dx-skillrow, .dx-gate and .dx-wires.is-one styles are unused and left in styles.css.
+- Third check line follows Ram's md edit: "Access agents by user group". Aria-label rewritten for one card; content/pages/index.md figure description follows.
+- Backups before removal: /private/tmp/claude-501/s/649716813935/scratchpad/index_before_left_card_removed_2026-12-22.html and styles_before_left_card_removed_2026-12-22.css.
+- Rendered nine widths light and dark; no overflow. The skills comparison now lives only on the harness page. Not deployed.
