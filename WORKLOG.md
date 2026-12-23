@@ -5595,3 +5595,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-23 Home: Ram md edits applied (How it works, build subtitle)
 - How it works ends "Agents build on each other in a conversation. Any client, whether an agent harness, chat or a custom app, gets work done with the same two calls: search and execAgent." (his sentence, dashes and word order fixed). Build subtitle ends "helps you fine-tune it". html/index.html and md. Not deployed.
+
+## 2026-12-23 Home How it works: "your own apps"
+- Ram: "a custom app" -> "your own apps", matching the hero figure. html/index.html and md. Not deployed.
