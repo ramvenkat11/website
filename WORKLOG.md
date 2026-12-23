@@ -5580,3 +5580,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home How it works subtitle: Ram edit applied
 - "Developers build an agent and describe what it does in plain English. Search matches each user request to that description." (his two sentences; second "plain English" dropped as he asked). html/index.html and md. Meta text did not carry these sentences. Not deployed.
+
+## 2026-12-22 Home build section: schema sentence
+- Ram: "fixed JSON structure" means a JSON structure with a schema. Now "The JSON structure follows a schema, which makes AI dependable at writing a correct agent." (Claude wording of his point). html/index.html and md. Not deployed.
