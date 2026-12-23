@@ -5571,3 +5571,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Why page: n8n/Workato and Dify sections
 - Ram: compare only where there is a clear big overlap; Temporal and MCP registries left out. Added two sections (Claude drafts) at the end of html/why.html in the existing why-choose form; meta description and og:description name the new products; content/pages/why.md follows. Not rendered. Not deployed. Awaiting Ram on wording.
+
+## 2026-12-22 Why page: Dify section removed
+- Ram: Dify is unrelated too. Section removed from html/why.html and content/pages/why.md; meta text now ends "and n8n and Workato". n8n/Workato section stays. Not deployed.
