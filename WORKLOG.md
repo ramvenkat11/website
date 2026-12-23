@@ -5583,3 +5583,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home build section: schema sentence
 - Ram: "fixed JSON structure" means a JSON structure with a schema. Now "The JSON structure follows a schema, which makes AI dependable at writing a correct agent." (Claude wording of his point). html/index.html and md. Not deployed.
+
+## 2026-12-22 Home build section: editor clause
+- Ram md edit applied with grammar fixed: "...follows a schema, which makes AI dependable at writing a correct agent and lets the agent code editor help you change what AI writes." html/index.html and md. Offered a tightened version of the whole subtitle (merge framework sentences, drop repeats); not applied, waiting for Ram. Not deployed.
