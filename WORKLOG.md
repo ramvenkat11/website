@@ -5589,3 +5589,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home build section: subtitle tightened
 - Ram: apply. Five sentences; "agent framework" and "agentic" gone from the subtitle. html/index.html and md, links kept. Not deployed.
+
+## 2026-12-22 Home: "plain English" cut to one
+- Ram: keep it in the hero subtitle only; removed from the How it works subtitle (figure shows it) and the search subtitle. html/index.html and md. Meta text carries only the hero sentence, unchanged. Not deployed.
