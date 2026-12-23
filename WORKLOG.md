@@ -5574,3 +5574,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Why page: Dify section removed
 - Ram: Dify is unrelated too. Section removed from html/why.html and content/pages/why.md; meta text now ends "and n8n and Workato". n8n/Workato section stays. Not deployed.
+
+## 2026-12-22 Why page: n8n/Workato section removed
+- Ram: only well-known brands with clear overlap; people can do their own research. html/why.html is back to its text before today (meta too); content/pages/why.md carries one note on the decision. Not deployed.
