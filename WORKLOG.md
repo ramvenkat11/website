@@ -5565,3 +5565,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home search subtitle: Ram edit applied
 - From his md edit, with two fixes ("not a good match" -> "no good match"; "query" -> "request"). First word "Search" carries the link. html/index.html and md. Not deployed.
+
+## 2026-12-22 Why page: comparison research (n8n, Workato, Temporal, Dify, MCP registries)
+- Ram quoted Google AI Mode ("in the crosshairs of n8n, Workato, Temporal, Dify, MCP registries"). Looked each up (vendor pages and summaries only), gave analysis and where Google is off (Temporal is a different layer; registries list, they do not run; differentiator is more than routing). Proposed three new sections for html/why.html. Nothing written to the page yet; waiting for Ram.
