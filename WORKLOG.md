@@ -5577,3 +5577,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Why page: n8n/Workato section removed
 - Ram: only well-known brands with clear overlap; people can do their own research. html/why.html is back to its text before today (meta too); content/pages/why.md carries one note on the decision. Not deployed.
+
+## 2026-12-22 Home How it works subtitle: Ram edit applied
+- "Developers build an agent and describe what it does in plain English. Search matches each user request to that description." (his two sentences; second "plain English" dropped as he asked). html/index.html and md. Meta text did not carry these sentences. Not deployed.
