@@ -5553,3 +5553,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home hero: third check line
 - Ram: "Users can run only the agents their groups allow" (added "can"). Applied to html/index.html (line and .dx aria-label) and content/pages/index.md. Text only, no render. Not deployed.
+
+## 2026-12-22 Home build section: fixed-structure sentence
+- Ram replaced it with "This fixed JSON structure makes AI dependable at writing a correct agent." (tool-call comparison dropped). Applied to html/index.html and content/pages/index.md, md note updated. Meta text did not carry the sentence. Text only. Not deployed.
