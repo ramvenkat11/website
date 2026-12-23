@@ -5556,3 +5556,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Home build section: fixed-structure sentence
 - Ram replaced it with "This fixed JSON structure makes AI dependable at writing a correct agent." (tool-call comparison dropped). Applied to html/index.html and content/pages/index.md, md note updated. Meta text did not carry the sentence. Text only. Not deployed.
+
+## 2026-12-22 content/pages/index.md: notes moved to the end
+- Ram could not find where to edit. All 54 notes now sit in one list under "Notes, not on the page" at the end; page text is lines 1-72. History remarks removed from three figure descriptions. Page text unchanged. Backup in the scratchpad.
