@@ -97,3 +97,5 @@ Tactet agents can be searched and run from the vendor’s tools, using the Tacte
 > NOTE, NOT ON THE PAGE. Ram, 2026-12-09: model-neutral, central control, search, every client and low cost are features, not the product itself, so they are merged into one third point with a list. The heading of that point and the five lines are Claude's drafts.
 >
 > NOTE, NOT ON THE PAGE. Ram, 2026-12-09: this page does not say how bad the alternatives are. The skills intro is now neutral (its link to the Focused agents vs skills page went when that page was removed on 2026-12-21); the same link was taken out of the "Choose Tactet when" card under it. tactet-skill -> docs/skill-integration/index.html.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-22 (Ram): no sections for n8n, Workato, Dify, Temporal or MCP registries, which Google AI Mode had named. The page compares only with well-known brands that clearly overlap with Tactet.
