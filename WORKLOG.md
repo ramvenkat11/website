@@ -5559,3 +5559,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 content/pages/index.md: notes moved to the end
 - Ram could not find where to edit. All 54 notes now sit in one list under "Notes, not on the page" at the end; page text is lines 1-72. History remarks removed from three figure descriptions. Page text unchanged. Backup in the scratchpad.
+
+## 2026-12-22 Home search section: subtitle redone
+- Ram: badly written, redo. Now "Every client uses the same built-in search. Search matches a plain-English request to the one agent built to handle it, in under a second. When no agent fits, search returns no agent instead of a near match." (Claude wording, awaiting Ram). html/index.html and content/pages/index.md. Meta text did not carry the old sentences. Not deployed.
