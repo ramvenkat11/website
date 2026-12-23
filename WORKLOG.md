@@ -5568,3 +5568,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-22 Why page: comparison research (n8n, Workato, Temporal, Dify, MCP registries)
 - Ram quoted Google AI Mode ("in the crosshairs of n8n, Workato, Temporal, Dify, MCP registries"). Looked each up (vendor pages and summaries only), gave analysis and where Google is off (Temporal is a different layer; registries list, they do not run; differentiator is more than routing). Proposed three new sections for html/why.html. Nothing written to the page yet; waiting for Ram.
+
+## 2026-12-22 Why page: n8n/Workato and Dify sections
+- Ram: compare only where there is a clear big overlap; Temporal and MCP registries left out. Added two sections (Claude drafts) at the end of html/why.html in the existing why-choose form; meta description and og:description name the new products; content/pages/why.md follows. Not rendered. Not deployed. Awaiting Ram on wording.
