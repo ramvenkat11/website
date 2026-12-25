@@ -5641,3 +5641,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-25 Skill pages: rephrase text restored
 - Ram: the rephrase-up-to-three text can stay. Restored on docsrc/skill-integration/finding-and-running-an-agent.html and overview.html, now triggered by "the agent does not fit" (judged from the title), not by no agent coming back. Docs rebuilt. Demo page sentence stays removed (Ram confirmed). REST API null case: later. Not deployed.
+
+## 2026-12-25 Home search figure: right card simplified
+- Ram: no separate 10,000 group; better title. Right card is now "Search compared with frontier LLMs", label "Answer as good as or better than both others", three bars (92.5/89.2/86.9), footer "11,000 requests / across 11 catalogs" to balance the left card. Line under the figure shortened to the method sentence plus the Search quality link. aria-label and index.md follow. Rendered nine widths, light and dark. Not deployed.
