@@ -5598,3 +5598,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-23 Home How it works: "your own apps"
 - Ram: "a custom app" -> "your own apps", matching the hero figure. html/index.html and md. Not deployed.
+
+## 2026-12-24 New content page: search_testing_three_answers.md (written from the s2oserver session at Ram's request)
+- content/search_testing_three_answers.md: Search vs gpt-6.2-sol vs Gemini 4 Hydrogen, every system must name an agent (no "none"); 11 catalogs, 10,550 requests; method, judging (31 blind Claude Fable 5.2 sessions, rules 1-6 for acceptable + lines a-e for ranking, published in full), two results tables with an "all three gave the same agent (not judged)" column, and a table of thinking tokens per model call. Says nothing about how Search works (Ram). Every table figure checked against s2oserver docs/searchtests/results/relative_judging_2026-12-24 (judging/score_out11.txt). Markdown only: no html page, no meta text, not linked from anywhere, not deployed.
