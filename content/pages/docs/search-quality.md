@@ -1,4 +1,4 @@
-# Search quality
+# Search tests
 
 This page describes how we tested search and what we found. We built eleven catalogs of 50 to 10,000 agents, each representing a different kind of organization, and ran 1,000 requests against each one. For every request, search and two frontier models, OpenAI's GPT 6.2 Sol and Google's Gemini 4 Hydrogen, each named one agent. The models read every agent in the catalog before answering. Where the three answers differed, Anthropic's Claude Fable 5.2 ranked them without knowing which system had given which answer.
 

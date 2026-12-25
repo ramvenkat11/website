@@ -13,11 +13,11 @@
 <p>In a harness, the model writes the pattern or the query. The model has to guess the words that the author of each tool used. When it guesses differently, the tool is not found, and the model does not learn that the tool exists.</p>
 
 <h2>What selection by an LLM costs</h2>
-<p>A platform can give a model every agent's description and let the model choose. We test Tactet's search against frontier models that choose this way; see <a href="search-quality.html">Search quality</a>. But a model that chooses this way has to read the whole catalog of agents for every request, so the tokens and the time that each request takes grow with the catalog. A Tactet search takes about 0.35 seconds with up to 1,000 agents and about 0.5 seconds with 10,000.</p>
+<p>A platform can give a model every agent's description and let the model choose. We test Tactet's search against frontier models that choose this way; see <a href="search-quality.html">Search tests</a>. But a model that chooses this way has to read the whole catalog of agents for every request, so the tokens and the time that each request takes grow with the catalog. A Tactet search takes about 0.35 seconds with up to 1,000 agents and about 0.5 seconds with 10,000.</p>
 <p>Access adds to the cost. A user may only be offered the agents that the user's <a href="../access-control/groups.html">groups</a> allow. The application that calls the model has to build the list of agents for each request, and each request is charged at the uncached price.</p>
 
 <h2>What Tactet uses</h2>
-<p>Tactet builds an index on the meaning of each agent's description, and compares each request against this index. <a href="how-matching-works.html">How matching works</a> describes what a search returns. <a href="search-quality.html">Search quality</a> shows how we test the search and what the tests show.</p>
+<p>Tactet builds an index on the meaning of each agent's description, and compares each request against this index. <a href="how-matching-works.html">How matching works</a> describes what a search returns. See <a href="search-quality.html">Search tests</a> for how we test search and what the tests show.</p>
 
 <h2>Sources</h2>
 <ul>

@@ -70,7 +70,7 @@ TOC = [
         ("how-matching-works", "How matching works"),
         ("tags", "Tags"),
         ("search-settings", "Search settings"),
-        ("search-quality", "Search quality"),
+        ("search-quality", "Search tests"),
     ]),
     ("development", "Development process", [
         ("drafts", "Drafts"),

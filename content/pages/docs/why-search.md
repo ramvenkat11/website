@@ -19,13 +19,13 @@ In a harness, the model writes the pattern or the query. The model has to guess 
 
 ## What selection by an LLM costs
 
-A platform can give a model every agent's description and let the model choose. We test Tactet's search against frontier models that choose this way; see [Search quality]. But a model that chooses this way has to read the whole catalog of agents for every request, so the tokens and the time that each request takes grow with the catalog. A Tactet search takes about 0.35 seconds with up to 1,000 agents and about 0.5 seconds with 10,000.
+A platform can give a model every agent's description and let the model choose. We test Tactet's search against frontier models that choose this way; see [Search tests]. But a model that chooses this way has to read the whole catalog of agents for every request, so the tokens and the time that each request takes grow with the catalog. A Tactet search takes about 0.35 seconds with up to 1,000 agents and about 0.5 seconds with 10,000.
 
 Access adds to the cost. A user may only be offered the agents that the user's [groups] allow. The application that calls the model has to build the list of agents for each request, and each request is charged at the uncached price.
 
 ## What Tactet uses
 
-Tactet builds an index on the meaning of each agent's description, and compares each request against this index. [How matching works] describes what a search returns. [Search quality] shows how we test the search and what the tests show.
+Tactet builds an index on the meaning of each agent's description, and compares each request against this index. [How matching works] describes what a search returns. See [Search tests] for how we test search and what the tests show.
 
 ## Sources
 

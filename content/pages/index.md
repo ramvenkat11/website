@@ -40,7 +40,7 @@ Search matches a request to the agent built to handle it, in under a second.
 [figure, about 760px wide: two cards side by side, stacked on phones.
 Left card: the request "Why did I get less money in March?", a blue arrow labeled "Search", a stack of four agents (Benefits, Pay stubs, Expenses, Payroll setup) in which "Pay stubs" is lit with a check and the others are dimmed, then "< 1 second" (for each search).
 Right card, titled "Search compared with frontier LLMs": under the label "Matched agent as good as or better than both others", three bars: Search 92.5%, GPT 6.2 Sol 89.2%, Gemini 4 Hydrogen 86.9%. Under the bars: "As judged by Claude Fable 5.2". Then "11,000 requests" (across 11 catalogs, from 50 to 10,000 agents).
-Last line: "See Search quality" (link to docs/search/search-quality.html).]
+Last line: "See Search tests" (link to docs/search/search-quality.html).]
 
 ## How it fits in your organization
 

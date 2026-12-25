@@ -20,7 +20,7 @@ Tags divide an account's agents into pools, such as one for the help desk and an
 
 ## How it works
 
-Search builds a semantic index from the description of each agent, and matches each request against that index by meaning: a request and a description do not need to share any words, or even a language. How matching works has the details, and Search quality has our test results.
+Search builds a semantic index from the description of each agent, and matches each request against that index by meaning: a request and a description do not need to share any words, or even a language. See How matching works for the details and Search tests for our results.
 
 ## Ask for something, in your own words
 
@@ -28,7 +28,7 @@ The Chat with agents demo runs in a live Tactet account with 200 agents, from hu
 
 ## Where to read more
 
-The search section of the documentation covers how matching works, describing an agent, tags, search settings, and search quality. The REST API's search call does over the API what the search box does in the UI.
+The search section of the documentation covers how matching works, describing an agent, tags, search settings, and search tests. The REST API's search call does over the API what the search box does in the UI.
 
 > NOTE, NOT ON THE PAGE. Written 2026-12-02 from Ram's notes in content/newhome.txt and applied the same day to html/search.html and content/pages/search.txt. The page keeps its small "Live demo" label above the demo heading.
 >
