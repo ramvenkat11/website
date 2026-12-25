@@ -5618,3 +5618,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-24 searchtests.zip rebuilt without the name
 - Ram removed the approval note in s2oserver. Reran scripts/make_searchtests_zip.sh; unpacked the zip in the scratchpad: no file contains "Ram" or a home path; tables.py from the zip still prints the published totals. Next: other pages with the old search figures (home figure and proof line, html/harness.html, docs What Tactet provides). Not deployed.
+
+## 2026-12-25 Search quality: "as of" sentence removed
+- Ram: the zip carries those details. Removed from docsrc/search/search-quality.html and md copy; docs rebuilt. Not deployed.
