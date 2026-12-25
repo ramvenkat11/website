@@ -5654,3 +5654,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-25 Search quality, Other languages: wording follows the edited test file
 - content/search_testing_three_answers.md changed two things: the comparison sentence now says the same version of search as the main table, against the English answer from that test; the "returns the same agent every time" bullet is gone. Applied to docsrc/search/search-quality.html and the md copy; docs rebuilt. Figures unchanged. Not deployed.
+
+## 2026-12-25 Docs page renamed: Search quality -> Search tests
+- Ram. gen/toc.py title (h1, title tag, sidebar, prev/next, section cards follow from the build); link text on html/index.html (See Search tests), search.html (two places), demo-search.html, docsrc search/index, why-search (two), introduction/tactet-agents, skill finding-and-running; sentences that used the name as a subject reworded to "See Search tests for ...". md copies follow. URL stays docs/search/search-quality.html. Left as is: "Search quality is measured and published" on What Tactet provides (a phrase, not the page name). Docs rebuilt. Not deployed.
