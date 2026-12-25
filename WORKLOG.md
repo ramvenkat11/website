@@ -5651,3 +5651,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-25 Home search figure: judge line, footer, catalog range
 - Ram: say the judge in the image ("As judged by Claude Fable 5.2" under the bars; he wrote "Fable 2", the judge is Claude Fable 5.2); line under the figure is now only "See Search quality"; card footer "11,000 requests / across 11 catalogs, from 50 to 10,000 agents". aria-label and index.md follow. Rendered nine widths light and dark after the judge line; 1280, 700, 360 after the footer text. Not deployed.
+
+## 2026-12-25 Search quality, Other languages: wording follows the edited test file
+- content/search_testing_three_answers.md changed two things: the comparison sentence now says the same version of search as the main table, against the English answer from that test; the "returns the same agent every time" bullet is gone. Applied to docsrc/search/search-quality.html and the md copy; docs rebuilt. Figures unchanged. Not deployed.
