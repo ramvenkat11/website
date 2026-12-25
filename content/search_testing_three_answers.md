@@ -31,29 +31,6 @@ including requests that no agent in the catalog really handles.
 
 Each model received the whole catalog and all of that catalog's requests in a single call.
 
-### How much the models thought
-
-Both models may think before they answer, and the thinking is counted in tokens. The table shows
-the thinking tokens each model used in its one call per catalog. That call covered every request in
-the catalog.
-
-| Catalog | Agents | Requests in the call | Thinking tokens, Gemini 4 Hydrogen | Thinking tokens, gpt-6.2-sol |
-|---|---|---|---|---|
-| Campus | 50 | 1,000 | 1,478 | 48 |
-| Clinic | 50 | 1,000 | 115 | 58 |
-| Large corporation | 100 | 1,000 | 27,651 | 36 |
-| Supply chain | 100 | 1,000 | 106 | 70 |
-| Software company | 100 | 1,000 | 571 | 60 |
-| Retailer 100 | 100 | 1,000 | 2,223 | 69 |
-| Hospital group | 100 | 1,000 | 34,136 | 0 |
-| State human services | 100 | 1,000 | 33,913 | 40 |
-| Retailer 500 | 500 | 1,000 | 37,011 | 29 |
-| Retailer 1,000 | 1,000 | 1,000 | 36,088 | 40 |
-| General internet assistant | 10,000 | 1,000 | 32,936 | 97 |
-| **All eleven** | | **11,000** | **206,228** | **547** |
-
-Gemini 4 Hydrogen's thinking varied from 106 to 37,011 tokens for a call of 1,000 requests.
-gpt-6.2-sol used almost none.
 
 ## How we evaluated
 
@@ -135,8 +112,42 @@ better than both of the other two systems' answers.
 
 - The "All three gave the same agent" column is not a fourth group. Those requests are inside "as
   good or better than both models". The three columns after it add up to 100%.
-- For the requests where all three gave the same agent, the figures say only that the three agree.
-  Nobody checked whether the agent they agreed on fits the request.
 - Every system had to name an agent for every request. So an answer can be as good as the others
   when none of them fits.
-- The judging is a comparison only. We do not report how many answers were right or wrong.
+
+## Requests in other languages
+
+Does Tactet search give the same answer when the same request is asked in another language?
+
+- We took the 1,000 English requests for the Large corporation catalog.
+- OpenAI's gpt-6.1-terra translated each one into Spanish, German, French, Chinese (Simplified)
+  and Japanese.
+- The catalog stayed in English. We sent each translated request to Tactet search and compared the
+  agent it returned with the agent it returned for the English request.
+- Tactet search returns the same agent every time it gets the same request, so any difference comes
+  from the language of the request.
+
+| Request language | Requests | Same agent as for English | Different agent |
+|---|---|---|---|
+| Spanish | 1,000 | 843 (84.3%) | 157 (15.7%) |
+| German | 1,000 | 855 (85.5%) | 145 (14.5%) |
+| French | 1,000 | 846 (84.6%) | 154 (15.4%) |
+| Chinese (Simplified) | 1,000 | 829 (82.9%) | 171 (17.1%) |
+| Japanese | 1,000 | 829 (82.9%) | 171 (17.1%) |
+| **All five** | **5,000** | **4,202 (84.0%)** | **798 (16.0%)** |
+
+### Compared with the two models
+
+We then compared Search's answer to each translated request with the answers the two models gave to
+the English request, using the same measure as the main table. Where Search returned a different
+agent for a translated request, Claude Fable 5.2 judged it the same way as above: blind, against the
+other agents named for that request, with the same rules. The judge read the English request.
+
+| Request language | Requests | Search as good or better than both models | Than one model only | Than neither model |
+|---|---|---|---|---|
+| Spanish | 1,000 | 90.7% | 2.3% | 7.0% |
+| German | 1,000 | 90.2% | 2.7% | 7.1% |
+| French | 1,000 | 89.5% | 3.3% | 7.2% |
+| Chinese (Simplified) | 1,000 | 90.2% | 2.2% | 7.6% |
+| Japanese | 1,000 | 89.4% | 3.4% | 7.2% |
+| **All five** | **5,000** | **90.0%** | **2.8%** | **7.2%** |

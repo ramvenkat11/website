@@ -67,12 +67,13 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../search/index.html'>Search</a></div>
     <article class="docs-article">
       <h1>Search quality</h1>
-      <p class="lead">This page describes how we tested search and what we found. We built eleven catalogs of 50 to 10,000 agents, each representing a different kind of organization, and ran 1,000 requests against each one. We gave the same requests to two frontier models, OpenAI's GPT 6.2 Sol and Google's Gemini 4 Hydrogen, which read every agent in the catalog before answering. Where search and the models differed, Anthropic's Claude Opus 5.5 reviewed the result as the judge. The figures are as of December 19, 2026, and come from the search that runs in production today.</p>
+      <p class="lead">This page describes how we tested search and what we found. We built eleven catalogs of 50 to 10,000 agents, each representing a different kind of organization, and ran 1,000 requests against each one. For every request, search and two frontier models, OpenAI's GPT 6.2 Sol and Google's Gemini 4 Hydrogen, each named one agent. The models read every agent in the catalog before answering. Where the three answers differed, Anthropic's Claude Fable 5.2 ranked them without knowing which system had given which answer.</p>
 
 <h2 id="summary">Summary</h2>
 <ul>
-  <li><strong>Quality.</strong> When search returns an agent, the agent is right for 99.6% of requests. When search says there is no match, it is right for 89.2% of requests.</li>
+  <li><strong>Quality.</strong> Search's answer was as good as or better than both models' answers for 92.5% of the 11,000 requests. By the same measure, GPT 6.2 Sol scored 89.2% and Gemini 4 Hydrogen scored 86.9%.</li>
   <li><strong>Speed.</strong> A typical search takes about 0.35 seconds with up to 1,000 agents, and about 0.5 seconds with 10,000.</li>
+  <li><strong>Test data.</strong> Every catalog, request, answer and judge's ranking is in <a href="searchtests.zip" download>searchtests.zip</a>, so you can check the results or repeat the test.</li>
 </ul>
 
 <h2 id="catalogs">Catalogs</h2>
@@ -95,80 +96,76 @@
 
 <h2 id="methodology">Methodology</h2>
 <h3 id="the-requests">The requests</h3>
-<p>Each catalog has 1,000 requests. OpenAI's GPT 5.2 wrote them without seeing any agent. It was given only the one line in the "What it represents" column. It listed the kinds of people who would use an assistant there, such as a store manager or a caseworker, and wrote requests for each of them in their own words.</p>
-<p>Because the writer never saw the catalog, the requests do not borrow wording from the descriptions. This is also why a significant number of requests do not match any agent.</p>
+<p>Each catalog has 1,000 requests, and each request asks for one thing. OpenAI's GPT 5.2 wrote them without seeing any agent. It was given only the one line in the "What it represents" column. It listed the kinds of people who would use an assistant there, such as a store manager or a caseworker, and wrote requests for each of them in their own words.</p>
+<p>Because the writer never saw the catalog, the requests do not borrow wording from the descriptions.</p>
 
-<h3 id="the-comparison">The comparison</h3>
-<p>For every request, three answers were compared:</p>
+<h3 id="the-three-answers">The three answers</h3>
+<p>For every request, three systems each named one agent:</p>
 <ul>
-  <li><strong>OpenAI's GPT 6.2 Sol</strong> read every title and description in the catalog and named the one agent that fits the request, or answered that no agent fits.</li>
-  <li><strong>Google's Gemini 4 Hydrogen</strong> did the same.</li>
-  <li><strong>Tactet search</strong> returned a single matching agent or said there is no matching agent.</li>
+  <li><strong>OpenAI's GPT 6.2 Sol</strong> read every title and description in the catalog and named the one agent that best fits the request.</li>
+  <li><strong>Google's Gemini 4 Hydrogen</strong>, with thinking set to low, did the same.</li>
+  <li><strong>Tactet search</strong> returned one agent.</li>
 </ul>
-<p>Where the two models gave the same answer, we call the request a <strong>consensus</strong> request. Where they gave different answers, it is a <strong>non-consensus</strong> request.</p>
-<p>A third model, Anthropic's Claude Opus 5.5, analyzed in depth every search result that differed from the models' answer. It read the request and the title and description of the agents that GPT and Gemini picked. It then reported whether the agent that search picked was as good as or better than what both models picked, or what one of them picked.</p>
+<p>Each system had to name an agent for every request, including the requests that no agent in the catalog handles. Each model received the whole catalog and all 1,000 requests for that catalog in a single call.</p>
+
+<h3 id="the-judging">The judging</h3>
+<p>For 6,940 of the 11,000 requests, all three systems named the same agent. These requests were not judged, because there is nothing to compare. For them, search counts as being as good as both models.</p>
+<p>Every other request was judged. That was 4,060 requests, with 8,880 different answers between them.</p>
+<ul>
+  <li>The judges were 32 separate sessions of Anthropic's Claude Fable 5.2.</li>
+  <li>For each request, a judge read the request and the title and description of each different agent that was named.</li>
+  <li>The agents were labeled A, B and C in random order. The judge was not told which system had named which agent.</li>
+  <li>Every answer was judged in the same way, whether it came from search or from a model.</li>
+  <li>The judge ranked the agents named for a request against each other: 1 for the best, with the same rank for agents that are equally good. It recorded a one-sentence reason for each rank.</li>
+</ul>
+<p>The judges followed written rules, which were fixed before any judging began. The two sets of rules follow in full.</p>
+
+<h3 id="when-an-agent-fits-a-request">When an agent fits a request</h3>
+<ol>
+  <li><strong>Subject.</strong> If the description covers the subject of the request, the agent fits, whatever action the request asks for.</li>
+  <li><strong>Broader and narrower terms.</strong> A broader term in the description covers a narrower term in the request. A narrower term in the description does not cover a broader term in the request.</li>
+  <li><strong>Wholes and parts.</strong> A whole in the description covers a part of it in the request. A part in the description does not cover the whole in the request.</li>
+  <li><strong>Synonyms and acronyms.</strong> These match in both directions.</li>
+  <li><strong>Part of the request.</strong> An agent that does part of the request fits. The exception is a request for two things where the second depends on the first: an agent that does only the second does not fit. For "Get my past income and organize it into a table", an agent that only organizes data into a table does not fit.</li>
+  <li><strong>Exclusions.</strong> If the description says that the agent does not do an action, the agent does not fit a request for that action. The exclusion covers only the action it names. Take an agent that "issues refunds; does not issue store credit". It does not fit "Give me store credit for order 8812". It does fit "Explain how store credit works".</li>
+</ol>
+
+<h3 id="which-answer-is-better">Which answer is better</h3>
+<ol>
+  <li>An agent that fits the request is better than an agent that does not.</li>
+  <li>When both agents fit, the agent whose description says it does the thing asked is better.</li>
+  <li>When both agents fit, an agent whose description names the exact thing is better than an agent that covers it only under a wider word.</li>
+  <li>When neither agent fits, the agent whose description is nearer to the subject of the request is better. If there is no clear difference, the two are equal.</li>
+  <li>The judge decides from the words in the descriptions, not from a guess about which department would normally own the request.</li>
+</ol>
 
 <h3 id="what-we-report">What we report</h3>
-<p>For every request, search returned an agent or said there is no match. We report two numbers:</p>
-<ul>
-  <li><strong>Right when search returns an agent</strong>: of the requests where search returned an agent, the share where that agent was right.</li>
-  <li><strong>Right when search says there is no match</strong>: of the requests where search said there is no match, the share where that was right.</li>
-</ul>
+<p>For each request, we compare each system's answer with the answers from the other two systems. An answer is <strong>as good or better</strong> than another answer when it is the same agent, or when the judge did not rank it below the other answer.</p>
+<p>For each system, we report the share of requests where its answer was as good as or better than both of the other answers.</p>
 
 <h2 id="results">Results</h2>
-<h3 id="all-requests">All requests</h3>
+<h3 id="quality">Quality</h3>
 <div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>Agents</th><th>Requests</th><th>Right when search returns an agent</th><th>Right when search says there is no match</th></tr></thead>
+<thead>
+<tr><th rowspan="2">Catalog</th><th rowspan="2">Agents</th><th rowspan="2">Requests</th><th colspan="3">Answer as good as or better than both other answers</th></tr>
+<tr><th>Search</th><th>GPT 6.2 Sol</th><th>Gemini 4 Hydrogen</th></tr>
+</thead>
 <tbody>
-<tr><td>Campus</td><td>50</td><td>1,000</td><td>99.7%</td><td>91.5%</td></tr>
-<tr><td>Clinic</td><td>50</td><td>1,000</td><td>100.0%</td><td>89.2%</td></tr>
-<tr><td>Large corporation</td><td>100</td><td>1,000</td><td>98.3%</td><td>94.6%</td></tr>
-<tr><td>Retailer 100</td><td>100</td><td>1,000</td><td>99.3%</td><td>93.7%</td></tr>
-<tr><td>Hospital group</td><td>100</td><td>1,000</td><td>100.0%</td><td>91.3%</td></tr>
-<tr><td>Software company</td><td>100</td><td>1,000</td><td>100.0%</td><td>95.9%</td></tr>
-<tr><td>Supply chain</td><td>100</td><td>1,000</td><td>100.0%</td><td>95.4%</td></tr>
-<tr><td>State human services</td><td>100</td><td>1,000</td><td>100.0%</td><td>79.1%</td></tr>
-<tr><td>Retailer 500</td><td>500</td><td>1,000</td><td>99.3%</td><td>85.4%</td></tr>
-<tr><td>Retailer 1,000</td><td>1,000</td><td>1,000</td><td>100.0%</td><td>79.1%</td></tr>
-<tr><td>General internet assistant</td><td>10,000</td><td>1,000</td><td>99.0%</td><td>80.0%</td></tr>
-<tr><td><strong>All eleven catalogs</strong></td><td></td><td><strong>11,000</strong></td><td><strong>99.6%</strong></td><td><strong>89.2%</strong></td></tr>
+<tr><td>Campus</td><td>50</td><td>1,000</td><td>95.8%</td><td>90.4%</td><td>92.4%</td></tr>
+<tr><td>Clinic</td><td>50</td><td>1,000</td><td>97.3%</td><td>89.3%</td><td>91.0%</td></tr>
+<tr><td>Large corporation</td><td>100</td><td>1,000</td><td>93.5%</td><td>88.0%</td><td>86.7%</td></tr>
+<tr><td>Retailer 100</td><td>100</td><td>1,000</td><td>95.4%</td><td>93.5%</td><td>90.8%</td></tr>
+<tr><td>Hospital group</td><td>100</td><td>1,000</td><td>94.0%</td><td>93.5%</td><td>89.5%</td></tr>
+<tr><td>Software company</td><td>100</td><td>1,000</td><td>90.3%</td><td>89.3%</td><td>84.1%</td></tr>
+<tr><td>Supply chain</td><td>100</td><td>1,000</td><td>88.7%</td><td>91.1%</td><td>87.0%</td></tr>
+<tr><td>State human services</td><td>100</td><td>1,000</td><td>91.8%</td><td>86.5%</td><td>84.6%</td></tr>
+<tr><td>Retailer 500</td><td>500</td><td>1,000</td><td>92.7%</td><td>91.6%</td><td>91.7%</td></tr>
+<tr><td>Retailer 1,000</td><td>1,000</td><td>1,000</td><td>93.0%</td><td>91.7%</td><td>89.8%</td></tr>
+<tr><td><strong>Ten catalogs, up to 1,000 agents</strong></td><td></td><td><strong>10,000</strong></td><td><strong>93.2%</strong></td><td><strong>90.5%</strong></td><td><strong>88.8%</strong></td></tr>
+<tr><td>General internet assistant</td><td>10,000</td><td>1,000</td><td>84.8%</td><td>76.5%</td><td>68.4%</td></tr>
+<tr><td><strong>All eleven catalogs</strong></td><td></td><td><strong>11,000</strong></td><td><strong>92.5%</strong></td><td><strong>89.2%</strong></td><td><strong>86.9%</strong></td></tr>
 </tbody></table></div>
-
-<h3 id="consensus-requests">Consensus requests</h3>
-<div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>Agents</th><th>Requests</th><th>Right when search returns an agent</th><th>Right when search says there is no match</th></tr></thead>
-<tbody>
-<tr><td>Campus</td><td>50</td><td>876</td><td>99.8%</td><td>94.1%</td></tr>
-<tr><td>Clinic</td><td>50</td><td>793</td><td>100.0%</td><td>89.3%</td></tr>
-<tr><td>Large corporation</td><td>100</td><td>774</td><td>100.0%</td><td>98.3%</td></tr>
-<tr><td>Retailer 100</td><td>100</td><td>810</td><td>100.0%</td><td>97.1%</td></tr>
-<tr><td>Hospital group</td><td>100</td><td>803</td><td>100.0%</td><td>93.4%</td></tr>
-<tr><td>Software company</td><td>100</td><td>761</td><td>100.0%</td><td>97.4%</td></tr>
-<tr><td>Supply chain</td><td>100</td><td>646</td><td>100.0%</td><td>96.9%</td></tr>
-<tr><td>State human services</td><td>100</td><td>725</td><td>100.0%</td><td>85.4%</td></tr>
-<tr><td>Retailer 500</td><td>500</td><td>801</td><td>99.7%</td><td>88.5%</td></tr>
-<tr><td>Retailer 1,000</td><td>1,000</td><td>655</td><td>100.0%</td><td>72.6%</td></tr>
-<tr><td>General internet assistant</td><td>10,000</td><td>329</td><td>99.6%</td><td>56.6%</td></tr>
-<tr><td><strong>All eleven catalogs</strong></td><td></td><td><strong>7,973</strong></td><td><strong>99.9%</strong></td><td><strong>91.8%</strong></td></tr>
-</tbody></table></div>
-
-<h3 id="non-consensus-requests">Non-consensus requests</h3>
-<div class="tablewrap"><table class="fields nums">
-<thead><tr><th>Catalog</th><th>Agents</th><th>Requests</th><th>Right when search returns an agent</th><th>Right when search says there is no match</th></tr></thead>
-<tbody>
-<tr><td>Campus</td><td>50</td><td>124</td><td>97.4%</td><td>82.4%</td></tr>
-<tr><td>Clinic</td><td>50</td><td>207</td><td>100.0%</td><td>89.0%</td></tr>
-<tr><td>Large corporation</td><td>100</td><td>226</td><td>85.4%</td><td>86.0%</td></tr>
-<tr><td>Retailer 100</td><td>100</td><td>190</td><td>92.6%</td><td>82.2%</td></tr>
-<tr><td>Hospital group</td><td>100</td><td>197</td><td>100.0%</td><td>85.6%</td></tr>
-<tr><td>Software company</td><td>100</td><td>239</td><td>100.0%</td><td>92.0%</td></tr>
-<tr><td>Supply chain</td><td>100</td><td>354</td><td>100.0%</td><td>93.6%</td></tr>
-<tr><td>State human services</td><td>100</td><td>275</td><td>100.0%</td><td>67.8%</td></tr>
-<tr><td>Retailer 500</td><td>500</td><td>199</td><td>96.2%</td><td>76.7%</td></tr>
-<tr><td>Retailer 1,000</td><td>1,000</td><td>345</td><td>100.0%</td><td>83.7%</td></tr>
-<tr><td>General internet assistant</td><td>10,000</td><td>671</td><td>98.4%</td><td>84.8%</td></tr>
-<tr><td><strong>All eleven catalogs</strong></td><td></td><td><strong>3,027</strong></td><td><strong>97.5%</strong></td><td><strong>84.7%</strong></td></tr>
-</tbody></table></div>
+<p>Every system had to name an agent for every request. An answer can therefore be as good as the others when none of them fits the request.</p>
 
 <h3 id="speed">Speed</h3>
 <p>We timed 100 requests on each of nine catalogs, one at a time, from our office network on the East Coast of the United States.</p>
@@ -187,14 +184,42 @@
 </tbody></table></div>
 <p>With up to 1,000 agents, a typical search takes about 0.35 seconds. With 10,000 agents it takes about 0.5 seconds, and every one of the 100 requests took less than 0.7 seconds.</p>
 
+<h2 id="test-data">Test data</h2>
+<p>Download <a href="searchtests.zip" download>searchtests.zip</a> (2 MB) to check the results or to repeat the test. It contains:</p>
+<ul>
+  <li>One file for each catalog, with the title and description of every agent, the 1,000 requests, the agent that each system named for each request, and the judge's rank and reason for each answer.</li>
+  <li>The prompt given to both models.</li>
+  <li>The rules and the instructions given to the judges.</li>
+  <li>A script that rebuilds the quality table from the catalog files.</li>
+  <li>A README that describes the files and the steps of the test.</li>
+</ul>
+<p>The models do not repeat themselves exactly, so a rerun does not give the same answer for every request.</p>
+
 <h2 id="other-languages">Other languages</h2>
-<p>We translated the Large corporation catalog into Spanish, German, French, Chinese and Japanese: every agent's title and description, and 1,000 requests, each written for one agent. We searched each catalog with requests in its own language, and across languages in both directions. A result is right when search returned the agent the request was written for, or another agent that the judge found able to handle the request.</p>
-<p>With the catalog and the requests in the same language, search was right for 96.5% to 97.5% of the requests in the five languages, against 97.3% in English. Across languages it was right for 93.0% to 96.2%, with one exception: a Spanish or German catalog asked in English was right for about 89%, because search returned no agent for about 10% of those requests. An English catalog asked in Spanish or German was right for 95.2%. We also sent each catalog 41 requests that no agent handles, and search returned no agent for all of them but one.</p>
+<p>We tested whether search gives the same answer when a request is asked in another language.</p>
+<ul>
+  <li>We took the 1,000 English requests for the Large corporation catalog. OpenAI's GPT 6.1 Terra translated each one into Spanish, German, French, Simplified Chinese and Japanese.</li>
+  <li>The catalog stayed in English. We sent each translated request to search, and compared the agent that search returned with the agent that it returned for the English request.</li>
+  <li>Search returns the same agent every time it receives the same request, so any difference comes from the language of the request.</li>
+  <li>Where search returned a different agent for a translated request, Claude Fable 5.2 judged that agent against the agents that the two models named for the English request. The judging was blind and followed the same rules as above. The judge read the English request.</li>
+</ul>
+<div class="tablewrap"><table class="fields nums">
+<thead><tr><th>Request language</th><th>Requests</th><th>Same agent as for the English request</th><th>Answer as good as or better than both models' answers</th></tr></thead>
+<tbody>
+<tr><td>English</td><td>1,000</td><td></td><td>93.5%</td></tr>
+<tr><td>Spanish</td><td>1,000</td><td>84.3%</td><td>90.7%</td></tr>
+<tr><td>German</td><td>1,000</td><td>85.5%</td><td>90.2%</td></tr>
+<tr><td>French</td><td>1,000</td><td>84.6%</td><td>89.5%</td></tr>
+<tr><td>Simplified Chinese</td><td>1,000</td><td>82.9%</td><td>90.2%</td></tr>
+<tr><td>Japanese</td><td>1,000</td><td>82.9%</td><td>89.4%</td></tr>
+<tr><td><strong>All five translations</strong></td><td><strong>5,000</strong></td><td><strong>84.0%</strong></td><td><strong>90.0%</strong></td></tr>
+</tbody></table></div>
+<p>The English row is the Large corporation row of the quality table.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../search/search-settings.html'><small>Previous</small>Search settings</a><a class=next href='../development/index.html'><small>Next</small>Development process</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#summary'>Summary</a></li><li class=l2><a href='#catalogs'>Catalogs</a></li><li class=l2><a href='#methodology'>Methodology</a></li><li class=l3><a href='#the-requests'>The requests</a></li><li class=l3><a href='#the-comparison'>The comparison</a></li><li class=l3><a href='#what-we-report'>What we report</a></li><li class=l2><a href='#results'>Results</a></li><li class=l3><a href='#all-requests'>All requests</a></li><li class=l3><a href='#consensus-requests'>Consensus requests</a></li><li class=l3><a href='#non-consensus-requests'>Non-consensus requests</a></li><li class=l3><a href='#speed'>Speed</a></li><li class=l2><a href='#other-languages'>Other languages</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#summary'>Summary</a></li><li class=l2><a href='#catalogs'>Catalogs</a></li><li class=l2><a href='#methodology'>Methodology</a></li><li class=l3><a href='#the-requests'>The requests</a></li><li class=l3><a href='#the-three-answers'>The three answers</a></li><li class=l3><a href='#the-judging'>The judging</a></li><li class=l3><a href='#when-an-agent-fits-a-request'>When an agent fits a request</a></li><li class=l3><a href='#which-answer-is-better'>Which answer is better</a></li><li class=l3><a href='#what-we-report'>What we report</a></li><li class=l2><a href='#results'>Results</a></li><li class=l3><a href='#quality'>Quality</a></li><li class=l3><a href='#speed'>Speed</a></li><li class=l2><a href='#test-data'>Test data</a></li><li class=l2><a href='#other-languages'>Other languages</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">
