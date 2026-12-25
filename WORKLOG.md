@@ -5615,3 +5615,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 ## 2026-12-24 Search quality: sentence removed; name in zip still open
 - Removed "This is also why a significant number of requests do not match any agent." from docsrc/search/search-quality.html and the md copy; docs rebuilt.
 - NOT done: Ram wants "approved by Ram, 2026-12-24" out of judging_rules.txt in the download. The source is in s2oserver (not mine to edit). My attempt to make scripts/make_searchtests_zip.sh strip the note while building was denied by the permission classifier; script and zip unchanged, so html/docs/search/searchtests.zip STILL CONTAINS THE NAME. Do not deploy until fixed. Waiting for Ram: fix the line in s2oserver and rerun the script, or allow the script to strip it.
+
+## 2026-12-24 searchtests.zip rebuilt without the name
+- Ram removed the approval note in s2oserver. Reran scripts/make_searchtests_zip.sh; unpacked the zip in the scratchpad: no file contains "Ram" or a home path; tables.py from the zip still prints the published totals. Next: other pages with the old search figures (home figure and proof line, html/harness.html, docs What Tactet provides). Not deployed.
