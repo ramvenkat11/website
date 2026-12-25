@@ -142,8 +142,7 @@ The models do not repeat themselves exactly, so a rerun does not give the same a
 We tested whether search gives the same answer when a request is asked in another language.
 
 - We took the 1,000 English requests for the Large corporation catalog. OpenAI's GPT 6.1 Terra translated each one into Spanish, German, French, Simplified Chinese and Japanese.
-- The catalog stayed in English. We sent each translated request to search, and compared the agent that search returned with the agent that it returned for the English request.
-- Search returns the same agent every time it receives the same request, so any difference comes from the language of the request.
+- The catalog stayed in English. We ran each translated request through the same version of search that we used for the quality table, and compared the agent that search returned with the agent that it had returned for the English request in that test.
 - Where search returned a different agent for a translated request, Claude Fable 5.2 judged that agent against the agents that the two models named for the English request. The judging was blind and followed the same rules as above. The judge read the English request.
 
 | Request language | Requests | Same agent as for the English request | Answer as good as or better than both models' answers |
