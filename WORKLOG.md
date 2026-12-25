@@ -5627,3 +5627,4 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-25
 - content/search_testing_three_answers.md: added "Requests in other languages" at the end (1,000 Large corporation requests translated into 5 languages by gpt-6.1-terra, English catalog; same agent as for English 82.9-85.5%, 84.0% overall). Uncommitted.
+- content/search_testing_three_answers.md: added "Compared with the two models" under "Requests in other languages" (Search on translated requests vs the models' English answers; differing answers judged blind by Fable with the same rules; es 90.7, de 90.2, fr 89.5, zh 90.2, ja 89.4, all five 90.0%). No English row (Ram). Uncommitted.
