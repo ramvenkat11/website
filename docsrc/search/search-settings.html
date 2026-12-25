@@ -1,7 +1,7 @@
-<p class="lead">A search returns the agent that matches a request, or no agent. A client runs that agent, or tells the user that nothing matched. A client can limit its searches to one tag.</p>
+<p class="lead">A search returns the agent that matches a request, and a client runs that agent. A client can limit its searches to one tag.</p>
 
 <h2>What a client does with the result</h2>
-<p>When search returns an agent, the client runs it with <a href="../rest-api/running-agents.html"><code>execAgent</code></a>. When search returns no agent, the client says so and runs nothing. A follow-up in a conversation is searched the same way; see <a href="how-matching-works.html#follow-ups">Follow-ups</a>.</p>
+<p>The client runs the agent that search returns with <a href="../rest-api/running-agents.html"><code>execAgent</code></a>. A follow-up in a conversation is searched the same way; see <a href="how-matching-works.html#follow-ups">Follow-ups</a>.</p>
 
 <h2>The UI</h2>
 <p>The UI reads its settings from the <code>uiConfig</code> object of the <a href="../system-management/agent-servers.html#the-ui-s-settings">agent server configuration</a> it is served by, so each agent server in an account can behave differently. A change takes effect when the agent server restarts and each user reloads the UI.</p>

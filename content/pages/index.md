@@ -33,11 +33,14 @@ A development environment is built into the platform. Explain the workflow of a 
 
 ## Search finds the right agent among thousands
 
-Search matches a request to the agent built to handle it, in under a second. When there is no good match, search returns no agent instead of a near match, so the client can rephrase the request.
+Search matches a request to the agent built to handle it, in under a second.
 
 [link: the first word, "Search", to search.html]
 
-[figure, about 760px wide: two cards side by side, stacked on phones. Left card: the request "Why did I get less money in March?", a blue arrow labeled "Search", a stack of four agents (Benefits, Pay stubs, Expenses, Payroll setup) in which "Pay stubs" is lit with a check and the others are dimmed, then "99.6%" (right when search returns an agent). Right card: the request "Order lunch for Friday's offsite", the same arrow, a stack (Travel desk, Expenses, Meeting rooms, dimmed) with a dashed row "No matching agent" in place of a pick, then "89.2%" (right when search says there is no match). Under both cards: "< 1 second" (for each search). Last line: "Checked against frontier LLMs that read every description · 11 catalogs · 11,000 requests · Search quality" (link to docs/search/search-quality.html).]
+[figure, about 760px wide: two cards side by side, stacked on phones.
+Left card: the request "Why did I get less money in March?", a blue arrow labeled "Search", a stack of four agents (Benefits, Pay stubs, Expenses, Payroll setup) in which "Pay stubs" is lit with a check and the others are dimmed, then "< 1 second" (for each search).
+Right card, titled "Search compared with frontier LLMs": under the label "Answer as good as or better than both others", three bars: Search 92.5%, GPT 6.2 Sol 89.2%, Gemini 4 Hydrogen 86.9%.
+Last line: "Search and two frontier LLMs answered each request; a third ranked the answers blind · 11 catalogs · 11,000 requests · Search quality" (link to docs/search/search-quality.html).]
 
 ## How it fits in your organization
 
@@ -129,3 +132,4 @@ Integrate at three levels: through the REST API, with hooks that run your code a
 - Section "An agent backbone for your enterprise" (2026-12-09): the concept is Ram's (Tactet is the backbone; everything that reaches it is thin). Heading, subtitle and the own-application text are Ram's edits; the subtitle has no link. Conversation: "and a chat window only displays them" and "The agents are written separately, and the conversation connects them" are Claude's, written without negatives as Ram asked. The section stays in its place, after search.
 - 2026-12-13 (Ram): the section "Search matches each request to the agent built to handle it" was removed from the home page; the hero and "How it works" carry search. Its figure moved to the Search page. The section backgrounds after it were swapped so they still alternate.
 - 2026-12-13 (Ram): the old sections "An agent backbone for your enterprise" (Conversation text, Browser chat and Chat apps cards, Agent harness and Your own application cards) and "Platform architecture" were merged into one section with the backbone title, a new subtitle (Claude draft) and the architecture figure with two client tiles renamed. The old two sections were removed at his word.
+- 2026-12-25 (Ram): search no longer returns "no match", so the no-match card, the 99.6% and 89.2% figures and the second subtitle sentence are gone. New right card with the comparison figures from the redone tests (Ram chose a new figure). Bar layout, card title, group labels and the last line are Claude's drafts.

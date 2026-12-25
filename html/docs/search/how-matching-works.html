@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>How matching works — Tactet docs</title>
-<meta name="description" content="A search returns the one agent that matches a request, or no agent. A search takes under a second.">
+<meta name="description" content="A search returns the one agent that matches a request. A search takes under a second.">
 <link rel="canonical" href="https://tactet.com/docs/search/how-matching-works.html">
 <meta property="og:title" content="How matching works — Tactet docs">
-<meta property="og:description" content="A search returns the one agent that matches a request, or no agent. A search takes under a second.">
+<meta property="og:description" content="A search returns the one agent that matches a request. A search takes under a second.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/search/how-matching-works.html">
 <meta property="og:image" content="https://tactet.com/images/og17.png">
@@ -67,21 +67,16 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../search/index.html'>Search</a></div>
     <article class="docs-article">
       <h1>How matching works</h1>
-      <p class="lead">A search returns the one agent that matches a request, or no agent. A search takes under a second.</p>
+      <p class="lead">A search returns the one agent that matches a request. A search takes under a second.</p>
 
 <h2 id="what-comes-back">What comes back</h2>
-<figure class="fig"><svg viewBox="0 0 720 200" role="img" aria-label="One agent, or none" xmlns="http://www.w3.org/2000/svg"><defs><marker id="search-results-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--faint)"/></marker><marker id="search-results-arr-r" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10 z" fill="var(--faint)"/></marker></defs><rect x="20" y="40" width="330" height="110" rx="10" fill="var(--badge-bg)" stroke="var(--ok)"/><text x="185.0" y="88.0" text-anchor="middle" dominant-baseline="middle" font-size="13.5" font-weight="600" fill="var(--ink)">one agent</text><text x="185.0" y="106.0" text-anchor="middle" dominant-baseline="middle" font-size="10.5" fill="var(--muted)">a description covers the request</text><text x="185" y="128" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="500" fill="var(--muted)">runs at once</text><rect x="370" y="40" width="330" height="110" rx="10" fill="var(--bg-soft)" stroke="var(--line)"/><text x="535.0" y="88.0" text-anchor="middle" dominant-baseline="middle" font-size="13.5" font-weight="600" fill="var(--ink)">none</text><text x="535.0" y="106.0" text-anchor="middle" dominant-baseline="middle" font-size="10.5" fill="var(--muted)">outside every description</text><text x="535" y="128" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="500" fill="var(--muted)">nothing runs</text><text x="20" y="178" text-anchor="start" dominant-baseline="middle" font-size="11" font-weight="500" fill="var(--muted)">Semantic matching answers in under a second; the description is the only input a developer controls.</text></svg><figcaption>One agent, or none</figcaption></figure>
-<ul>
-  <li><strong>One agent</strong> when an agent's description covers the request.</li>
-  <li><strong>No agent</strong> when the request carries too little information, or lies outside every agent's description. The user sees that nothing matched. A wrong agent does not run.</li>
-</ul>
-<p>The agent comes back with its name and its title. The title is the only way a person, or an agent harness, can tell whether the agent that search returned can handle the request. A client runs the agent; see <a href="search-settings.html">Search settings</a>.</p>
+<p>Search returns one agent: the agent whose description covers the request. The agent comes back with its name and its title. The title is the only way a person, or an agent harness, can tell whether the agent that search returned can handle the request. A client runs the agent; see <a href="search-settings.html">Search settings</a>.</p>
 
 <h2 id="what-it-matches-on">What it matches on</h2>
 <p>Matching is semantic. A request does not have to share words with a description; search works from the meaning of the description. A description written in terms of what the user gets matches better than one written in terms of how the agent works.</p>
 
 <h2 id="follow-ups">Follow-ups</h2>
-<p>A follow-up in a conversation is searched too, so a user can move to a related agent in the middle of a conversation. When no agent matches a follow-up, the user sees that nothing matched.</p>
+<p>A follow-up in a conversation is searched too, so a user can move to a related agent in the middle of a conversation.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../search/describing-an-agent.html'><small>Previous</small>Describing an agent</a><a class=next href='../search/tags.html'><small>Next</small>Tags</a></nav>

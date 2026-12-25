@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Finding an agent — Tactet docs</title>
-<meta name="description" content="The bot calls search with the user&#x27;s request. The call returns the one agent that matches, or no agent.">
+<meta name="description" content="The bot calls search with the user&#x27;s request. The call returns the one agent that matches.">
 <link rel="canonical" href="https://tactet.com/docs/chat-integrations/finding-an-agent.html">
 <meta property="og:title" content="Finding an agent — Tactet docs">
-<meta property="og:description" content="The bot calls search with the user&#x27;s request. The call returns the one agent that matches, or no agent.">
+<meta property="og:description" content="The bot calls search with the user&#x27;s request. The call returns the one agent that matches.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/chat-integrations/finding-an-agent.html">
 <meta property="og:image" content="https://tactet.com/images/og17.png">
@@ -67,7 +67,7 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../chat-integrations/index.html'>Chat integrations</a></div>
     <article class="docs-article">
       <h1>Finding an agent</h1>
-      <p class="lead">The bot calls <code>search</code> with the user's request. The call returns the one agent that matches, or no agent.</p>
+      <p class="lead">The bot calls <code>search</code> with the user's request. The call returns the one agent that matches.</p>
 
 <figure class=code data-lang=json><div class=bar><span>The response</span></div><pre><code>{ &quot;success&quot;: true,
   &quot;agent&quot;: { &quot;agentName&quot;: &quot;hr_policy&quot;, &quot;agentTitle&quot;: &quot;HR policies and entitlements&quot; } }</code></pre></figure>
@@ -75,16 +75,13 @@
 <h2 id="what-to-do-with-the-result">What to do with the result</h2>
 <p>Run the agent that search returns; see <a href="running-an-agent.html">Running an agent</a>. A request inside a conversation that already exists is searched the same way.</p>
 
-<h2 id="when-nothing-matches">When nothing matches</h2>
-<p>A null <code>agent</code> means no agent covers that request. Tell the user so. No directory of agents is needed: users ask, and the answer tells them whether an agent exists. See <a href="../search/how-matching-works.html">How matching works</a>.</p>
-
 <h2 id="short-requests">Short requests</h2>
 <p>A request must be at least eight characters. Treat a shorter one as a greeting rather than showing an error.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../chat-integrations/integration-tokens.html'><small>Previous</small>Integration tokens</a><a class=next href='../chat-integrations/running-an-agent.html'><small>Next</small>Running an agent</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-to-do-with-the-result'>What to do with the result</a></li><li class=l2><a href='#when-nothing-matches'>When nothing matches</a></li><li class=l2><a href='#short-requests'>Short requests</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-to-do-with-the-result'>What to do with the result</a></li><li class=l2><a href='#short-requests'>Short requests</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

@@ -96,13 +96,10 @@ import type { ExecuteAgentModel } from &quot;./orval/tactet.schemas&quot;;
 
 async function ask(request: string, convid?: string) {
   const found = await search({ request });
-  if (!found.success) return found.error?.message;
-
-  const agent = found.agent;
-  if (!agent) return &quot;No agent covers this request.&quot;;
+  if (!found.success || !found.agent) return found.error?.message;
 
   const body: ExecuteAgentModel = {
-    agentName: agent.agentName,
+    agentName: found.agent.agentName,
     inputs: { request },
     ...(convid ? { convid } : {}),
   };
@@ -168,7 +165,7 @@ export async function fetcher&lt;T&gt;(url: string, options: RequestInit = {}): 
 <tr><td>Rename, pin, delete</td><td><code>setConversationTitle()</code>, <code>setPinned()</code>, <code>deleteConversation()</code></td><td><code>BaseResponseModel</code></td></tr>
 <tr><td>Sign out</td><td><code>logout()</code></td><td><code>BaseResponseModel</code></td></tr>
 </tbody></table></div>
-<p>When the page loads, the Tactet UI calls <code>getAccountName()</code> and then <code>getUserProfile()</code>. A profile means the user is signed in. No profile means the sign-in form is shown. Search returns the one agent that matches, or null when no agent matches.</p>
+<p>When the page loads, the Tactet UI calls <code>getAccountName()</code> and then <code>getUserProfile()</code>. A profile means the user is signed in. No profile means the sign-in form is shown. Search returns the one agent that matches.</p>
 
 <h2 id="streaming-with-the-generated-types">Streaming with the generated types</h2>
 <p>The generated <code>execAgent()</code> waits for the whole response, so it does not suit a streamed run. For a stream, the Tactet UI calls <code>fetch</code> itself. It keeps the generated path and the generated request type, so the body is still checked by the compiler.</p>
@@ -226,8 +223,7 @@ and models in openapi.json. Do not invent endpoints, fields or values.
   - When a response has status 401, show the sign-in form, then repeat the call.
   - Every response has &quot;success&quot;. When it is false, show error.message to the user.
   - For each request the user types, call /api/exec/search. It returns the one
-    agent that matches in &quot;agent&quot;, or null. Run that agent with /api/exec/execAgent.
-    When &quot;agent&quot; is null, say that no agent covers the request.
+    agent that matches in &quot;agent&quot;. Run that agent with /api/exec/execAgent.
   - Put the request in inputs.request. Leave convid out to start a conversation, and
     pass the convid of the last response to continue one.
   - Call execAgent with &quot;stream&quot;: true and read the response line by line. Show progress

@@ -122,10 +122,9 @@ Does Tactet search give the same answer when the same request is asked in anothe
 - We took the 1,000 English requests for the Large corporation catalog.
 - OpenAI's gpt-6.1-terra translated each one into Spanish, German, French, Chinese (Simplified)
   and Japanese.
-- The catalog stayed in English. We sent each translated request to Tactet search and compared the
-  agent it returned with the agent it returned for the English request.
-- Tactet search returns the same agent every time it gets the same request, so any difference comes
-  from the language of the request.
+- The catalog stayed in English. We ran each translated request through the same version of Tactet
+  search used for the main table, and compared the agent it returned with the agent it had returned
+  for the English request in that test.
 
 | Request language | Requests | Same agent as for English | Different agent |
 |---|---|---|---|

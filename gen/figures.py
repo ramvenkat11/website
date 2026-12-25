@@ -664,17 +664,6 @@ def _encryption():
     return f.render()
 
 
-@figure("search-results")
-def _search_results():
-    f = Fig("search-results", 200, "One agent, or none")
-    f.box(20, 40, 330, 110, "one agent", "a description covers the request", kind="ok")
-    f.text(185, 128, "runs at once", size=11, anchor="middle")
-    f.box(370, 40, 330, 110, "none", "outside every description", kind="soft")
-    f.text(535, 128, "nothing runs", size=11, anchor="middle")
-    f.text(20, 178, "Semantic matching answers in under a second; the description is the only input a developer controls.", size=11)
-    return f.render()
-
-
 SCALE_SIZES = [2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000]
 SCALE_SERIES = [
     ("Right agent in the result", "var(--blue)", [94.1, 93.5, 92.8, 92.4, 91.9, 91.7, 91.3, 91.0, 90.7]),

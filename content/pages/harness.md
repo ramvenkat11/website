@@ -42,7 +42,7 @@ The sections below compare Tactet agents with skills. Each point applies to suba
 
 ## Accuracy at scale
 
-High-quality search. There can be thousands of workflows, and a harness has two ways to choose among them. The model can read every description, but then it reads the whole list for every request, and the tokens and the seconds that this takes grow with the list. Or the harness can search the list first with keyword matching, such as regex or BM25, which matches words and not meaning. Tactet does neither. Its semantic search matches a request to an agent’s description by meaning. This is what lets a single Tactet skill replace a skill for each workflow. Tactet tests the search and publishes the results: when search returns an agent, the agent is right for 99.6% of requests, and when search says there is no match, it is right for 89.2%. The tests check search against frontier LLMs that receive all the descriptions every time.
+High-quality search. There can be thousands of workflows, and a harness has two ways to choose among them. The model can read every description, but then it reads the whole list for every request, and the tokens and the seconds that this takes grow with the list. Or the harness can search the list first with keyword matching, such as regex or BM25, which matches words and not meaning. Tactet does neither. Its semantic search matches a request to an agent’s description by meaning. This is what lets a single Tactet skill replace a skill for each workflow. Tactet tests the search and publishes the results. The tests check search against frontier LLMs that receive all the descriptions every time.
 
 ## Cost
 
@@ -92,7 +92,7 @@ For example: a Tactet agent returns inventory data as a CSV, and a local skill l
 
 ## How the Tactet skill works
 
-The Tactet skill makes two calls on the organization’s agent server. search takes the user’s request and returns the matching agent. execAgent runs that agent and returns its output. When no agent comes back, the harness rephrases the request and searches again, up to three searches for one request. If there is still no match, the harness says so and answers as it normally would.
+The Tactet skill makes two calls on the organization’s agent server. search takes the user’s request and returns the matching agent. execAgent runs that agent and returns its output.
 
 Each user signs in with their own integration token, so every run appears under that user’s name.
 

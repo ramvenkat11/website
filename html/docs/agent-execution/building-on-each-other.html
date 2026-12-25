@@ -80,7 +80,7 @@
 <h2 id="who-decides-what-runs-next">Who decides what runs next</h2>
 <p>The client that sends the requests. It holds the conversation id, sends each request through <code>search</code> and runs the agent that comes back with <code>execAgent</code> on the same conversation. Tactet supplies the agents; the client supplies the sequence.</p>
 <ul>
-  <li>The <strong>UI and the bots</strong> take one request at a time. A follow-up is searched like a new request, and the matching agent runs with the conversation's state in place. When nothing matches, the user is told so.</li>
+  <li>The <strong>UI and the bots</strong> take one request at a time. A follow-up is searched like a new request, and the matching agent runs with the conversation's state in place.</li>
   <li>An <strong>agent harness</strong> with the <a href="../skill-integration/index.html">Tactet skill</a>, such as Claude Code, handles a request with several parts: it splits the request, sends each part through search and <code>execAgent</code> in turn on one conversation, and composes one answer from the results. Each agent sees what the earlier ones produced. See <a href="../skill-integration/finding-and-running-an-agent.html">What the skill does</a>.</li>
   <li><strong>Your own client</strong> on the <a href="../rest-api/index.html">REST API</a> makes the same two calls and applies any plan it chooses: a fixed sequence of agents, or a loop until a condition holds.</li>
 </ul>

@@ -175,27 +175,27 @@
     <div class="container">
       <div class="section-head center">
         <h2>Search finds the right agent among&nbsp;thousands</h2>
-        <p><a href="search.html">Search</a> matches a request to the agent built to handle it, in under a second. When there is no good match, search returns no agent instead of a near match, so the client can rephrase the&nbsp;request.</p>
+        <p><a href="search.html">Search</a> matches a request to the agent built to handle it, in under a&nbsp;second.</p>
       </div>
       <div class="sx">
-        <div class="sx-fig" role="img" aria-label="Two requests go to search. The first, Why did I get less money in March?, returns one agent, Pay stubs, picked from among similar agents such as Benefits, Expenses and Payroll setup. When search returns an agent, the agent is right for 99.6% of requests. The second, Order lunch for Friday&#39;s offsite, has no agent built to handle it, and search answers No matching agent instead of returning a similar one such as Travel desk, Expenses or Meeting rooms. When search says there is no match, it is right for 89.2% of requests. A search takes less than 1 second. The tests were checked against frontier LLMs that read every description, on 11 catalogs with 11,000 requests.">
+        <div class="sx-fig" role="img" aria-label="A request, Why did I get less money in March?, goes to search, which returns one agent, Pay stubs, picked from among similar agents such as Benefits, Expenses and Payroll setup. A search takes less than 1 second. In tests, search and two frontier LLMs each named an agent for every request, and a third frontier LLM ranked the answers without knowing which system gave which. Across 11 catalogs and 11,000 requests, the answer was as good as or better than both other answers for 92.5% of requests for search, 89.2% for GPT 6.2 Sol and 86.9% for Gemini 4 Hydrogen.">
         <div class="sx-duo">
           <div class="sx-case">
             <div class="sx-ask">Why did I get less money in&nbsp;March?</div>
             <div class="sx-arrow"><span>Search</span></div>
             <div class="sx-stack"><span>Benefits</span><span class="is-hit"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Pay&nbsp;stubs</span><span>Expenses</span><span>Payroll&nbsp;setup</span></div>
-            <div class="sx-stat"><b>99.6%</b><span>right when search returns an&nbsp;agent</span></div>
+            <div class="sx-stat"><b>&lt;&nbsp;1&nbsp;second</b><span>for each search</span></div>
           </div>
-          <div class="sx-case">
-            <div class="sx-ask">Order lunch for Friday&rsquo;s&nbsp;offsite</div>
-            <div class="sx-arrow"><span>Search</span></div>
-            <div class="sx-stack"><span>Travel&nbsp;desk</span><span class="is-none">No matching&nbsp;agent</span><span>Expenses</span><span>Meeting&nbsp;rooms</span></div>
-            <div class="sx-stat"><b>89.2%</b><span>right when search says there is no&nbsp;match</span></div>
+          <div class="sx-case sx-cmp">
+            <div class="sx-cmp-h">Search compared with frontier&nbsp;LLMs</div>
+            <div class="sx-cmp-body">
+            <div class="sx-grp">Answer as good as or better than both&nbsp;others</div>
+            <div class="sx-bars"><div class="sx-bar is-search"><span>Search</span><i style="--v:92.5%"></i><b>92.5%</b></div><div class="sx-bar"><span>GPT&nbsp;6.2&nbsp;Sol</span><i style="--v:89.2%"></i><b>89.2%</b></div><div class="sx-bar"><span>Gemini&nbsp;4&nbsp;Hydrogen</span><i style="--v:86.9%"></i><b>86.9%</b></div></div>
+            </div>
           </div>
         </div>
-        <div class="sx-time"><b>&lt;&nbsp;1&nbsp;second</b><span>for each search</span></div>
         </div>
-        <div class="sx-proof"><span>Checked against frontier LLMs that read every&nbsp;description</span> <i>&middot;</i> <span>11&nbsp;catalogs</span> <i>&middot;</i> <span>11,000&nbsp;requests</span> <i>&middot;</i> <span><a href="docs/search/search-quality.html">Search&nbsp;quality</a></span></div>
+        <div class="sx-proof"><span>Search and two frontier LLMs answered each request; a third ranked the answers&nbsp;blind</span> <i>&middot;</i> <span>11&nbsp;catalogs</span> <i>&middot;</i> <span>11,000&nbsp;requests</span> <i>&middot;</i> <span><a href="docs/search/search-quality.html">Search&nbsp;quality</a></span></div>
       </div>
     </div>
   </section>

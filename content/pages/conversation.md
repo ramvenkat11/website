@@ -45,7 +45,7 @@ A naming scheme can be short: one standard prompt name, such as chat, for every 
 
 ## A follow-up can go to a different agent
 
-A follow-up in a conversation is searched like a new request. If it belongs to another agent, that agent runs next with the conversation’s state already in place. If no agent matches a follow-up, the user is told that nothing matched.
+A follow-up in a conversation is searched like a new request. If it belongs to another agent, that agent runs next with the conversation’s state already in place.
 
 The Tactet UI is a reference implementation. Developers and administrators work in it: it is where agents are built, tested and published, and where the account is run. For end users, build a UI of your own, shaped to how your organization uses its agents and carrying your own brand. An AI coding assistant can write it from the agent server’s API; see Build your own UI. Users who reach agents from a chat app or an agent harness need no new UI: each user creates an integration token in the Tactet UI and gives it to the bot or the harness. You can still build a UI for them.
 

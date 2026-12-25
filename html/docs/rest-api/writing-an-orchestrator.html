@@ -77,7 +77,7 @@
 <ol>
 <li><b>Take the request and the user's token.</b> Send the integration token on every call, so that each agent runs as that user. See <a href="authentication.html">Authentication</a>.</li>
 <li><b>Split the request.</b> Ask the LLM to split the request into parts, in the order in which they must run. Each part is a request that one agent can handle, at least 8 characters long. You can also write an agent in Tactet to do this and call that agent.</li>
-<li><b>Search each part.</b> Send each part to <code>search</code>. The <code>search</code> calls can run in parallel. Each call returns the one agent that matches the part, or no agent.</li>
+<li><b>Search each part.</b> Send each part to <code>search</code>. The <code>search</code> calls can run in parallel. Each call returns the one agent that matches the part.</li>
 <li><b>Run the parts in order.</b> Call <code>execAgent</code> for each part, with the agent's name and the part under <code>inputs.request</code>. The first call starts a conversation and returns its <code>convid</code>. Send that <code>convid</code> with every later call, so that each agent builds on what the earlier agents left in the conversation. See <a href="../agent-execution/building-on-each-other.html">Agents building on each other</a>.</li>
 <li><b>Combine the results.</b> Give the LLM the user's request and the output of each agent, and ask it to write one answer. You can also use another agent in Tactet for this and call that agent.</li>
 <li><b>Keep the conversation.</b> Keep the <code>convid</code> and send it with the user's next request. Tactet stores the conversation; see <a href="conversations.html">Conversations</a>. Alternatively, set the <a href="running-agents.html#transient-conversations"><code>transient</code></a> flag to <code>true</code> in the <code>execAgent</code> calls so that this conversation does not appear in the user's conversation history.</li>
@@ -93,9 +93,6 @@
 <tr><td>2. Get reimbursed for the trip</td><td>Expenses</td></tr>
 </tbody></table></div>
 <p>When the user approves the plan, the orchestrator runs the agents.</p>
-
-<h2 id="when-no-agent-matches-a-part">When no agent matches a part</h2>
-<p><code>search</code> returns a null <code>agent</code> for that part. In this case, you can either tell the LLM which part matched no agent and ask it to split the request in a different way, or respond to the user with an error.</p>
 
 <h2 id="when-an-agent-asks-the-user-for-input">When an agent asks the user for input</h2>
 <p><code>execAgent</code> returns the result code <code>ask</code> and the questions. Pass the questions on to the user, send the answers back to the same agent in the same conversation, and continue with the next part when the agent finishes. See <a href="running-agents.html#answering-an-ask">Answering an ask</a>.</p>
@@ -114,7 +111,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../rest-api/conversations.html'><small>Previous</small>Conversations</a><a class=next href='../rest-api/automating-with-an-llm.html'><small>Next</small>Automating tasks with an LLM</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#the-steps'>The steps</a></li><li class=l2><a href='#asking-the-user-to-approve-the-plan'>Asking the user to approve the plan</a></li><li class=l2><a href='#when-no-agent-matches-a-part'>When no agent matches a part</a></li><li class=l2><a href='#when-an-agent-asks-the-user-for-input'>When an agent asks the user for input</a></li><li class=l2><a href='#executing-agents-in-parallel'>Executing agents in parallel</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#the-steps'>The steps</a></li><li class=l2><a href='#asking-the-user-to-approve-the-plan'>Asking the user to approve the plan</a></li><li class=l2><a href='#when-an-agent-asks-the-user-for-input'>When an agent asks the user for input</a></li><li class=l2><a href='#executing-agents-in-parallel'>Executing agents in parallel</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

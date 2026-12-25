@@ -4,7 +4,7 @@ Choosing the right agent by reading every description has a prohibitive cost. To
 
 ## What a client does with the result
 
-A client runs the agent that search returns, or tells the user that nothing matched. The search call is the same from the Tactet UI, a bot, an agent harness or a client of your own.
+A client runs the agent that search returns. The search call is the same from the Tactet UI, a bot, an agent harness or a client of your own.
 
 ## The description is what search matches against
 

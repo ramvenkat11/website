@@ -14,7 +14,7 @@
 <!--figure:request-lifecycle-->
 <ol>
   <li>A user makes a <strong>request</strong> in the UI or in a chat application. An agent harness or your own program makes requests in the same way, through the REST API.</li>
-  <li>The agent server sends the request to the cloud service. <a href="../search/how-matching-works.html">Search</a> <strong>matches</strong> the meaning of the request to the agent descriptions in under a second. It returns one agent, or none when no agent fits.</li>
+  <li>The agent server sends the request to the cloud service. <a href="../search/how-matching-works.html">Search</a> <strong>matches</strong> the meaning of the request to the agent descriptions in under a second. It returns one agent.</li>
   <li>The agent server <strong>runs</strong> the matched agent in a <a href="../runtime/controlled-execution.html">controlled runtime</a>. The agent calls LLMs and your systems, and can pause to ask the user for input.</li>
   <li>The agent server streams the <strong>output</strong> to the user as the agent runs.</li>
   <li>When the agent ends successfully or pauses, the agent server encrypts the <a href="../agent-execution/conversation-state.html">conversation state</a> and <strong>saves</strong> it in the cloud service.</li>

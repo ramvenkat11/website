@@ -11,7 +11,7 @@ An agent harness with the Tactet skill already works this way; see What the skil
 
 1. **Take the request and the user's token.** Send the integration token on every call, so that each agent runs as that user. See Authentication.
 2. **Split the request.** Ask the LLM to split the request into parts, in the order in which they must run. Each part is a request that one agent can handle, at least 8 characters long. You can also write an agent in Tactet to do this and call that agent.
-3. **Search each part.** Send each part to `search`. The `search` calls can run in parallel. Each call returns the one agent that matches the part, or no agent.
+3. **Search each part.** Send each part to `search`. The `search` calls can run in parallel. Each call returns the one agent that matches the part.
 4. **Run the parts in order.** Call `execAgent` for each part, with the agent's name and the part under `inputs.request`. The first call starts a conversation and returns its `convid`. Send that `convid` with every later call, so that each agent builds on what the earlier agents left in the conversation. See Agents building on each other.
 5. **Combine the results.** Give the LLM the user's request and the output of each agent, and ask it to write one answer. You can also use another agent in Tactet for this and call that agent.
 6. **Keep the conversation.** Keep the `convid` and send it with the user's next request. Tactet stores the conversation; see Conversations. Alternatively, set the [transient] flag to `true` in the `execAgent` calls so that this conversation does not appear in the user's conversation history.
@@ -29,10 +29,6 @@ A plan lists each part of the request and the agent picked for it. For the reque
 | 2. Get reimbursed for the trip | Expenses |
 
 When the user approves the plan, the orchestrator runs the agents.
-
-## When no agent matches a part
-
-`search` returns a null `agent` for that part. In this case, you can either tell the LLM which part matched no agent and ask it to split the request in a different way, or respond to the user with an error.
 
 ## When an agent asks the user for input
 

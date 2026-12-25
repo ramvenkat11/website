@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Search settings — Tactet docs</title>
-<meta name="description" content="A search returns the agent that matches a request, or no agent. A client runs that agent, or tells the user that nothing matched. A client can limit its sear…">
+<meta name="description" content="A search returns the agent that matches a request, and a client runs that agent. A client can limit its searches to one tag.">
 <link rel="canonical" href="https://tactet.com/docs/search/search-settings.html">
 <meta property="og:title" content="Search settings — Tactet docs">
-<meta property="og:description" content="A search returns the agent that matches a request, or no agent. A client runs that agent, or tells the user that nothing matched. A client can limit its sear…">
+<meta property="og:description" content="A search returns the agent that matches a request, and a client runs that agent. A client can limit its searches to one tag.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/search/search-settings.html">
 <meta property="og:image" content="https://tactet.com/images/og17.png">
@@ -67,10 +67,10 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../search/index.html'>Search</a></div>
     <article class="docs-article">
       <h1>Search settings</h1>
-      <p class="lead">A search returns the agent that matches a request, or no agent. A client runs that agent, or tells the user that nothing matched. A client can limit its searches to one tag.</p>
+      <p class="lead">A search returns the agent that matches a request, and a client runs that agent. A client can limit its searches to one tag.</p>
 
 <h2 id="what-a-client-does-with-the-result">What a client does with the result</h2>
-<p>When search returns an agent, the client runs it with <a href="../rest-api/running-agents.html"><code>execAgent</code></a>. When search returns no agent, the client says so and runs nothing. A follow-up in a conversation is searched the same way; see <a href="how-matching-works.html#follow-ups">Follow-ups</a>.</p>
+<p>The client runs the agent that search returns with <a href="../rest-api/running-agents.html"><code>execAgent</code></a>. A follow-up in a conversation is searched the same way; see <a href="how-matching-works.html#follow-ups">Follow-ups</a>.</p>
 
 <h2 id="the-ui">The UI</h2>
 <p>The UI reads its settings from the <code>uiConfig</code> object of the <a href="../system-management/agent-servers.html#the-ui-s-settings">agent server configuration</a> it is served by, so each agent server in an account can behave differently. A change takes effect when the agent server restarts and each user reloads the UI.</p>
