@@ -5648,3 +5648,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - 2026-12-25: line under the home search figure: "ranked" -> "judged" (Ram); aria-label and index.md too.
 
 - 2026-12-25: home search figure label -> "Matched agent as good as or better than both others" (Ram); aria-label and index.md too. Looked at 1280 light and 360 dark.
+
+## 2026-12-25 Home search figure: judge line, footer, catalog range
+- Ram: say the judge in the image ("As judged by Claude Fable 5.2" under the bars; he wrote "Fable 2", the judge is Claude Fable 5.2); line under the figure is now only "See Search quality"; card footer "11,000 requests / across 11 catalogs, from 50 to 10,000 agents". aria-label and index.md follow. Rendered nine widths light and dark after the judge line; 1280, 700, 360 after the footer text. Not deployed.
