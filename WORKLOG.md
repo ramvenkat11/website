@@ -5646,3 +5646,5 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 - Ram: no separate 10,000 group; better title. Right card is now "Search compared with frontier LLMs", label "Answer as good as or better than both others", three bars (92.5/89.2/86.9), footer "11,000 requests / across 11 catalogs" to balance the left card. Line under the figure shortened to the method sentence plus the Search quality link. aria-label and index.md follow. Rendered nine widths, light and dark. Not deployed.
 
 - 2026-12-25: line under the home search figure: "ranked" -> "judged" (Ram); aria-label and index.md too.
+
+- 2026-12-25: home search figure label -> "Matched agent as good as or better than both others" (Ram); aria-label and index.md too. Looked at 1280 light and 360 dark.
