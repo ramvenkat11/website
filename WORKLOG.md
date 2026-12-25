@@ -5624,3 +5624,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-25 Search quality: results table cut to three columns
 - Ram: "All three named the same agent", "One model only", "Neither model" are confusing; removed. Table is now Catalog, Agents, Requests, then Search / GPT 6.2 Sol / Gemini 4 Hydrogen under "Answer as good as or better than both other answers". "What we report" rewritten without the three groups; the two reading notes became one sentence. The 6,940 not-judged figure stays in "The judging". md copy follows; docs rebuilt. Looked at 1280 and 384 light. Not deployed.
+
+## 2026-12-25
+- content/search_testing_three_answers.md: added "Requests in other languages" at the end (1,000 Large corporation requests translated into 5 languages by gpt-6.1-terra, English catalog; same agent as for English 82.9-85.5%, 84.0% overall). Uncommitted.
