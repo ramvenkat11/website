@@ -5631,3 +5631,4 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-25 Search quality: Other languages section replaced
 - From the updated content/search_testing_three_answers.md: 1,000 Large corporation requests translated by GPT 6.1 Terra into five languages, catalog in English. One table: same agent as for English (84.0% overall) and as good as or better than both models (90.0% overall), with an English reference row (93.5%). My choices: merged the two tables, left out "one model only"/"neither" (as in the main table), percentages without counts. docsrc, md copy, docs rebuilt; looked at 1280 light. Language data is not in searchtests.zip. Not deployed.
+- Ram: removed the "returns the same agent every time ... difference comes from the language" bullet from "Requests in other languages".
