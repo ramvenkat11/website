@@ -5621,3 +5621,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-25 Search quality: "as of" sentence removed
 - Ram: the zip carries those details. Removed from docsrc/search/search-quality.html and md copy; docs rebuilt. Not deployed.
+
+## 2026-12-25 Search quality: results table cut to three columns
+- Ram: "All three named the same agent", "One model only", "Neither model" are confusing; removed. Table is now Catalog, Agents, Requests, then Search / GPT 6.2 Sol / Gemini 4 Hydrogen under "Answer as good as or better than both other answers". "What we report" rewritten without the three groups; the two reading notes became one sentence. The 6,940 not-judged figure stays in "The judging". md copy follows; docs rebuilt. Looked at 1280 and 384 light. Not deployed.
