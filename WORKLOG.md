@@ -5711,3 +5711,6 @@ From Ram's edits in content/pages/docs/search-quality.md: added "By catalog: una
 
 ## 2026-12-27 Search tests: one grouped by-catalog table
 Ram: the two new tables were ugly; no absolute numbers; one table. "By catalog" now has three rows per catalog (Agent, None, All answers) under Unacceptable, percentages only; class "grp" added in html/docs/docs.css (hand-kept file). Looked at 1280 light, 384 light, 860 dark. Not deployed.
+
+## 2026-12-27 Search tests: "Why search answers None more often than the models"
+Replaces "Where a model did better". Ram's three paragraphs from the md, grammar fixes only; no figures repeated in text (his word). Docs rebuilt, md regenerated. Text only. Not deployed.
