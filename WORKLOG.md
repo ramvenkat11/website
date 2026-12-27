@@ -5693,3 +5693,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-26 Search tests page is the authority for figures
 - Ram: the home page must not use a figure that is not on the Search tests page. Added under the None table: 94.2% of search None answers right or acceptable, GPT 6.2 Sol 99.2%, Gemini 4 Hydrogen 93.1% (from the counts in the data; same as the home none box). Docs rebuilt, md regenerated, memory updated. Not deployed.
+
+## 2026-12-27 Proofread of Ram's edits to content/pages/index.md
+Ram edited five home page paragraphs in content/pages/index.md (hero subtitle, How it works, Create agents, Search, How it fits). Gave English usage comments only; nothing applied to html/index.html yet. Next: apply when Ram says so.
