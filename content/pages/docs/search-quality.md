@@ -110,6 +110,8 @@ The models returned an agent more often than search did: GPT 6.2 Sol for 70.1% o
 | GPT 6.2 Sol | 3,292 | 95.4% | 3.9% | **0.8%** |
 | Gemini 4 Hydrogen | 2,999 | 86.0% | 7.1% | **6.9%** |
 
+When search answered None, 94.2% of those answers were right or acceptable. For GPT 6.2 Sol it was 99.2%, and for Gemini 4 Hydrogen it was 93.1%.
+
 An unacceptable None means that the judge found another system's agent right or acceptable for that request.
 
 ### By catalog
@@ -203,3 +205,5 @@ The English row is the result for the English requests in that test.
 > NOTE, NOT ON THE PAGE. 2026-12-26 (Ram, edits in this file): lead says the three marks and that an answer all three gave counts as right; summary without the sentence on GPT 6.2 Sol (the section "Where a model did better" stays); heading "Necessary conditions for an agent to be considered a match"; number of judging sessions removed; Gemini cost note; single call "for economic reasons"; closing line on improving search.
 >
 > NOTE, NOT ON THE PAGE. 2026-12-26 (Ram): "right" everywhere, never "agreed"; an answer all three systems gave counts as right.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-26 (Ram): this page is the authority for every search figure on the site. The home page none box figures (94.2%, 99.2%, 93.1%) are stated under the None table for that reason.
