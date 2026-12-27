@@ -5705,3 +5705,6 @@ Ram: "Agents are model-neutral, repeatable and observable" (dropped "workflows")
 
 ## 2026-12-27 Harness page: md and copy for recreation
 content/pages/harness.md now carries every text of html/harness.html plus a section "How to recreate the page" (head text, anchors, links, eight figures by aria-label). Exact copy kept at content/harness_before_removal_2026-12-27.html (also git 4b44a929). Ram deletes html/harness.html himself. The .hn-/.hx- rules stay in styles.css.
+
+## 2026-12-27 Search tests page: two by-catalog tables, "Where a model did better" rewritten
+From Ram's edits in content/pages/docs/search-quality.md: added "By catalog: unacceptable agents" and "By catalog: unacceptable None answers" (figures as in content/search_testing_agent_or_none.md); "Where a model did better" is now one point (why search answers None more often), Clinic point and "constantly improving" line removed. Docs rebuilt, md regenerated. Looked at 1280 light, 384 light, 860 dark. Flagged to Ram: heading no longer fits, "configured" wording, home page 99.2 vs 94.2 no longer stated in words. Not deployed.
