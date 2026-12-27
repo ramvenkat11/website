@@ -8,16 +8,16 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 # A safe way to open your enterprise systems to AI
 
-Focused agents run your workflows centrally. Any client can find the right agent for a plain-English request and run it in a controlled runtime.
+Agents, each focused on a single business task, run centrally. Any client can find the right agent for a request and run it. Agents execute in a controlled runtime.
 
 [figure: one card with three marked lines and a drawing.
-The card: green check "Agents are model-neutral, repeatable, observable workflows"; green check "Semantic search picks the right agent even among thousands"; green check "Users can run only the agents their groups allow". Drawing: three boxes in a row, "Agent harness", "Chat" and "Your own apps", three blue lines that join into one blue arrow labeled "Find and run", down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to three systems: ERP (API), HR (API), CRM (MCP).]
+The card: green check "Agents are model-neutral, repeatable and observable"; green check "Semantic search picks the right agent even among thousands"; green check "Users can run only the agents their groups allow". Drawing: three boxes in a row, "Agent harness", "Chat" and "Your own apps", three blue lines that join into one blue arrow labeled "Find and run", down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to three systems: ERP (API), HR (API), CRM (MCP).]
 
 [two buttons under the figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
 ## How it works
 
-Each agent is focused on a single business task. Developers build an agent and describe what it does. Search matches each user request to that description. Agents build on each other in a conversation. Any client, whether an agent harness, chat or your own apps, gets work done with the same two calls: search and execAgent.
+Developers build focused agents and describe what the agents do. Search matches user requests to those descriptions. Agents build on each other in a conversation. Any client, whether an agent harness, chat or your own app, gets work done with the same two calls: search, to find the right agent for a request, and execAgent, to run the agent on that request.
 
 [an ordinary subtitle under the heading, one paragraph; links: "focused" to focused-agents.html, "search" to search.html, "build on each other" to conversation.html]
 
@@ -27,13 +27,13 @@ Right arrows: "Book my trip for Tuesday's meeting in New York" (Travel desk: UA1
 
 ## Create agents with AI-assisted development
 
-A development environment is built into the platform. Explain the workflow of a single task, and build a focused agent interactively with AI. An agent is a simple JSON structure with Python expressions and 20 built-in commands. The structure follows a schema, so AI writes a correct agent dependably and the agent code editor helps you fine-tune it. Try the Build with AI demo.
+A development environment is built into the platform. Explain the workflow of a single task, and build a focused agent interactively with AI. An agent is a simple JSON structure with Python expressions and 20 built-in commands. The structure follows a schema, so AI writes a correct agent dependably and the code editor provides code completion. Try the Build with AI demo.
 
 [figure, titled "An agent is defined in JSON with Python expressions.": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
 ## Search finds the right agent among thousands
 
-Search matches a request to the agent built to handle it, in under a second. When there is no good match, search returns no agent instead of a near match, so the client can rephrase the request.
+Search matches a request to a single agent, or to none, in under a second. A frontier LLM that reads every agent description for each request does not scale. It costs more, takes longer and makes access control harder.
 
 [link: the first word, "Search", to search.html]
 
@@ -45,7 +45,7 @@ Last line: "See Search tests" (link to docs/search/search-quality.html).]
 
 ## How it fits in your organization
 
-Your agents run in a stateless agent server in your organization. The agent server uses the Tactet cloud service for state, search and reports. The agent server is source-available and free. You pay only for the cloud service.
+You download and run the Tactet agent server with a bundled UI, in your organization. The agent server runs the agents and uses the Tactet cloud service for state, search and reports. The agent server is source-available and free. You pay only for the cloud service.
 
 [figure: the architecture diagram. Your organization (four client tiles; the box "Agent server" with "Standalone or cluster" under its name; enterprise systems; local LLMs), the box "Tactet cloud service" (State · Search · Reports) and external LLMs. The tiles: Browser (dark, with "Developers" inside the box; links to the UI docs); Agent harness ("Claude Code · Codex", chip tactet-skill); Chat apps ("Slack · Teams", chip Bot); Your own UI/apps (links to Build your own UI, no chip). The chip "REST API" sits on the top edge of the Agent server box, where the lines from all four tiles arrive. No group labels above the tiles. The subtitle has no links.]
 
