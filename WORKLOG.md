@@ -5681,3 +5681,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-26 Home search boxes say "precision"
 - Ram changed the label from "accuracy" to "precision" in both boxes; aria-label and index.md follow. Text only. Not deployed.
+
+## 2026-12-26 Search tests page: Ram edits applied
+- From his edits in content/pages/docs/search-quality.md, proofread: lead (three marks; same answer from all three counts as right), summary bullets, test data bullet, "so many", Gemini cost note, single call for economic reasons, judging sessions without the count, heading "Necessary conditions for an agent to be considered a match", better-answer lines 1 and 2, closing line. docsrc updated, docs rebuilt, md regenerated. Text only. Not deployed.
