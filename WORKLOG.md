@@ -5726,3 +5726,6 @@ Ram's screenshot (content/ipad_screenshot.jpg, 1024 px wide, dark, Chrome 148 on
 
 ## 2026-12-27 Rules for an agent's title and description (from content/ui.txt)
 Docs: docsrc/search/describing-an-agent.html "Writing a good description" rewritten with Ram's rules as h3s (subject in users' words; state every action; say what it does not do; one agent, one job; example; checklist; what is checked; description vs prompts). "The title" now says subject + main action ("Purchase order lookup and changes"; old "Check remaining vacation days" example gone). "Overlapping agents" says search prefers the exact name. how-matching-works: one-agent/no-agent bullets and link. your-first-agent: link. Site: html/search.html description paragraph + content/pages/search.md. Looked at the docs section at 1280 light. Not changed, flagged to Ram: home How-it-works example descriptions; example title has no action; "It does not" example is 96 chars (under the 100 minimum). Not deployed.
+
+## 2026-12-27 Title and description rules: Ram's edited notes applied
+Docs page Describing an agent: "It does not" example lengthened (133 chars), example title "Lab and imaging results lookup and delivery", new found-for requests, two checklist items. Home How-it-works figure: Travel desk sample "Arranges" -> "Books" (Ram: samples communicate, not a reference). Text only. Not deployed.
