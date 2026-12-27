@@ -12,7 +12,7 @@ A developer describes each agent in plain language after publishing it. Most maj
 
 [figure: The description of the Travel desk agent. Unchanged.]
 
-A description should be written with the user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as "calls the travel API and summarizes the JSON", matches poorly because users do not ask for a mechanism. See Describing an agent.
+A description should be written with the user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as "calls the travel API and summarizes the JSON", matches poorly because users do not ask for a mechanism. Name what the agent works on in the words your users use, and state every action it takes, one by one. An action that the description does not state is not matched. See Describing an agent.
 
 It is important to distinguish the prompts written to Build with AI to write an agent from the description written for search. The prompts to write an agent say how the agent works: the systems it calls and the steps it takes. They are not saved in the platform. The description written for search says what the agent does for the user, in the words a user would use. It is stored with the agent.
 
@@ -51,3 +51,5 @@ The search section of the documentation covers how matching works, describing an
 > NOTE, NOT ON THE PAGE. 2026-12-16 (Ram: search returns one agent; new tests in content/search_tests2.md). Figure numbers are "as good" plus "better" for the three Retailer catalogs: 77.2+8.2, 74.8+12.0, 75.2+11.8. 2026-12-17: the 10,000-agent catalog is now compared too, so the columns are Retailer 100, Retailer 1,000 and the general internet assistant (86.8%).
 
 > NOTE, NOT ON THE PAGE. 2026-12-20 (Ram: keep the page, make it shorter, remove redundant parts): removed the section "What search returns" with its figure and numbers (the home page carries them), the Tactet UI paragraph (same text is on the Conversations page), and three sentences about the description check and overlapping agents (docs: Describing an agent). "Matches by meaning" moved to "How it works", with a link to Search quality.
+
+> NOTE, NOT ON THE PAGE. 2026-12-27 (Ram's notes in content/ui.txt on writing a title and a description): two sentences added to the paragraph on descriptions ("Name what the agent works on… is not matched."). The full rules are on the docs page Describing an agent.

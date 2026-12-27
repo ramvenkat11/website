@@ -70,14 +70,56 @@
       <p class="lead">After an agent is published, its developer describes it in plain language. Search matches user requests against that description. An agent without a description cannot be found by search.</p>
 
 <h2 id="writing-a-good-description">Writing a good description</h2>
-<p>Write for the user who will type the request, not for the system. A good description says what the agent does <em>for the user</em>: the questions it answers, the actions it takes, and what it does not do. A description must be at least 100 characters and at most 5,000. As a minimum, write one or two full sentences, roughly 15 to 40 words, that say what the agent does, what it works on and what it returns or changes.</p>
-<figure class=code data-lang=text><div class=bar><span>A description that matches well</span></div><pre><code>This agent answers employee and contractor questions about workforce policies
-and personal entitlements. It covers vacation and leave policies, benefits
-eligibility, onboarding and offboarding, workplace conduct guidelines and
-general HR procedures. It can look up the requester&#x27;s own HR records where
-permitted, such as accrued vacation balance. It cannot make policy exceptions,
-approve requests or modify HR records.</code></pre></figure>
-<p>A description that only names the mechanism, such as <em>calls the HR API and summarizes the JSON</em>, matches poorly, because users do not ask about mechanisms. Every submitted description is checked. A description under 100 characters is refused, with a message that states the minimum. A description with too little in it to index is refused, with a message that asks you to say what a user would ask the agent and what it answers.</p>
+<p>Search reads the title and the description of your agent, and nothing else. It returns your agent for a request only when the description covers what the request is about and states the action the request asks for. When no agent's description does both, search answers that no agent handles the request. So an agent with a vague description is not found, even when it could do the work.</p>
+<p>A description must be at least 100 characters and at most 5,000. As a minimum, write one or two full sentences, roughly 15 to 40 words. The rules below decide whether your agent is found.</p>
+
+<h3 id="name-the-subject-in-the-words-your-users-use">Name the subject in the words your users use</h3>
+<p>Say what the agent works on: the records, documents, systems or people. Use the words a person would type in a request, not internal project names.</p>
+<ul>
+  <li>A wider word typically covers a narrower one. <em>Lab results</em> covers a request about an A1c result.</li>
+  <li>A narrower word does not cover a wider one. <em>A1c results</em> does not cover a request about lab results in general.</li>
+  <li>A whole typically covers its parts. <em>Purchase orders</em> covers a request about a line on a purchase order. A part does not cover the whole.</li>
+</ul>
+<p>So use the widest word that is still true. Then also name the specific things that people ask for most. When two agents both cover a request, search prefers the one that names the exact thing.</p>
+<p>Synonyms and acronyms are understood both ways, so you do not need to list every variant. If an acronym is special to your company, write it out once.</p>
+
+<h3 id="state-every-action-one-by-one">State every action, one by one</h3>
+<p>This is the rule that is missed most often. An action that the description does not state is not matched, however close it is to an action that the description does state.</p>
+<ul>
+  <li>If people can ask the agent to look something up, say so: <em>shows</em>, <em>lists</em>, <em>finds</em>, <em>reports</em>. A description that says only <em>routes lab results to the right clinician</em> is not matched for <em>show the last lab result for this patient</em>. Handling a record does not imply showing it.</li>
+  <li>If the agent creates, updates, cancels, approves, sends or exports something, state each one. <em>Manages purchase orders</em> states none of them.</li>
+  <li>Do not use one verb to stand for several. Avoid <em>manages</em>, <em>handles</em>, <em>supports</em>, <em>owns</em>, <em>streamlines</em> and <em>oversees</em>. Write what the agent does instead.</li>
+</ul>
+
+<h3 id="say-what-the-agent-does-not-do">Say what the agent does not do</h3>
+<p>If a neighboring agent handles something that people may expect from yours, say so in a sentence of its own that starts with <em>It does not</em>.</p>
+<figure class=code data-lang=text><pre><code>Shows, lists, creates and cancels purchase orders for a supplier. It does not
+approve purchase orders, receive goods or pay invoices.</code></pre></figure>
+
+<h3 id="one-agent-one-job">One agent, one job</h3>
+<p>A request asks for one thing, and search returns one agent. An agent that does one job, described fully, is found more reliably than an agent that does many unrelated jobs described in one line. If an agent really does several jobs, state each subject and each action.</p>
+
+<h3 id="an-example">An example</h3>
+<figure class=code data-lang=text><div class=bar><span>Title: Lab and imaging results lookup and delivery</span></div><pre><code>Shows and lists lab and imaging results for a patient, including the date and
+the ordering clinician. Flags critical values and sends each result to the
+inbox of the right clinician. Notifies the patient when a result is ready.
+It does not order tests or interpret results.</code></pre></figure>
+<p>This description is found for <em>show the last A1c result for this patient</em>, for <em>list this patient's imaging results</em> and for <em>notify the patient that the X-ray result is ready</em>. It is not found for <em>order a blood test</em>, and that is correct.</p>
+
+<h3 id="checklist">Checklist</h3>
+<ul>
+  <li>The subject is named in the users' words, at the widest level that is true.</li>
+  <li>Every action people can ask for is stated, including looking things up.</li>
+  <li>No verb such as <em>manages</em> or <em>handles</em> stands in for the real actions.</li>
+  <li>Things the agent does not do are in their own sentence, starting with <em>It does not</em>.</li>
+  <li>The title names the subject and the main action.</li>
+  <li>Each job the agent does has its subject and its actions stated.</li>
+</ul>
+
+<h3 id="what-is-checked-when-you-submit">What is checked when you submit</h3>
+<p>Every submitted description is checked. A description under 100 characters is refused, with a message that states the minimum. A description with too little in it to index is refused, with a message that asks you to say what a user would ask the agent and what it answers.</p>
+<h3 id="the-description-and-the-prompts-to-write-an-agent">The description and the prompts to write an agent</h3>
+<p>A description that only names the mechanism, such as <em>calls the HR API and summarizes the JSON</em>, matches poorly, because users do not ask about mechanisms.</p>
 <p>The description written for search is different from the prompts written to <a href="../development/build-with-ai.html">Build with AI</a> to write an agent. The two are written for different readers and do different jobs.</p>
 <ul>
   <li><strong>The prompts to write an agent</strong> are written for the AI that writes the agent. They say how the agent works: the systems it calls, the steps it takes and what it asks the user. They are not saved in the platform.</li>
@@ -92,11 +134,11 @@ approve requests or modify HR records.</code></pre></figure>
 <p>The description is submitted from the agent's page, after the agent is published. It is indexed straight away. Indexing can take a minute or more, and the agent is searchable as soon as it completes. If indexing fails, the reason is shown and the <a href="../system-management/audit-log.html">audit log</a> keeps the record. A new description replaces the old index entry. Removing the description takes the agent out of search without deleting the agent.</p>
 
 <h2 id="overlapping-agents">Overlapping agents</h2>
-<p>When two agents cover overlapping ground, a request in that territory can go to either of them. The overlap may be intended. If it is accidental, sharpen the descriptions: say what each agent is <em>for</em> and what each leaves to the other.</p>
+<p>When two agents cover overlapping ground, a request in that territory can go to either of them, and search prefers the agent whose description names the exact thing. The overlap may be intended. If it is accidental, sharpen the descriptions: state what each agent does, and say what each leaves to the other in a sentence that starts with <em>It does not</em>.</p>
 
 <h2 id="the-title">The title</h2>
 <p>Search returns the matching agent with its name and its title, not its description. The title is the only way a person, or an agent harness, can tell whether the agent that search returned can handle the request. A client shows the title to the user as the name of the agent. Search matches on the description and the title.</p>
-<p>Please write the title as a line that <strong>names the task in the words a user would use</strong>, so that a person or an agent harness that reads the title knows what the agent does. <em>Check remaining vacation days</em> tells the user that. <em>HR agent</em> does not.</p>
+<p>Write the title as a short phrase that <strong>names the subject and the main action</strong> in the words a user would use, for example <em>Purchase order lookup and changes</em>. A person or an agent harness that reads such a title knows what the agent does. <em>HR agent</em> does not tell them that.</p>
 
 <h2 id="the-api">The API</h2>
 <p>Describing an agent is available through the <a href="../rest-api/overview.html">REST API</a>.</p>
@@ -111,7 +153,7 @@ approve requests or modify HR records.</code></pre></figure>
     </article>
     <nav class=prevnext><a class=prev href='../search/why-search.html'><small>Previous</small>The selection problem</a><a class=next href='../search/how-matching-works.html'><small>Next</small>How matching works</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#writing-a-good-description'>Writing a good description</a></li><li class=l2><a href='#languages'>Languages</a></li><li class=l2><a href='#submitting-a-description'>Submitting a description</a></li><li class=l2><a href='#overlapping-agents'>Overlapping agents</a></li><li class=l2><a href='#the-title'>The title</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#writing-a-good-description'>Writing a good description</a></li><li class=l3><a href='#name-the-subject-in-the-words-your-users-use'>Name the subject in the words your users use</a></li><li class=l3><a href='#state-every-action-one-by-one'>State every action, one by one</a></li><li class=l3><a href='#say-what-the-agent-does-not-do'>Say what the agent does not do</a></li><li class=l3><a href='#one-agent-one-job'>One agent, one job</a></li><li class=l3><a href='#an-example'>An example</a></li><li class=l3><a href='#checklist'>Checklist</a></li><li class=l3><a href='#what-is-checked-when-you-submit'>What is checked when you submit</a></li><li class=l3><a href='#the-description-and-the-prompts-to-write-an-agent'>The description and the prompts to write an agent</a></li><li class=l2><a href='#languages'>Languages</a></li><li class=l2><a href='#submitting-a-description'>Submitting a description</a></li><li class=l2><a href='#overlapping-agents'>Overlapping agents</a></li><li class=l2><a href='#the-title'>The title</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

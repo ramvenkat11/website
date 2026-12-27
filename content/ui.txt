@@ -1,78 +1,88 @@
-=== For the website ===
+Writing an agent's title and description
 
-Page to update: html/docs/search/describing-an-agent.html (sections "Submitting a description"
-and "The API"; the sentence "Every submitted description is checked..." in "Writing a good
-description" changes too).
+Search reads the title and the description of your agent, and nothing else. It returns your agent
+for a request only when the description covers what the request is about and states the action the
+request asks for. When no agent's description does both, search answers that no agent handles the
+request. So an agent with a vague description is not found, even when it could do the work.
 
-Submitting a description is now two steps: review, then accept. Nothing is indexed until the
-developer has seen the review and accepted it.
+These rules decide whether your agent is found.
 
-1. Review
 
-   On the agent's page, the developer writes the description and selects Review. Reviewing takes
-   up to a minute. The review shows how search will use the description:
+1. Name the subject in the words your users use
 
-   - Will be sent to this agent: example requests that search would send to this agent.
-   - Will not be sent to this agent: example requests that search would send elsewhere.
-   - Kinds of each term: each general term in the description, with the kinds of it that will be
-     indexed. Example: "weather conditions: rain, snow, fog, hail, sleet".
-   - Parts of each whole: each whole in the description, with its parts. Example: "current
-     weather: temperature, weather conditions, wind, chance of rain, UV index".
-   - Abbreviations: each abbreviation with its full words, either way round. Example: "UVI: UV
-     index".
+Say what the agent works on: the records, documents, systems or people. Use the words a person
+would type in a request, not internal project names.
 
-   The three lists are exactly what will be indexed. They come from the description alone and
-   cannot be edited. To add or leave out a kind, part or abbreviation, the developer says so in the
-   description and reviews it again. For example:
-     "Covers every HR policy except the dress code."            -> no dress code in the lists
-     "Benefits include the employee assistance program (EAP)."  -> listed as a benefit, and EAP
-                                                                   as an abbreviation
+- A wider word typically covers a narrower one. "Lab results" covers a request about an A1c result.
+- A narrower word does not cover a wider one. "A1c results" does not cover a request about lab
+  results in general.
+- A whole typically covers its parts. "Purchase orders" covers a request about a line on a purchase order.
+  A part does not cover the whole.
 
-   A description with too little in it to index is refused at this step, with the reason. The
-   developer changes it and reviews again.
+So use the widest word that is still true. Then also name the specific things that people ask for
+most. When two agents both cover a request, the one that names the exact thing is preferred.
 
-   Each review counts as one AI use against the account's limits.
+Synonyms and acronyms are understood both ways, so you do not need to list every variant. If an
+acronym is special to your company, write it out once.
 
-2. Accept
 
-   If the review looks right, the developer accepts it (Accept and index, or Accept and update
-   index for an agent already in search). Tactet then indexes exactly the description that was
-   reviewed, with exactly the lists the review showed. Indexing can take a minute or more, and the
-   agent is searchable as soon as it completes. If indexing fails, the reason is shown and the
-   audit log keeps the record.
+2. State every action, one by one
 
-   Changing the description after a review discards that review; the changed text must be reviewed
-   again before it can be accepted. The developer can also discard a review without indexing
-   anything.
+This is the rule that is missed most often. An action that the description does not state is not
+matched, however close it is to an action that the description does state.
 
-Who reviewed what:
-   - Reviews are per developer. Two developers reviewing the same agent do not overwrite each
-     other's review.
-   - Accepting (publishing) a description clears every developer's review of that agent, so anyone
-     else must review again.
+- If people can ask the agent to look something up, say so: "shows", "lists", "finds", "reports".
+  A description that says only "routes lab results to the right clinician" is not matched for
+  "show the last lab result for this patient". Handling a record does not imply showing it.
+- If the agent creates, updates, cancels, approves, sends or exports something, state each one.
+  "Manages purchase orders" states none of them.
+- Do not use one verb to stand for several. Avoid "manages", "handles", "supports", "owns",
+  "streamlines" and "oversees". Write what the agent does instead.
 
-Other points, unchanged: a new description replaces the old index entry; removing the description
-takes the agent out of search without deleting the agent; the limit is 5,000 characters. The
-description box has a Preview that shows the description formatted as Markdown.
 
-The API (replace the publishDescriptor row; deleteDescriptor and updateTitle are unchanged):
+3. Say what the agent does not do, when it could be confused with another agent
 
-   Call                           Who may call it        What it does
-   /api/dev/validateDescriptor    Developers and above   Reviews an agent's description and keeps
-                                                         the review for this developer. Returns the
-                                                         example requests and the three lists, or
-                                                         the reason the description cannot be
-                                                         indexed. Nothing is indexed.
-   /api/dev/publishDescriptor     Developers and above   Indexes the description this developer
-                                                         last reviewed, if the review found it
-                                                         valid. Takes the agent name and the
-                                                         description version, not the description.
-                                                         Returns when indexing is done. Without a
-                                                         valid review it fails with
-                                                         descriptorNotReviewed (HTTP 422): "Review
-                                                         the description and accept the review
-                                                         before publishing it."
+If a neighbouring agent handles something that people may expect from yours, say so in a sentence
+of its own that starts with "It does not".
 
-Also relevant to the search pages (for example how-matching-works.html), if they say otherwise:
-search now returns one agent for every request. It answers with no agent only when it finds no
-candidate at all, for example an empty namespace or a tag with no agents.
+    Shows, lists, creates and cancels purchase orders for a supplier. It does not approve
+    purchase orders, receive goods or pay invoices.
+
+
+4. The title
+
+Write the title as a short phrase that names the subject and the main action, for example
+"Purchase order lookup and changes".
+
+Search also uses the title to match the right agent.
+
+
+5. One agent, one job
+
+A request asks for one thing, and search returns one agent. An agent that does one job, described
+fully, is found more reliably than an agent that does many unrelated jobs described in one line.
+If an agent really does several jobs, state each subject and each action.
+
+
+Example
+
+    Title:        Lab and imaging results lookup and delivery
+
+    Description:  Shows and lists lab and imaging results for a patient, including the date and
+                  the ordering clinician. Flags critical values and sends each result to the
+                  inbox of the right clinician. Notifies the patient when a result is ready.
+                  It does not order tests or interpret results.
+
+This description is found for "show the last A1c result for this patient", for "list this
+patient's imaging results" and for "notify the patient that the X-ray result is ready". It is not
+found for "order a blood test", and that is correct.
+
+
+Check list
+
+- The subject is named in the users' words, at the widest level that is true.
+- Every action people can ask for is stated, including looking things up.
+- No verb such as "manages" or "handles" stands in for the real actions.
+- Things the agent does not do are in their own sentence, starting with "It does not".
+- The title names the subject and the main action.
+- Each job the agent does has its subject and its actions stated.
