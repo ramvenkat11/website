@@ -22,7 +22,7 @@ A focused agent does not:
 A task is one outcome that a user would ask for in a single request. Three checks help to decide whether an agent is focused:
 
 - A user can ask for it in one sentence.
-- A developer can describe it in two to five sentences, including what the agent leaves to other agents.
+- A developer can describe it in one or two sentences, including what the agent leaves to other agents.
 - It can be given a time limit and an LLM cost limit.
 
 Focused does not mean small. A focused agent can have many steps, call several systems, make several LLM calls, repeat steps in a loop, and pause to ask the user a question. An agent is focused because it has a single outcome, not because it has few steps.
@@ -65,3 +65,5 @@ A focused agent does not call another agent. Work that spans several tasks is th
 > NOTE, NOT ON THE PAGE. The counter-example is a finance assistant, not an HR assistant: the example description in "Describing an agent" is a broad HR policy agent, and an HR counter-example here would contradict it.
 >
 > NOTE, NOT ON THE PAGE. "Two to five sentences" is the length given in "Describing an agent". "Divided by task, not by subject" follows the Search quality finding that agents doing the same job on different subjects are the ones search confuses.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-26 (Ram): "one or two sentences" replaces "two to five sentences", following the new guidance on "Describing an agent".

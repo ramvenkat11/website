@@ -109,7 +109,7 @@
           <div class="as-flow r"><span class="lbl">Build, validate, publish agents</span><i class="ln"></i></div>
         </div>
         <div class="as-lane as-left as-r2">
-          <div class="as-flow r"><span class="lbl">Describe what each agent does</span><i class="ln"></i><span class="sub"><b class="as-agent">Travel desk</b>: Arranges flights and hotels for work travel, within company policy.</span><span class="sub"><b class="as-agent">Expenses</b>: Files an expense report and sends it to the manager for approval.</span></div>
+          <div class="as-flow r"><span class="lbl">Describe what each agent does</span><i class="ln"></i><span class="sub"><b class="as-agent">Travel desk</b>: Arranges flights and hotels for work travel, within company policy&nbsp;&hellip;</span><span class="sub"><b class="as-agent">Expenses</b>: Files an expense report and sends it to the manager for approval&nbsp;&hellip;</span></div>
         </div>
         <div class="as-lane as-right as-r2">
           <div class="as-flow l"><span class="lbl">Now get me reimbursed.</span><i class="ln"></i><span class="sub"><b class="as-agent">Expenses</b>: Filed <mark>$1,240</mark> for the <mark>New&nbsp;York</mark> trip. Sent to your manager.</span></div>
@@ -175,27 +175,26 @@
     <div class="container">
       <div class="section-head center">
         <h2>Search finds the right agent among&nbsp;thousands</h2>
-        <p><a href="search.html">Search</a> matches a request to the agent built to handle it, in under a&nbsp;second.</p>
+        <p><a href="search.html">Search</a> matches a request to the agent built to handle it, in under a second. When there is no good match, search returns no agent instead of a near match, so the client can rephrase the&nbsp;request.</p>
       </div>
       <div class="sx">
-        <div class="sx-fig" role="img" aria-label="A request, Why did I get less money in March?, goes to search, which returns one agent, Pay stubs, picked from among similar agents such as Benefits, Expenses and Payroll setup. A search takes less than 1 second. In tests, search and two frontier LLMs each named an agent for every request, and Claude Fable 5.2 judged the answers without knowing which system gave which. Across 11,000 requests on 11 catalogs, from 50 to 10,000 agents, the matched agent was as good as or better than both others for 92.5% of requests for search, 89.2% for GPT 6.2 Sol and 86.9% for Gemini 4 Hydrogen.">
+        <div class="sx-fig" role="img" aria-label="Two requests go to search. The first, Why did I get less money in March?, returns one agent, Pay stubs, picked from among similar agents such as Benefits, Expenses and Payroll setup. When search returns an agent, its precision is 95.7%, against 76.5% for GPT 6.2 Sol and 68.6% for Gemini 4 Hydrogen. The second, Order lunch for Friday&#39;s offsite, has no agent built to handle it, and search answers No matching agent instead of returning a similar one such as Travel desk, Expenses or Meeting rooms. When search returns no agent, its precision is 94.2%, against 99.2% for GPT 6.2 Sol and 93.1% for Gemini 4 Hydrogen. A search takes less than 1 second. The tests ran 11,000 requests on 11 catalogs, from 50 to 10,000 agents, and Claude Fable 5.2 judged the answers.">
         <div class="sx-duo">
           <div class="sx-case">
             <div class="sx-ask">Why did I get less money in&nbsp;March?</div>
             <div class="sx-arrow"><span>Search</span></div>
             <div class="sx-stack"><span>Benefits</span><span class="is-hit"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Pay&nbsp;stubs</span><span>Expenses</span><span>Payroll&nbsp;setup</span></div>
-            <div class="sx-stat"><b>&lt;&nbsp;1&nbsp;second</b><span>for each search</span></div>
+            <div class="sx-stat"><b>95.7%</b><span>precision</span><em><u>GPT&nbsp;6.2&nbsp;Sol&nbsp;76.5%</u> <u>Gemini&nbsp;4&nbsp;Hydrogen&nbsp;68.6%</u></em></div>
           </div>
-          <div class="sx-case sx-cmp">
-            <div class="sx-cmp-h">Search compared with frontier&nbsp;LLMs</div>
-            <div class="sx-cmp-body">
-            <div class="sx-grp">Matched agent as good as or better than both&nbsp;others</div>
-            <div class="sx-bars"><div class="sx-bar is-search"><span>Search</span><i style="--v:92.5%"></i><b>92.5%</b></div><div class="sx-bar"><span>GPT&nbsp;6.2&nbsp;Sol</span><i style="--v:89.2%"></i><b>89.2%</b></div><div class="sx-bar"><span>Gemini&nbsp;4&nbsp;Hydrogen</span><i style="--v:86.9%"></i><b>86.9%</b></div></div>
-            <div class="sx-judge">As judged by Claude Fable&nbsp;5.2</div>
-            </div>
-            <div class="sx-stat"><b>11,000&nbsp;requests</b><span>across 11 catalogs, from 50 to 10,000&nbsp;agents</span></div>
+          <div class="sx-case">
+            <div class="sx-ask">Order lunch for Friday&rsquo;s&nbsp;offsite</div>
+            <div class="sx-arrow"><span>Search</span></div>
+            <div class="sx-stack"><span>Travel&nbsp;desk</span><span class="is-none">No matching&nbsp;agent</span><span>Expenses</span><span>Meeting&nbsp;rooms</span></div>
+            <div class="sx-stat"><b>94.2%</b><span>precision</span><em><u>GPT&nbsp;6.2&nbsp;Sol&nbsp;99.2%</u> <u>Gemini&nbsp;4&nbsp;Hydrogen&nbsp;93.1%</u></em></div>
           </div>
         </div>
+        <div class="sx-time"><b>&lt;&nbsp;1&nbsp;second</b><span>for each search</span></div>
+        <div class="sx-judge">11,000 requests across 11&nbsp;catalogs, as judged by Claude Fable&nbsp;5.2</div>
         </div>
         <div class="sx-proof"><span>See <a href="docs/search/search-quality.html">Search&nbsp;tests</a></span></div>
       </div>

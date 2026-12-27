@@ -1,1 +1,78 @@
-Don't expose enterprise APIs and MCP to your agent harness directly. Instead create focused agents that run your business workflows centrally in your organization. A single skill lets the harness find and run the workflow it needs.
+=== For the website ===
+
+Page to update: html/docs/search/describing-an-agent.html (sections "Submitting a description"
+and "The API"; the sentence "Every submitted description is checked..." in "Writing a good
+description" changes too).
+
+Submitting a description is now two steps: review, then accept. Nothing is indexed until the
+developer has seen the review and accepted it.
+
+1. Review
+
+   On the agent's page, the developer writes the description and selects Review. Reviewing takes
+   up to a minute. The review shows how search will use the description:
+
+   - Will be sent to this agent: example requests that search would send to this agent.
+   - Will not be sent to this agent: example requests that search would send elsewhere.
+   - Kinds of each term: each general term in the description, with the kinds of it that will be
+     indexed. Example: "weather conditions: rain, snow, fog, hail, sleet".
+   - Parts of each whole: each whole in the description, with its parts. Example: "current
+     weather: temperature, weather conditions, wind, chance of rain, UV index".
+   - Abbreviations: each abbreviation with its full words, either way round. Example: "UVI: UV
+     index".
+
+   The three lists are exactly what will be indexed. They come from the description alone and
+   cannot be edited. To add or leave out a kind, part or abbreviation, the developer says so in the
+   description and reviews it again. For example:
+     "Covers every HR policy except the dress code."            -> no dress code in the lists
+     "Benefits include the employee assistance program (EAP)."  -> listed as a benefit, and EAP
+                                                                   as an abbreviation
+
+   A description with too little in it to index is refused at this step, with the reason. The
+   developer changes it and reviews again.
+
+   Each review counts as one AI use against the account's limits.
+
+2. Accept
+
+   If the review looks right, the developer accepts it (Accept and index, or Accept and update
+   index for an agent already in search). Tactet then indexes exactly the description that was
+   reviewed, with exactly the lists the review showed. Indexing can take a minute or more, and the
+   agent is searchable as soon as it completes. If indexing fails, the reason is shown and the
+   audit log keeps the record.
+
+   Changing the description after a review discards that review; the changed text must be reviewed
+   again before it can be accepted. The developer can also discard a review without indexing
+   anything.
+
+Who reviewed what:
+   - Reviews are per developer. Two developers reviewing the same agent do not overwrite each
+     other's review.
+   - Accepting (publishing) a description clears every developer's review of that agent, so anyone
+     else must review again.
+
+Other points, unchanged: a new description replaces the old index entry; removing the description
+takes the agent out of search without deleting the agent; the limit is 5,000 characters. The
+description box has a Preview that shows the description formatted as Markdown.
+
+The API (replace the publishDescriptor row; deleteDescriptor and updateTitle are unchanged):
+
+   Call                           Who may call it        What it does
+   /api/dev/validateDescriptor    Developers and above   Reviews an agent's description and keeps
+                                                         the review for this developer. Returns the
+                                                         example requests and the three lists, or
+                                                         the reason the description cannot be
+                                                         indexed. Nothing is indexed.
+   /api/dev/publishDescriptor     Developers and above   Indexes the description this developer
+                                                         last reviewed, if the review found it
+                                                         valid. Takes the agent name and the
+                                                         description version, not the description.
+                                                         Returns when indexing is done. Without a
+                                                         valid review it fails with
+                                                         descriptorNotReviewed (HTTP 422): "Review
+                                                         the description and accept the review
+                                                         before publishing it."
+
+Also relevant to the search pages (for example how-matching-works.html), if they say otherwise:
+search now returns one agent for every request. It answers with no agent only when it finds no
+candidate at all, for example an empty namespace or a tag with no agents.

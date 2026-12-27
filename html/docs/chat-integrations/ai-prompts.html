@@ -116,7 +116,8 @@ FINDING AN AGENT
          optional: &quot;tag&quot;: &quot;...&quot;
     out: { &quot;success&quot;: true,
            &quot;agent&quot;: { &quot;agentName&quot;: &quot;...&quot;, &quot;agentTitle&quot;: &quot;...&quot; } }
-  One agent. Run the agent in &quot;agent&quot;.
+  One agent, or null. Run the agent in &quot;agent&quot;. A null &quot;agent&quot; means no agent covers
+  that question. Say so.
 
 RUNNING AN AGENT
   POST BASE/api/exec/execAgent

@@ -1,12 +1,13 @@
 # Search tests
 
-This page describes how we tested search and what we found. We built eleven catalogs of 50 to 10,000 agents, each representing a different kind of organization, and ran 1,000 requests against each one. For every request, search and two frontier models, OpenAI's GPT 6.2 Sol and Google's Gemini 4 Hydrogen, each named one agent. The models read every agent in the catalog before answering. Where the three answers differed, Anthropic's Claude Fable 5.2 ranked them without knowing which system had given which answer.
+This page describes how we tested search and what we found. We built eleven catalogs of 50 to 10,000 agents, each representing a different kind of organization, and ran 1,000 requests against each one. For every request, search and two frontier models, OpenAI's GPT 6.2 Sol and Google's Gemini 4 Hydrogen, each answered with one agent or with None. The models read every agent in the catalog before answering. Where the three answers were not all the same, Anthropic's Claude Fable 5.2 judged each one as right, acceptable or unacceptable, without knowing which system had given it. Where both models and search gave the same answer, we counted that answer as right.
 
 ## Summary
 
-- **Quality.** Search's answer was as good as or better than both models' answers for 92.5% of the 11,000 requests. By the same measure, GPT 6.2 Sol scored 89.2% and Gemini 4 Hydrogen scored 86.9%.
+- **All answers.** Of the 11,000 answers that search gave, 5.2% were unacceptable. For GPT 6.2 Sol it was 16.7%, and for Gemini 4 Hydrogen it was 24.8%.
+- **Agents returned.** When search returned an agent, 95.7% of those agents were right or acceptable. For GPT 6.2 Sol it was 76.5%, and for Gemini 4 Hydrogen it was 68.6%.
 - **Speed.** A typical search takes about 0.35 seconds with up to 1,000 agents, and about 0.5 seconds with 10,000.
-- **Test data.** Every catalog, request, answer and judge's ranking is in searchtests.zip, so you can check the results or repeat the test.
+- **Test data.** Every catalog, request, answer and judge's mark is in searchtests.zip, and you can reproduce all the numbers on this page.
 
 ## Catalogs
 
@@ -32,78 +33,110 @@ Each agent in a catalog has a title and a description, like a real published age
 
 Each catalog has 1,000 requests, and each request asks for one thing. OpenAI's GPT 5.2 wrote them without seeing any agent. It was given only the one line in the "What it represents" column. It listed the kinds of people who would use an assistant there, such as a store manager or a caseworker, and wrote requests for each of them in their own words.
 
-Because the writer never saw the catalog, the requests do not borrow wording from the descriptions.
+Because the writer never saw the catalog, the requests do not borrow wording from the descriptions. This is also why so many of the requests ask for something that no agent in the catalog handles.
 
 ### The three answers
 
-For every request, three systems each named one agent:
+For every request, three systems each gave one answer: an agent, or None.
 
-- **OpenAI's GPT 6.2 Sol** read every title and description in the catalog and named the one agent that best fits the request.
-- **Google's Gemini 4 Hydrogen**, with thinking set to low, did the same.
-- **Tactet search** returned one agent.
+- **OpenAI's GPT 6.2 Sol** read every title and description in the catalog. It named the one agent that should handle the request, or answered that no agent in the catalog handles it.
+- **Google's Gemini 4 Hydrogen**, with thinking set to low, which makes its cost comparable to that of GPT 6.2 Sol, did the same.
+- **Tactet search** returned one agent, or None.
 
-Each system had to name an agent for every request, including the requests that no agent in the catalog handles. Each model received the whole catalog and all 1,000 requests for that catalog in a single call.
+Each model received the whole catalog and all 1,000 requests for that catalog in a single call, for economic reasons.
 
 ### The judging
 
-For 6,940 of the 11,000 requests, all three systems named the same agent. These requests were not judged, because there is nothing to compare. For them, search counts as being as good as both models.
+For 5,404 of the 11,000 requests, all three systems gave the same answer: the same agent for 3,510 requests, and None for 1,894. These requests were not judged, because there is nothing to compare. The answer counts as right for all three systems.
 
-Every other request was judged. That was 4,060 requests, with 8,880 different answers between them.
+Every other request was judged. That was 5,596 requests, with 11,848 different answers between them.
 
-- The judges were 32 separate sessions of Anthropic's Claude Fable 5.2.
-- For each request, a judge read the request and the title and description of each different agent that was named.
-- The agents were labeled A, B and C in random order. The judge was not told which system had named which agent.
-- Every answer was judged in the same way, whether it came from search or from a model.
-- The judge ranked the agents named for a request against each other: 1 for the best, with the same rank for agents that are equally good. It recorded a one-sentence reason for each rank.
+- The judges were separate sessions of Anthropic's Claude Fable 5.2.
+- For each request, a judge read the request and the title and description of each agent that was given as an answer.
+- The answers were labeled A, B and C in random order. The judge was not told which system had given which answer.
+- Every answer was judged in the same way, whether it came from search or from a model. The answer None was judged like any other answer.
+- The judge did not grade an answer on its own. It compared the answers given for a request with each other, gave each one a mark, and recorded a one-sentence reason.
 
-The judges followed written rules, which were fixed before any judging began. The two sets of rules follow in full.
+The judges followed written rules, which were fixed before any judging began. The rules follow in full.
 
-### When an agent fits a request
+### Necessary conditions for an agent to be considered a match
 
-1. **Subject.** If the description covers the subject of the request, the agent fits, whatever action the request asks for.
+1. **Subject and action.** The description must cover the subject of the request and must state the action that the request asks for. An action that the description does not state does not fit, however close it is to an action that the description does state.
 2. **Broader and narrower terms.** A broader term in the description covers a narrower term in the request. A narrower term in the description does not cover a broader term in the request.
 3. **Wholes and parts.** A whole in the description covers a part of it in the request. A part in the description does not cover the whole in the request.
 4. **Synonyms and acronyms.** These match in both directions.
 5. **Part of the request.** An agent that does part of the request fits. The exception is a request for two things where the second depends on the first: an agent that does only the second does not fit. For "Get my past income and organize it into a table", an agent that only organizes data into a table does not fit.
-6. **Exclusions.** If the description says that the agent does not do an action, the agent does not fit a request for that action. The exclusion covers only the action it names. Take an agent that "issues refunds; does not issue store credit". It does not fit "Give me store credit for order 8812". It does fit "Explain how store credit works".
 
 ### Which answer is better
 
-1. An agent that fits the request is better than an agent that does not.
-2. When both agents fit, the agent whose description says it does the thing asked is better.
-3. When both agents fit, an agent whose description names the exact thing is better than an agent that covers it only under a wider word.
-4. When neither agent fits, the agent whose description is nearer to the subject of the request is better. If there is no clear difference, the two are equal.
-5. The judge decides from the words in the descriptions, not from a guess about which department would normally own the request.
+1. An agent must satisfy the necessary conditions.
+2. When multiple agents fit, an agent whose description names the exact thing is better than an agent that covers it only under a wider word.
+3. When neither agent fits, the agent whose description is nearer to the subject of the request is better. If there is no clear difference, the two are equal.
+4. The judge decides from the words in the descriptions, not from a guess about which department would normally own the request.
 
-### What we report
+### The three marks
 
-For each request, we compare each system's answer with the answers from the other two systems. An answer is **as good or better** than another answer when it is the same agent, or when the judge did not rank it below the other answer.
-
-For each system, we report the share of requests where its answer was as good as or better than both of the other answers.
+- **Right.** The best of the answers given for the request. Every judged request has at least one answer marked right. Answers that are equally good are both marked right.
+- **Acceptable.** Not the best of the answers given, but not wrong for the request.
+- **Unacceptable.** Wrong for the request. A judge could use this mark only when another answer given for the same request was right or acceptable.
 
 ## Results
 
-### Quality
+In every table, **right** counts the answers that all three systems gave together with the answers that a judge marked right. The three result columns of a row add up to 100%.
 
-[table header: the three percentage columns sit under one heading, "Answer as good as or better than both other answers"]
+### All answers
 
-| Catalog | Agents | Requests | Search | GPT 6.2 Sol | Gemini 4 Hydrogen |
-|---|---|---|---|---|---|
-| Campus | 50 | 1,000 | 95.8% | 90.4% | 92.4% |
-| Clinic | 50 | 1,000 | 97.3% | 89.3% | 91.0% |
-| Large corporation | 100 | 1,000 | 93.5% | 88.0% | 86.7% |
-| Retailer 100 | 100 | 1,000 | 95.4% | 93.5% | 90.8% |
-| Hospital group | 100 | 1,000 | 94.0% | 93.5% | 89.5% |
-| Software company | 100 | 1,000 | 90.3% | 89.3% | 84.1% |
-| Supply chain | 100 | 1,000 | 88.7% | 91.1% | 87.0% |
-| State human services | 100 | 1,000 | 91.8% | 86.5% | 84.6% |
-| Retailer 500 | 500 | 1,000 | 92.7% | 91.6% | 91.7% |
-| Retailer 1,000 | 1,000 | 1,000 | 93.0% | 91.7% | 89.8% |
-| **Ten catalogs, up to 1,000 agents** |  | **10,000** | **93.2%** | **90.5%** | **88.8%** |
-| General internet assistant | 10,000 | 1,000 | 84.8% | 76.5% | 68.4% |
-| **All eleven catalogs** |  | **11,000** | **92.5%** | **89.2%** | **86.9%** |
+| System | Answers | Right | Acceptable | Unacceptable |
+|---|---|---|---|---|
+| Search | 11,000 | 86.8% | 8.1% | **5.2%** |
+| GPT 6.2 Sol | 11,000 | 73.6% | 9.7% | **16.7%** |
+| Gemini 4 Hydrogen | 11,000 | 65.1% | 10.1% | **24.8%** |
 
-Every system had to name an agent for every request. An answer can therefore be as good as the others when none of them fits the request.
+### When the answer was an agent
+
+| System | Agents returned | Right | Acceptable | Unacceptable |
+|---|---|---|---|---|
+| Search | 4,613 | 92.3% | 3.4% | **4.3%** |
+| GPT 6.2 Sol | 7,708 | 64.3% | 12.2% | **23.5%** |
+| Gemini 4 Hydrogen | 8,001 | 57.3% | 11.2% | **31.4%** |
+
+The models returned an agent more often than search did: GPT 6.2 Sol for 70.1% of the requests and Gemini 4 Hydrogen for 72.7%, against 41.9% for search.
+
+### When the answer was None
+
+| System | None answers | Right | Acceptable | Unacceptable |
+|---|---|---|---|---|
+| Search | 6,387 | 82.8% | 11.4% | **5.8%** |
+| GPT 6.2 Sol | 3,292 | 95.4% | 3.9% | **0.8%** |
+| Gemini 4 Hydrogen | 2,999 | 86.0% | 7.1% | **6.9%** |
+
+An unacceptable None means that the judge found another system's agent right or acceptable for that request.
+
+### By catalog
+
+The table gives the share of unacceptable answers out of the 1,000 answers that each system gave for the catalog.
+
+| Catalog | Agents | Requests | Search returned an agent | Unacceptable answers: Search | Unacceptable answers: GPT 6.2 Sol | Unacceptable answers: Gemini 4 Hydrogen |
+|---|---|---|---|---|---|---|
+| Campus | 50 | 1,000 | 46.7% | 6.9% | 15.5% | 18.6% |
+| Clinic | 50 | 1,000 | 44.1% | 13.6% | 10.5% | 16.1% |
+| Large corporation | 100 | 1,000 | 27.7% | 0.2% | 29.0% | 37.7% |
+| Supply chain | 100 | 1,000 | 21.8% | 1.4% | 24.6% | 52.8% |
+| Software company | 100 | 1,000 | 26.8% | 1.3% | 10.0% | 18.3% |
+| Retailer 100 | 100 | 1,000 | 39.8% | 5.4% | 13.9% | 16.3% |
+| Hospital group | 100 | 1,000 | 46.0% | 5.0% | 22.6% | 19.5% |
+| State human services | 100 | 1,000 | 51.6% | 6.9% | 12.7% | 28.9% |
+| Retailer 500 | 500 | 1,000 | 56.8% | 1.9% | 10.1% | 7.8% |
+| Retailer 1,000 | 1,000 | 1,000 | 59.2% | 4.3% | 7.9% | 34.6% |
+| General internet assistant | 10,000 | 1,000 | 40.8% | 9.9% | 27.0% | 21.7% |
+| **All eleven catalogs** |  | **11,000** | **41.9%** | **5.2%** | **16.7%** | **24.8%** |
+
+### Where a model did better
+
+- **The Clinic catalog.** 10.5% of the answers from GPT 6.2 Sol were unacceptable, against 13.6% of the answers from search. Search had fewer unacceptable answers than both models on the other ten catalogs.
+- **None answers.** 0.8% of the None answers from GPT 6.2 Sol were unacceptable, against 5.8% of the None answers from search. GPT 6.2 Sol answered None for 3,292 requests, and search for 6,387.
+
+We are constantly improving search, and we will update this page with the latest results.
 
 ### Speed
 
@@ -127,23 +160,21 @@ With up to 1,000 agents, a typical search takes about 0.35 seconds. With 10,000 
 
 Download searchtests.zip (2 MB) to check the results or to repeat the test. It contains:
 
-- One file for each catalog, with the title and description of every agent, the 1,000 requests, the agent that each system named for each request, and the judge's rank and reason for each answer.
+- One file for each catalog, with the title and description of every agent, the 1,000 requests, the answer that each system gave for each request, and the judge's mark and reason for each answer.
 - The prompt given to both models.
 - The rules and the instructions given to the judges.
-- A script that rebuilds the quality table from the catalog files.
+- A script that rebuilds the results tables from the catalog files.
 - A README that describes the files and the steps of the test.
 
 The models do not repeat themselves exactly, so a rerun does not give the same answer for every request.
 
-[link: "searchtests.zip", here and in the summary, downloads docs/search/searchtests.zip]
-
 ## Other languages
 
-We tested whether search gives the same answer when a request is asked in another language.
+We tested whether search gives the same answer when a request is asked in another language. We ran this test before search could answer None. In it, search and both models named an agent for every request, and the measure was the share of requests where the agent from search was as good as or better than the agents from both models.
 
 - We took the 1,000 English requests for the Large corporation catalog. OpenAI's GPT 6.1 Terra translated each one into Spanish, German, French, Simplified Chinese and Japanese.
-- The catalog stayed in English. We ran each translated request through the same version of search that we used for the quality table, and compared the agent that search returned with the agent that it had returned for the English request in that test.
-- Where search returned a different agent for a translated request, Claude Fable 5.2 judged that agent against the agents that the two models named for the English request. The judging was blind and followed the same rules as above. The judge read the English request.
+- The catalog stayed in English. We ran each translated request through the version of search that we used for that test, and compared the agent that search returned with the agent that it had returned for the English request in that test.
+- Where search returned a different agent for a translated request, Claude Fable 5.2 judged that agent against the agents that the two models named for the English request. The judging was blind and followed written rules. The judge read the English request.
 
 | Request language | Requests | Same agent as for the English request | Answer as good as or better than both models' answers |
 |---|---|---|---|
@@ -155,7 +186,7 @@ We tested whether search gives the same answer when a request is asked in anothe
 | Japanese | 1,000 | 82.9% | 89.4% |
 | **All five translations** | **5,000** | **84.0%** | **90.0%** |
 
-The English row is the Large corporation row of the quality table.
+The English row is the result for the English requests in that test.
 
 > NOTE, NOT ON THE PAGE. 2026-12-19 (Ram): the page was redone from content/search_testing_llm.md, the tests of search against two frontier models (GPT 6.2 Sol and Gemini 4 Hydrogen read the catalog; Claude Opus 5.5 judges; GPT 5.2 wrote the requests; Gemini Decision checked them). His instructions: the headline is the two numbers over all eleven catalogs; latency stays (the search method did not change); the cost and response-time sections are removed (that argument goes elsewhere); everything not in the new file is dropped except Other languages and Speed. The two headline figures are not in the file: "more than 99%" and "89%" are bounds worked out from its tables (99.5 to 99.6%, and 89.2 to 89.3%); exact figures are to come from Ram. The page before this change is saved at /private/tmp/claude-501/s/649716813935/scratchpad/search-quality_before_2026-12-19.html; older data is in content/search_tests2.md.
 
@@ -164,3 +195,11 @@ The English row is the Large corporation row of the quality table.
 > NOTE, NOT ON THE PAGE. 2026-12-19 (Ram): totals are over all eleven catalogs, from the updated content/search_testing_llm.md (all 11,000: 99.6% / 89.2%; consensus 7,973: 99.9% / 91.8%; non-consensus 3,027: 97.5% / 84.7%). The ten-catalog totals are no longer reported.
 
 > NOTE, NOT ON THE PAGE. 2026-12-19 (Ram): order is Summary, Catalogs, Methodology, Results, Other languages. Speed sits inside Results (my placement; he did not name it).
+>
+> NOTE, NOT ON THE PAGE. 2026-12-26 (Ram): redone from content/search_testing_agent_or_none.md. Search answers with an agent or None; marks are right, acceptable, unacceptable. Other languages kept as is by Ram's choice, with wording that says it is the earlier test.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-26 (Ram): "Truthfulness = credibility": the page says explicitly where GPT 6.2 Sol did better (Clinic catalog, None answers), then the latency and cost point and that search keeps improving.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-26 (Ram, edits in this file): lead says the three marks and that an answer all three gave counts as right; summary without the sentence on GPT 6.2 Sol (the section "Where a model did better" stays); heading "Necessary conditions for an agent to be considered a match"; number of judging sessions removed; Gemini cost note; single call "for economic reasons"; closing line on improving search.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-26 (Ram): "right" everywhere, never "agreed"; an answer all three systems gave counts as right.

@@ -22,7 +22,7 @@ Each agent is focused on a single business task. Developers build an agent and d
 [an ordinary subtitle under the heading, one paragraph; links: "focused" to focused-agents.html, "search" to search.html, "build on each other" to conversation.html]
 
 [figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Focused agents".
-Left arrows: "Build, validate, publish agents" and "Describe what each agent does" (Travel desk: Arranges flights and hotels for work travel, within company policy. Expenses: Files an expense report and sends it to the manager for approval.)
+Left arrows: "Build, validate, publish agents" and "Describe what each agent does" (Travel desk: Arranges flights and hotels for work travel, within company policy … Expenses: Files an expense report and sends it to the manager for approval … Each ends with an ellipsis to show that it is the start of a description; a real one must be at least 100 characters.)
 Right arrows: "Book my trip for Tuesday's meeting in New York" (Travel desk: UA1191 and one hotel night come to $1,240. Book it? Two choices under the question, Book (chosen) and Hold. Travel desk: Booked.) and "Now get me reimbursed." (Expenses: Filed $1,240 for the New York trip. Sent to your manager.) The amount and the city are highlighted in the answers.]
 
 ## Create agents with AI-assisted development
@@ -33,13 +33,14 @@ A development environment is built into the platform. Explain the workflow of a 
 
 ## Search finds the right agent among thousands
 
-Search matches a request to the agent built to handle it, in under a second.
+Search matches a request to the agent built to handle it, in under a second. When there is no good match, search returns no agent instead of a near match, so the client can rephrase the request.
 
 [link: the first word, "Search", to search.html]
 
 [figure, about 760px wide: two cards side by side, stacked on phones.
-Left card: the request "Why did I get less money in March?", a blue arrow labeled "Search", a stack of four agents (Benefits, Pay stubs, Expenses, Payroll setup) in which "Pay stubs" is lit with a check and the others are dimmed, then "< 1 second" (for each search).
-Right card, titled "Search compared with frontier LLMs": under the label "Matched agent as good as or better than both others", three bars: Search 92.5%, GPT 6.2 Sol 89.2%, Gemini 4 Hydrogen 86.9%. Under the bars: "As judged by Claude Fable 5.2". Then "11,000 requests" (across 11 catalogs, from 50 to 10,000 agents).
+Left card: the request "Why did I get less money in March?", a blue arrow labeled "Search", a stack of four agents (Benefits, Pay stubs, Expenses, Payroll setup) in which "Pay stubs" is lit with a check and the others are dimmed, then "95.7%" (precision) and a small line "GPT 6.2 Sol 76.5% · Gemini 4 Hydrogen 68.6%".
+Right card: the request "Order lunch for Friday's offsite", the same arrow, a stack (Travel desk, No matching agent, Expenses, Meeting rooms) in which "No matching agent" has a dashed border and the others are dimmed, then "94.2%" (precision) and a small line "GPT 6.2 Sol 99.2%  Gemini 4 Hydrogen 93.1%".
+Under the cards: "< 1 second" (for each search), then "11,000 requests across 11 catalogs, as judged by Claude Fable 5.2".
 Last line: "See Search tests" (link to docs/search/search-quality.html).]
 
 ## How it fits in your organization
@@ -133,3 +134,5 @@ Integrate at three levels: through the REST API, with hooks that run your code a
 - 2026-12-13 (Ram): the section "Search matches each request to the agent built to handle it" was removed from the home page; the hero and "How it works" carry search. Its figure moved to the Search page. The section backgrounds after it were swapped so they still alternate.
 - 2026-12-13 (Ram): the old sections "An agent backbone for your enterprise" (Conversation text, Browser chat and Chat apps cards, Agent harness and Your own application cards) and "Platform architecture" were merged into one section with the backbone title, a new subtitle (Claude draft) and the architecture figure with two client tiles renamed. The old two sections were removed at his word.
 - 2026-12-25 (Ram): search no longer returns "no match", so the no-match card, the 99.6% and 89.2% figures and the second subtitle sentence are gone. New right card with the comparison figures from the redone tests (Ram chose a new figure). Bar layout, card title, group labels and the last line are Claude's drafts.
+- Search section, 2026-12-26 (Ram): search returns none reliably again, so the figure is back to two cards, with a figure in each (his choice). Numbers from content/search_testing_agent_or_none.md: 95.7% = agreed or right 92.3% + acceptable 3.4% of the agents search returned; 94.2% = 82.8% + 11.4% of its None answers. The right card shows the LLM figures too, although GPT 6.2 Sol is ahead there (Ram, 2026-12-26: "you can't leave it out"). The subtitle's second sentence is the one from before 2026-12-25.
+- Search figure labels, 2026-12-26 (Ram): "right or acceptable" is internal terminology for the Search tests page; the home boxes say "precision" (first "accuracy", changed by Ram the same day).

@@ -681,6 +681,34 @@ SCALE_LAST_LABEL_DY = [-5, 5, 0]
 SCALE_FIRST_POINT_INSET = 40
 
 
+@figure("search-results")
+def _search_results():
+    f = Fig("search-results", 200, "One agent, or none")
+    f.box(20, 40, 330, 110, "one agent", "a description covers the request", kind="ok")
+    f.text(185, 128, "runs at once", size=11, anchor="middle")
+    f.box(370, 40, 330, 110, "none", "outside every description", kind="soft")
+    f.text(535, 128, "nothing runs", size=11, anchor="middle")
+    f.text(20, 178, "Semantic matching answers in under a second; the description is the only input a developer controls.", size=11)
+    return f.render()
+
+
+SCALE_SIZES = [2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000]
+SCALE_SERIES = [
+    ("Right agent in the result", "var(--blue)", [94.1, 93.5, 92.8, 92.4, 91.9, 91.7, 91.3, 91.0, 90.7]),
+    ("Right agent first", "var(--teal)", [91.9, 91.3, 90.4, 89.8, 89.3, 88.9, 88.5, 88.1, 87.7]),
+    ("One agent returned, wrong", "#d97706", [0.8, 0.8, 0.9, 0.9, 0.8, 0.9, 0.9, 0.9, 0.9]),
+]
+SCALE_PLOT_LEFT = 64
+SCALE_PLOT_RIGHT = 648
+SCALE_PLOT_TOP = 64
+SCALE_PLOT_BOTTOM = 344
+SCALE_Y_TICKS = [0, 20, 40, 60, 80, 100]
+SCALE_LEGEND_XY = [(64, 16), (290, 16), (64, 38)]
+SCALE_FIRST_LABEL = [(0, -14, "middle"), (-10, 4, "end"), (0, -13, "middle")]
+SCALE_LAST_LABEL_DY = [-5, 5, 0]
+SCALE_FIRST_POINT_INSET = 40
+
+
 @figure("search-scaling")
 def _search_scaling():
     summary = "; ".join(f"{name}: " + ", ".join(f"{v}% at {n:,}" for n, v in zip(SCALE_SIZES, vals))
