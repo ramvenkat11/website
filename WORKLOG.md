@@ -5714,3 +5714,6 @@ Ram: the two new tables were ugly; no absolute numbers; one table. "By catalog" 
 
 ## 2026-12-27 Search tests: "Why search answers None more often than the models"
 Replaces "Where a model did better". Ram's three paragraphs from the md, grammar fixes only; no figures repeated in text (his word). Docs rebuilt, md regenerated. Text only. Not deployed.
+
+## 2026-12-27 Search tests: by-catalog header simplified
+One header row: Catalog, Agents, Requests, Search returned an agent, Unacceptable (rows Agents / None answers / All answers), Search, GPT 6.2 Sol, Gemini 4 Hydrogen. Headers bottom-aligned (docs.css). Looked at 1280 light and 860 dark. Not deployed.
