@@ -5699,3 +5699,6 @@ Ram edited five home page paragraphs in content/pages/index.md (hero subtitle, H
 
 ## 2026-12-27 Home page: five subtitles from Ram's edits
 Applied Ram's edits in content/pages/index.md to html/index.html: hero lead, How it works, Create agents, Search (option 1 without "far", with "or to none"), How it fits. Meta and og description follow the hero lead. Text only, not rendered, not deployed.
+
+## 2026-12-27 Home hero card, first line
+Ram: "Agents are model-neutral, repeatable and observable" (dropped "workflows"). Applied to html/index.html and the figure aria-label. Line is shorter, not rendered, not deployed.
