@@ -5684,3 +5684,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-26 Search tests page: Ram edits applied
 - From his edits in content/pages/docs/search-quality.md, proofread: lead (three marks; same answer from all three counts as right), summary bullets, test data bullet, "so many", Gemini cost note, single call for economic reasons, judging sessions without the count, heading "Necessary conditions for an agent to be considered a match", better-answer lines 1 and 2, closing line. docsrc updated, docs rebuilt, md regenerated. Text only. Not deployed.
+
+## 2026-12-26 Search tests page: "right", not "agreed"
+- Ram: use "right" everywhere. Judging sentence, results intro and three column headings changed; What Tactet provides sentence back to "right or acceptable". Docs rebuilt, md regenerated. Text only. Not deployed.
