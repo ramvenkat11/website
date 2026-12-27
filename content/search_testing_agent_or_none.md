@@ -122,10 +122,49 @@ answers, out of all 1,000 answers each system gave for the catalog.
 | General internet assistant | 10,000 | 1,000 | 408 (40.8%) | 9 (2.2%) | 90 (15.2%) | 99 (9.9%) | 270 (27.0%) | 217 (21.7%) |
 | **All eleven** |  | **11,000** | **4,613 (41.9%)** | **197 (4.3%)** | **371 (5.8%)** | **568 (5.2%)** | **1,838 (16.7%)** | **2,723 (24.8%)** |
 
+### By catalog: unacceptable agents
+
+Each cell gives the agents that a judge marked unacceptable, out of the agents that the system returned for the catalog.
+
+| Catalog | Agents | Tactet search | gpt-6.2-sol | Gemini 4 Hydrogen |
+|---|---|---|---|---|
+| Campus | 50 | 2 of 467 (0.4%) | 150 of 927 (16.2%) | 183 of 959 (19.1%) |
+| Clinic | 50 | 2 of 441 (0.5%) | 103 of 782 (13.2%) | 161 of 891 (18.1%) |
+| Large corporation | 100 | 0 of 277 (0.0%) | 290 of 767 (37.8%) | 377 of 860 (43.8%) |
+| Supply chain | 100 | 5 of 218 (2.3%) | 243 of 535 (45.4%) | 528 of 823 (64.2%) |
+| Software company | 100 | 9 of 268 (3.4%) | 100 of 512 (19.5%) | 183 of 552 (33.2%) |
+| Retailer 100 | 100 | 49 of 398 (12.3%) | 138 of 506 (27.3%) | 160 of 512 (31.2%) |
+| Hospital group | 100 | 47 of 460 (10.2%) | 226 of 674 (33.5%) | 193 of 635 (30.4%) |
+| State human services | 100 | 19 of 516 (3.7%) | 126 of 716 (17.6%) | 286 of 838 (34.1%) |
+| Retailer 500 | 500 | 17 of 568 (3.0%) | 101 of 716 (14.1%) | 73 of 650 (11.2%) |
+| Retailer 1,000 | 1,000 | 38 of 592 (6.4%) | 78 of 715 (10.9%) | 346 of 984 (35.2%) |
+| General internet assistant | 10,000 | 9 of 408 (2.2%) | 257 of 858 (30.0%) | 26 of 297 (8.8%) |
+| **All eleven** |  | **197 of 4,613 (4.3%)** | **1,812 of 7,708 (23.5%)** | **2,516 of 8,001 (31.4%)** |
+
+### By catalog: unacceptable None answers
+
+Each cell gives the None answers that a judge marked unacceptable, out of the None answers that the system gave for the catalog.
+
+| Catalog | Agents | Tactet search | gpt-6.2-sol | Gemini 4 Hydrogen |
+|---|---|---|---|---|
+| Campus | 50 | 67 of 533 (12.6%) | 5 of 73 (6.8%) | 3 of 41 (7.3%) |
+| Clinic | 50 | 134 of 559 (24.0%) | 2 of 218 (0.9%) | 0 of 109 (0.0%) |
+| Large corporation | 100 | 2 of 723 (0.3%) | 0 of 233 (0.0%) | 0 of 140 (0.0%) |
+| Supply chain | 100 | 9 of 782 (1.2%) | 3 of 465 (0.6%) | 0 of 177 (0.0%) |
+| Software company | 100 | 4 of 732 (0.5%) | 0 of 488 (0.0%) | 0 of 448 (0.0%) |
+| Retailer 100 | 100 | 5 of 602 (0.8%) | 1 of 494 (0.2%) | 3 of 488 (0.6%) |
+| Hospital group | 100 | 3 of 540 (0.6%) | 0 of 326 (0.0%) | 2 of 365 (0.5%) |
+| State human services | 100 | 50 of 484 (10.3%) | 1 of 284 (0.4%) | 3 of 162 (1.9%) |
+| Retailer 500 | 500 | 2 of 432 (0.5%) | 0 of 284 (0.0%) | 5 of 350 (1.4%) |
+| Retailer 1,000 | 1,000 | 5 of 408 (1.2%) | 1 of 285 (0.4%) | 0 of 16 (0.0%) |
+| General internet assistant | 10,000 | 90 of 592 (15.2%) | 13 of 142 (9.2%) | 191 of 703 (27.2%) |
+| **All eleven** |  | **371 of 6,387 (5.8%)** | **26 of 3,292 (0.8%)** | **207 of 2,999 (6.9%)** |
+
 ## How to read the tables
 
 - "Search: unacceptable agents" is a share of the agents Search returned for that catalog. "Search:
-  unacceptable None" is a share of its None answers.
+  unacceptable None" is a share of its None answers. The two tables after it give the same two
+  figures for all three systems.
 - The models returned an agent more often than Search did: gpt-6.2-sol on 70.1% of the requests and
   Gemini 4 Hydrogen on 72.7%, against 41.9% for Search.
 - An unacceptable None means the judge found that another system's agent was right or acceptable

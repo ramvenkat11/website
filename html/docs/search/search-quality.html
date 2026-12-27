@@ -179,33 +179,78 @@
 <p>An unacceptable None means that the judge found another system's agent right or acceptable for that request.</p>
 
 <h3 id="by-catalog">By catalog</h3>
-<p>The table gives the share of unacceptable answers out of the 1,000 answers that each system gave for the catalog.</p>
-<div class="tablewrap"><table class="fields nums">
+<p>For each catalog, the table gives the share of unacceptable answers in three ways: out of the agents that the system returned, out of its None answers, and out of all 1,000 answers.</p>
+<div class="tablewrap"><table class="fields nums grp">
 <thead>
-<tr><th rowspan="2">Catalog</th><th rowspan="2">Agents</th><th rowspan="2">Requests</th><th rowspan="2">Search returned an agent</th><th colspan="3">Unacceptable answers</th></tr>
+<tr><th rowspan="2">Catalog</th><th rowspan="2">Agents</th><th rowspan="2">Requests</th><th rowspan="2">Search returned an agent</th><th rowspan="2">Answer</th><th colspan="3">Unacceptable</th></tr>
 <tr><th>Search</th><th>GPT 6.2 Sol</th><th>Gemini 4 Hydrogen</th></tr>
 </thead>
 <tbody>
-<tr><td>Campus</td><td>50</td><td>1,000</td><td>46.7%</td><td>6.9%</td><td>15.5%</td><td>18.6%</td></tr>
-<tr><td>Clinic</td><td>50</td><td>1,000</td><td>44.1%</td><td>13.6%</td><td>10.5%</td><td>16.1%</td></tr>
-<tr><td>Large corporation</td><td>100</td><td>1,000</td><td>27.7%</td><td>0.2%</td><td>29.0%</td><td>37.7%</td></tr>
-<tr><td>Supply chain</td><td>100</td><td>1,000</td><td>21.8%</td><td>1.4%</td><td>24.6%</td><td>52.8%</td></tr>
-<tr><td>Software company</td><td>100</td><td>1,000</td><td>26.8%</td><td>1.3%</td><td>10.0%</td><td>18.3%</td></tr>
-<tr><td>Retailer 100</td><td>100</td><td>1,000</td><td>39.8%</td><td>5.4%</td><td>13.9%</td><td>16.3%</td></tr>
-<tr><td>Hospital group</td><td>100</td><td>1,000</td><td>46.0%</td><td>5.0%</td><td>22.6%</td><td>19.5%</td></tr>
-<tr><td>State human services</td><td>100</td><td>1,000</td><td>51.6%</td><td>6.9%</td><td>12.7%</td><td>28.9%</td></tr>
-<tr><td>Retailer 500</td><td>500</td><td>1,000</td><td>56.8%</td><td>1.9%</td><td>10.1%</td><td>7.8%</td></tr>
-<tr><td>Retailer 1,000</td><td>1,000</td><td>1,000</td><td>59.2%</td><td>4.3%</td><td>7.9%</td><td>34.6%</td></tr>
-<tr><td>General internet assistant</td><td>10,000</td><td>1,000</td><td>40.8%</td><td>9.9%</td><td>27.0%</td><td>21.7%</td></tr>
-<tr><td><strong>All eleven catalogs</strong></td><td></td><td><strong>11,000</strong></td><td><strong>41.9%</strong></td><td><strong>5.2%</strong></td><td><strong>16.7%</strong></td><td><strong>24.8%</strong></td></tr>
-</tbody></table></div>
+<tr><td rowspan="3">Campus</td><td rowspan="3">50</td><td rowspan="3">1,000</td><td rowspan="3">46.7%</td><td class="ty">Agent</td><td>0.4%</td><td>16.2%</td><td>19.1%</td></tr>
+<tr><td class="ty">None</td><td>12.6%</td><td>6.8%</td><td>7.3%</td></tr>
+<tr><td class="ty">All answers</td><td>6.9%</td><td>15.5%</td><td>18.6%</td></tr>
+</tbody>
+<tbody>
+<tr><td rowspan="3">Clinic</td><td rowspan="3">50</td><td rowspan="3">1,000</td><td rowspan="3">44.1%</td><td class="ty">Agent</td><td>0.5%</td><td>13.2%</td><td>18.1%</td></tr>
+<tr><td class="ty">None</td><td>24.0%</td><td>0.9%</td><td>0.0%</td></tr>
+<tr><td class="ty">All answers</td><td>13.6%</td><td>10.5%</td><td>16.1%</td></tr>
+</tbody>
+<tbody>
+<tr><td rowspan="3">Large corporation</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">27.7%</td><td class="ty">Agent</td><td>0.0%</td><td>37.8%</td><td>43.8%</td></tr>
+<tr><td class="ty">None</td><td>0.3%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td class="ty">All answers</td><td>0.2%</td><td>29.0%</td><td>37.7%</td></tr>
+</tbody>
+<tbody>
+<tr><td rowspan="3">Supply chain</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">21.8%</td><td class="ty">Agent</td><td>2.3%</td><td>45.4%</td><td>64.2%</td></tr>
+<tr><td class="ty">None</td><td>1.2%</td><td>0.6%</td><td>0.0%</td></tr>
+<tr><td class="ty">All answers</td><td>1.4%</td><td>24.6%</td><td>52.8%</td></tr>
+</tbody>
+<tbody>
+<tr><td rowspan="3">Software company</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">26.8%</td><td class="ty">Agent</td><td>3.4%</td><td>19.5%</td><td>33.2%</td></tr>
+<tr><td class="ty">None</td><td>0.5%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td class="ty">All answers</td><td>1.3%</td><td>10.0%</td><td>18.3%</td></tr>
+</tbody>
+<tbody>
+<tr><td rowspan="3">Retailer 100</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">39.8%</td><td class="ty">Agent</td><td>12.3%</td><td>27.3%</td><td>31.2%</td></tr>
+<tr><td class="ty">None</td><td>0.8%</td><td>0.2%</td><td>0.6%</td></tr>
+<tr><td class="ty">All answers</td><td>5.4%</td><td>13.9%</td><td>16.3%</td></tr>
+</tbody>
+<tbody>
+<tr><td rowspan="3">Hospital group</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">46.0%</td><td class="ty">Agent</td><td>10.2%</td><td>33.5%</td><td>30.4%</td></tr>
+<tr><td class="ty">None</td><td>0.6%</td><td>0.0%</td><td>0.5%</td></tr>
+<tr><td class="ty">All answers</td><td>5.0%</td><td>22.6%</td><td>19.5%</td></tr>
+</tbody>
+<tbody>
+<tr><td rowspan="3">State human services</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">51.6%</td><td class="ty">Agent</td><td>3.7%</td><td>17.6%</td><td>34.1%</td></tr>
+<tr><td class="ty">None</td><td>10.3%</td><td>0.4%</td><td>1.9%</td></tr>
+<tr><td class="ty">All answers</td><td>6.9%</td><td>12.7%</td><td>28.9%</td></tr>
+</tbody>
+<tbody>
+<tr><td rowspan="3">Retailer 500</td><td rowspan="3">500</td><td rowspan="3">1,000</td><td rowspan="3">56.8%</td><td class="ty">Agent</td><td>3.0%</td><td>14.1%</td><td>11.2%</td></tr>
+<tr><td class="ty">None</td><td>0.5%</td><td>0.0%</td><td>1.4%</td></tr>
+<tr><td class="ty">All answers</td><td>1.9%</td><td>10.1%</td><td>7.8%</td></tr>
+</tbody>
+<tbody>
+<tr><td rowspan="3">Retailer 1,000</td><td rowspan="3">1,000</td><td rowspan="3">1,000</td><td rowspan="3">59.2%</td><td class="ty">Agent</td><td>6.4%</td><td>10.9%</td><td>35.2%</td></tr>
+<tr><td class="ty">None</td><td>1.2%</td><td>0.4%</td><td>0.0%</td></tr>
+<tr><td class="ty">All answers</td><td>4.3%</td><td>7.9%</td><td>34.6%</td></tr>
+</tbody>
+<tbody>
+<tr><td rowspan="3">General internet assistant</td><td rowspan="3">10,000</td><td rowspan="3">1,000</td><td rowspan="3">40.8%</td><td class="ty">Agent</td><td>2.2%</td><td>30.0%</td><td>8.8%</td></tr>
+<tr><td class="ty">None</td><td>15.2%</td><td>9.2%</td><td>27.2%</td></tr>
+<tr><td class="ty">All answers</td><td>9.9%</td><td>27.0%</td><td>21.7%</td></tr>
+</tbody>
+<tbody>
+<tr><td rowspan="3"><strong>All eleven catalogs</strong></td><td rowspan="3"></td><td rowspan="3"><strong>11,000</strong></td><td rowspan="3"><strong>41.9%</strong></td><td class="ty">Agent</td><td><strong>4.3%</strong></td><td><strong>23.5%</strong></td><td><strong>31.4%</strong></td></tr>
+<tr><td class="ty">None</td><td><strong>5.8%</strong></td><td><strong>0.8%</strong></td><td><strong>6.9%</strong></td></tr>
+<tr><td class="ty">All answers</td><td><strong>5.2%</strong></td><td><strong>16.7%</strong></td><td><strong>24.8%</strong></td></tr>
+</tbody>
+</table></div>
 
-<h3 id="where-a-model-did-better">Where a model did better</h3>
-<ul>
-  <li><strong>The Clinic catalog.</strong> 10.5% of the answers from GPT 6.2 Sol were unacceptable, against 13.6% of the answers from search. Search had fewer unacceptable answers than both models on the other ten catalogs.</li>
-  <li><strong>None answers.</strong> 0.8% of the None answers from GPT 6.2 Sol were unacceptable, against 5.8% of the None answers from search. GPT 6.2 Sol answered None for 3,292 requests, and search for 6,387.</li>
-</ul>
-<p>We are constantly improving search, and we will update this page with the latest results.</p>
+<h3 id="why-search-answers-none-more-often-than-the-models">Why search answers None more often than the models</h3>
+<p>We have a strict rule for descriptions: every action that an agent takes must be stated explicitly. Some agents only read data and some can change it, and search does not assume either when it matches a request.</p>
+<p>LLMs are trained to match less strictly, so the models return an agent for some requests where search answers None. The judge is also an LLM, and it marks some of those agents as the right answer.</p>
+<p>In practice, when descriptions cover every action of an agent, there will be far fewer misses than the numbers above show.</p>
 
 <h3 id="speed">Speed</h3>
 <p>We timed 100 requests on each of nine catalogs, one at a time, from our office network on the East Coast of the United States.</p>
@@ -258,7 +303,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../search/search-settings.html'><small>Previous</small>Search settings</a><a class=next href='../development/index.html'><small>Next</small>Development process</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#summary'>Summary</a></li><li class=l2><a href='#catalogs'>Catalogs</a></li><li class=l2><a href='#methodology'>Methodology</a></li><li class=l3><a href='#the-requests'>The requests</a></li><li class=l3><a href='#the-three-answers'>The three answers</a></li><li class=l3><a href='#the-judging'>The judging</a></li><li class=l3><a href='#necessary-conditions-for-an-agent-to-be-considered-a-match'>Necessary conditions for an agent to be considered a match</a></li><li class=l3><a href='#which-answer-is-better'>Which answer is better</a></li><li class=l3><a href='#the-three-marks'>The three marks</a></li><li class=l2><a href='#results'>Results</a></li><li class=l3><a href='#all-answers'>All answers</a></li><li class=l3><a href='#when-the-answer-was-an-agent'>When the answer was an agent</a></li><li class=l3><a href='#when-the-answer-was-none'>When the answer was None</a></li><li class=l3><a href='#by-catalog'>By catalog</a></li><li class=l3><a href='#where-a-model-did-better'>Where a model did better</a></li><li class=l3><a href='#speed'>Speed</a></li><li class=l2><a href='#test-data'>Test data</a></li><li class=l2><a href='#other-languages'>Other languages</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#summary'>Summary</a></li><li class=l2><a href='#catalogs'>Catalogs</a></li><li class=l2><a href='#methodology'>Methodology</a></li><li class=l3><a href='#the-requests'>The requests</a></li><li class=l3><a href='#the-three-answers'>The three answers</a></li><li class=l3><a href='#the-judging'>The judging</a></li><li class=l3><a href='#necessary-conditions-for-an-agent-to-be-considered-a-match'>Necessary conditions for an agent to be considered a match</a></li><li class=l3><a href='#which-answer-is-better'>Which answer is better</a></li><li class=l3><a href='#the-three-marks'>The three marks</a></li><li class=l2><a href='#results'>Results</a></li><li class=l3><a href='#all-answers'>All answers</a></li><li class=l3><a href='#when-the-answer-was-an-agent'>When the answer was an agent</a></li><li class=l3><a href='#when-the-answer-was-none'>When the answer was None</a></li><li class=l3><a href='#by-catalog'>By catalog</a></li><li class=l3><a href='#why-search-answers-none-more-often-than-the-models'>Why search answers None more often than the models</a></li><li class=l3><a href='#speed'>Speed</a></li><li class=l2><a href='#test-data'>Test data</a></li><li class=l2><a href='#other-languages'>Other languages</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

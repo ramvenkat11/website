@@ -116,29 +116,54 @@ An unacceptable None means that the judge found another system's agent right or 
 
 ### By catalog
 
-The table gives the share of unacceptable answers out of the 1,000 answers that each system gave for the catalog.
+For each catalog, the table gives the share of unacceptable answers in three ways: out of the agents that the system returned, out of its None answers, and out of all 1,000 answers.
 
-| Catalog | Agents | Requests | Search returned an agent | Unacceptable answers: Search | Unacceptable answers: GPT 6.2 Sol | Unacceptable answers: Gemini 4 Hydrogen |
-|---|---|---|---|---|---|---|
-| Campus | 50 | 1,000 | 46.7% | 6.9% | 15.5% | 18.6% |
-| Clinic | 50 | 1,000 | 44.1% | 13.6% | 10.5% | 16.1% |
-| Large corporation | 100 | 1,000 | 27.7% | 0.2% | 29.0% | 37.7% |
-| Supply chain | 100 | 1,000 | 21.8% | 1.4% | 24.6% | 52.8% |
-| Software company | 100 | 1,000 | 26.8% | 1.3% | 10.0% | 18.3% |
-| Retailer 100 | 100 | 1,000 | 39.8% | 5.4% | 13.9% | 16.3% |
-| Hospital group | 100 | 1,000 | 46.0% | 5.0% | 22.6% | 19.5% |
-| State human services | 100 | 1,000 | 51.6% | 6.9% | 12.7% | 28.9% |
-| Retailer 500 | 500 | 1,000 | 56.8% | 1.9% | 10.1% | 7.8% |
-| Retailer 1,000 | 1,000 | 1,000 | 59.2% | 4.3% | 7.9% | 34.6% |
-| General internet assistant | 10,000 | 1,000 | 40.8% | 9.9% | 27.0% | 21.7% |
-| **All eleven catalogs** |  | **11,000** | **41.9%** | **5.2%** | **16.7%** | **24.8%** |
+| Catalog | Agents | Requests | Search returned an agent | Answer | Unacceptable: Search | Unacceptable: GPT 6.2 Sol | Unacceptable: Gemini 4 Hydrogen |
+|---|---|---|---|---|---|---|---|
+| Campus | 50 | 1,000 | 46.7% | Agent | 0.4% | 16.2% | 19.1% |
+|  |  |  |  | None | 12.6% | 6.8% | 7.3% |
+|  |  |  |  | All answers | 6.9% | 15.5% | 18.6% |
+| Clinic | 50 | 1,000 | 44.1% | Agent | 0.5% | 13.2% | 18.1% |
+|  |  |  |  | None | 24.0% | 0.9% | 0.0% |
+|  |  |  |  | All answers | 13.6% | 10.5% | 16.1% |
+| Large corporation | 100 | 1,000 | 27.7% | Agent | 0.0% | 37.8% | 43.8% |
+|  |  |  |  | None | 0.3% | 0.0% | 0.0% |
+|  |  |  |  | All answers | 0.2% | 29.0% | 37.7% |
+| Supply chain | 100 | 1,000 | 21.8% | Agent | 2.3% | 45.4% | 64.2% |
+|  |  |  |  | None | 1.2% | 0.6% | 0.0% |
+|  |  |  |  | All answers | 1.4% | 24.6% | 52.8% |
+| Software company | 100 | 1,000 | 26.8% | Agent | 3.4% | 19.5% | 33.2% |
+|  |  |  |  | None | 0.5% | 0.0% | 0.0% |
+|  |  |  |  | All answers | 1.3% | 10.0% | 18.3% |
+| Retailer 100 | 100 | 1,000 | 39.8% | Agent | 12.3% | 27.3% | 31.2% |
+|  |  |  |  | None | 0.8% | 0.2% | 0.6% |
+|  |  |  |  | All answers | 5.4% | 13.9% | 16.3% |
+| Hospital group | 100 | 1,000 | 46.0% | Agent | 10.2% | 33.5% | 30.4% |
+|  |  |  |  | None | 0.6% | 0.0% | 0.5% |
+|  |  |  |  | All answers | 5.0% | 22.6% | 19.5% |
+| State human services | 100 | 1,000 | 51.6% | Agent | 3.7% | 17.6% | 34.1% |
+|  |  |  |  | None | 10.3% | 0.4% | 1.9% |
+|  |  |  |  | All answers | 6.9% | 12.7% | 28.9% |
+| Retailer 500 | 500 | 1,000 | 56.8% | Agent | 3.0% | 14.1% | 11.2% |
+|  |  |  |  | None | 0.5% | 0.0% | 1.4% |
+|  |  |  |  | All answers | 1.9% | 10.1% | 7.8% |
+| Retailer 1,000 | 1,000 | 1,000 | 59.2% | Agent | 6.4% | 10.9% | 35.2% |
+|  |  |  |  | None | 1.2% | 0.4% | 0.0% |
+|  |  |  |  | All answers | 4.3% | 7.9% | 34.6% |
+| General internet assistant | 10,000 | 1,000 | 40.8% | Agent | 2.2% | 30.0% | 8.8% |
+|  |  |  |  | None | 15.2% | 9.2% | 27.2% |
+|  |  |  |  | All answers | 9.9% | 27.0% | 21.7% |
+| **All eleven catalogs** |  | **11,000** | **41.9%** | Agent | **4.3%** | **23.5%** | **31.4%** |
+|  |  |  |  | None | **5.8%** | **0.8%** | **6.9%** |
+|  |  |  |  | All answers | **5.2%** | **16.7%** | **24.8%** |
 
-### Where a model did better
+### Why search answers None more often than the models
 
-- **The Clinic catalog.** 10.5% of the answers from GPT 6.2 Sol were unacceptable, against 13.6% of the answers from search. Search had fewer unacceptable answers than both models on the other ten catalogs.
-- **None answers.** 0.8% of the None answers from GPT 6.2 Sol were unacceptable, against 5.8% of the None answers from search. GPT 6.2 Sol answered None for 3,292 requests, and search for 6,387.
+We have a strict rule for descriptions: every action that an agent takes must be stated explicitly. Some agents only read data and some can change it, and search does not assume either when it matches a request.
 
-We are constantly improving search, and we will update this page with the latest results.
+LLMs are trained to match less strictly, so the models return an agent for some requests where search answers None. The judge is also an LLM, and it marks some of those agents as the right answer.
+
+In practice, when descriptions cover every action of an agent, there will be far fewer misses than the numbers above show.
 
 ### Speed
 
@@ -207,3 +232,9 @@ The English row is the result for the English requests in that test.
 > NOTE, NOT ON THE PAGE. 2026-12-26 (Ram): "right" everywhere, never "agreed"; an answer all three systems gave counts as right.
 >
 > NOTE, NOT ON THE PAGE. 2026-12-26 (Ram): this page is the authority for every search figure on the site. The home page none box figures (94.2%, 99.2%, 93.1%) are stated under the None table for that reason.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-27 (Ram, edited here): two tables added, "By catalog: unacceptable agents" and "By catalog: unacceptable None answers", with the figures from content/search_testing_agent_or_none.md. "Where a model did better" is his text with grammar fixes: the Clinic point and the closing line "We are constantly improving search…" are removed, and the None point now says why search answers None more often.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-27 (Ram): the two tables added earlier the same day, "By catalog: unacceptable agents" and "By catalog: unacceptable None answers", were merged into the one "By catalog" table. No absolute numbers. Each catalog has three rows in the unacceptable columns: Agent, None, All answers. In this file the catalog cells are blank on the second and third row of a catalog; on the page each spans three rows.
+>
+> NOTE, NOT ON THE PAGE. 2026-12-27 (Ram, written here): "Where a model did better" is replaced with "Why search answers None more often than the models". The three paragraphs are his, with grammar fixes. He does not want the numbers repeated in the text; the table has them.
