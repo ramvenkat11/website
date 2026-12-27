@@ -5702,3 +5702,6 @@ Applied Ram's edits in content/pages/index.md to html/index.html: hero lead, How
 
 ## 2026-12-27 Home hero card, first line
 Ram: "Agents are model-neutral, repeatable and observable" (dropped "workflows"). Applied to html/index.html and the figure aria-label. Line is shorter, not rendered, not deployed.
+
+## 2026-12-27 Harness page: md and copy for recreation
+content/pages/harness.md now carries every text of html/harness.html plus a section "How to recreate the page" (head text, anchors, links, eight figures by aria-label). Exact copy kept at content/harness_before_removal_2026-12-27.html (also git 4b44a929). Ram deletes html/harness.html himself. The .hn-/.hx- rules stay in styles.css.
