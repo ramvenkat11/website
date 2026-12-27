@@ -5687,3 +5687,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-26 Search tests page: "right", not "agreed"
 - Ram: use "right" everywhere. Judging sentence, results intro and three column headings changed; What Tactet provides sentence back to "right or acceptable". Docs rebuilt, md regenerated. Text only. Not deployed.
+
+## 2026-12-26 Search test data zip is built on every deploy
+- Ram: the zip must not depend on a manual run. scripts/deploy.sh now runs scripts/make_searchtests_zip.sh after the docs build (also in --dry-run and with --skip-build); the zip script replaces html/docs/search/searchtests.zip only when the contents differ, so an unchanged zip is not re-uploaded. Syntax-checked; zip script run twice (second run: unchanged). Deploy itself not run.
