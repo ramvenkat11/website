@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Deploys the website (html/) to the tactet.com S3 bucket and invalidates CloudFront.
 #
-#   scripts/deploy.sh                 rebuild the docs, upload what changed, delete bucket objects that no
+#   scripts/deploy.sh                 rebuild the docs and the search test data zip, upload what changed, delete bucket objects that no
 #                                     longer exist locally, invalidate, wait for it, verify with curl
 #   scripts/deploy.sh --dry-run       show what would upload and what would be deleted; touch nothing
 #   scripts/deploy.sh --skip-build    do not rebuild the docs first (either mode)
@@ -80,6 +80,9 @@ if ! $skip_build; then
     (cd "$ROOT" && "$PYTHON" gen/build.py) || fail "gen/build.py failed"
     (cd "$ROOT" && "$PYTHON" gen/check_examples.py) || fail "gen/check_examples.py failed"
 fi
+
+step "Building the search test data download"
+"$ROOT/scripts/make_searchtests_zip.sh" || fail "scripts/make_searchtests_zip.sh failed"
 
 # ---- what would change ---------------------------------------------------------------------------
 step "Files that differ from the bucket (delete: an object with no local file)"

@@ -1,9 +1,10 @@
 #!/bin/bash
-# Builds the search test data download for the Search quality docs page.
+# Builds the search test data download for the Search tests docs page.
 #
 #   scripts/make_searchtests_zip.sh
 #
-# Run it when the test data in s2oserver changes; the zip is then deployed like any other file in html/.
+# scripts/deploy.sh runs it on every deploy. The zip in html/ is replaced only when its contents
+# change, so an unchanged zip is not uploaded again.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -16,7 +17,12 @@ TARGET="$ROOT/html/docs/search/searchtests.zip"
 BUILD_DIR="$(mktemp -d)"
 (cd "$SOURCE_PARENT" && zip -r -X -q "$BUILD_DIR/searchtests.zip" "$SOURCE_FOLDER" \
     -x "*/__pycache__/*" -x "*.pyc" -x "*.DS_Store")
-mv "$BUILD_DIR/searchtests.zip" "$TARGET"
+if [ -f "$TARGET" ] && cmp -s "$BUILD_DIR/searchtests.zip" "$TARGET"; then
+    rm "$BUILD_DIR/searchtests.zip"
+    echo "searchtests.zip is unchanged"
+else
+    mv "$BUILD_DIR/searchtests.zip" "$TARGET"
+    echo "searchtests.zip rebuilt"
+    unzip -l "$TARGET"
+fi
 rmdir "$BUILD_DIR"
-
-unzip -l "$TARGET"
