@@ -5696,3 +5696,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-27 Proofread of Ram's edits to content/pages/index.md
 Ram edited five home page paragraphs in content/pages/index.md (hero subtitle, How it works, Create agents, Search, How it fits). Gave English usage comments only; nothing applied to html/index.html yet. Next: apply when Ram says so.
+
+## 2026-12-27 Home page: five subtitles from Ram's edits
+Applied Ram's edits in content/pages/index.md to html/index.html: hero lead, How it works, Create agents, Search (option 1 without "far", with "or to none"), How it fits. Meta and og description follow the hero lead. Text only, not rendered, not deployed.
