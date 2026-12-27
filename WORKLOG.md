@@ -5675,3 +5675,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-26 Truthfulness in search results
 - Ram: show the LLM figures in the home none box (GPT 6.2 Sol 99.2%, Gemini 4 Hydrogen 93.1%; aria-label and index.md follow); say explicitly where GPT 6.2 Sol did better. Search tests page: summary sentence plus new "Where a model did better" (Clinic 10.5% vs 13.6%; None answers 0.8% vs 5.8%), then the tokens-and-time point and "we keep improving search". What Tactet provides: 95.7% sentence made exact. Docs rebuilt, md copy regenerated. Home figure looked at 1280 and 700 light. Not deployed.
+
+## 2026-12-26 Home search boxes say "accuracy"
+- Ram: "right or acceptable" is internal terminology (fine on the Search tests page). Both home boxes now label the figure "accuracy"; aria-label and index.md follow. Looked at 1280 and 360 light. Not deployed.
