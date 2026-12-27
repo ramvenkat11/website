@@ -5678,3 +5678,6 @@ Six read-only checks compared every web page and docs section with search2o, s2o
 
 ## 2026-12-26 Home search boxes say "accuracy"
 - Ram: "right or acceptable" is internal terminology (fine on the Search tests page). Both home boxes now label the figure "accuracy"; aria-label and index.md follow. Looked at 1280 and 360 light. Not deployed.
+
+## 2026-12-26 Home search boxes say "precision"
+- Ram changed the label from "accuracy" to "precision" in both boxes; aria-label and index.md follow. Text only. Not deployed.
