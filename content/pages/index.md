@@ -17,7 +17,7 @@ The card: green check "Agents are model-neutral, repeatable and observable"; gre
 
 ## How it works
 
-Developers build focused agents and describe what the agents do. Search matches user requests to those descriptions. Agents build on each other in a conversation. Any client, whether an agent harness, chat or your own app, gets work done with the same two calls: search, to find the right agent for a request, and execAgent, to run the agent on that request.
+Developers build focused agents and describe what the agents do. Search matches user requests to those descriptions. Agents build on each other in a conversation.
 
 [an ordinary subtitle under the heading, one paragraph; links: "focused" to focused-agents.html, "search" to search.html, "build on each other" to conversation.html]
 
@@ -27,7 +27,7 @@ Right arrows: "Book my trip for Tuesday's meeting in New York" (Travel desk: UA1
 
 ## Create agents with AI-assisted development
 
-A development environment is built into the platform. Explain the workflow of a single task, and build a focused agent interactively with AI. An agent is a simple JSON structure with Python expressions and 20 built-in commands. The structure follows a schema, so AI writes a correct agent dependably and the code editor provides code completion. Try the Build with AI demo.
+A development environment is built into the platform. Explain a workflow, and build a focused agent interactively with AI. An agent is a simple JSON structure with Python expressions and 20 built-in commands. You don't need to learn all these commands to start. The structure and commands follow a JSON schema, so AI writes a correct agent dependably and the code editor provides code completion. Try the Build with AI demo.
 
 [figure, titled "An agent is defined in JSON with Python expressions.": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
@@ -45,7 +45,7 @@ Last line: "See Search tests" (link to docs/search/search-quality.html).]
 
 ## How it fits in your organization
 
-You download and run the Tactet agent server with a bundled UI, in your organization. The agent server runs the agents and uses the Tactet cloud service for state, search and reports. The agent server is source-available and free. You pay only for the cloud service.
+You download and run the Tactet agent server in your organization. It includes a UI for both developers and end users. The agent server runs the agents and uses the Tactet cloud service for state, search and reports. The agent server is source-available and free. You pay only for the cloud service.
 
 [figure: the architecture diagram. Your organization (four client tiles; the box "Agent server" with "Standalone or cluster" under its name; enterprise systems; local LLMs), the box "Tactet cloud service" (State · Search · Reports) and external LLMs. The tiles: Browser (dark, with "Developers" inside the box; links to the UI docs); Agent harness ("Claude Code · Codex", chip tactet-skill); Chat apps ("Slack · Teams", chip Bot); Your own UI/apps (links to Build your own UI, no chip). The chip "REST API" sits on the top edge of the Agent server box, where the lines from all four tiles arrive. No group labels above the tiles. The subtitle has no links.]
 
