@@ -5765,3 +5765,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 ## 2026-12-28 focused-agents figure label
 - Third label is now "The agent asks the user for the rest" (html + md). Label wraps to two lines between 821 and 1099px; labels there share a baseline (min-height) and the arrows move down to match; nowrap from 1100px.
 - Looked at: 821 light, 1099 light, 1100 dark, 320 dark. Overflow check clean at 13 widths both themes.
+
+## 2026-12-28 pricing page
+- Ram approved points 1,2,3,5,7,8 of my review (4 undecided, 6 no). html/pricing.html + md: user defined (anyone in the account, incl. service account; from account-limits docs); cloud service = state, search and reports; new section "Bring your own LLM keys"; agent server license line (source-available, link legal/license.html); repetition cut (no-license-fee lines, Dedicated section removed, shared-section price repeat); heading "Usage limits"; bottom Consulting sentence removed (help offer stays under Get started). Meta description unchanged. Text only, not rendered.
