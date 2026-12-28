@@ -5741,3 +5741,7 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-28 conversation page UI paragraph
 - html/conversation.html:150 and md: "reference implementation / for end users build your own" replaced with Ram's chosen text (agent server includes a UI for developers, administrators and end users; end-user part is small; AI assistant can write your own version). No line telling developers/admins to stay in the Tactet UI. Rest of paragraph unchanged. Text only.
+
+## 2026-12-28 focused-agents: tool panel removed
+- html/focused-agents.html #one-request: "A tool" panel removed; the focused-agent panel is now one full-width panel (drawing left, facts right from 821px; stacked below). styles.css: .fq rules in a min-width 821 block, .fq-code removed. aria-label and md follow. Backups in scratchpad (styles_before_fq_2026-12-28.css, focused-agents_before_2026-12-28.html).
+- Looked at: 1280 light, 821 light, 860 dark, 384 light, 320 dark. Rendered not viewed: 1000, 700, 820, 412, 375, 360. Overflow check clean at all 11 widths, both themes (only the by-design search arrow label).
