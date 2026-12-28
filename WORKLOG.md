@@ -5735,3 +5735,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - Replaced client lists with "any client"/"the client" in about, search, runtime (html + md) and docs sources what-is-tactet, how-it-fits-together, controlled-execution, what-tactet-provides, finding-and-running-an-agent, output. Docs rebuilt (145, 0 missing).
 - Left and reported: why.html:78, conversation.html:150, about.html:82, what-tactet-provides:62, and pages that define the clients (parts-of-the-system, what-is-tactet Clients paragraph, building-on-each-other, how-the-gui-runs). Home page untouched.
 - Next: Ram to decide on the left ones.
+
+## 2026-12-28 home subtitles, Ram edits
+- Applied index.md edits to html/index.html: How it works loses the two-calls sentence; Create agents ("Explain a workflow", "You don't need to learn all these commands to start", "structure and commands follow a JSON schema"); How it fits ("It includes a UI for both developers and end users"). Fixes: follows->follow, comma, second "It" -> "The agent server". Text only, not rendered. Flagged: UI for end users vs conversation.html:150.
