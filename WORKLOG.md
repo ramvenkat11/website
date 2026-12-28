@@ -5745,3 +5745,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 ## 2026-12-28 focused-agents: tool panel removed
 - html/focused-agents.html #one-request: "A tool" panel removed; the focused-agent panel is now one full-width panel (drawing left, facts right from 821px; stacked below). styles.css: .fq rules in a min-width 821 block, .fq-code removed. aria-label and md follow. Backups in scratchpad (styles_before_fq_2026-12-28.css, focused-agents_before_2026-12-28.html).
 - Looked at: 1280 light, 821 light, 860 dark, 384 light, 320 dark. Rendered not viewed: 1000, 700, 820, 412, 375, 360. Overflow check clean at all 11 widths, both themes (only the by-design search arrow label).
+
+## 2026-12-28 why page note line
+- html/why.html:62 and md: "For an answer that fits your requirements, please describe them to an AI assistant and ask it to read tactet.com." (Ram chose option 2 with please). Text only.
