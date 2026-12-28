@@ -5729,3 +5729,9 @@ Docs: docsrc/search/describing-an-agent.html "Writing a good description" rewrit
 
 ## 2026-12-27 Title and description rules: Ram's edited notes applied
 Docs page Describing an agent: "It does not" example lengthened (133 chars), example title "Lab and imaging results lookup and delivery", new found-for requests, two checklist items. Home How-it-works figure: Travel desk sample "Arranges" -> "Books" (Ram: samples communicate, not a reference). Text only. Not deployed.
+
+## 2026-12-28 "any client" instead of client lists
+- Applied Ram's edit to html/conversation.html (Users hold conversations from any client; bot link gone with the list).
+- Replaced client lists with "any client"/"the client" in about, search, runtime (html + md) and docs sources what-is-tactet, how-it-fits-together, controlled-execution, what-tactet-provides, finding-and-running-an-agent, output. Docs rebuilt (145, 0 missing).
+- Left and reported: why.html:78, conversation.html:150, about.html:82, what-tactet-provides:62, and pages that define the clients (parts-of-the-system, what-is-tactet Clients paragraph, building-on-each-other, how-the-gui-runs). Home page untouched.
+- Next: Ram to decide on the left ones.
