@@ -5748,3 +5748,7 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-28 why page note line
 - html/why.html:62 and md: "For an answer that fits your requirements, please describe them to an AI assistant and ask it to read tactet.com." (Ram chose option 2 with please). Text only.
+
+## 2026-12-28 focused-agents figure redone
+- Ram: the one-panel version repeated the heading and caption. #one-request figure is now only the drawing (request, search arrow, Invoice status agent; a row from 821px, stacked below) with the caption "Works among thousands of agents". Header, caption and the Input/Chosen facts removed. New .fq/.fq-row/.fq-cap rules; no longer uses .fg. aria-label and md follow.
+- Looked at: 1280 light, 821 dark, 360 light, 320 dark. Overflow check clean at 11 widths, both themes.
