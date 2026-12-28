@@ -5738,3 +5738,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-28 home subtitles, Ram edits
 - Applied index.md edits to html/index.html: How it works loses the two-calls sentence; Create agents ("Explain a workflow", "You don't need to learn all these commands to start", "structure and commands follow a JSON schema"); How it fits ("It includes a UI for both developers and end users"). Fixes: follows->follow, comma, second "It" -> "The agent server". Text only, not rendered. Flagged: UI for end users vs conversation.html:150.
+
+## 2026-12-28 conversation page UI paragraph
+- html/conversation.html:150 and md: "reference implementation / for end users build your own" replaced with Ram's chosen text (agent server includes a UI for developers, administrators and end users; end-user part is small; AI assistant can write your own version). No line telling developers/admins to stay in the Tactet UI. Rest of paragraph unchanged. Text only.
