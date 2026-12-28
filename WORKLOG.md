@@ -5761,3 +5761,7 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 ## 2026-12-28 focused-agents figure: agent identified
 - Ram: the figure made no sense without naming the agent. Middle step is now labeled "Agent"; the box carries the title Invoice status, its description, then "ask reads the request" with supplier/month. Third step label "The agent asks for the rest". Box kept inside the panel at 320. aria-label and md follow.
 - Looked at: 1280 light, 821 dark, 384 dark, 320 light. Overflow check clean at 11 widths both themes.
+
+## 2026-12-28 focused-agents figure label
+- Third label is now "The agent asks the user for the rest" (html + md). Label wraps to two lines between 821 and 1099px; labels there share a baseline (min-height) and the arrows move down to match; nowrap from 1100px.
+- Looked at: 821 light, 1099 light, 1100 dark, 320 dark. Overflow check clean at 13 widths both themes.
