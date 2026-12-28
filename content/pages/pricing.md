@@ -9,7 +9,7 @@ Free
 
 Always free
 
-No license fee. The agent server runs in your organization and serves the UI.
+The agent server runs in your organization and serves the UI.
 
 
 ### Shared cloud service
@@ -41,22 +41,22 @@ Get started
 
 ## The agent server is always free
 
-The Tactet agent server has no license fee. It runs in your organization and serves the UI. The agent server is stateless and runs either standalone or in a load-balanced cluster. Install the agent server with pip install tactet.
+The agent server is stateless and runs either standalone or in a load-balanced cluster. Install the agent server with pip install tactet.
 
-The source code of the agent server and of the UI is on GitHub, in separate repositories, and both can be installed from source. The UI is open source under the MIT license.
+The source code of the agent server and of the UI is on GitHub, in separate repositories, and both can be installed from source. The agent server is source-available under the Tactet software license. The UI is open source under the MIT license.
 
 
 ## The shared cloud service is currently free
 
-The agent server stores state in the cloud service. The shared cloud service is currently free to use. A paid service is expected in early 2027, at $40 per user per month. You can then upgrade from the Account page.
+The agent server uses the cloud service for state, search and reports. A user is anyone in the account, including a service account. When the paid service starts, you can upgrade from the Account page.
 
 
-## Dedicated cloud service
+## Bring your own LLM keys
 
-A dedicated cloud service will be offered in the future as an enterprise solution, with custom pricing.
+Agents use your own LLM keys (BYOK). Agent servers talk directly to the LLMs, and you pay your LLM providers.
 
 
-## Usage limits and restrictions
+## Usage limits
 
 Your free account has limits on what it can hold, how long its data is kept, and how many calls it can make each month. Account limits in the documentation lists them.
 
@@ -65,6 +65,6 @@ If they get in the way of your work, send us a message from the UI and we will r
 
 ## Please tell us what you need
 
-We are committed to the success of your project. If you have questions, find a bug or need a feature, contact us. When you are signed in, send a message from the message icon in the UI. Before you have an account, use the contact page. We can also build the agents and set up the system for you; see Consulting.
+We are committed to the success of your project. If you have questions, find a bug or need a feature, contact us. When you are signed in, send a message from the message icon in the UI. Before you have an account, use the contact page.
 
 Contact us
