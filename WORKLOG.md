@@ -5752,3 +5752,8 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 ## 2026-12-28 focused-agents figure redone
 - Ram: the one-panel version repeated the heading and caption. #one-request figure is now only the drawing (request, search arrow, Invoice status agent; a row from 821px, stacked below) with the caption "Works among thousands of agents". Header, caption and the Input/Chosen facts removed. New .fq/.fq-row/.fq-cap rules; no longer uses .fg. aria-label and md follow.
 - Looked at: 1280 light, 821 dark, 360 light, 320 dark. Overflow check clean at 11 widths, both themes.
+
+## 2026-12-28 focused-agents figure: ask, no search
+- Ram: no search in this section; show the agent using ask. #one-request figure now three steps: Request "Has Acme been paid?" -> "ask reads the request" (Invoice status: supplier Acme, month not stated) -> "ask asks for the rest" (Which month? / March). Row from 821px, stacked below. Card "Search finds the agent" removed; two cards left (.fa-pts.is-2). aria-label and md follow.
+- Mistake caught in render: a bad cut left four stray CSS lines and a brace that broke .fa-pts; removed, braces balance.
+- Looked at: 1280 light, 1000 dark, 821 light+dark, 700 light, 360 light, 320 dark. Overflow check clean at 11 widths both themes.
