@@ -7,40 +7,19 @@ A Tactet agent does a single business task from a plain-language request.
 
 A sentence is the agent’s only input. It has no parameters and no schema.
 
-[figure: two panels side by side; on phones they stack]
+[figure: one soft panel with three steps joined by arrows; in a row on wide screens, stacked on phones]
 
-[left panel]
+Request: [bubble] "Has Acme been paid?"
 
-**A tool**
-Called with arguments
+Agent: [agent box] "Invoice status: Reports where a supplier’s invoice stands in accounts payable." Under a rule inside the box: "`ask` reads the request", then supplier: Acme; month: not stated
 
-[drawing: a code box: get_invoice_status(supplier: string, month: string)]
-
-An LLM picks the tool and fills in the arguments
-
-- Input: A name and a schema of arguments.
-- Chosen: By an LLM, from a list of tools.
-
-[right panel, highlighted]
-
-**A focused agent**
-Asked in a sentence
-
-[drawing: a request bubble "Has Acme been paid for March?", an arrow labeled "search", and an agent box "Invoice status: Reports where a supplier’s invoice stands in accounts payable."]
-
-Search matches the request to the description
-
-- Input: One request, in plain language.
-- Chosen: By search, from the agent’s description.
-- Scale: Works among thousands of agents.
+The agent asks the user for the rest: [agent bubble] "Which month?" [user bubble] "March"
 
 [end of figure]
 
-[three small cards]
+[two small cards]
 
 **The agent reads the request.** The `ask` command finds the supplier and the month in the request, or asks the user for them.
-
-**Search finds the agent.** The request and the description are both plain language, so [search] can match them.
 
 **Questions come during the run.** An agent can pause with `ask`, both for missing inputs and for approval before a critical action.
 

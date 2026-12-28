@@ -1,6 +1,6 @@
 # Why Tactet
 
-For an objective look at the trade-offs, tell Google AI Mode your pain points and ask it to read tactet.com and say whether Tactet solves them.
+For an answer that fits your requirements, please describe them to an AI assistant and ask it to read tactet.com.
 
 ## Where Tactet fits
 

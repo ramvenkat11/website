@@ -71,39 +71,26 @@
         <h2>One request, in plain language</h2>
         <p>A sentence is the agent&rsquo;s only input. It has no parameters and no&nbsp;schema.</p>
       </div>
-      <div class="fg fq" role="group" aria-label="A tool and a focused agent side by side. A tool, for example get_invoice_status, has a name and a schema of arguments: a supplier and a month. An LLM picks the tool from a list and fills in the arguments. A focused agent takes one request in plain language, for example: Has Acme been paid for March? Search matches the request to the description of the Invoice status agent, which reports where a supplier's invoice stands in accounts payable. Search works among thousands of agents.">
-        <div class="fg-p">
-          <div class="fg-h"><strong>A tool</strong><span>Called with arguments</span></div>
-          <div class="fg-d" aria-hidden="true">
-            <span class="fq-code">get_invoice_status(
-  supplier: string,
-  month: string
-)</span>
-            <span class="fg-cap">An LLM picks the tool and fills in the&nbsp;arguments</span>
+      <div class="fq" role="group" aria-label="An agent gets its inputs with the ask command. The request is: Has Acme been paid? The Invoice status agent, which reports where a supplier's invoice stands in accounts payable, needs a supplier and a month. Its ask command finds the supplier, Acme, in the request. The request does not state the month, so the agent asks the user, Which month?, and the user answers March.">
+        <div class="fq-row" aria-hidden="true">
+          <div class="fq-col">
+            <span class="fq-l">Request</span>
+            <span class="fq-say">Has Acme been&nbsp;paid?</span>
           </div>
-          <ul class="fg-f">
-            <li><b>Input</b><span>A name and a schema of&nbsp;arguments.</span></li>
-            <li><b>Chosen</b><span>By an LLM, from a list of&nbsp;tools.</span></li>
-          </ul>
-        </div>
-        <div class="fg-p is-fa">
-          <div class="fg-h"><strong>A focused agent</strong><span>Asked in a sentence</span></div>
-          <div class="fg-d" aria-hidden="true">
-            <span class="fq-say">Has Acme been paid for&nbsp;March?</span>
-            <span class="fq-via"><span>search</span></span>
-            <span class="fq-agent"><b>Invoice status</b><em>Reports where a supplier&rsquo;s invoice stands in accounts&nbsp;payable.</em></span>
-            <span class="fg-cap">Search matches the request to the&nbsp;description</span>
+          <span class="fq-via"></span>
+          <div class="fq-col">
+            <span class="fq-l">Agent</span>
+            <span class="fq-in"><b>Invoice status</b><em class="fq-desc">Reports where a supplier&rsquo;s invoice stands in accounts&nbsp;payable.</em><small><code>ask</code> reads the request</small><span><i>supplier</i><em>Acme</em></span><span class="is-miss"><i>month</i><em>not stated</em></span></span>
           </div>
-          <ul class="fg-f">
-            <li><b>Input</b><span>One request, in plain&nbsp;language.</span></li>
-            <li><b>Chosen</b><span>By search, from the agent&rsquo;s&nbsp;description.</span></li>
-            <li><b>Scale</b><span>Works among thousands of&nbsp;agents.</span></li>
-          </ul>
+          <span class="fq-via"></span>
+          <div class="fq-col">
+            <span class="fq-l">The agent asks the user for the&nbsp;rest</span>
+            <span class="fq-chat"><span class="fq-q">Which month?</span><span class="fq-say fq-a">March</span></span>
+          </div>
         </div>
       </div>
-      <ul class="fa-pts">
+      <ul class="fa-pts is-2">
         <li class="fa-pt"><b>The agent reads the request</b><span>The <a href="docs/commands/ask.html"><code>ask</code></a> command finds the supplier and the month in the request, or asks the user for&nbsp;them.</span></li>
-        <li class="fa-pt"><b>Search finds the agent</b><span>The request and the description are both plain language, so <a href="search.html">search</a> can match&nbsp;them.</span></li>
         <li class="fa-pt"><b>Questions come during the run</b><span>An agent can pause with <code>ask</code>, both for missing inputs and for approval before a critical&nbsp;action.</span></li>
       </ul>
     </div>
