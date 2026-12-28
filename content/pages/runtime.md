@@ -21,7 +21,7 @@ An agent must be validated before it can be published. Validation has two parts:
 ### Run with a validation request
 
 - **The agent is run for real.** The agent server runs the draft once against a validation request and shows the trace: every command that ran, the values it received, and what it returned. The run is held to the agent's time limit and LLM cost limit.
-- **Only a validated agent is published.** A draft cannot be published until it validates. Publishing gives the agent a version, and the agent is kept unchanged while it runs. A user, a bot or an agent harness chooses which agent runs. The agent code decides what runs.
+- **Only a validated agent is published.** A draft cannot be published until it validates. Publishing gives the agent a version, and the agent is kept unchanged while it runs. The client chooses which agent runs. The agent code decides what runs.
 
 ## At run time
 

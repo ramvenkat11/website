@@ -98,7 +98,7 @@
         <p><b>Credentials stay in the vault.</b> A definition shows which secrets an agent uses, never their values. Every secret that an agent names must exist. The agent server reads each secret from the <a href="docs/security/secret-vault.html">secret vault</a> at run time. An agent reaches a secret through a profile, or reads it directly.</p>
         <h3>Run with a validation request</h3>
         <p><b>The agent is run for real.</b> The agent server runs the draft once against a validation request and shows the <a href="docs/development/trace-and-validation.html">trace</a>: every command that ran, the values it received, and what it returned. The run is held to the agent&rsquo;s <a href="docs/runtime/time-and-cost-bounds.html">time limit and LLM cost limit</a>.</p>
-        <p><b>Only a validated agent is published.</b> A draft cannot be published until it validates. Publishing gives the agent a version, and the agent is kept unchanged while it runs. A user, a bot or an agent harness chooses which agent runs. The agent code decides what runs.</p>
+        <p><b>Only a validated agent is published.</b> A draft cannot be published until it validates. Publishing gives the agent a version, and the agent is kept unchanged while it runs. The client chooses which agent runs. The agent code decides what runs.</p>
       </div>
     </div>
   </section>

@@ -7,7 +7,7 @@ Every conversation has a conversation ID that uniquely identifies it, and belong
 
 ## One conversation, two agents
 
-Users hold conversations from the UI, or from Slack or Microsoft Teams with a bot. In this example, a user books a trip and then files its expenses. Two independent agents do the work in a single conversation. Each request is matched only to agents that the user’s groups allow.
+Users hold conversations from any client. In this example, a user books a trip and then files its expenses. Two independent agents do the work in a single conversation. Each request is matched only to agents that the user’s groups allow.
 
 [figure: one conversation across two agents, with four notes. Discovery: search matches the first request to the Travel desk agent. Human-in-the-loop: the agent asks before booking. Conversation state: the platform saves the state when the agent ends. Building on each other: the follow-up is matched to the Expenses agent, which continues the same message history.]
 
