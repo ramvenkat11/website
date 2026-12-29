@@ -5774,3 +5774,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-29 gettingstarted.md created
 - No md copy existed for html/gettingstarted.html; created content/pages/gettingstarted.md with the page's text (form, terminals and collapsed section marked in brackets). Page itself unchanged.
+
+## 2026-12-29 Get started: Ram's md edit applied
+- html/gettingstarted.html step 1: removed "No email is sent at this step." Text only. Then gave improvement suggestions for the page (no changes made for those).
