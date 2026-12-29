@@ -5768,3 +5768,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-28 pricing page
 - Ram approved points 1,2,3,5,7,8 of my review (4 undecided, 6 no). html/pricing.html + md: user defined (anyone in the account, incl. service account; from account-limits docs); cloud service = state, search and reports; new section "Bring your own LLM keys"; agent server license line (source-available, link legal/license.html); repetition cut (no-license-fee lines, Dedicated section removed, shared-section price repeat); heading "Usage limits"; bottom Consulting sentence removed (help offer stays under Get started). Meta description unchanged. Text only, not rendered.
+
+## 2026-12-29 Build with AI docs page: AI writes new prompts
+- Applied ui1/docs/website-prompt-build-with-ai.md to docsrc/development/build-with-ai.html: "The agent's prompts" paragraph, new paragraph under What comes back, Undo bullets (now three), draftHelp API row. Docs rebuilt (145 pages). Text only, not rendered. Not deployed.
