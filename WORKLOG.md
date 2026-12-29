@@ -5771,3 +5771,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-29 Build with AI docs page: AI writes new prompts
 - Applied ui1/docs/website-prompt-build-with-ai.md to docsrc/development/build-with-ai.html: "The agent's prompts" paragraph, new paragraph under What comes back, Undo bullets (now three), draftHelp API row. Docs rebuilt (145 pages). Text only, not rendered. Not deployed.
+
+## 2026-12-29 gettingstarted.md created
+- No md copy existed for html/gettingstarted.html; created content/pages/gettingstarted.md with the page's text (form, terminals and collapsed section marked in brackets). Page itself unchanged.
