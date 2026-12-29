@@ -5777,3 +5777,7 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-29 Get started: Ram's md edit applied
 - html/gettingstarted.html step 1: removed "No email is sent at this step." Text only. Then gave improvement suggestions for the page (no changes made for those).
+
+## 2026-12-29 Get started page: eight improvements
+- html/gettingstarted.html: Python 3.12 stated at pip install; LLM keys moved to step 3 (before first start); step 4 renamed "Sign in to the UI"; license key filled into run commands by site.js (.lic-key spans); host/port split into laptop / shared server bullets; step 5 now 5 items incl. "Create an API profile" (needed: no API profile is seeded) and two example cards (.eg in styles.css): Public holidays (date.nager.at) and Currency conversion (api.frankfurter.dev/v2 path form), each with profile name/URL/doc, prompt, description, request; contact line once; OpenAPI line moved to the end. md copy updated.
+- Both APIs answered with curl on 2026-12-29. Examples NOT run through Build with AI or search; Ram to try before deploy. Rendered #first-agent and #run; viewed 1280 light, 384 dark, 320 light (first-agent), 1280 light, 384 dark (run). Not deployed.
