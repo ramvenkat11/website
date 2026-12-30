@@ -5784,3 +5784,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-29 content/default_agents.md
 - Wrote content/default_agents.md: five candidate default agents on key-free, path-only public APIs (holidays/Nager, currency/Frankfurter v2, postal code/Zippopotam, company by LEI/GLEIF, npm package version), each with profile, prompt, description, request and test call; list of APIs tried and dropped. Not run through Build with AI. Seeding itself belongs to s2oserver.
+
+## 2026-12-30 content/default_agents.md extended to seven agents
+- Removed the LEI agent; added Software support dates (endoflife.date), Crypto price (Coinbase), Chemical compound facts (PubChem), each tested with curl; added a call-limits table and more rows in "tried and dropped". Ruby gem and Homebrew left out by Ram. Still nothing built or run through Build with AI.
