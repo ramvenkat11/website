@@ -316,6 +316,7 @@ function clearAttribution() {
       + '</div>'
       + '<p class="reg-note">This key is shown only once &mdash; please copy it and store it on your machine right away. The next steps use it.</p>';
     $("reg-key").textContent = license;
+    document.querySelectorAll(".lic-key").forEach(function (el) { el.textContent = license; });
     var copyBtn = $("reg-copy");
     var original = copyBtn.innerHTML;
     copyBtn.addEventListener("click", function () {

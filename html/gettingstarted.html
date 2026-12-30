@@ -69,7 +69,7 @@
 
         <div class="step-sec" id="create-account">
           <h2>Create your account</h2>
-          <p>Your license key appears here when you create your account. No email is sent at this step.</p>
+          <p>Your license key appears here when you create your account.</p>
           <div class="form-card reg-card" id="reg-card">
                   <div id="reg-step1">
                     <div class="form-grid">
@@ -101,14 +101,13 @@
 
         <div class="step-sec" id="install">
           <h2>Install the agent server</h2>
-          <p>To evaluate Tactet on your own, use your laptop. To share it with your team, use a server your team can reach. Install the agent server, which also serves the UI:</p>
+          <p>To evaluate Tactet on your own, use your laptop. To share it with your team, use a server your team can reach. Install the agent server, which also serves the UI. It requires Python 3.12 or later:</p>
           <div class="codecard" aria-label="Install with pip">
             <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">terminal</span></div>
 <pre><code><span class="ps1">$ </span>pip install tactet</code></pre>
           </div>
           <details class="src-alt">
           <summary>Alternatively, install from source</summary>
-          <p>Requires Python 3.12+.</p>
           <div class="codecard" aria-label="Install the agent server from source">
             <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">terminal</span></div>
 <pre><code><span class="ps1">$ </span>git clone https://github.com/tactet-ai/agent-server.git
@@ -127,41 +126,70 @@
 
         <div class="step-sec" id="run">
           <h2>Run the server</h2>
+          <p>Agents that use <strong>OpenAI, Anthropic or Gemini</strong> read the vendor&rsquo;s key from an environment variable: <code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code> or <code>GEMINI_API_KEY</code>. Set one or more of them before you start the server. Local LLMs running on <strong>Ollama, vLLM or SGLang</strong> do not need a key. Keys can also come from files or from a vault; see <a href="docs/security/secret-vault.html">Secrets</a>.</p>
           <div class="codecard" aria-label="Starting the agent server on macOS or Linux">
             <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">macOS / Linux</span></div>
-<pre><code><span class="ps1">$ </span>TACTET_LICENSE_KEY=your-license-key tactet</code></pre>
+<pre><code><span class="ps1">$ </span>TACTET_LICENSE_KEY=<span class="lic-key">your-license-key</span> tactet</code></pre>
           </div>
           <div class="codecard" aria-label="Starting the agent server on Windows">
             <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">Windows PowerShell</span></div>
-<pre><code><span class="ps1">PS&gt; </span>$env:TACTET_LICENSE_KEY="your-license-key"
+<pre><code><span class="ps1">PS&gt; </span>$env:TACTET_LICENSE_KEY="<span class="lic-key">your-license-key</span>"
 <span class="ps1">PS&gt; </span>tactet</code></pre>
           </div>
-          <p>By default the server starts on port 9020. Use <code>--port</code> to use another port. On a shared server, add <code>--host 0.0.0.0</code> to the command so your team can reach it. In the next step, use the server&rsquo;s address and port instead of <code>127.0.0.1:9020</code>. <a href="docs/system-management/agent-servers.html">Agent servers</a> covers the address, the port and TLS.</p>
+          <p>The server starts on port 9020. Use <code>--port</code> for another port.</p>
+          <ul>
+            <li><strong>On your laptop:</strong> the UI is at <code>http://127.0.0.1:9020/ui</code>.</li>
+            <li><strong>On a shared server:</strong> add <code>--host 0.0.0.0</code> to the command so your team can reach it. The UI is at the server&rsquo;s address and port, in place of <code>127.0.0.1:9020</code>.</li>
+          </ul>
+          <p><a href="docs/system-management/agent-servers.html">Agent servers</a> covers the address, the port and TLS.</p>
         </div>
 
         <div class="step-sec" id="gui">
-          <h2>Set up your account</h2>
+          <h2>Sign in to the UI</h2>
           <p>Open <code>http://127.0.0.1:9020/ui</code> and click <strong>New user / Forgot password</strong> on the sign-in dialog. Enter the <strong>same email you used to create your account in step 1</strong>. Enter the code you receive, choose a password, and sign in.</p>
-          <p class="dim">The OpenAPI schema is at <code>/openapi.json</code>, Swagger UI is at <code>/docs</code> and ReDoc at <code>/redoc</code>.</p>
         </div>
 
         <div class="step-sec" id="first-agent">
           <h2>Publish and run your first agents</h2>
+          <p>The two examples below the steps use public APIs that need no key, so you can follow the steps before you connect your own systems.</p>
           <ol>
-            <li><strong>Set up secrets.</strong> Local LLMs running on <strong>Ollama, vLLM or SGLang</strong> do not need a vendor API key. For <strong>OpenAI, Anthropic or Gemini</strong>, set one or more of the environment variables <code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code> or <code>GEMINI_API_KEY</code>. Setting an environment variable requires restarting the agent server. <a href="docs/security/secret-vault.html">Secrets</a> read from files or from a vault do not require a restart.</li>
             <li><strong>Choose an LLM profile.</strong> Agents call LLMs through an <a href="docs/profiles/llm-profiles.html">LLM profile</a>. Use an existing profile or create a new one.</li>
-            <li><strong>Draft an agent.</strong> Open <strong>Agents &gt; Drafts</strong> and create a draft. Select your LLM profile, then describe the agent you want in <strong>Build with AI</strong>. An agent takes the values it needs from the request with the <a href="docs/commands/ask.html"><code>ask</code> command</a>, and asks the user only for what the request did not say.</li>
-            <li><strong>Build two or three agents.</strong> Each one typically uses one or two of your organization&rsquo;s systems and handles one use case.</li>
-            <li><strong>Validate and publish them.</strong> Then add plain-language descriptions so that search can find them.</li>
+            <li><strong>Create an API profile.</strong> Agents call an API through an <a href="docs/profiles/api-profiles.html">API profile</a>, which holds the URL of the API. Create one under <strong>Profiles &gt; API profiles</strong>. Its doc tells Build with AI how to call the API.</li>
+            <li><strong>Draft an agent.</strong> Open <strong>Agents &gt; Drafts</strong> and create a draft. Select your LLM profile and your API profile, then describe the agent you want in <strong>Build with AI</strong>. An agent takes the values it needs from the request with the <a href="docs/commands/ask.html"><code>ask</code> command</a>, and asks the user only for what the request did not say.</li>
+            <li><strong>Validate and publish it.</strong> Then add a plain-language description so that search can find the agent.</li>
             <li><strong>Make a request.</strong> Type it in the search box. The matching agent runs and returns an answer.</li>
           </ol>
+          <div class="eg">
+            <h3>Public holidays</h3>
+            <dl>
+              <dt>Profile name</dt><dd><code>holidays</code></dd>
+              <dt>Profile URL</dt><dd><code>https://<wbr>date.nager.at<wbr>/api/v3</code></dd>
+              <dt>Profile doc</dt><dd>Public holidays by country. GET <code>/PublicHolidays/<wbr>{year}/<wbr>{countryCode}</code> returns the holidays of that year. <code>countryCode</code> is a two-letter ISO code, for example DE.</dd>
+              <dt>Prompt</dt><dd>An agent that lists the public holidays of a country for a year. It needs the country and the year. It calls the holidays API and returns the date and the name of each holiday.</dd>
+              <dt>Description</dt><dd>Lists the public holidays of a country for a given year, with the date and the name of each holiday. Use it to plan meetings, travel and deliveries.</dd>
+              <dt>Request</dt><dd>Which days are banks shut in Germany?</dd>
+            </dl>
+          </div>
+          <div class="eg">
+            <h3>Currency conversion</h3>
+            <dl>
+              <dt>Profile name</dt><dd><code>rates</code></dd>
+              <dt>Profile URL</dt><dd><code>https://<wbr>api.frankfurter.dev<wbr>/v2</code></dd>
+              <dt>Profile doc</dt><dd>Currency exchange rates. GET <code>/rate/<wbr>{base}/<wbr>{quote}</code> returns the rate from the base currency to the quote currency. Both are three-letter ISO codes, for example USD and EUR.</dd>
+              <dt>Prompt</dt><dd>An agent that converts an amount from one currency to another. It needs the amount and the two currencies. It calls the rates API and returns the converted amount and the rate.</dd>
+              <dt>Description</dt><dd>Converts an amount of money from one currency to another at the latest exchange rate, and returns the converted amount with the rate that was used.</dd>
+              <dt>Request</dt><dd>How much is 250 dollars in euros?</dd>
+            </dl>
+          </div>
+          <p>Then build agents on your own systems. Each one typically uses one or two of your organization&rsquo;s systems and handles one use case.</p>
           <p>Your setup is complete. You can now add users and build the other agents your team needs. For help, click the docs icon <svg class="inicon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9.5 8h5"/><path d="M9.5 12h5"/><path d="M9.5 16h5"/></svg> at the top of the UI. To contact us, click the message icon <svg class="inicon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>.</p>
+          <p class="dim">The OpenAPI schema is at <code>/openapi.json</code>, Swagger UI is at <code>/docs</code> and ReDoc at <code>/redoc</code>.</p>
         </div>
 
       </div>
       <div class="callout after-steps">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 12v5"/></svg>
-        <span>Tactet is an early&#8209;stage company, and the founder works directly with customers. If you need help designing or building your agents, email <a href="mailto:ram@tactet.com">ram@tactet.com</a>, or send a message using the message icon in the UI.</span>
+        <span>Tactet is an early&#8209;stage company, and the founder works directly with customers. If you need help designing or building your agents, email <a href="mailto:ram@tactet.com">ram@tactet.com</a>.</span>
       </div>
     </div>
   </section>

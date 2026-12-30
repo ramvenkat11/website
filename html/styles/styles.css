@@ -1546,6 +1546,16 @@ a.arch-lbl { color: var(--blue-ink); }
 .numbered .codecard { margin-bottom: 14px; }
 .numbered ul, .numbered ol { margin: 0 0 12px; padding-left: 22px; }
 .numbered li { margin: 6px 0; color: var(--body); font-size: 15.75px; line-height: 1.7; }
+.numbered .eg { margin: 0 0 16px; padding: 16px 20px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.numbered .eg h3 { margin: 0 0 10px; }
+.numbered .eg dl { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 14.75px; line-height: 1.6; }
+.numbered .eg dt { color: var(--muted); }
+.numbered .eg dd { margin: 0; color: var(--body); overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .numbered .eg dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .numbered .eg dd { margin-bottom: 8px; }
+  .numbered .eg dd:last-child { margin-bottom: 0; }
+}
 
 .shell {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;

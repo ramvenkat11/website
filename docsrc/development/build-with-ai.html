@@ -10,7 +10,7 @@
   <li>An agent runs again on every turn of a conversation. <code>agent.</code> and <code>conv.</code> variables carry over, and reading one that was never set fails, so the AI checks with <code>sys.exists</code> first.</li>
 </ul>
 <p><strong>Your current draft.</strong> Every prompt edits the draft you have open. The AI keeps every function, command, name, expression and comment that your prompt does not touch, exactly as you wrote them. On a new, empty draft, it builds the agent from scratch.</p>
-<p><strong>The agent's prompts.</strong> The AI sees each prompt's name, scope and <code>doc</code>, never the prompt's text. It names a listed prompt in every <code>llm</code> command. When none fits, it names a new prompt and adds a comment saying what the prompt's system and user text should say, and which variables the prompt should read. See <a href="../agent-definition/prompts.html">Prompts</a>.</p>
+<p><strong>The agent's prompts.</strong> The AI sees each prompt's name, scope and <code>doc</code>, never the prompt's text. In every <code>llm</code> command it names a listed prompt when one fits. When none fits, it writes a new prompt: system text, user text or both, a scope and a <code>doc</code>. It never changes or replaces a prompt the agent already has; a new prompt always gets a name the agent does not use yet. See <a href="../agent-definition/prompts.html">Prompts</a>.</p>
 <p><strong>This account's configuration.</strong></p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Setting</th><th>How the AI uses it</th></tr></thead>
@@ -34,12 +34,14 @@
 
 <h2>What comes back</h2>
 <p>The answer replaces the agent code in the editor, and the draft is saved with it. Comments mark what is left for you: a query to write, a path to fill in. Each comment sits above the line it is about. Fill them in, delete the comments you have dealt with, and save. A prompt that can be completed without gaps comes back finished, with no comments. A prompt too vague to start from changes nothing; the AI says in a sentence or two what it would need to know.</p>
+<p>If the agent needs new prompts, they come back with the agent code and are saved with it. They appear on the <strong>Prompts</strong> tab like any other prompt, and a note below the Build with AI box names them, for example &ldquo;Added prompt: unit_converter&rdquo;. Their text is a first draft, so read it before you validate. The AI chooses each prompt's scope: <code>conversation</code> for the main exchange with the user, and <code>local</code> for a side job such as a classifier. You can change the text and the scope as you can for any prompt.</p>
 <p>Validate what comes back before you publish, and check that the agent does what you meant. The AI works within the rules above; validation is what proves that an agent runs.</p>
 
 <h2>Undo</h2>
 <p>Each AI edit can be undone. Select <strong>Undo AI edit</strong> above the editor, on the <strong>Definition</strong> tab. The number in the button is how many edits you can step back through, up to ten.</p>
 <ul>
-  <li>Undo puts back the agent code as it was before that AI edit, and saves it.</li>
+  <li>Undo puts back the agent code as it was before that AI edit, removes the prompts that the edit added, and saves both together. A prompt that the AI added is removed even if you have edited it since.</li>
+  <li>All other prompts stay as they are, including changes you have made to them since the AI edit.</li>
   <li>If you have typed changes into the agent code since the AI edit and not saved them, you are asked first. <strong>Keep my changes</strong> leaves everything as it is; <strong>Undo</strong> discards those changes and goes back.</li>
   <li>When you edit the agent code yourself and save it, the undo history is cleared. From then on, the editor's own undo (Ctrl+Z) is the way back.</li>
 </ul>
@@ -56,5 +58,5 @@
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>/api/dev/draftHelp</code></td><td>Developers and above</td><td>Writes agent code from a prompt. The result is returned, not saved.</td></tr>
+<tr><td><code>/api/dev/draftHelp</code></td><td>Developers and above</td><td>Writes agent code from a prompt, with any new prompts its <code>llm</code> commands need. The new prompts are returned in <code>agentPrompts</code>, which holds only names the draft does not have. Neither is saved. To keep them, send both in one <code>saveDraftNew</code> or <code>saveDraftAgent</code> call, with <code>agentPrompts</code> merged with the draft's current prompts: <code>agentPrompts</code> in a save replaces the whole set.</td></tr>
 </tbody></table></div>
