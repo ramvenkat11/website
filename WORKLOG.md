@@ -5813,3 +5813,9 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31 result.exc outside onError: refused at validation
 - Ram: the editor and validation refuse result.exc outside an onError block, so the docs state that plainly; the run-time error bullet and the sys.exists('result','exc') test are removed from error-handling; namespaces line updated. Docs rebuilt. Not deployed.
+
+## 2026-12-31: run length is not what defines a focused agent
+- Ram: Tactet does not set how long an agent runs; the difference from a general-purpose agent is that the steps and the end are in the code, not decided by an LLM at run time.
+- Changed: html/focused-agents.html figure End rows + aria-label (and content/pages/focused-agents.md); html/why.html:86 (and why.md); docsrc/runtime/time-and-cost-bounds.html (lead, heading now "Open-ended work", "one run"); docsrc/comparisons/langchain.html:2; docsrc/introduction/tactet-agents.html:48. Docs rebuilt (145 pages).
+- Figure rendered at 9 widths light and dark, overflow tool clean; viewed 1280 light, 700 dark, 384 light, 320 dark.
+- Left as is: chat page "about five seconds", skill page "Long-running agents" section. Not deployed.
