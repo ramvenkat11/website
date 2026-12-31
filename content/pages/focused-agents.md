@@ -59,7 +59,7 @@ Repeats until the LLM judges the work complete
 - Steps: An LLM decides them at run time.
 - Reach: Any tool it is given.
 - Code: It may generate code and run it.
-- End: When it judges the work complete, which can take hours or days.
+- End: When the LLM judges the work complete.
 
 [right panel, highlighted]
 
@@ -73,7 +73,7 @@ Runs the steps its developer defined
 - Steps: A developer defines them before publishing.
 - Reach: Only the APIs, databases and MCP servers in its definition.
 - Code: It runs only compiled, validated steps.
-- End: Typically ends in seconds.
+- End: When its steps finish, or at its time limit.
 
 [end of figure]
 

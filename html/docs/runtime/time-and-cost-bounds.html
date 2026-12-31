@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Time and cost limits — Tactet docs</title>
-<meta name="description" content="Tactet agents are built for a short run time and a low cost, so that the same agent can be rerun thousands of times, for many users. Every agent therefore ca…">
+<meta name="description" content="The same agent runs many times, for many users. Every agent therefore carries two limits, which its developer sets: how long it can run, and how much it can …">
 <link rel="canonical" href="https://tactet.com/docs/runtime/time-and-cost-bounds.html">
 <meta property="og:title" content="Time and cost limits — Tactet docs">
-<meta property="og:description" content="Tactet agents are built for a short run time and a low cost, so that the same agent can be rerun thousands of times, for many users. Every agent therefore ca…">
+<meta property="og:description" content="The same agent runs many times, for many users. Every agent therefore carries two limits, which its developer sets: how long it can run, and how much it can …">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/runtime/time-and-cost-bounds.html">
 <meta property="og:image" content="https://tactet.com/images/og17.png">
@@ -67,10 +67,10 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../runtime/index.html'>Agent runtime</a></div>
     <article class="docs-article">
       <h1>Time and cost limits</h1>
-      <p class="lead">Tactet agents are built for a short run time and a low cost, so that the same agent can be rerun thousands of times, for many users. Every agent therefore carries two limits: how long it can run, and how much it can spend on LLM calls.</p>
+      <p class="lead">The same agent runs many times, for many users. Every agent therefore carries two limits, which its developer sets: how long it can run, and how much it can spend on LLM calls.</p>
 
-<h2 id="long-running-work">Long-running work</h2>
-<p>A task that takes hours, or whose cost is not known in advance, is run by an agent harness, such as Claude Code, or by an application of your own. That caller plans the work and keeps it going. Each time it needs one of your organization's systems, it calls a Tactet agent as a subagent: through the <a href="../skill-integration/overview.html">skill</a>, or through the <a href="../rest-api/running-agents.html">REST API</a>. Each call is one short run, held to the two limits of the agent it reaches. Calls made in the same conversation share the conversation's context; see <a href="../agent-execution/building-on-each-other.html">Agents building on each other</a>.</p>
+<h2 id="open-ended-work">Open-ended work</h2>
+<p>A task whose steps are not known in advance is run by an agent harness, such as Claude Code, or by an application of your own. That caller plans the work and keeps it going. Each time it needs one of your organization's systems, it calls a Tactet agent as a subagent: through the <a href="../skill-integration/overview.html">skill</a>, or through the <a href="../rest-api/running-agents.html">REST API</a>. Each call is one run, held to the two limits of the agent it reaches. Calls made in the same conversation share the conversation's context; see <a href="../agent-execution/building-on-each-other.html">Agents building on each other</a>.</p>
 
 <h2 id="time-limit">Time limit</h2>
 <p>The time limit is the number of seconds one run may take, a whole number of at least 1. It covers everything in the run: the commands, the LLM calls, the API and database calls, and the tool calls.</p>
@@ -101,7 +101,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../runtime/runtime-limits.html'><small>Previous</small>Runtime limits</a><a class=next href='../runtime/connection-pools.html'><small>Next</small>Connection pools</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#long-running-work'>Long-running work</a></li><li class=l2><a href='#time-limit'>Time limit</a></li><li class=l2><a href='#llm-cost-limit'>LLM cost limit</a></li><li class=l2><a href='#what-one-run-is'>What one run is</a></li><li class=l2><a href='#setting-the-limits'>Setting the limits</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#open-ended-work'>Open-ended work</a></li><li class=l2><a href='#time-limit'>Time limit</a></li><li class=l2><a href='#llm-cost-limit'>LLM cost limit</a></li><li class=l2><a href='#what-one-run-is'>What one run is</a></li><li class=l2><a href='#setting-the-limits'>Setting the limits</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

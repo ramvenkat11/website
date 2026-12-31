@@ -118,7 +118,7 @@
         <h2>Focused and general&#8209;purpose agents</h2>
         <p>A general&#8209;purpose agent, such as Claude&nbsp;Code, plans its steps at run time. A focused agent runs the steps its developer&nbsp;defined.</p>
       </div>
-      <div class="fg" role="group" aria-label="Two kinds of agents side by side. A general-purpose agent takes any request and goes around a loop: plan, pick a tool, run it, judge, and repeat until the LLM judges the work complete. An LLM decides its steps at run time, it can reach any tool it is given, it may generate code and run it, and it ends when it judges the work complete, which can take hours or days. A focused agent takes one task, for example invoice status, and runs the steps its developer defined: api, llm, db, return. A developer defines its steps before publishing, it reaches only the APIs, databases and MCP servers in its definition, it runs only compiled and validated steps, and it typically ends in seconds.">
+      <div class="fg" role="group" aria-label="Two kinds of agents side by side. A general-purpose agent takes any request and goes around a loop: plan, pick a tool, run it, judge, and repeat until the LLM judges the work complete. An LLM decides its steps at run time, it can reach any tool it is given, it may generate code and run it, and it ends when the LLM judges the work complete. A focused agent takes one task, for example invoice status, and runs the steps its developer defined: api, llm, db, return. A developer defines its steps before publishing, it reaches only the APIs, databases and MCP servers in its definition, it runs only compiled and validated steps, and it ends when its steps finish, or at its time limit.">
         <div class="fg-p">
           <div class="fg-h"><strong>General&#8209;purpose agent</strong><span>Accepts any request</span></div>
           <div class="fg-d" aria-hidden="true">
@@ -131,7 +131,7 @@
             <li><b>Steps</b><span>An LLM decides them at run&nbsp;time.</span></li>
             <li><b>Reach</b><span>Any tool it is&nbsp;given.</span></li>
             <li><b>Code</b><span>It may generate code and run&nbsp;it.</span></li>
-            <li><b>End</b><span>When it judges the work complete, which can take hours or&nbsp;days.</span></li>
+            <li><b>End</b><span>When the LLM judges the work&nbsp;complete.</span></li>
           </ul>
         </div>
         <div class="fg-p is-fa">
@@ -146,7 +146,7 @@
             <li><b>Steps</b><span>A developer defines them before&nbsp;publishing.</span></li>
             <li><b>Reach</b><span>Only the APIs, databases and MCP servers in its&nbsp;definition.</span></li>
             <li><b>Code</b><span>It runs only compiled, validated&nbsp;steps.</span></li>
-            <li><b>End</b><span>Typically ends in&nbsp;seconds.</span></li>
+            <li><b>End</b><span>When its steps finish, or at its time&nbsp;limit.</span></li>
           </ul>
         </div>
       </div>

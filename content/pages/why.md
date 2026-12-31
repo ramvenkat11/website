@@ -22,7 +22,7 @@ Agents with what an enterprise needs around them. The platform provides these fo
 
 A standalone agent. An agent that is a program of its own, which you start from a command line. Tactet agents run only inside the Tactet agent server.
 
-Long-running agents that talk to each other directly. Agents that work on their own for hours or days and exchange messages with each other, as with the A2A protocol. A Tactet agent performs one task and finishes within its time limit. Tactet agents do not call each other; they build on each other through a conversation.
+Agents that talk to each other directly. Agents that plan their own work and exchange messages with each other, as with the A2A protocol. A Tactet agent performs one task and runs the steps its developer defined. Tactet agents do not call each other; they build on each other through a conversation.
 
 An agent that exists as a single instance. A Tactet agent runs as many instances, one for each user’s request.
 
