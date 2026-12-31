@@ -5846,4 +5846,4 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - Keep in mind card now has one bullet; viewed 1280 light, overflow tool clean at 1280/860/384. Not deployed.
 
 ## 2026-12-31: "Ask the docs" removed from the Demo menu
-- Removed the menu link from all 20 site pages (html/*.html incl. 404, html/legal/*.html) and from the docs nav template in gen/build.py; docs rebuilt (145 pages). No "Ask the docs" text remains under html/ or gen/. The docs page itself (docs/index.html) is unchanged. Not rendered (one menu row removed). Not deployed.
+- Removed the menu link from all 19 site pages (html/*.html incl. 404, html/legal/*.html) and from the docs nav template in gen/build.py; docs rebuilt (145 pages). No "Ask the docs" text remains under html/ or gen/. The docs page itself (docs/index.html) is unchanged. Not rendered (one menu row removed). Not deployed.
