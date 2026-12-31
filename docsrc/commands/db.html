@@ -5,7 +5,7 @@
 <!--fields:command:db-->
 
 <h2>Result</h2>
-<p>The result is a list of rows, each a dict keyed by column name. A statement that returns no rows, such as an <code>INSERT</code>, returns an empty list. A query that returns more rows than the <em>max rows from a db call</em> setting fails; see <a href="../runtime/runtime-limits.html">Runtime limits</a>.</p>
+<p>The result, read as <code>result.db</code>, is a list of rows, each a dict keyed by column name. A statement that returns no rows, such as an <code>INSERT</code>, returns an empty list. A query that returns more rows than the <em>max rows from a db call</em> setting fails; see <a href="../runtime/runtime-limits.html">Runtime limits</a>.</p>
 
 <h2>Example</h2>
 <x-code lang="jsonc">
@@ -14,7 +14,7 @@
   "sql": "select id, status, total from orders where customer_email = :email order by created_at desc limit 20",
   "params": { "email": "{ sys.userEmail }" }
 },
-"var": { "orders": "{ result }" }
+"output": "{ f'You have {len(result.db)} recent orders.' }"
 </x-code>
 <p><code>sys.userEmail</code> is present only when a development lead enables it; see <a href="../runtime/system-variables.html">System variables</a>.</p>
 

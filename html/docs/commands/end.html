@@ -75,7 +75,7 @@
 <h2 id="example">Example</h2>
 <figure class=code data-lang=jsonc><pre><code><span class=key>&quot;db&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;support&quot;</span>, <span class=key>&quot;sql&quot;</span>: <span class=str>&quot;select id, title from tickets where status = &#x27;open&#x27;&quot;</span> },
 <span class=key>&quot;if&quot;</span>: {
-  <span class=key>&quot;condition&quot;</span>: <span class=str>&quot;{ not result }&quot;</span>,
+  <span class=key>&quot;condition&quot;</span>: <span class=str>&quot;{ not result.db }&quot;</span>,
   <span class=key>&quot;then&quot;</span>: {
     <span class=key>&quot;end&quot;</span>: <span class=str>&quot;No open tickets match your request.&quot;</span>
   }

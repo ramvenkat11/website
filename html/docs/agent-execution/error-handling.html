@@ -84,27 +84,28 @@
 <p>Three commands stop a run on purpose and are not errors: <code>ask</code> pauses the run, <code>end</code> finishes it, and <a href="../commands/fail.html"><code>fail</code></a> fails it with a message of the agent's own. None of them can be caught.</p>
 
 <h2 id="onerror-on-a-command">onError on a command</h2>
-<p><code>api</code>, <code>db</code>, <code>llm</code> and <code>ask</code> accept an <code>onError</code> block. When the command raises, <code>exc</code> is set to the exception, the block's commands run, and the function continues with the command after the failed one. The failed command produced no result, so the block sets a variable the rest of the function can rely on:</p>
+<p><code>api</code>, <code>db</code>, <code>llm</code> and <code>ask</code> accept an <code>onError</code> block. When the command raises, <code>result.exc</code> is set to the error's message, the block's commands run, and the function continues with the command after the failed one. The failed command stores no result, so the block sets a variable the rest of the function can rely on:</p>
 <figure class=code data-lang=jsonc><pre><code><span class=key>&quot;var&quot;</span>: { <span class=key>&quot;city&quot;</span>: <span class=str>&quot;{ sys.request }&quot;</span> },
 <span class=key>&quot;api&quot;</span>: {
   <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;weather&quot;</span>,
   <span class=key>&quot;path&quot;</span>: <span class=str>&quot;{ f&#x27;/forecast/{city}&#x27; }&quot;</span>,
   <span class=key>&quot;onError&quot;</span>: {
-    <span class=key>&quot;log&quot;</span>: <span class=str>&quot;{ f&#x27;Forecast unavailable for {city}: {exc}&#x27; }&quot;</span>,
-    <span class=key>&quot;var&quot;</span>: { <span class=key>&quot;forecastError&quot;</span>: <span class=str>&quot;{ str(exc) }&quot;</span> }
+    <span class=key>&quot;log&quot;</span>: <span class=str>&quot;{ f&#x27;Forecast unavailable for {city}: {result.exc}&#x27; }&quot;</span>,
+    <span class=key>&quot;var&quot;</span>: { <span class=key>&quot;forecastError&quot;</span>: <span class=str>&quot;{ result.exc }&quot;</span> }
   }
 },
 <span class=key>&quot;if&quot;</span>: {
   <span class=key>&quot;condition&quot;</span>: <span class=str>&quot;{ sys.exists(&#x27;local&#x27;, &#x27;forecastError&#x27;) }&quot;</span>,
   <span class=key>&quot;then&quot;</span>: { <span class=key>&quot;output&quot;</span>: <span class=str>&quot;{ f&#x27;No forecast for {city} right now: {forecastError}&#x27; }&quot;</span> },
-  <span class=key>&quot;else&quot;</span>: { <span class=key>&quot;var&quot;</span>: { <span class=key>&quot;forecast&quot;</span>: <span class=str>&quot;{ result }&quot;</span> } }
+  <span class=key>&quot;else&quot;</span>: { <span class=key>&quot;output&quot;</span>: <span class=str>&quot;{ f&#x27;Forecast for {city}: {result.api}&#x27; }&quot;</span> }
 }</code></pre></figure>
 <p>Inside the block:</p>
 <ul>
-  <li><code>exc</code> is the exception. <code>{ exc }</code> in an f-string gives its message.</li>
-  <li><code>result</code> is whatever the last command before the failed one produced, not a result of the failed command. Do not rely on it.</li>
+  <li><code>result.exc</code> is the message of the error, as a string. It is read inside the <code>onError</code> block, and validation refuses it anywhere else. To use the message after the block, copy it to a variable inside the block, as the example does.</li>
+  <li>The failed command has no entry in <code>result</code>, and the block cannot read one. To check after the block whether the command failed, test <code>sys.exists('result', 'api')</code>, which is false after a failure, or set a variable in the block.</li>
   <li><code>ask</code> is not allowed, because a run cannot pause while it handles an error. Set a variable in the block and ask after the command, with an <code>if</code> on that variable.</li>
   <li>A command in the block can itself fail. That error goes to the function's <code>onError</code>.</li>
+  <li>An <code>onError</code> block that runs inside another reads its own error. When it ends, the outer block reads its own message again.</li>
 </ul>
 
 <h2 id="onerror-on-a-function">onError on a function</h2>
@@ -113,14 +114,14 @@
   <span class=key>&quot;args&quot;</span>: { <span class=key>&quot;orderId&quot;</span>: {} },
   <span class=key>&quot;commands&quot;</span>: {
     <span class=key>&quot;api&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;orders&quot;</span>, <span class=key>&quot;path&quot;</span>: <span class=str>&quot;{ f&#x27;/orders/{orderId}&#x27; }&quot;</span> },
-    <span class=key>&quot;return&quot;</span>: <span class=str>&quot;{ result }&quot;</span>
+    <span class=key>&quot;return&quot;</span>: <span class=str>&quot;{ result.api }&quot;</span>
   },
   <span class=key>&quot;onError&quot;</span>: {
-    <span class=key>&quot;log&quot;</span>: <span class=str>&quot;{ f&#x27;Order lookup failed for {orderId}: {exc}&#x27; }&quot;</span>,
+    <span class=key>&quot;log&quot;</span>: <span class=str>&quot;{ f&#x27;Order lookup failed for {orderId}: {result.exc}&#x27; }&quot;</span>,
     <span class=key>&quot;return&quot;</span>: <span class=str>&quot;unknown&quot;</span>
   }
 }</code></pre></figure>
-<p>A function can fail before any of its commands has run, so its <code>onError</code> block sees only the function's arguments, what the block itself sets, <code>exc</code> and <code>result</code>. Validation refuses an expression in the block that reads a variable from the function body.</p>
+<p>A function can fail before any of its commands has run, so its <code>onError</code> block sees only the function's arguments, what the block itself sets and <code>result.exc</code>. Validation refuses an expression in the block that reads a variable or a result from the function body.</p>
 <p><code>main</code> is a function too. An error that reaches the <code>onError</code> of <code>main</code> and is handled there ends the run normally, with whatever output the agent wrote.</p>
 
 <h2 id="what-cannot-be-caught">What cannot be caught</h2>

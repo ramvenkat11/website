@@ -6,9 +6,9 @@
 <h2>Example</h2>
 <x-code lang="jsonc">
 "db": { "profile": "tickets", "sql": "SELECT id, status FROM tickets" },
-"var": { "rows": "{ result }", "openRows": [] },
+"var": { "openRows": [] },
 "for": {
-  "iter": "{ rows }",
+  "iter": "{ result.db }",
   "loopVar": "row",
   "do": {
     "continue": "{ row.status != 'open' }",

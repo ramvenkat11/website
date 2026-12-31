@@ -83,8 +83,8 @@
   <span class=key>&quot;main&quot;</span>: {
     <span class=key>&quot;commands&quot;</span>: {
       <span class=key>&quot;db&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;orders&quot;</span>, <span class=key>&quot;sql&quot;</span>: <span class=str>&quot;select name, amount from orders order by created_at desc limit 1&quot;</span> },
-      <span class=key>&quot;func&quot;</span>: { <span class=key>&quot;name&quot;</span>: <span class=str>&quot;withTax&quot;</span>, <span class=key>&quot;args&quot;</span>: { <span class=key>&quot;row&quot;</span>: <span class=str>&quot;{ result[0] }&quot;</span> } },
-      <span class=key>&quot;output&quot;</span>: <span class=str>&quot;{ f&#x27;{result.name}: {result.total}&#x27; }&quot;</span>
+      <span class=key>&quot;func&quot;</span>: { <span class=key>&quot;name&quot;</span>: <span class=str>&quot;withTax&quot;</span>, <span class=key>&quot;args&quot;</span>: { <span class=key>&quot;row&quot;</span>: <span class=str>&quot;{ result.db[0] }&quot;</span> } },
+      <span class=key>&quot;output&quot;</span>: <span class=str>&quot;{ f&#x27;{result.func.name}: {result.func.total}&#x27; }&quot;</span>
     }
   }
 }</code></pre></figure>

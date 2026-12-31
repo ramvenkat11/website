@@ -74,9 +74,9 @@
 
 <h2 id="example">Example</h2>
 <figure class=code data-lang=jsonc><pre><code><span class=key>&quot;db&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;tickets&quot;</span>, <span class=key>&quot;sql&quot;</span>: <span class=str>&quot;SELECT id, status FROM tickets&quot;</span> },
-<span class=key>&quot;var&quot;</span>: { <span class=key>&quot;rows&quot;</span>: <span class=str>&quot;{ result }&quot;</span>, <span class=key>&quot;openRows&quot;</span>: [] },
+<span class=key>&quot;var&quot;</span>: { <span class=key>&quot;openRows&quot;</span>: [] },
 <span class=key>&quot;for&quot;</span>: {
-  <span class=key>&quot;iter&quot;</span>: <span class=str>&quot;{ rows }&quot;</span>,
+  <span class=key>&quot;iter&quot;</span>: <span class=str>&quot;{ result.db }&quot;</span>,
   <span class=key>&quot;loopVar&quot;</span>: <span class=str>&quot;row&quot;</span>,
   <span class=key>&quot;do&quot;</span>: {
     <span class=key>&quot;continue&quot;</span>: <span class=str>&quot;{ row.status != &#x27;open&#x27; }&quot;</span>,

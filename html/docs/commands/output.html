@@ -90,18 +90,17 @@
 
 <h2 id="example">Example</h2>
 <figure class=code data-lang=jsonc><pre><code><span class=key>&quot;db&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;orders&quot;</span>, <span class=key>&quot;sql&quot;</span>: <span class=str>&quot;select id, total from orders where status = &#x27;open&#x27;&quot;</span> },
-<span class=key>&quot;var&quot;</span>: { <span class=key>&quot;orders&quot;</span>: <span class=str>&quot;{ result }&quot;</span> },
-<span class=key>&quot;output&quot;</span>: <span class=str>&quot;{ f&#x27;Found **{len(orders)}** open orders.&#x27; }&quot;</span>,
+<span class=key>&quot;output&quot;</span>: <span class=str>&quot;{ f&#x27;Found **{len(result.db)}** open orders.&#x27; }&quot;</span>,
 <span class=key>&quot;api&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;charts&quot;</span>, <span class=key>&quot;path&quot;</span>: <span class=str>&quot;/open-orders/base64&quot;</span> },
-<span class=key>&quot;output.chart&quot;</span>: {
+<span class=key>&quot;output_chart&quot;</span>: {
   <span class=key>&quot;contentType&quot;</span>: <span class=str>&quot;image&quot;</span>,
-  <span class=key>&quot;data&quot;</span>: <span class=str>&quot;{ result }&quot;</span>,
+  <span class=key>&quot;data&quot;</span>: <span class=str>&quot;{ result.api }&quot;</span>,
   <span class=key>&quot;mimeType&quot;</span>: <span class=str>&quot;image/png&quot;</span>
 }</code></pre></figure>
 
 <h2 id="rules">Rules</h2>
 <ul>
-  <li>A dict without a valid <code>contentType</code> fails. The content types are <code>text</code> and <code>image</code>. To show a dict or a list as text, convert it first: <code>"{ str(result) }"</code>.</li>
+  <li>A dict without a valid <code>contentType</code> fails. The content types are <code>text</code> and <code>image</code>. To show a dict or a list as text, convert it first: <code>"{ str(result.db) }"</code>.</li>
   <li>An image part needs a <code>mimeType</code>.</li>
   <li><code>output</code> does not change control flow. The agent continues with the next command.</li>
 </ul>

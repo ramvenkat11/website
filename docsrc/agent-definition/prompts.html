@@ -49,13 +49,13 @@
 </ul>
 <p>The trace shows each call's prompt name, scope, system text and user text as an input.</p>
 
-<h3>Why a prompt cannot read result</h3>
-<p>A prompt is written outside every command, so at an <code>llm</code> call <code>result</code> is whatever the previous command left there. Reorder the commands, or insert one, and the prompt silently reads something else. Validation therefore refuses a prompt that reads <code>result</code>. Save the value into a variable before the <code>llm</code> command and read that variable in the prompt. Validation checks that the variable is set before every <code>llm</code> call that uses the prompt.</p>
+<h3>Reading a command's result in a prompt</h3>
+<p>A prompt's text may read the result of a command by its key, for example <code>result.api</code>. Validation checks the read at every <code>llm</code> command that uses the prompt: a command with that key must come before the <code>llm</code> command in the same function.</p>
 <x-code lang="jsonc">
 "api": { "profile": "orders", "path": "{ f'/orders/{sys.request}' }" },
-"var": { "order": "{ result }" },
 "llm": { "profile": "openai_mini", "prompt": "summary" }
 </x-code>
+<p>The user text of the prompt named <code>summary</code> is <code>{ f'Summarize this order: {result.api}' }</code>.</p>
 <p>The prompt named <code>summary</code> then reads the variable in its user text:</p>
 <div class="tablewrap"><table class="fields">
 <tbody>
@@ -129,7 +129,7 @@
   <li>a syntax error in a prompt expression, reported at the field, for example <code>prompts.chat.user</code>;</li>
   <li>a variable that may not be set when the <code>llm</code> command runs: <code>'city' may not be set at the llm call at main.commands.if.then.llm</code>;</li>
   <li>an agent or conversation variable that nothing sets: <code>'agent.mood' is not set anywhere in the agent</code>;</li>
-  <li>a prompt that reads <code>result</code>;</li>
+  <li>a prompt that reads a result that no earlier command of the function stores;</li>
   <li>a function that is not on the allowlist, or a secret that does not exist;</li>
   <li>an <code>llm</code> command that names a prompt the agent does not have;</li>
   <li>a <code>const</code> key the agent's const does not have;</li>

@@ -2,7 +2,7 @@
 
 <h2>What it knows</h2>
 <p>Every prompt you send carries the following, and the AI works within all of it.</p>
-<p><strong>How an agent is built.</strong> The AI works from the same command schema the editor and validation use: every command, the fields each command takes, how blocks run in order, and how to use a command twice (<code>var</code>, then <code>var.1</code>). It knows that an <a href="../commands/ask.html"><code>ask</code></a> command with an LLM profile takes its values from the request and asks the user only for the rest. It also knows the rules validation enforces, so it avoids writing what would be refused:</p>
+<p><strong>How an agent is built.</strong> The AI works from the same command schema the editor and validation use: every command, the fields each command takes, how blocks run in order, and how to use a command twice (<code>var</code>, then <code>var_1</code>). It knows that an <a href="../commands/ask.html"><code>ask</code></a> command with an LLM profile takes its values from the request and asks the user only for the rest. It also knows the rules validation enforces, so it avoids writing what would be refused:</p>
 <ul>
   <li><code>ask</code> cannot go inside a <code>for</code> loop or an <code>onError</code> block. The AI uses a <code>while</code> loop, or has the handler set a variable and asks afterwards.</li>
   <li>An <code>ask</code> that names a <code>prompt</code> also names a <code>profile</code>.</li>
@@ -27,13 +27,15 @@
 <ol>
   <li>Open a draft from Agents &gt; Drafts, or create a new one.</li>
   <li>Go to the <strong>Build with AI</strong> box below the agent code. It is always shown.</li>
-  <li>In the box, select <strong>Profiles</strong> and choose the profiles the agent should use. They are saved with the draft, like its title.</li>
+  <li>In the box, select <strong>Profiles</strong> and choose the profiles the agent should use. The AI uses only these profiles. The list holds the profiles that this agent server can use: a profile that reads a secret the agent server does not have is left out. Your choice is saved with the draft, like its title.</li>
   <li>In the box, describe what you want, and select <strong>Send</strong> or press Ctrl+Enter (&#8984;&#9166; on a Mac). Enter at least 8 characters, up to 10,000.</li>
 </ol>
 <p>Before anything is sent, the draft is saved if it has unsaved changes. The AI works from the saved draft, so the AI receives exactly what the editor shows. If the save fails, nothing is sent. While the AI is writing, the button reads <strong>Writing&hellip;</strong> and the <strong>Run</strong> button of the validation run is disabled until the AI finishes.</p>
+<p>When your prompt needs a kind of profile that the draft does not list, the AI writes nothing and the draft stays as it was. The message names the kind, for example <em>This workflow requires a profile the draft does not include: LLM. Pick one under Profiles, then send again.</em> The kinds are LLM, API, DB and MCP. Your prompt is kept, so choose a profile and send again.</p>
 
 <h2>What comes back</h2>
 <p>The answer replaces the agent code in the editor, and the draft is saved with it. Comments mark what is left for you: a query to write, a path to fill in. Each comment sits above the line it is about. Fill them in, delete the comments you have dealt with, and save. A prompt that can be completed without gaps comes back finished, with no comments. A prompt too vague to start from changes nothing; the AI says in a sentence or two what it would need to know.</p>
+<p>The agent code is checked before it comes back. Code that does not compile is corrected once. If it still does not compile, the call fails with a message to try again, and the draft stays as it was.</p>
 <p>If the agent needs new prompts, they come back with the agent code and are saved with it. They appear on the <strong>Prompts</strong> tab like any other prompt, and a note below the Build with AI box names them, for example &ldquo;Added prompt: unit_converter&rdquo;. Their text is a first draft, so read it before you validate. The AI chooses each prompt's scope: <code>conversation</code> for the main exchange with the user, and <code>local</code> for a side job such as a classifier. You can change the text and the scope as you can for any prompt.</p>
 <p>Validate what comes back before you publish, and check that the agent does what you meant. The AI works within the rules above; validation is what proves that an agent runs.</p>
 
@@ -58,5 +60,5 @@
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>/api/dev/draftHelp</code></td><td>Developers and above</td><td>Writes agent code from a prompt, with any new prompts its <code>llm</code> commands need. The new prompts are returned in <code>agentPrompts</code>, which holds only names the draft does not have. Neither is saved. To keep them, send both in one <code>saveDraftNew</code> or <code>saveDraftAgent</code> call, with <code>agentPrompts</code> merged with the draft's current prompts: <code>agentPrompts</code> in a save replaces the whole set.</td></tr>
+<tr><td><code>/api/dev/draftHelp</code></td><td>Developers and above</td><td>Writes agent code from a prompt, with any new prompts its <code>llm</code> commands need. The new prompts are returned in <code>agentPrompts</code>, which holds only names the draft does not have. Neither is saved. To keep them, send both in one <code>saveDraftNew</code> or <code>saveDraftAgent</code> call, with <code>agentPrompts</code> merged with the draft's current prompts: <code>agentPrompts</code> in a save replaces the whole set. When the prompt needs a kind of profile that the draft does not list, the call is refused and <code>error.data.missingProfiles</code> lists the kinds, for example <code>["api", "llm"]</code>.</td></tr>
 </tbody></table></div>

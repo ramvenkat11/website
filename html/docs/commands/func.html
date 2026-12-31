@@ -82,7 +82,7 @@
         <span class=key>&quot;sql&quot;</span>: <span class=str>&quot;select * from customers where email = :email&quot;</span>,
         <span class=key>&quot;params&quot;</span>: { <span class=key>&quot;email&quot;</span>: <span class=str>&quot;{ email }&quot;</span> }
       },
-      <span class=key>&quot;return&quot;</span>: <span class=str>&quot;{ result[0] if result else None }&quot;</span>
+      <span class=key>&quot;return&quot;</span>: <span class=str>&quot;{ result.db[0] if result.db else None }&quot;</span>
     }
   },
   <span class=key>&quot;main&quot;</span>: {
@@ -91,7 +91,10 @@
         <span class=key>&quot;name&quot;</span>: <span class=str>&quot;lookupCustomer&quot;</span>,
         <span class=key>&quot;args&quot;</span>: { <span class=key>&quot;email&quot;</span>: <span class=str>&quot;{ sys.request }&quot;</span> }
       },
-      <span class=key>&quot;var&quot;</span>: { <span class=key>&quot;customer&quot;</span>: <span class=str>&quot;{ result }&quot;</span> }
+      <span class=key>&quot;if&quot;</span>: {
+        <span class=key>&quot;condition&quot;</span>: <span class=str>&quot;{ not result.func }&quot;</span>,
+        <span class=key>&quot;then&quot;</span>: { <span class=key>&quot;end&quot;</span>: <span class=str>&quot;No customer has that email address.&quot;</span> }
+      }
     }
   }
 }</code></pre></figure>
@@ -100,7 +103,7 @@
 <ul>
   <li>The function name is a literal, not an expression. The function must exist in the agent, and it cannot be <code>main</code>.</li>
   <li>Arguments become local variables of the called function. An argument the function declares but the call omits is <code>None</code>.</li>
-  <li>The called function's <code>return</code> value is this command's result. A function that reaches the end of its commands without a <code>return</code> returns <code>None</code>.</li>
+  <li>The called function's <code>return</code> value is this command's result, read as <code>result.func</code>, or as <code>result.func_lookup</code> for a command with the label <code>lookup</code>. The result is stored under the command's key, not under the name of the called function. A function that reaches the end of its commands without a <code>return</code> returns <code>None</code>.</li>
   <li>A function cannot call itself, directly or through other functions, while it is still running.</li>
   <li>The <code>llm</code> command uses the same mechanism when a function is offered to the model as a tool.</li>
 </ul>

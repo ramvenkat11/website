@@ -82,10 +82,10 @@
       <span class=key>&quot;queryParams&quot;</span>: { <span class=key>&quot;page&quot;</span>: <span class=str>&quot;{ page }&quot;</span> }
     },
     <span class=key>&quot;var&quot;</span>: {
-      <span class=key>&quot;items&quot;</span>: <span class=str>&quot;{ items + result.items }&quot;</span>,
+      <span class=key>&quot;items&quot;</span>: <span class=str>&quot;{ items + result.api.items }&quot;</span>,
       <span class=key>&quot;page&quot;</span>: <span class=str>&quot;{ page + 1 }&quot;</span>
     },
-    <span class=key>&quot;break&quot;</span>: <span class=str>&quot;{ not result.hasMore }&quot;</span>
+    <span class=key>&quot;break&quot;</span>: <span class=str>&quot;{ not result.api.hasMore }&quot;</span>
   }
 }</code></pre></figure>
 

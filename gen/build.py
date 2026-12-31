@@ -193,7 +193,7 @@ def scalar_table(field) -> str:
     )
 
 
-_MODELS_SHOWING_TYPE = ("AskInputModel", "FunctionArgModel")
+_MODELS_SHOWING_TYPE = ("AskInputModel", "AskInputDefinitionModel", "FunctionArgModel", "FunctionArgDefinitionModel")
 
 _COMMAND_FIELDS = {(f.alias or n): (n, f) for n, f in agentmodels.CommandBlock.model_fields.items()}
 

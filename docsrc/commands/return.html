@@ -15,8 +15,8 @@
   "main": {
     "commands": {
       "db": { "profile": "orders", "sql": "select name, amount from orders order by created_at desc limit 1" },
-      "func": { "name": "withTax", "args": { "row": "{ result[0] }" } },
-      "output": "{ f'{result.name}: {result.total}' }"
+      "func": { "name": "withTax", "args": { "row": "{ result.db[0] }" } },
+      "output": "{ f'{result.func.name}: {result.func.total}' }"
     }
   }
 }

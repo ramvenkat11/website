@@ -6,11 +6,10 @@
 <h2>Example</h2>
 <x-code lang="jsonc">
 "api": { "profile": "ip2location", "queryParams": { "ip": "{ sys.request }" } },
-"var": { "location": "{ result }" },
 "if": {
-  "condition": "{ location.country_code != 'US' }",
+  "condition": "{ result.api.country_code != 'US' }",
   "then": {
-    "fail": "{ f'You are in {location.country_name}. This agent supports only locations in the USA.' }"
+    "fail": "{ f'You are in {result.api.country_name}. This agent supports only locations in the USA.' }"
   }
 }
 </x-code>

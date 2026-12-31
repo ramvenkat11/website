@@ -74,11 +74,10 @@
 
 <h2 id="example">Example</h2>
 <figure class=code data-lang=jsonc><pre><code><span class=key>&quot;api&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;ip2location&quot;</span>, <span class=key>&quot;queryParams&quot;</span>: { <span class=key>&quot;ip&quot;</span>: <span class=str>&quot;{ sys.request }&quot;</span> } },
-<span class=key>&quot;var&quot;</span>: { <span class=key>&quot;location&quot;</span>: <span class=str>&quot;{ result }&quot;</span> },
 <span class=key>&quot;if&quot;</span>: {
-  <span class=key>&quot;condition&quot;</span>: <span class=str>&quot;{ location.country_code != &#x27;US&#x27; }&quot;</span>,
+  <span class=key>&quot;condition&quot;</span>: <span class=str>&quot;{ result.api.country_code != &#x27;US&#x27; }&quot;</span>,
   <span class=key>&quot;then&quot;</span>: {
-    <span class=key>&quot;fail&quot;</span>: <span class=str>&quot;{ f&#x27;You are in {location.country_name}. This agent supports only locations in the USA.&#x27; }&quot;</span>
+    <span class=key>&quot;fail&quot;</span>: <span class=str>&quot;{ f&#x27;You are in {result.api.country_name}. This agent supports only locations in the USA.&#x27; }&quot;</span>
   }
 }</code></pre></figure>
 

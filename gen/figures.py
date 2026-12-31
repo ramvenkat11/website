@@ -436,7 +436,7 @@ def _variable_scopes():
         f.text(x + 16, 100, ex, size=11, mono=True)
         f.text(x + 16, 126, kind, size=11.5)
         x += 230
-    f.text(20, 186, "read-only:  sys · command · result · exc", size=11.5, weight=600, fill="ink")
+    f.text(20, 186, "read-only:  sys · command · result", size=11.5, weight=600, fill="ink")
     f.text(20, 208, "set with var; seed agent. and conv. values before reading them", size=11.5)
     return f.render()
 
@@ -505,7 +505,7 @@ def _ask_pause():
     f.arrow(205, 122, 205, 160)
     f.text(402, 138, "the answers arrive as the next message", size=11, anchor="middle")
     f.box(150, 160, 110, 50, "ask", "resumes here", kind="accent")
-    f.box(280, 160, 200, 50, "result = answers", "keyed by input name", kind="card")
+    f.box(280, 160, 200, 50, "result.ask = answers", "keyed by input name", kind="card")
     f.arrow(260, 185, 280, 185)
     f.box(500, 160, 200, 50, "rest of the agent", "variables restored", kind="soft")
     f.arrow(480, 185, 500, 185)
@@ -568,7 +568,7 @@ def _parallel():
         f.box(300, y, 150, 50, f"function {n}", "own locals", kind="dark")
         f.arrow(170, 108, 300, y + 25)
         f.arrow(450, y + 25, 560, 108 + (i - 1) * PARALLEL_RESULT_SPREAD)
-    f.box(560, 80, 140, 56, "result", "{A: rA, B: rB, C: rC}", kind="ok", mono=False)
+    f.box(560, 80, 140, 56, "result.parallel", "{A: rA, B: rB, C: rC}", kind="ok", mono=False)
     return f.render()
 
 

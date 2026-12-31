@@ -7,7 +7,7 @@
 <x-code lang="jsonc">
 "db": { "profile": "support", "sql": "select id, title from tickets where status = 'open'" },
 "if": {
-  "condition": "{ not result }",
+  "condition": "{ not result.db }",
   "then": {
     "end": "No open tickets match your request."
   }

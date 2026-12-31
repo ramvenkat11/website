@@ -1,4 +1,4 @@
-<p class="lead">Besides its <a href="variables.html">variables</a>, an agent reads three namespaces the runtime provides: the <code>const</code>, <code>sys</code> and the current <code>command</code>. They are read-only: an agent cannot assign to them.</p>
+<p class="lead">Besides its <a href="variables.html">variables</a>, an agent reads four namespaces the runtime provides: <code>const</code>, <code>sys</code>, the current <code>command</code> and <code>result</code>. They are read-only: an agent cannot assign to them.</p>
 
 <h2>const</h2>
 <p><code>const</code> holds the agent's <a href="const.html">const</a>: a JSON object of fixed values that is part of the agent meta, like the prompts, and read as <code>const.name</code>. The object is encrypted on its way to and from the cloud service, which never reads it. An agent cannot assign to <code>const</code>, and each run gets a fresh copy. Validation checks every top-level key the agent reads against the const.</p>
@@ -9,7 +9,7 @@
   <li><code>sys.inputs</code>: the inputs the agent was started with, as a dict. For a search the dict is <code>{ "request": ... }</code>. A call to <a href="../rest-api/running-agents.html"><code>execAgent</code></a> can pass any inputs.</li>
   <li><code>sys.request</code>: the user's request, the same as <code>sys.inputs.request</code>.</li>
   <li><code>sys.secret.NAME</code>: reads a secret by name. Where secrets come from, the environment, a file or your own vault, is on <a href="../security/secret-vault.html">Secret vault</a>.</li>
-  <li><code>sys.exists(scope, name)</code>: whether a variable exists, before reading it. The scope is <code>local</code>, <code>agent</code>, <code>conv</code>, <code>const</code> or <code>allowlist</code>; see <a href="python-expressions.html#checking-whether-a-variable-exists">Python expressions</a>.</li>
+  <li><code>sys.exists(scope, name)</code>: whether a variable exists, before reading it. The scope is <code>local</code>, <code>agent</code>, <code>conv</code>, <code>const</code>, <code>result</code> or <code>allowlist</code>; see <a href="python-expressions.html#checking-whether-a-variable-exists">Python expressions</a>.</li>
 </ul>
 <p>These names are present only when a development lead enables them in the <a href="../runtime/system-variables.html">system variables</a> configuration:</p>
 <ul>
@@ -22,8 +22,32 @@
 <h2>command</h2>
 <p><code>command</code> holds the values of the current command's fields evaluated so far. A field may refer to a field written earlier in the same command as <code>command.field</code>.</p>
 
+<h2>result</h2>
+<p><code>result</code> holds what the runtime sets for the current function: what its commands have returned, with one entry for each command key, and the message of an error being handled. The commands that store a result are <code>api</code>, <code>db</code>, <code>llm</code>, <code>func</code>, <code>ask</code>, <code>memory</code> and <code>parallel</code>. A later command reads an entry as <code>result.</code> followed by the command key, so a variable is not needed to keep a result.</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Command key</th><th>Read as</th></tr></thead>
+<tbody>
+<tr><td><code>api</code></td><td><code>result.api</code></td></tr>
+<tr><td><code>api_rates</code></td><td><code>result.api_rates</code>, and one field of it as <code>result.api_rates.rate</code></td></tr>
+<tr><td><code>ask</code></td><td><code>result.ask.city</code></td></tr>
+<tr><td><code>llm</code></td><td><code>result.llm</code> for a text answer, <code>result.llm.facts.country</code> for a structured answer</td></tr>
+<tr><td><code>func_lookup</code></td><td><code>result.func_lookup</code></td></tr>
+<tr><td><code>parallel</code></td><td><code>result.parallel.fetchWeather</code>, where <code>fetchWeather</code> is a function the command ran</td></tr>
+</tbody></table></div>
+<ul>
+  <li>Always name the command key. <code>result</code> on its own and <code>result['api']</code> fail validation.</li>
+  <li>Each function call has its own results, like its local variables. A called function, a function that an LLM calls as a tool and a function run by <code>parallel</code> do not read the caller's results.</li>
+  <li>A command that fails leaves no entry. Reading an entry that is not set is an error at run time: the command failed, or it is in a branch that did not run. <code>sys.exists('result', 'api_rates')</code> tests for the entry first.</li>
+  <li>A command cannot read its own result, neither in its fields nor in its own <code>onError</code> block.</li>
+  <li>Inside a loop, a command overwrites its entry on every pass.</li>
+  <li>The same key in two blocks, such as <code>api</code> in <code>then</code> and <code>api</code> in <code>else</code>, is one entry. The command that ran last sets it.</li>
+  <li>A function's own <code>onError</code> block cannot read the results of the function's commands.</li>
+  <li>Inside an <code>onError</code> block, <code>result.exc</code> holds the message of the error being handled, as a string. Validation refuses <code>result.exc</code> outside an <code>onError</code> block. No command key can be <code>exc</code>. See <a href="../agent-execution/error-handling.html">Error handling</a>.</li>
+  <li>When the agent pauses on <code>ask</code>, the results of every function in progress are saved with the conversation, so at that moment they must be JSON values.</li>
+</ul>
+
 <h2>What an expression can change</h2>
-<p><code>sys</code>, <code>const</code> and <code>command</code> are read-only: a name on them cannot be set or removed. The messages are, for example, <code>sys is read-only: 'request' cannot be set</code> and <code>const is read-only: 'KEY' cannot be removed</code>. <code>agent</code> and <code>conv</code> are writable.</p>
+<p><code>sys</code>, <code>const</code>, <code>command</code> and <code>result</code> are read-only: a name on them cannot be set or removed. The messages are, for example, <code>sys is read-only: 'request' cannot be set</code> and <code>const is read-only: 'KEY' cannot be removed</code>. <code>agent</code> and <code>conv</code> are writable.</p>
 <p>The values held in <code>sys</code>, <code>const</code> and <code>command</code> are ordinary lists and dicts. A method that changes one in place, such as <code>sys.inputs.update(...)</code> or <code>const.KEY.append(1)</code>, is not refused. Such a change lasts for that run at most:</p>
 <ul>
   <li>It is not saved with the conversation.</li>

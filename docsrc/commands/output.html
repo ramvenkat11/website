@@ -18,19 +18,18 @@
 <h2>Example</h2>
 <x-code lang="jsonc">
 "db": { "profile": "orders", "sql": "select id, total from orders where status = 'open'" },
-"var": { "orders": "{ result }" },
-"output": "{ f'Found **{len(orders)}** open orders.' }",
+"output": "{ f'Found **{len(result.db)}** open orders.' }",
 "api": { "profile": "charts", "path": "/open-orders/base64" },
-"output.chart": {
+"output_chart": {
   "contentType": "image",
-  "data": "{ result }",
+  "data": "{ result.api }",
   "mimeType": "image/png"
 }
 </x-code>
 
 <h2>Rules</h2>
 <ul>
-  <li>A dict without a valid <code>contentType</code> fails. The content types are <code>text</code> and <code>image</code>. To show a dict or a list as text, convert it first: <code>"{ str(result) }"</code>.</li>
+  <li>A dict without a valid <code>contentType</code> fails. The content types are <code>text</code> and <code>image</code>. To show a dict or a list as text, convert it first: <code>"{ str(result.db) }"</code>.</li>
   <li>An image part needs a <code>mimeType</code>.</li>
   <li><code>output</code> does not change control flow. The agent continues with the next command.</li>
 </ul>

@@ -23,8 +23,10 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 <tbody>
 <tr><td><code>resultCode</code></td><td>How the run ended; the values are listed below.</td></tr>
 <tr><td><code>convid</code></td><td>The conversation. Send it back to continue.</td></tr>
+<tr><td><code>success</code></td><td>True when the run succeeded. A run that paused on <code>ask</code> also has <code>success</code> true, with the result code <code>ask</code>.</td></tr>
 <tr><td><code>agentName</code></td><td>The agent that ran.</td></tr>
-<tr><td><code>output</code></td><td>The agent's output: <code>agentName</code> and <code>parts</code>, a list of parts. A part is text (Markdown) or an image with a <code>mimeType</code>. Present only when the call did not stream.</td></tr>
+<tr><td><code>agentTitle</code></td><td>The title of the agent that ran. Show the title to the user as the name of the agent.</td></tr>
+<tr><td><code>output</code></td><td>The agent's output: <code>agentName</code>, <code>agentTitle</code> and <code>parts</code>, a list of parts. A part is text (Markdown) or an image with a <code>mimeType</code>. Present only when the call did not stream.</td></tr>
 <tr><td><code>askInput</code></td><td>Present when the agent paused on <code>ask</code>: one or more blocks, each with a message and the list of inputs to collect. See below.</td></tr>
 <tr><td><code>error</code></td><td>Present when the run failed: <code>message</code>, written to be shown to the user, and <code>path</code>, the command where the error happened, when there is one.</td></tr>
 </tbody></table></div>
@@ -36,12 +38,12 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 
 <h2>Answering an ask</h2>
 <p>When <code>resultCode</code> is <code>ask</code>, the agent has paused. <code>askInput</code> is a dictionary of <em>blocks</em>. A block is one form: a <code>message</code> to show and <code>inputs</code>, the list of inputs to collect. Each input has a <code>name</code>, a <code>type</code>, a label, a description, the options, a default, and whether it is required. The types are <code>str</code>, <code>password</code>, <code>text</code>, <code>chooseOne</code> and <code>chooseMany</code>.</p>
-<p>An agent that asked outside a <code>parallel</code> command sends one block, under the key <code>ask_</code>. An agent whose <code>parallel</code> branches asked sends one block per branch, keyed by the branch's name in the command, such as <code>askme</code> and <code>askme.2</code>. A branch that ran a <code>parallel</code> command of its own nests its blocks under its key. A block is distinguished from a nested group by its <code>inputs</code> value, which is a list.</p>
+<p>An agent that asked outside a <code>parallel</code> command sends one block, under the key <code>main</code>. An agent whose <code>parallel</code> branches asked sends one block per branch, keyed by the name of the branch's function, such as <code>lookup</code> and <code>forecast</code>. A branch that ran a <code>parallel</code> command of its own nests its blocks under its key. A block is distinguished from a nested group by its <code>inputs</code> value, which is a list.</p>
 <x-code lang="json" title="An ask outside a parallel command">
 { "success": true, "convid": "7mMA1nl1QmwwGw1teIQe3r", "agentName": "travel_booking",
   "resultCode": "ask",
   "askInput": {
-    "ask_": {
+    "main": {
       "message": "A few details to book the trip:",
       "inputs": [
         { "name": "departure", "type": "str", "label": "Departure city", "description": "",
@@ -54,12 +56,12 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
     -H "Authorization: Bearer $TACTET_SERVICE_KEY" -H "Content-Type: application/json" \
     -d '{"agentName": "travel_booking", "convid": "'$CONVID'",
-         "inputs": {"ask_": {"departure": "Boston", "seat": "aisle"}}}'
+         "inputs": {"main": {"departure": "Boston", "seat": "aisle"}}}'
 </x-code>
 <p>Two blocks from a <code>parallel</code> command can be answered together or one at a time: the agent asks again for the blocks it did not receive, and keeps the answers it did.</p>
 <x-code lang="json" title="Answering two branches at once">
 { "agentName": "city_lookup", "convid": "55Di6Y8xy3KKozbwDsUOAc",
-  "inputs": { "askme": { "city": "Paris" }, "askme.2": { "city": "Oslo" } } }
+  "inputs": { "lookup": { "city": "Paris" }, "forecast": { "city": "Oslo" } } }
 </x-code>
 
 <h3>A new request instead of an answer</h3>
@@ -100,4 +102,4 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 <p>Run one agent at a time in a conversation. The agent server does not refuse a second run that starts while another run is in progress in the same conversation, but only the run that finishes first is saved. The other run completes, so its effects on outside systems happen. It then fails when it saves the conversation's state, with the result code <code>conversationChanged</code>: its state and memories are not saved, and it returns no output. The user reads <em>This conversation changed while the agent was running, so its result was not saved. Please try again.</em> Start a new conversation for each run that must happen at the same time as another.</p>
 
 <h2>Validating a draft</h2>
-<p><code>POST /api/dev/validateDraftStream</code> runs a developer's draft against its validation request, with tracing on. The request names the <code>draftid</code> and takes the same <code>inputs</code> and <code>stream</code> fields. The response adds <code>validationSuccess</code>, <code>validationErrors</code> and <code>runtimeError</code> to the fields above. The UI's validation view is this call with <code>stream: true</code>. An ask during validation arrives as the same blocks, and a call with <code>followup: true</code> and the answers in <code>inputs</code> continues the run.</p>
+<p><code>POST /api/dev/validateDraftStream</code> runs a developer's draft against its validation request, with tracing on. The request names the <code>draftid</code> and takes the same <code>inputs</code> and <code>stream</code> fields. The response adds <code>validationSuccess</code>, <code>validationErrors</code> and <code>runtimeError</code> to the fields above. When the cloud service refuses the call, the response has <code>success</code> false, the result code <code>mustLogin</code> or <code>callFailed</code>, and the cloud service's message, as for <code>execAgent</code>. The UI's validation view is this call with <code>stream: true</code>. An ask during validation arrives as the same blocks, and a call with <code>followup: true</code> and the answers in <code>inputs</code> continues the run.</p>

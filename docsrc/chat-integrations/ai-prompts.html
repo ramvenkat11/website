@@ -83,8 +83,8 @@ ASKING THE PERSON FOR INPUT
                    "inputs": [ { "name": "...", "type": "...", "label": "...",
                                  "description": "...", "options": [], "default": null,
                                  "required": true } ] } }
-  The key is "ask_" for an ordinary ask. When the agent asked from several
-  parallel branches there is one block per branch, keyed by the branch name;
+  The key is "main" for an ordinary ask. When the agent asked from several
+  parallel branches there is one block per branch, keyed by its function name;
   a value whose "inputs" is not a list is a nested group of blocks.
   type is one of str, password, text, chooseOne, chooseMany.
   Mark an input whose "required" is true. An empty answer to a required input

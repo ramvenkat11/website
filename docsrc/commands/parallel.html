@@ -1,7 +1,7 @@
 <p class="lead">Runs several of the agent's functions at the same time and returns their results as a dict, with one entry per call.</p>
 
 <h2>Shape</h2>
-<p><code>parallel</code> is shaped like <code>var</code>, not like a command block. Each key names a function to call, and each value is an object holding the arguments for that call, empty when the function takes none. To call the same function twice, add a suffix after a dot, as with repeated commands: <code>lookup</code> and <code>lookup.2</code>. The result is a dict with the same keys. At least one function must be named, and <code>main</code> cannot be one of them.</p>
+<p><code>parallel</code> is shaped like <code>var</code>, not like a command block. Each key names a function to call, and each value is an object holding the arguments for that call, empty when the function takes none. A function is named once in a <code>parallel</code> command. To run one function twice, define a second function that calls it. The result is a dict that holds each function's return value under the function's name. At least one function must be named, and <code>main</code> cannot be one of them.</p>
 
 <!--figure:parallel-->
 <h2>Example</h2>
@@ -11,14 +11,14 @@
     "args": { "city": {} },
     "commands": {
       "api": { "profile": "weather", "path": "{ f'/forecast/{city}' }" },
-      "return": "{ result }"
+      "return": "{ result.api }"
     }
   },
   "fetchEvents": {
     "args": { "city": {} },
     "commands": {
       "api": { "profile": "events", "path": "{ f'/events/{city}' }" },
-      "return": "{ result }"
+      "return": "{ result.api }"
     }
   },
   "main": {
@@ -28,10 +28,7 @@
         "fetchWeather": { "city": "{ city }" },
         "fetchEvents":  { "city": "{ city }" }
       },
-      "var.2": {
-        "weather": "{ result.fetchWeather }",
-        "events": "{ result.fetchEvents }"
-      }
+      "output": "{ f'Weather: {result.parallel.fetchWeather}. Events: {result.parallel.fetchEvents}' }"
     }
   }
 }
@@ -39,13 +36,13 @@
 
 <h2>Rules</h2>
 <ul>
-  <li>The result is keyed by the names used in the command, so the order in which the calls finish does not matter.</li>
-  <li>Each function runs in its own scope with its own locals. Agent and conversation variables are shared, so two parallel functions should not write the same variable.</li>
+  <li>The result is keyed by function name, so the order in which the calls finish does not matter. Read one function's return value as <code>result.parallel.fetchWeather</code>, or as <code>result.parallel_fetch.fetchWeather</code> for a <code>parallel</code> command with the label <code>fetch</code>.</li>
+  <li>Each function runs in its own scope, with its own local variables and its own results. It reads neither the caller's results nor those of the other functions. Agent and conversation variables are shared, so two parallel functions should not write the same variable.</li>
   <li>Branches that run <code>llm</code> commands at the same time must use different <a href="../agent-definition/prompts.html#prompts-in-functions-loops-tools-and-parallel-branches">prompts</a>.</li>
   <li>A function that runs in parallel may <code>ask</code>, and may call a function that asks; see below.</li>
   <li>If any call fails, the whole command fails with that error. <code>onError</code> on the calling function can handle it.</li>
 </ul>
 
 <h2>Asking from a branch</h2>
-<p>A branch may pause on <a href="ask.html"><code>ask</code></a>, at any depth: in the function itself or in a function it calls. <code>parallel</code> waits until every branch has either finished or paused. Then the questions of every paused branch are sent to the user together, one form per branch, each keyed by the branch's name in the command, such as <code>lookup</code> and <code>lookup.2</code>. When the user answers, the command runs again: the branches that had finished keep their results and do not run again, and each paused branch resumes at its own <code>ask</code> with its own answers. A branch whose answers have not arrived asks again, so the user may answer one form at a time. A branch that runs a <code>parallel</code> command of its own nests its branches' forms under its key.</p>
+<p>A branch may pause on <a href="ask.html"><code>ask</code></a>, at any depth: in the function itself or in a function it calls. <code>parallel</code> waits until every branch has either finished or paused. Then the questions of every paused branch are sent to the user together, one form per branch, each keyed by the name of the branch's function, such as <code>fetchWeather</code> and <code>fetchEvents</code>. When the user answers, the command runs again: the branches that had finished keep their results and do not run again, and each paused branch resumes at its own <code>ask</code> with its own answers. A branch whose answers have not arrived asks again, so the user may answer one form at a time. A branch that runs a <code>parallel</code> command of its own nests its branches' forms under its key.</p>
 <p><a href="../rest-api/running-agents.html#answering-an-ask">Running agents</a> describes how the questions reach a client of your own.</p>

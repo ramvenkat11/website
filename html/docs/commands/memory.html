@@ -70,23 +70,23 @@
       <p class="lead">Stores, searches and deletes long-term memories for the current user. Memories outlive the conversation: a fact an agent learns today can be found by a query months later.</p>
 
 <h2 id="fields">Fields</h2>
-<div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>store</code></td><td class=ty>dynamic dict</td><td class=dflt></td><td>Stores one or more memories for the current user.</td></tr><tr><td><code>query</code></td><td class=ty>dynamic string</td><td class=dflt></td><td>Searches this user&#x27;s memories. When set, the matches are the command&#x27;s result.</td></tr><tr><td><code>agentName</code></td><td class=ty>agent name</td><td class=dflt></td><td>Filter by agent. By default, memories from all agents are searched.</td></tr><tr><td><code>label</code></td><td class=ty>dynamic string</td><td class=dflt></td><td>Filter by label. By default, memories from all labels are searched.</td></tr><tr><td><code>limit</code></td><td class=ty>integer</td><td class=dflt>10</td><td>The maximum number of results to return.</td></tr><tr><td><code>delete</code></td><td class=ty>list of name</td><td class=dflt></td><td>Deletes the memories with these labels.</td></tr></tbody></table></div>
+<div class=tablewrap><table class=fields><thead><tr><th>Field</th><th>Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>store</code></td><td class=ty>dynamic dict</td><td class=dflt></td><td>Stores one or more memories for the current user.</td></tr><tr><td><code>query</code></td><td class=ty>dynamic string</td><td class=dflt></td><td>Searches this user&#x27;s memories. When set, the matches are the command&#x27;s result.</td></tr><tr><td><code>thisAgentOnly</code></td><td class=ty>dynamic string or boolean</td><td class=dflt>false</td><td>Searches only the memories this agent stored. By default, memories from all agents are searched.</td></tr><tr><td><code>label</code></td><td class=ty>dynamic string</td><td class=dflt></td><td>Filter by label. By default, memories from all labels are searched.</td></tr><tr><td><code>limit</code></td><td class=ty>dynamic string or integer</td><td class=dflt>10</td><td>The maximum number of results to return.</td></tr><tr><td><code>delete</code></td><td class=ty>list of name</td><td class=dflt></td><td>Deletes the memories with these labels.</td></tr></tbody></table></div>
 
 <h2 id="how-memories-are-keyed">How memories are keyed</h2>
 <p>A memory belongs to one user and is identified by the storing agent's name and a <em>label</em>. Storing under a label that already exists replaces the earlier memory, so a label holds the current truth of one fact rather than a history. Labels are literal names written in the agent code; the text is a dynamic string. One command may both store and search.</p>
 
 <h2 id="result">Result</h2>
-<p>When <code>query</code> is set, the result is a list of the best-matching memories, each with <code>agentName</code>, <code>label</code>, <code>text</code> and <code>createdAt</code>. Matching is semantic: the query does not have to share words with the memory. Only memories close enough in meaning to the query come back; the cutoff is fixed. <code>limit</code> caps how many. An unrelated query returns an empty list. Without <code>query</code>, the result is <code>None</code>.</p>
+<p>When <code>query</code> is set, the result is a list of the best-matching memories, each with <code>agentName</code>, <code>label</code>, <code>text</code> and <code>createdAt</code>. Matching is semantic: the query does not have to share words with the memory. Only memories close enough in meaning to the query come back; the cutoff is fixed. <code>limit</code> caps how many, and is a number from 1 to 25. An unrelated query returns an empty list. Without <code>query</code>, the result is <code>None</code>.</p>
 
 <h2 id="example">Example</h2>
 <figure class=code data-lang=jsonc><pre><code><span class=key>&quot;memory&quot;</span>: {
   <span class=key>&quot;query&quot;</span>: <span class=str>&quot;{ sys.request }&quot;</span>,
   <span class=key>&quot;limit&quot;</span>: <span class=num>5</span>
 },
-<span class=key>&quot;var&quot;</span>: { <span class=key>&quot;memories&quot;</span>: <span class=str>&quot;{ [m.text for m in result] }&quot;</span> },
+<span class=key>&quot;var&quot;</span>: { <span class=key>&quot;memories&quot;</span>: <span class=str>&quot;{ [m.text for m in result.memory] }&quot;</span> },
 <span class=key>&quot;llm&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>, <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;answer&quot;</span> },
-<span class=key>&quot;var.airline&quot;</span>: { <span class=key>&quot;airline&quot;</span>: <span class=str>&quot;KLM&quot;</span> },   <span class=cm>// in a real agent, taken from what the user said</span>
-<span class=key>&quot;memory.store&quot;</span>: {
+<span class=key>&quot;var_airline&quot;</span>: { <span class=key>&quot;airline&quot;</span>: <span class=str>&quot;KLM&quot;</span> },   <span class=cm>// in a real agent, taken from what the user said</span>
+<span class=key>&quot;memory_store&quot;</span>: {
   <span class=key>&quot;store&quot;</span>: {
     <span class=key>&quot;preferred_airline&quot;</span>: <span class=str>&quot;{ f&#x27;The user prefers to fly {airline}&#x27; }&quot;</span>
   }
@@ -100,7 +100,7 @@
   <li>A store or delete that runs before the agent pauses on an <a href="ask.html"><code>ask</code></a> is not applied. Keep the text in a variable, and run the <code>memory</code> command after the last <code>ask</code> of the agent.</li>
   <li>One agent may use at most 10 distinct labels, so one command stores at most 10 memories. A memory longer than 2,000 characters is cut to 2,000, with a warning in the agent server's log. One run deletes at most 25 labels.</li>
   <li>A memory is kept for a year after it was last used in a query, or until the agent that stored it is deleted, whichever comes first. The number of memories for each user is limited. See <a href="../support-licensing/account-limits.html">Account limits</a>. When the limit is reached, the least recently retrieved memories are evicted first.</li>
-  <li>By default the search covers every agent's memories for this user. Narrow it with <code>agentName</code> or <code>label</code>.</li>
+  <li>By default the search covers every agent's memories for this user. To search only the memories of this agent, set <code>thisAgentOnly</code> to true. To search one label, set <code>label</code>.</li>
 </ul>
 
     </article>

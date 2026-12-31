@@ -7,7 +7,7 @@
 <p>A memory belongs to one user and is identified by the storing agent's name and a <em>label</em>. Storing under a label that already exists replaces the earlier memory, so a label holds the current truth of one fact rather than a history. Labels are literal names written in the agent code; the text is a dynamic string. One command may both store and search.</p>
 
 <h2>Result</h2>
-<p>When <code>query</code> is set, the result is a list of the best-matching memories, each with <code>agentName</code>, <code>label</code>, <code>text</code> and <code>createdAt</code>. Matching is semantic: the query does not have to share words with the memory. Only memories close enough in meaning to the query come back; the cutoff is fixed. <code>limit</code> caps how many. An unrelated query returns an empty list. Without <code>query</code>, the result is <code>None</code>.</p>
+<p>When <code>query</code> is set, the result is a list of the best-matching memories, each with <code>agentName</code>, <code>label</code>, <code>text</code> and <code>createdAt</code>. Matching is semantic: the query does not have to share words with the memory. Only memories close enough in meaning to the query come back; the cutoff is fixed. <code>limit</code> caps how many, and is a number from 1 to 25. An unrelated query returns an empty list. Without <code>query</code>, the result is <code>None</code>.</p>
 
 <h2>Example</h2>
 <x-code lang="jsonc">
@@ -15,10 +15,10 @@
   "query": "{ sys.request }",
   "limit": 5
 },
-"var": { "memories": "{ [m.text for m in result] }" },
+"var": { "memories": "{ [m.text for m in result.memory] }" },
 "llm": { "profile": "openai_mini", "prompt": "answer" },
-"var.airline": { "airline": "KLM" },   // in a real agent, taken from what the user said
-"memory.store": {
+"var_airline": { "airline": "KLM" },   // in a real agent, taken from what the user said
+"memory_store": {
   "store": {
     "preferred_airline": "{ f'The user prefers to fly {airline}' }"
   }
@@ -33,5 +33,5 @@
   <li>A store or delete that runs before the agent pauses on an <a href="ask.html"><code>ask</code></a> is not applied. Keep the text in a variable, and run the <code>memory</code> command after the last <code>ask</code> of the agent.</li>
   <li>One agent may use at most 10 distinct labels, so one command stores at most 10 memories. A memory longer than 2,000 characters is cut to 2,000, with a warning in the agent server's log. One run deletes at most 25 labels.</li>
   <li>A memory is kept for a year after it was last used in a query, or until the agent that stored it is deleted, whichever comes first. The number of memories for each user is limited. See <a href="../support-licensing/account-limits.html">Account limits</a>. When the limit is reached, the least recently retrieved memories are evicted first.</li>
-  <li>By default the search covers every agent's memories for this user. Narrow it with <code>agentName</code> or <code>label</code>.</li>
+  <li>By default the search covers every agent's memories for this user. To search only the memories of this agent, set <code>thisAgentOnly</code> to true. To search one label, set <code>label</code>.</li>
 </ul>
