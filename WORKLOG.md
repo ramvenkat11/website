@@ -5829,3 +5829,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - html/index.html + content/pages/index.md: check 1 "Agents are model-neutral and observable workflows"; check 3 "Users find and run only the agents their groups allow"; How it works paragraph (dev environment link moved here; "A conversation holds a shared message history ... run on different LLMs"); Create agents paragraph (starts at "An agent is a simple JSON structure", "all of them", ends with link "build a focused agent interactively" to demo-build.html; "focused" link dropped there); search paragraph ("An LLM ... does not scale. It also costs more ...").
 - Hero figure aria-label updated; meta descriptions unchanged (they do not carry these lines).
 - Rendered hero and the three paragraphs at 9 widths light and dark; viewed hero 384 light, how-it-works 1280 light and 360 dark, create-agents 1000 dark and 384 light. Search paragraph not viewed. Sticky header covers the top lines of the paragraph crops. Not deployed.
+
+## 2026-12-31: home How it works, last sentence
+- Ram: "shared message history" does not say it is prompts and LLM responses. Now: "Agents in a conversation share their prompts and LLM responses, so they build on each other, even when they run on different LLMs." (html/index.html + content/pages/index.md). Text-only, not rendered. Not deployed.
