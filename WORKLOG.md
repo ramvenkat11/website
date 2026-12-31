@@ -5885,3 +5885,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31 fourth round of review answers
 - Six docs examples now carry their prompt as a comment (const, prompts x2, ask, llm, memory); system texts for travelEntities and answer are mine. LLM vendors price sentence reworded. Docs rebuilt, 36 examples valid. Privacy section 4 line traced to Ram's 2026-12-14 decisions (worklog); options written in the review file. Open: B5, privacy line, whether the Orval section stays. Not deployed; new comment blocks not viewed.
+
+## 2026-12-31 fifth round of review answers
+- html/legal/privacy.html section 4: the documentation-questions warning is now an ordinary sentence at the end of the section (Last Updated date not changed). Build your own UI page: Orval stays (Ram); the sentence naming the React hook and .tsx page of the UI repository now names only src/shared/ndjsonStream.ts. Rule from Ram: docs do not give React-specific advice for building a UI. Review file: only B5 open. Not deployed.
