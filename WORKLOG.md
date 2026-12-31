@@ -5902,3 +5902,10 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31 home search sentence, second wording
 - Ram chose: "It also takes longer, chooses agents inconsistently, and makes access control harder." (html/index.html and content/pages/index.md). Not deployed.
+
+## 2026-12-31: second full review pass
+- Six readers over all site and docs pages against code, plus my link, example, stale-term, spelling, title, sitemap checks (all clean).
+- Fixed about 60 verified items in docsrc (rest-api, chat ai-prompts, gui, reports, hooks, runtime, llm, agent-definition, commands/ask, error-handling, security, search/tags, audit-log, getting-started, skill install, licensing), gen/figures.py (report menu matches UI, errorInAgent rows, Owner, two aria-labels), html/development.html (profile openai_mini + aria-label), content/pages/runtime.md. Rebuilt: 145 pages, 36 examples valid, 0 bad links.
+- Questions (S1-S16, D1-D24), fixes and other-project items are in content/site-review-2026-12-31-pass2.md. Search figures recomputed by a reader: no difference.
+- Viewed: report errors figure 1280 light only. Not viewed: other changed figures, phone widths.
+- Next: Ram answers the pass-2 file. Nothing deployed.
