@@ -5832,3 +5832,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31: home How it works, last sentence
 - Ram: "shared message history" does not say it is prompts and LLM responses. Now: "Agents in a conversation share their prompts and LLM responses, so they build on each other, even when they run on different LLMs." (html/index.html + content/pages/index.md). Text-only, not rendered. Not deployed.
+
+## 2026-12-31: Build with AI demo page, profiles note
+- Ram's md edit applied to html/demo-build.html:91: "This demo knows about a few profiles set up for the demo account and will use those to generate your agent." Meta description unchanged. Text-only, not rendered. Not deployed.
