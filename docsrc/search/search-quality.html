@@ -2,8 +2,8 @@
 
 <h2>Summary</h2>
 <ul>
-  <li><strong>All answers.</strong> Of the 11,000 answers that search gave, 5.2% were unacceptable. For GPT 6.2 Sol it was 16.7%, and for Gemini 4 Hydrogen it was 24.8%.</li>
-  <li><strong>Agents returned.</strong> When search returned an agent, 95.7% of those agents were right or acceptable. For GPT 6.2 Sol it was 76.5%, and for Gemini 4 Hydrogen it was 68.6%.</li>
+  <li><strong>All answers.</strong> Of the 11,000 answers that search gave, 5.2% were unacceptable. For GPT 6.2 Sol it was 16.8%, and for Gemini 4 Hydrogen it was 22.8%.</li>
+  <li><strong>Agents returned.</strong> When search returned an agent, 95.9% of those agents were right or acceptable. For GPT 6.2 Sol it was 76.5%, and for Gemini 4 Hydrogen it was 70.6%.</li>
   <li><strong>Speed.</strong> A typical search takes about 0.35 seconds with up to 1,000 agents, and about 0.5 seconds with 10,000.</li>
   <li><strong>Test data.</strong> Every catalog, request, answer and judge's mark is in <a href="searchtests.zip" download>searchtests.zip</a>, and you can reproduce all the numbers on this page.</li>
 </ul>
@@ -41,8 +41,8 @@
 <p>Each model received the whole catalog and all 1,000 requests for that catalog in a single call, for economic reasons.</p>
 
 <h3>The judging</h3>
-<p>For 5,404 of the 11,000 requests, all three systems gave the same answer: the same agent for 3,510 requests, and None for 1,894. These requests were not judged, because there is nothing to compare. The answer counts as right for all three systems.</p>
-<p>Every other request was judged. That was 5,596 requests, with 11,848 different answers between them.</p>
+<p>For 5,592 of the 11,000 requests, all three systems gave the same answer: the same agent for 3,555 requests, and None for 2,037. These requests were not judged, because there is nothing to compare. The answer counts as right for all three systems.</p>
+<p>Every other request was judged. That was 5,408 requests, with 11,458 different answers between them.</p>
 <ul>
   <li>The judges were separate sessions of Anthropic's Claude Fable 5.2.</li>
   <li>For each request, a judge read the request and the title and description of each agent that was given as an answer.</li>
@@ -83,30 +83,30 @@
 <div class="tablewrap"><table class="fields nums">
 <thead><tr><th>System</th><th>Answers</th><th>Right</th><th>Acceptable</th><th>Unacceptable</th></tr></thead>
 <tbody>
-<tr><td>Search</td><td>11,000</td><td>86.8%</td><td>8.1%</td><td><strong>5.2%</strong></td></tr>
-<tr><td>GPT 6.2 Sol</td><td>11,000</td><td>73.6%</td><td>9.7%</td><td><strong>16.7%</strong></td></tr>
-<tr><td>Gemini 4 Hydrogen</td><td>11,000</td><td>65.1%</td><td>10.1%</td><td><strong>24.8%</strong></td></tr>
+<tr><td>Search</td><td>11,000</td><td>86.6%</td><td>8.2%</td><td><strong>5.2%</strong></td></tr>
+<tr><td>GPT 6.2 Sol</td><td>11,000</td><td>73.9%</td><td>9.3%</td><td><strong>16.8%</strong></td></tr>
+<tr><td>Gemini 4 Hydrogen</td><td>11,000</td><td>67.3%</td><td>9.9%</td><td><strong>22.8%</strong></td></tr>
 </tbody></table></div>
 
 <h3>When the answer was an agent</h3>
 <div class="tablewrap"><table class="fields nums">
 <thead><tr><th>System</th><th>Agents returned</th><th>Right</th><th>Acceptable</th><th>Unacceptable</th></tr></thead>
 <tbody>
-<tr><td>Search</td><td>4,613</td><td>92.3%</td><td>3.4%</td><td><strong>4.3%</strong></td></tr>
-<tr><td>GPT 6.2 Sol</td><td>7,708</td><td>64.3%</td><td>12.2%</td><td><strong>23.5%</strong></td></tr>
-<tr><td>Gemini 4 Hydrogen</td><td>8,001</td><td>57.3%</td><td>11.2%</td><td><strong>31.4%</strong></td></tr>
+<tr><td>Search</td><td>4,623</td><td>93.0%</td><td>2.9%</td><td><strong>4.1%</strong></td></tr>
+<tr><td>GPT 6.2 Sol</td><td>7,758</td><td>64.8%</td><td>11.7%</td><td><strong>23.5%</strong></td></tr>
+<tr><td>Gemini 4 Hydrogen</td><td>7,842</td><td>59.6%</td><td>11.0%</td><td><strong>29.4%</strong></td></tr>
 </tbody></table></div>
-<p>The models returned an agent more often than search did: GPT 6.2 Sol for 70.1% of the requests and Gemini 4 Hydrogen for 72.7%, against 41.9% for search.</p>
+<p>The models returned an agent more often than search did: GPT 6.2 Sol for 70.5% of the requests and Gemini 4 Hydrogen for 71.3%, against 42.0% for search.</p>
 
 <h3>When the answer was None</h3>
 <div class="tablewrap"><table class="fields nums">
 <thead><tr><th>System</th><th>None answers</th><th>Right</th><th>Acceptable</th><th>Unacceptable</th></tr></thead>
 <tbody>
-<tr><td>Search</td><td>6,387</td><td>82.8%</td><td>11.4%</td><td><strong>5.8%</strong></td></tr>
-<tr><td>GPT 6.2 Sol</td><td>3,292</td><td>95.4%</td><td>3.9%</td><td><strong>0.8%</strong></td></tr>
-<tr><td>Gemini 4 Hydrogen</td><td>2,999</td><td>86.0%</td><td>7.1%</td><td><strong>6.9%</strong></td></tr>
+<tr><td>Search</td><td>6,377</td><td>82.0%</td><td>12.0%</td><td><strong>6.0%</strong></td></tr>
+<tr><td>GPT 6.2 Sol</td><td>3,242</td><td>95.6%</td><td>3.6%</td><td><strong>0.8%</strong></td></tr>
+<tr><td>Gemini 4 Hydrogen</td><td>3,158</td><td>86.5%</td><td>7.1%</td><td><strong>6.4%</strong></td></tr>
 </tbody></table></div>
-<p>When search answered None, 94.2% of those answers were right or acceptable. For GPT 6.2 Sol it was 99.2%, and for Gemini 4 Hydrogen it was 93.1%.</p>
+<p>When search answered None, 94.0% of those answers were right or acceptable. For GPT 6.2 Sol it was 99.2%, and for Gemini 4 Hydrogen it was 93.6%.</p>
 <p>An unacceptable None means that the judge found another system's agent right or acceptable for that request.</p>
 
 <h3>By catalog</h3>
@@ -126,19 +126,9 @@
 <tr><td class="ty">All answers</td><td>13.6%</td><td>10.5%</td><td>16.1%</td></tr>
 </tbody>
 <tbody>
-<tr><td rowspan="3">Large corporation</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">27.7%</td><td class="ty">Agents</td><td>0.0%</td><td>37.8%</td><td>43.8%</td></tr>
-<tr><td class="ty">None answers</td><td>0.3%</td><td>0.0%</td><td>0.0%</td></tr>
-<tr><td class="ty">All answers</td><td>0.2%</td><td>29.0%</td><td>37.7%</td></tr>
-</tbody>
-<tbody>
-<tr><td rowspan="3">Supply chain</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">21.8%</td><td class="ty">Agents</td><td>2.3%</td><td>45.4%</td><td>64.2%</td></tr>
-<tr><td class="ty">None answers</td><td>1.2%</td><td>0.6%</td><td>0.0%</td></tr>
-<tr><td class="ty">All answers</td><td>1.4%</td><td>24.6%</td><td>52.8%</td></tr>
-</tbody>
-<tbody>
-<tr><td rowspan="3">Software company</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">26.8%</td><td class="ty">Agents</td><td>3.4%</td><td>19.5%</td><td>33.2%</td></tr>
-<tr><td class="ty">None answers</td><td>0.5%</td><td>0.0%</td><td>0.0%</td></tr>
-<tr><td class="ty">All answers</td><td>1.3%</td><td>10.0%</td><td>18.3%</td></tr>
+<tr><td rowspan="3">Large corporation</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">30.2%</td><td class="ty">Agents</td><td>0.3%</td><td>21.5%</td><td>23.0%</td></tr>
+<tr><td class="ty">None answers</td><td>0.6%</td><td>0.5%</td><td>0.4%</td></tr>
+<tr><td class="ty">All answers</td><td>0.5%</td><td>17.1%</td><td>17.2%</td></tr>
 </tbody>
 <tbody>
 <tr><td rowspan="3">Retailer 100</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">39.8%</td><td class="ty">Agents</td><td>12.3%</td><td>27.3%</td><td>31.2%</td></tr>
@@ -151,19 +141,29 @@
 <tr><td class="ty">All answers</td><td>5.0%</td><td>22.6%</td><td>19.5%</td></tr>
 </tbody>
 <tbody>
+<tr><td rowspan="3">Software company</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">26.8%</td><td class="ty">Agents</td><td>3.4%</td><td>19.5%</td><td>33.2%</td></tr>
+<tr><td class="ty">None answers</td><td>0.5%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td class="ty">All answers</td><td>1.3%</td><td>10.0%</td><td>18.3%</td></tr>
+</tbody>
+<tbody>
+<tr><td rowspan="3">Supply chain</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">21.0%</td><td class="ty">Agents</td><td>1.4%</td><td>53.2%</td><td>56.4%</td></tr>
+<tr><td class="ty">None answers</td><td>1.6%</td><td>0.6%</td><td>0.0%</td></tr>
+<tr><td class="ty">All answers</td><td>1.6%</td><td>28.3%</td><td>32.8%</td></tr>
+</tbody>
+<tbody>
 <tr><td rowspan="3">State human services</td><td rowspan="3">100</td><td rowspan="3">1,000</td><td rowspan="3">51.6%</td><td class="ty">Agents</td><td>3.7%</td><td>17.6%</td><td>34.1%</td></tr>
 <tr><td class="ty">None answers</td><td>10.3%</td><td>0.4%</td><td>1.9%</td></tr>
 <tr><td class="ty">All answers</td><td>6.9%</td><td>12.7%</td><td>28.9%</td></tr>
 </tbody>
 <tbody>
-<tr><td rowspan="3">Retailer 500</td><td rowspan="3">500</td><td rowspan="3">1,000</td><td rowspan="3">56.8%</td><td class="ty">Agents</td><td>3.0%</td><td>14.1%</td><td>11.2%</td></tr>
-<tr><td class="ty">None answers</td><td>0.5%</td><td>0.0%</td><td>1.4%</td></tr>
-<tr><td class="ty">All answers</td><td>1.9%</td><td>10.1%</td><td>7.8%</td></tr>
+<tr><td rowspan="3">Retailer 500</td><td rowspan="3">500</td><td rowspan="3">1,000</td><td rowspan="3">56.9%</td><td class="ty">Agents</td><td>3.7%</td><td>22.0%</td><td>35.3%</td></tr>
+<tr><td class="ty">None answers</td><td>0.7%</td><td>0.4%</td><td>0.0%</td></tr>
+<tr><td class="ty">All answers</td><td>2.4%</td><td>16.7%</td><td>33.4%</td></tr>
 </tbody>
 <tbody>
-<tr><td rowspan="3">Retailer 1,000</td><td rowspan="3">1,000</td><td rowspan="3">1,000</td><td rowspan="3">59.2%</td><td class="ty">Agents</td><td>6.4%</td><td>10.9%</td><td>35.2%</td></tr>
-<tr><td class="ty">None answers</td><td>1.2%</td><td>0.4%</td><td>0.0%</td></tr>
-<tr><td class="ty">All answers</td><td>4.3%</td><td>7.9%</td><td>34.6%</td></tr>
+<tr><td rowspan="3">Retailer 1,000</td><td rowspan="3">1,000</td><td rowspan="3">1,000</td><td rowspan="3">58.4%</td><td class="ty">Agents</td><td>4.6%</td><td>15.3%</td><td>31.4%</td></tr>
+<tr><td class="ty">None answers</td><td>1.9%</td><td>0.0%</td><td>0.0%</td></tr>
+<tr><td class="ty">All answers</td><td>3.5%</td><td>10.9%</td><td>27.8%</td></tr>
 </tbody>
 <tbody>
 <tr><td rowspan="3">General internet assistant</td><td rowspan="3">10,000</td><td rowspan="3">1,000</td><td rowspan="3">40.8%</td><td class="ty">Agents</td><td>2.2%</td><td>30.0%</td><td>8.8%</td></tr>
@@ -171,9 +171,9 @@
 <tr><td class="ty">All answers</td><td>9.9%</td><td>27.0%</td><td>21.7%</td></tr>
 </tbody>
 <tbody>
-<tr><td rowspan="3"><strong>All eleven catalogs</strong></td><td rowspan="3"></td><td rowspan="3"><strong>11,000</strong></td><td rowspan="3"><strong>41.9%</strong></td><td class="ty">Agents</td><td><strong>4.3%</strong></td><td><strong>23.5%</strong></td><td><strong>31.4%</strong></td></tr>
-<tr><td class="ty">None answers</td><td><strong>5.8%</strong></td><td><strong>0.8%</strong></td><td><strong>6.9%</strong></td></tr>
-<tr><td class="ty">All answers</td><td><strong>5.2%</strong></td><td><strong>16.7%</strong></td><td><strong>24.8%</strong></td></tr>
+<tr><td rowspan="3"><strong>All eleven catalogs</strong></td><td rowspan="3"></td><td rowspan="3"><strong>11,000</strong></td><td rowspan="3"><strong>42.0%</strong></td><td class="ty">Agents</td><td><strong>4.1%</strong></td><td><strong>23.5%</strong></td><td><strong>29.4%</strong></td></tr>
+<tr><td class="ty">None answers</td><td><strong>6.0%</strong></td><td><strong>0.8%</strong></td><td><strong>6.4%</strong></td></tr>
+<tr><td class="ty">All answers</td><td><strong>5.2%</strong></td><td><strong>16.8%</strong></td><td><strong>22.8%</strong></td></tr>
 </tbody>
 </table></div>
 
@@ -189,10 +189,10 @@
 <tbody>
 <tr><td>Campus</td><td>50</td><td>360 ms</td><td>485 ms</td><td>555 ms</td></tr>
 <tr><td>Clinic</td><td>50</td><td>339 ms</td><td>437 ms</td><td>541 ms</td></tr>
-<tr><td>Retailer 100</td><td>100</td><td>339 ms</td><td>416 ms</td><td>478 ms</td></tr>
-<tr><td>Supply chain</td><td>100</td><td>340 ms</td><td>462 ms</td><td>525 ms</td></tr>
 <tr><td>Large corporation</td><td>100</td><td>346 ms</td><td>487 ms</td><td>559 ms</td></tr>
+<tr><td>Retailer 100</td><td>100</td><td>339 ms</td><td>416 ms</td><td>478 ms</td></tr>
 <tr><td>Software company</td><td>100</td><td>335 ms</td><td>493 ms</td><td>573 ms</td></tr>
+<tr><td>Supply chain</td><td>100</td><td>340 ms</td><td>462 ms</td><td>525 ms</td></tr>
 <tr><td>Retailer 500</td><td>500</td><td>370 ms</td><td>480 ms</td><td>528 ms</td></tr>
 <tr><td>Retailer 1,000</td><td>1,000</td><td>373 ms</td><td>473 ms</td><td>509 ms</td></tr>
 <tr><td>General internet assistant</td><td>10,000</td><td>493 ms</td><td>639 ms</td><td>682 ms</td></tr>
@@ -208,7 +208,8 @@
   <li>A script that rebuilds the results tables from the catalog files.</li>
   <li>A README that describes the files and the steps of the test.</li>
 </ul>
-<p>The models do not repeat themselves exactly, so a rerun does not give the same answer for every request.</p>
+<p>Search gives the same answer every time it gets the same request against the same catalog. The models do not. Given the same catalog and the same requests again, a model changes its answer for a noticeable share of the requests, even at temperature 0, and most of those changes are between an agent and None.</p>
+<p>So if you repeat the test, expect the models' figures for a catalog to differ from the ones here, and the figures for search to stay the same.</p>
 
 <h2>Other languages</h2>
 <p>We tested whether search gives the same answer when a request is asked in another language. We ran this test before search could answer None. In it, search and both models named an agent for every request, and the measure was the share of requests where the agent from search was as good as or better than the agents from both models.</p>

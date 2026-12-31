@@ -116,6 +116,9 @@
   <span class=key>&quot;functions&quot;</span>: {
     <span class=key>&quot;main&quot;</span>: {
       <span class=key>&quot;commands&quot;</span>: {
+        <span class=cm>// Prompt &quot;chat&quot;</span>
+        <span class=cm>//   System: { &#x27;You support &#x27; + const.product + &#x27;. Reply in &#x27; + const.language + &#x27;, in at most &#x27; + str(const.maxItems) + &#x27; sentences.&#x27; }</span>
+        <span class=cm>//   User:   { sys.request }</span>
         <span class=key>&quot;llm&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;anthropic_mini&quot;</span>, <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;chat&quot;</span> },
         <span class=key>&quot;output&quot;</span>: <span class=str>&quot;{ result.llm }&quot;</span>
       }

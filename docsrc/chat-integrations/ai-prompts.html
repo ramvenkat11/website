@@ -56,9 +56,9 @@ RUNNING AN AGENT
     in : { "agentName": "...", "inputs": { "request": "the person's question" },
            "stream": false, "convid": "..." }
          Leave convid out to start a conversation. Pass it to continue one.
-    out: { "success": true, "convid": "...", "agentName": "...",
+    out: { "success": true, "convid": "...", "agentName": "...", "agentTitle": "...",
            "resultCode": "...", "askInput": null,
-           "output": { "agentName": "...", "parts": [ ... ] } }
+           "output": { "agentName": "...", "agentTitle": "...", "parts": [ ... ] } }
 
   resultCode is one of:
       success                     finished; show output.parts

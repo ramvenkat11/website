@@ -9,7 +9,7 @@ An agent harness, such as Claude Code, has the same task as Tactet: a user makes
 - **The model reads every description.** Claude Code loads the description of every [skill] into the model's context, and the model decides which skill applies. To keep the list small, Claude Code cuts each description at 1,536 characters.
 - **The model searches by keyword.** When there are too many tools to load into the context, the harness holds the tool definitions back, and the model searches for the tool it needs. Claude's [tool search tool] has two forms: regex, where the model writes a pattern, and BM25, where the model writes a query in natural language. Both match the words in the names, descriptions and arguments of the tools, and a search returns five tools unless the model asks for more. [Claude Code] turns tool search on by default. [GitHub Copilot CLI] and [Kiro] document a similar search over the names and descriptions of tools.
 
-## Why keyword search does not work
+## Where keyword search falls short
 
 Keyword search matches words rather than interpreting meaning, context, or intent. It can miss relevant results that use synonyms, paraphrases, or related concepts, and return irrelevant results when a word has multiple meanings. For conceptual or natural-language queries, it often has lower recall than semantic search.
 

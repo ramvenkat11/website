@@ -66,6 +66,9 @@ _NAMED_TYPES = {
     "CommandBlock": "command block",
     "CommandListModel": "command block",
     "JsonValue": "JSON value",
+    "SafeJsonValue": "JSON value",
+    "AskInputDefinitionModel": "input",
+    "FunctionArgDefinitionModel": "argument",
     "SafeStr": "string",
     "str": "string",
     "int": "integer",
@@ -127,6 +130,8 @@ def render_type(t: Any) -> tuple[str, bool]:
             return f"object of {k} → {v}", False
         return "object", False
     if isinstance(t, typing.TypeAliasType):
+        if t.__name__ in _NAMED_TYPES:
+            return _NAMED_TYPES[t.__name__], False
         return render_type(t.__value__)
     if isinstance(t, type):
         if issubclass(t, enum.Enum):
@@ -486,6 +491,13 @@ def footer(depth) -> str:
 </footer>"""
 
 
+# Pages whose title is also the title of a page in another section.
+_TAB_TITLES = {
+    ("rest-api", "search"): "REST API: search",
+    ("rest-api", "authentication"): "REST API: authentication",
+}
+
+
 def render_page(sslug, pslug, stitle, ptitle, body, prev, nxt, depth, description) -> str:
     body, toc = add_heading_ids(body)
     r = rel(depth) + "../"
@@ -496,7 +508,8 @@ def render_page(sslug, pslug, stitle, ptitle, body, prev, nxt, depth, descriptio
     nav += (f"<a class=prev href='{href(prev[0], prev[1], depth)}'><small>Previous</small>{html.escape(prev[3])}</a>" if prev else "<span></span>")
     nav += (f"<a class=next href='{href(nxt[0], nxt[1], depth)}'><small>Next</small>{html.escape(nxt[3])}</a>" if nxt else "<span></span>")
     nav += "</nav>"
-    title = f"{ptitle} — Tactet docs" if pslug or sslug else "Tactet documentation"
+    tab_title = _TAB_TITLES.get((sslug, pslug), ptitle)
+    title = f"{tab_title} — Tactet docs" if pslug or sslug else "Tactet documentation"
     path = docs_path(sslug, pslug)
     has_demo = DEMO_MARKER in body
     demo_css = f'<link rel="stylesheet" href="{r}demo/demo.css">\n' if has_demo else ""

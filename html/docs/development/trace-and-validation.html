@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Trace and validation — Tactet docs</title>
-<meta name="description" content="Before a draft can be published, it must validate: the cloud service checks the definition, and the agent server runs it against a validation request. Valida…">
+<meta name="description" content="Before a draft can be published, it must validate: the cloud service checks the agent code, and the agent server runs it against a validation request. Valida…">
 <link rel="canonical" href="https://tactet.com/docs/development/trace-and-validation.html">
 <meta property="og:title" content="Trace and validation — Tactet docs">
-<meta property="og:description" content="Before a draft can be published, it must validate: the cloud service checks the definition, and the agent server runs it against a validation request. Valida…">
+<meta property="og:description" content="Before a draft can be published, it must validate: the cloud service checks the agent code, and the agent server runs it against a validation request. Valida…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/development/trace-and-validation.html">
 <meta property="og:image" content="https://tactet.com/images/og17.png">
@@ -66,12 +66,12 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../development/index.html'>Development process</a></div>
     <article class="docs-article">
       <h1>Trace and validation</h1>
-      <p class="lead">Before a draft can be <a href="publishing.html">published</a>, it must validate: the cloud service checks the definition, and the agent server runs it against a validation request. Validation proves that the agent passes the schema and security checks, finds everything it needs in your account, and runs to the end. Publish stays unavailable until it does. Validation happens on the draft page, in the <strong>Validation run</strong> panel below the agent code.</p>
+      <p class="lead">Before a draft can be <a href="publishing.html">published</a>, it must validate: the cloud service checks the agent code, and the agent server runs it against a validation request. Validation proves that the agent passes the schema and security checks, finds everything it needs in your account, and runs to the end. Publish stays unavailable until it does. Validation happens on the draft page, in the <strong>Validation run</strong> panel below the agent code.</p>
 
 <h2 id="what-validation-checks">What validation checks</h2>
 <p>Validation has four stages. Problems from the first three are reported together, and the agent runs only if none of them finds any.</p>
 <ol>
-  <li><strong>Definition and security checks.</strong> The agent code is checked again from scratch, with the account's current settings. Every command and field must be one the agent schema allows. Every Python expression must pass the checks listed under <a href="../agent-definition/python-expressions.html#what-the-cloud-service-refuses">Python expressions</a>, including the account's <a href="../runtime/compile-rules.html">compile rules</a>. The agent may read only the <code>sys</code> variables the account makes available, every profile the agent names must exist, and every secret the agent reads must be declared in the Secrets settings. The prompts are checked with the agent code: a prompt can read <code>result.api</code> only when a command with that key runs before every <code>llm</code> command that uses the prompt, and it cannot read a variable the agent never sets.</li>
+  <li><strong>Agent code and security checks.</strong> The agent code is checked again from scratch, with the account's current settings. Every command and field must be one the agent schema allows. Every Python expression must pass the checks listed under <a href="../agent-definition/python-expressions.html#what-the-cloud-service-refuses">Python expressions</a>, including the account's <a href="../runtime/compile-rules.html">compile rules</a>. The agent may read only the <code>sys</code> variables the account makes available, every profile the agent names must exist, and every secret the agent reads must be declared in the Secrets settings. The prompts are checked with the agent code: a prompt can read <code>result.api</code> only when a command with that key runs before every <code>llm</code> command that uses the prompt, and it cannot read a variable the agent never sets.</li>
   <li><strong>What the agent server can find.</strong> Every name an expression calls must be on the account's <a href="../runtime/allowlist.html">allowlist</a>, and every const item the agent reads must be in the agent's const.</li>
   <li><strong>Groups.</strong> The draft's <a href="../access-control/groups.html#groups-on-an-agent">groups</a> must be groups that every profile it uses is open to, and a draft with no groups is given the groups those profiles have in common.</li>
   <li><strong>A real run.</strong> The agent runs against the draft's validation request, exactly as it would for a user, with tracing on, so that every step is visible.</li>
@@ -118,7 +118,7 @@
 </tbody></table></div>
 
 <h3 id="validation-errors">Validation errors</h3>
-<p>When the checks find problems, they are listed under <strong>Validation errors</strong>, definition errors first. Each one says what is wrong, and where.</p>
+<p>When the checks find problems, they are listed under <strong>Validation errors</strong>, agent code errors first. Each one says what is wrong, and where.</p>
 <ul>
   <li><strong>at <code>main.commands.llm</code></strong>: select the location to jump to that command in the editor, with the whole command selected. A location that no longer exists, because you have edited the agent code since, says so.</li>
   <li><strong>Allowlist item</strong>: the agent calls something that is not on the account's allowlist. Select <strong>Open Allowlist</strong> to add it, or change the expression.</li>
@@ -126,7 +126,7 @@
 </ul>
 
 <h3 id="runtime-errors">Runtime errors</h3>
-<p>If the definition passes the checks but the run fails, the error that ended it is shown as a <strong>Runtime error</strong>: an expression that could not be evaluated, an API call that failed. The output panel shows everything that happened up to that point.</p>
+<p>If the agent code passes the checks but the run fails, the error that ended it is shown as a <strong>Runtime error</strong>: an expression that could not be evaluated, an API call that failed. The output panel shows everything that happened up to that point.</p>
 
 <h2 id="the-validation-output">The validation output</h2>
 <p>Below the errors, the <strong>Validation output</strong> console lists the run step by step. Each line shows how long after the start it happened, what happened, and, when the line belongs to a command, where in the agent the command is. Select that location to jump to the command in the editor.</p>
@@ -137,7 +137,7 @@
 <tr><td>Agent output</td><td>What the agent produced: the output a user would see.</td></tr>
 <tr><td>Progress</td><td>Progress notes sent while the run is underway.</td></tr>
 <tr><td>Agent trace</td><td>The agent author's own notes, written with the <code>trace</code> command.</td></tr>
-<tr><td>Flow</td><td>Command and function boundaries, <code>if</code> and loop conditions, <code>break</code> and <code>continue</code> when they fire, <code>end</code>, and the definition checks.</td></tr>
+<tr><td>Flow</td><td>Command and function boundaries, <code>if</code> and loop conditions, <code>break</code> and <code>continue</code> when they fire, <code>end</code>, and the agent code checks.</td></tr>
 <tr><td>Input</td><td>What each command was called with: the LLM request, the prompt's name, scope and text, API URL and headers, SQL, a function's arguments, and the fields an <code>ask</code> presented.</td></tr>
 <tr><td>Output</td><td>What each command produced: LLM content and token counts, API bodies, database row counts, a function's return value, what a <code>var</code> assigned, and the answers to an <code>ask</code>.</td></tr>
 <tr><td>Tool</td><td>Tool calls the LLM makes, with their arguments and results, and MCP discovery.</td></tr>
@@ -153,7 +153,7 @@
 <h3 id="sensitive-values-are-masked">Sensitive values are masked</h3>
 <p>A trace masks credentials and nothing else. Ordinary values stay visible: counts, statuses, page tokens, IDs and prose. Four kinds of values are masked.</p>
 <ul>
-  <li><strong>The run's own secrets.</strong> Any value the agent read with <code>sys.secret[...]</code> is replaced wherever it appears in the trace. That covers API, LLM, database and MCP calls, function arguments and results, <code>var</code>, <code>return</code>, <code>end</code>, <code>fail</code>, <code>ask</code> answers, <code>parallel</code> results, and the agent's own <code>trace</code> command.</li>
+  <li><strong>The run's own secrets.</strong> Any value the agent read with <code>sys.secret</code> is replaced wherever it appears in the trace. That covers API, LLM, database and MCP calls, function arguments and results, <code>var</code>, <code>return</code>, <code>end</code>, <code>fail</code>, <code>ask</code> answers, <code>parallel</code> results, and the agent's own <code>trace</code> command.</li>
   <li><strong>Values under a credential name.</strong> Examples are <code>password</code>, <code>api_key</code>, <code>client_secret</code>, <code>Authorization</code>, <code>x-api-key</code>, <code>session_id</code>, <code>refresh_token</code>, <code>cookie</code>, <code>signature</code>, and recovery and MFA codes. An ordinary name that only contains one of those words stays visible: <code>token_count</code>, <code>page_token</code>, <code>progressToken</code>, <code>idempotency_key</code>, <code>thoughtSignature</code>, <code>password_last_changed</code>. A value under the bare name <code>key</code> is masked only when the value looks like a credential.</li>
   <li><strong>Recognizable token formats.</strong> Keys and tokens from OpenAI, Anthropic, GitHub, AWS, Stripe, Slack, Google and about 20 other vendors, and Telegram, Slack and Discord webhook URLs.</li>
   <li><strong>Passwords in URLs and connection strings.</strong> The password is masked in place, and the rest is shown. A plain username is not masked.</li>
@@ -168,7 +168,7 @@
 <p>Tactet does not send your agent's output to an LLM. Build with AI receives the draft's agent code, your prompt, the notes of the profiles the draft uses, the names, scopes and docs of the agent's prompts, and the account's allowlist, disallowed operators and available <code>sys</code> variables. Nothing produced by running the agent is included: no output, no trace, no runtime error, and no validation request. An automatic fix would have to break that, so it is not offered. Instead:</p>
 <ul>
   <li><strong>Fix it in the editor.</strong> Validation errors point at the command they are about.</li>
-  <li><strong>Describe the problem to Build with AI yourself</strong>, for example "the <code>for</code> loop contains an <code>ask</code>, which is not allowed". Definition errors describe the definition, not your data, so repeating one in your prompt is safe. Anything you type into the prompt is sent, so keep output and trace lines out of it.</li>
+  <li><strong>Describe the problem to Build with AI yourself</strong>, for example "the <code>for</code> loop contains an <code>ask</code>, which is not allowed". Agent code errors describe the agent code, not your data, so repeating one in your prompt is safe. Anything you type into the prompt is sent, so keep output and trace lines out of it.</li>
   <li><strong>Keep credentials out of the agent code.</strong> The agent code itself is sent to Build with AI. Connection strings, API keys and URLs that carry credentials belong in profiles and secrets, not inline in the agent.</li>
 </ul>
 

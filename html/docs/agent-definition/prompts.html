@@ -75,11 +75,14 @@
 <tr><td>System</td><td><code>You answer questions about orders. Answer in under 100 words.</code></td></tr>
 <tr><td>User</td><td><code>{ sys.request }</code></td></tr>
 <tr><td>Scope</td><td><code>conversation</code></td></tr>
-<tr><td>Doc</td><td>Answers questions about orders, with the getOrder tool.</td></tr>
+<tr><td>Doc</td><td>Answers questions about orders.</td></tr>
 </tbody></table></div>
 
 <p>The agent's <code>llm</code> command names it:</p>
-<figure class=code data-lang=jsonc><pre><code><span class=key>&quot;llm&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>, <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;orders&quot;</span>, <span class=key>&quot;functions&quot;</span>: [<span class=str>&quot;getOrder&quot;</span>], <span class=key>&quot;streamOutput&quot;</span>: <span class=kw>true</span> }</code></pre></figure>
+<figure class=code data-lang=jsonc><pre><code><span class=cm>// Prompt &quot;orders&quot;</span>
+<span class=cm>//   System: You answer questions about orders. Answer in under 100 words.</span>
+<span class=cm>//   User:   { sys.request }</span>
+<span class=key>&quot;llm&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>, <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;orders&quot;</span>, <span class=key>&quot;streamOutput&quot;</span>: <span class=kw>true</span> }</code></pre></figure>
 
 <p>An <a href="../commands/ask.html"><code>ask</code></a> command with an LLM profile can also name a prompt. The command reads values from the prompt's user text, sends its system text and its history, and does not add its call to the history.</p>
 
@@ -116,6 +119,9 @@
 <h3 id="reading-a-command-s-result-in-a-prompt">Reading a command's result in a prompt</h3>
 <p>A prompt's text may read the result of a command by its key, for example <code>result.api</code>. Validation checks the read at every <code>llm</code> command that uses the prompt: a command with that key must come before the <code>llm</code> command in the same function.</p>
 <figure class=code data-lang=jsonc><pre><code><span class=key>&quot;api&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;orders&quot;</span>, <span class=key>&quot;path&quot;</span>: <span class=str>&quot;{ f&#x27;/orders/{sys.request}&#x27; }&quot;</span> },
+<span class=cm>// Prompt &quot;summary&quot;</span>
+<span class=cm>//   System: You write short, friendly summaries of orders for customers.</span>
+<span class=cm>//   User:   { f&#x27;Summarize this order: {result.api}&#x27; }</span>
 <span class=key>&quot;llm&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>, <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;summary&quot;</span> }</code></pre></figure>
 <p>The prompt named <code>summary</code> reads the result in its user text:</p>
 <div class="tablewrap"><table class="fields">

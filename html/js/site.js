@@ -274,7 +274,7 @@ function clearAttribution() {
     bogusEmail: "Disposable email addresses cannot be used to create an account. Please use another email address.",
     freeEmailCurrentlyNotAllowed: "Public email domains are currently not allowed. Please use your work email address.",
     currentlySuspended: "New accounts are paused at the moment due to high volume. Please try again in a few days.",
-    termsNotAccepted: "Please accept the Terms of Service and Privacy Policy to create an account.",
+    termsNotAccepted: "Please accept the Terms of Service, the Software License and the Privacy Policy to create an account.",
       freeAccountExists: "An account already exists for this email address. " +
         "If you lost your license key, please contact us at support@tactet.com."
   };
@@ -341,7 +341,7 @@ function clearAttribution() {
     var email = $("reg-email").value.trim();
     var userName = $("reg-name").value.trim(), accountName = $("reg-account").value.trim();
     if (!email || !userName || !accountName) return say("Please fill in every field.", false);
-    if (!$("reg-terms").checked) return say("Please accept the Terms of Service.", false);
+    if (!$("reg-terms").checked) return say("Please accept the Terms of Service, the Software License and the Privacy Policy.", false);
 
     $("reg-go1").disabled = true;
     loadCaptcha();

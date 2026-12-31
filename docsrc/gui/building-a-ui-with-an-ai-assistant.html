@@ -25,8 +25,8 @@ $ git clone https://github.com/tactet-ai/ui.git
 </tbody></table></div>
 <p>A function has the name of the last part of its path. <code>/api/exec/search</code> is <code>search()</code>, and <code>getSearchUrl()</code> returns the path. A function takes the request model of its endpoint and returns the response model, so the compiler rejects a field the endpoint does not declare.</p>
 <x-code lang="ts" title="Search, then run the agent">
-import { search, execAgent } from "./orval/tactet";
-import type { ExecuteAgentModel } from "./orval/tactet.schemas";
+import { search, execAgent } from "./api/tactet";
+import type { ExecuteAgentModel } from "./api/tactet.schemas";
 
 async function ask(request: string, convid?: string) {
   const found = await search({ request });
@@ -50,7 +50,7 @@ async function ask(request: string, convid?: string) {
 <h2>Generating the client for your own UI</h2>
 <p>There are two ways to get the generated client.</p>
 <ul>
-  <li><strong>Copy it.</strong> Take <code>src/orval/tactet.ts</code> and <code>src/orval/tactet.schemas.ts</code> from the UI repository. The first lines of <code>tactet.ts</code> name the schema version they were generated from. Use this when that version is the version of your agent server.</li>
+  <li><strong>Copy it.</strong> Take <code>src/orval/tactet.ts</code> and <code>src/orval/tactet.schemas.ts</code> from the UI repository and put them in <code>src/api/</code> in your project. The first lines of <code>tactet.ts</code> name the schema version they were generated from. Use this when that version is the version of your agent server.</li>
   <li><strong>Generate it.</strong> Run Orval on the schema of your own agent server. The UI repository holds the generated files but not the Orval configuration, so add the two files below. They write the client to <code>src/api/</code> in your project.</li>
 </ul>
 <x-code lang="bash">
@@ -78,7 +78,7 @@ export default defineConfig({
 </x-code>
 <p>The fetcher is yours to write. Orval calls it with the path and the options of <code>fetch</code>, and expects the parsed response. This one is sufficient to start from:</p>
 <x-code lang="ts" title="src/api/fetcher.ts">
-const BASE = "";
+export const BASE = "";
 
 export async function fetcher<T>(url: string, options: RequestInit = {}): Promise<T> {
   const failed = (message: string) => ({ success: false, error: { message } }) as T;
@@ -116,6 +116,7 @@ export async function fetcher<T>(url: string, options: RequestInit = {}): Promis
 <x-code lang="ts" title="A streamed run">
 import { getExecAgentUrl } from "./api/tactet";
 import type { ContentPartApi, ExecAgentResponseModel, ExecuteAgentModel } from "./api/tactet.schemas";
+import { BASE } from "./api/fetcher";
 
 type Line =
   | { type: "progress"; value: string }
@@ -148,7 +149,7 @@ async function run(body: ExecuteAgentModel, onLine: (line: Line) => void, signal
 }
 </x-code>
 <p><code>Line</code> is the one type you declare by hand. Each line type is also a model in the OpenAPI schema, such as <code>StreamProgressEnvelope</code>, <code>StreamDataEnvelope</code> and <code>StreamAgentEnvelope</code>, and its parts are generated types: a <code>data</code> line carries a <code>ContentPartApi</code>, and the <code>agent</code> line carries an <code>ExecAgentResponseModel</code> with <code>resultCode</code>, <code>convid</code> and <code>askInput</code>. A response that is not a stream, such as status 401 or 422, has an ordinary JSON body with <code>error.message</code>. Aborting the signal closes the connection, which stops the agent. See <a href="../rest-api/streaming.html">Streaming</a> for every line type.</p>
-<p>In the UI repository, this code is in <code>src/shared/ndjsonStream.ts</code> and <code>src/shared/useJsonStream.ts</code>, and the search page that uses it is <code>src/modules/SearchConversationModule.tsx</code>.</p>
+<p>In the UI repository, the code that reads the stream is in <code>src/shared/ndjsonStream.ts</code>.</p>
 
 <h2>Instructions to start from</h2>
 <p>These instructions describe a chat page for end users. Change them to describe the UI you want.</p>

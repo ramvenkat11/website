@@ -22,7 +22,7 @@ Developers build focused agents in the built-in development environment and desc
 
 [figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Focused agents".
 Left arrows: "Build, validate, publish agents" and "Describe what each agent does" (Travel desk: Books flights and hotels for work travel, within company policy … Expenses: Files an expense report and sends it to the manager for approval … Each ends with an ellipsis to show that it is the start of a description; a real one must be at least 100 characters.)
-Right arrows: "Book my trip for Tuesday's meeting in New York" (Travel desk: UA1191 and one hotel night come to $1,240. Book it? Two choices under the question, Book (chosen) and Hold. Travel desk: Booked.) and "Now get me reimbursed." (Expenses: Filed $1,240 for the New York trip. Sent to your manager.) The amount and the city are highlighted in the answers.]
+Right arrows: "Book my trip to Tuesday's meeting in New York" (Travel desk: UA1191 and one hotel night come to $1,240. Book it? Two choices under the question, Book (chosen) and Hold. Travel desk: Booked.) and "Now get me reimbursed." (Expenses: Filed $1,240 for the New York trip. Sent to your manager.) The amount and the city are highlighted in the answers.]
 
 ## Create agents with AI-assisted development
 
@@ -39,8 +39,8 @@ Search matches a request to a single agent, or to none, in under a second. An LL
 [link: the first word, "Search", to search.html]
 
 [figure, about 760px wide: two cards side by side, stacked on phones.
-Left card: the request "Why did I get less money in March?", a blue arrow labeled "Search", a stack of four agents (Benefits, Pay stubs, Expenses, Payroll setup) in which "Pay stubs" is lit with a check and the others are dimmed, then "95.7%" (precision) and a small line "GPT 6.2 Sol 76.5% · Gemini 4 Hydrogen 68.6%".
-Right card: the request "Order lunch for Friday's offsite", the same arrow, a stack (Travel desk, No matching agent, Expenses, Meeting rooms) in which "No matching agent" has a dashed border and the others are dimmed, then "94.2%" (precision) and a small line "GPT 6.2 Sol 99.2%  Gemini 4 Hydrogen 93.1%".
+Left card: the request "Why did I get less money in March?", a blue arrow labeled "Search", a stack of four agents (Benefits, Pay stubs, Expenses, Payroll setup) in which "Pay stubs" is lit with a check and the others are dimmed, then "95.9%" (precision) and a small line "GPT 6.2 Sol 76.5% · Gemini 4 Hydrogen 70.6%".
+Right card: the request "Order lunch for Friday's offsite", the same arrow, a stack (Travel desk, No matching agent, Expenses, Meeting rooms) in which "No matching agent" has a dashed border and the others are dimmed, then "94.0%" (precision) and a small line "GPT 6.2 Sol 99.2%  Gemini 4 Hydrogen 93.6%".
 Under the cards: "< 1 second" (for each search), then "11,000 requests across 11 catalogs, as judged by Claude Fable 5.2".
 Last line: "See Search tests" (link to docs/search/search-quality.html).]
 
@@ -54,7 +54,7 @@ You download and run the Tactet agent server in your organization. It includes a
 
 ### Security & privacy
 
-Secrets live in your vault. Requests, conversations and memories are encrypted by default. End‑to‑end encryption is optional. See Data privacy.
+Secrets live in your vault. Conversations are encrypted by default. End‑to‑end encryption is optional. See Data privacy.
 
 ### Access control
 
@@ -62,7 +62,7 @@ Built-in authentication and single sign-on. Service accounts for bots and script
 
 ### Change control
 
-Agents are versioned. An audit log records every change. Agent servers stay in sync. Profiles and prompts live outside the agent code.
+Agents are versioned. An audit log records changes. Agent servers stay in sync. Profiles and prompts live outside the agent code.
 
 ### Model neutrality
 

@@ -96,7 +96,7 @@
   <li>a rotation of the <a href="../security/license-rotation.html">license key</a> or of the Tactet-managed <a href="../security/encryption.html">encryption key</a>;</li>
   <li>a secret held in an environment variable.</li>
 </ul>
-<p>A changed compile rule applies to an agent when it is next validated or published, and does not touch an agent that is already published.</p>
+<p>A changed compile rule applies to an agent when it is next validated, and does not touch an agent that is already published.</p>
 
 <h2 id="running-agents-are-not-disturbed">Running agents are not disturbed</h2>
 <p>An agent keeps the runtime it started with for its whole run. When a runtime is replaced, the connection pools and database engines of the old one stay open until the last agent using them finishes, and are closed then. A configuration change never breaks an agent in the middle of a call.</p>

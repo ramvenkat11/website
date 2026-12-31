@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<title>Authentication — Tactet docs</title>
+<title>REST API: authentication — Tactet docs</title>
 <meta name="description" content="A browser signs in with login and receives a session cookie. A program sends a service account&#x27;s key as a bearer token. Every call that acts for a user carri…">
 <link rel="canonical" href="https://tactet.com/docs/rest-api/authentication.html">
-<meta property="og:title" content="Authentication — Tactet docs">
+<meta property="og:title" content="REST API: authentication — Tactet docs">
 <meta property="og:description" content="A browser signs in with login and receives a session cookie. A program sends a service account&#x27;s key as a bearer token. Every call that acts for a user carri…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/rest-api/authentication.html">
@@ -75,7 +75,7 @@
 <p>A program authenticates with a service account's key, sent in the <code>Authorization</code> header of every call. The key alone authenticates each call; there is no sign-in and the key does not expire. It stops working when an administrator rotates it or deletes the service account. See <a href="../access-control/service-accounts.html">Service accounts</a>.</p>
 <figure class=code data-lang=bash><pre><code><span class=ps1>$ </span>curl -s -X POST http://127.0.0.1:9020/api/user/getUserProfile \
     -H <span class=str>&quot;Authorization: Bearer $TACTET_SERVICE_KEY&quot;</span> -H <span class=str>&quot;Content-Type: application/json&quot;</span> -d <span class=str>&#x27;{}&#x27;</span></code></pre></figure>
-<p>Calls are recorded against the service account, with its role, in the User usage report. A user's <a href="../chat-integrations/integration-tokens.html">integration token</a> is sent the same way, and acts as that user with the user role and the user's <a href="../access-control/groups.html">groups</a>.</p>
+<p>Calls are recorded against the service account, with its role, in the User usage report. A user's <a href="../chat-integrations/integration-tokens.html">integration token</a> is sent the same way, and acts as that user with the user role and the user's <a href="../access-control/groups.html">groups</a>. An integration token cannot change a password, sign out, or create, list, revoke or approve integration tokens; those calls need a signed-in user.</p>
 
 <h2 id="setting-or-resetting-a-password">Setting or resetting a password</h2>
 <p><code>emailCode</code> sends a one-time code to the user's email address, and <code>createPasswordWithEmailCode</code> sets a new password with that code. A new user sets a first password the same way; the UI's <strong>New user / Forgot password</strong> link is these two calls. A reset signs out every session of the user and revokes the user's integration tokens. The password rules come from <code>getPasswordHelp</code>, so a client can show them before the user types.</p>

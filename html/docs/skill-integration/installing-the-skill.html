@@ -80,7 +80,13 @@
 <p>Each user creates a token from their profile in the UI, as described in <a href="../chat-integrations/connecting-a-person.html">Connecting a user</a>. The token is never stored in the skill's files. Revoke a token when it is no longer needed, and revoke any token that has been pasted into a chat.</p>
 
 <h2 id="installing">Installing</h2>
-<p>Copy the <code>skills/tactet</code> folder of the repository into the harness's skills directory. For Claude Code:</p>
+<p>There are three ways to install the skill.</p>
+<p>In Claude Code, as a plugin:</p>
+<figure class=code data-lang=text><pre><code>/plugin marketplace add tactet-ai/tactet-skill
+/plugin install tactet@tactet</code></pre></figure>
+<p>In any other harness:</p>
+<figure class=code data-lang=text><pre><code>npx skills add https://github.com/tactet-ai/tactet-skill --skill tactet</code></pre></figure>
+<p>Or copy the <code>skills/tactet</code> folder of the repository into the harness's skills directory. For Claude Code:</p>
 <figure class=code data-lang=text><pre><code>cp -R skills/tactet ~/.claude/skills/</code></pre></figure>
 <p>Then give the script the agent server's address and the token, either as environment variables:</p>
 <figure class=code data-lang=text><pre><code>export TACTET_SERVER=https://tactet.example.com
@@ -92,8 +98,9 @@ echo -n &lt;the integration token&gt; &gt; ~/.tactet/token
 chmod 600 ~/.tactet/token</code></pre></figure>
 
 <h2 id="testing-the-skill">Testing the skill</h2>
-<figure class=code data-lang=text><pre><code>python3 skills/tactet/scripts/tactet.py search &#x27;{&quot;request&quot;: &quot;where is order 4182&quot;}&#x27;
-python3 skills/tactet/scripts/tactet.py execAgent &#x27;{&quot;agentName&quot;: &quot;order_status&quot;, &quot;inputs&quot;: {&quot;request&quot;: &quot;where is order 4182&quot;}}&#x27;</code></pre></figure>
+<p>Run the script from where the skill was installed. After the copy step for Claude Code, the script is at <code>~/.claude/skills/tactet/scripts/tactet.py</code>:</p>
+<figure class=code data-lang=text><pre><code>python3 ~/.claude/skills/tactet/scripts/tactet.py search &#x27;{&quot;request&quot;: &quot;where is order 4182&quot;}&#x27;
+python3 ~/.claude/skills/tactet/scripts/tactet.py execAgent &#x27;{&quot;agentName&quot;: &quot;order_status&quot;, &quot;inputs&quot;: {&quot;request&quot;: &quot;where is order 4182&quot;}}&#x27;</code></pre></figure>
 <p>Each call prints one JSON object. A failed call prints a message and exits with a non-zero status, so the harness sees what went wrong: a refused token, a server it cannot reach, or a call the token may not make.</p>
 
 <h2 id="supported-harnesses">Supported harnesses</h2>

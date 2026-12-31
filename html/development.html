@@ -191,7 +191,7 @@
       </figure>
       <div class="fw-text">
         <p>A command is a key, and its value contains the command&rsquo;s fields: an object for most commands, and a single value for simple ones such as <code>progress</code> and <code>trace</code>. To use a command a second time in the same function, add a label after an underscore: <code>api</code>, then <code>api_2</code>. The <a href="docs/agent-definition/syntax.html">syntax</a> and <a href="docs/agent-definition/structure.html">structure</a> pages explain all the rules.</p>
-        <p>Many commands are platform features: <a href="docs/commands/ask.html"><code>ask</code></a> saves the agent&rsquo;s state and resumes after the user answers, <a href="docs/commands/memory.html"><code>memory</code></a> indexes long&#8209;term memories in a vector database and searches them, and <a href="docs/commands/llm.html"><code>llm</code></a> encapsulates the interaction with LLM vendors.</p>
+        <p>Many commands are platform features: <a href="docs/commands/ask.html"><code>ask</code></a> saves the agent&rsquo;s state and resumes after the user answers, <a href="docs/commands/memory.html"><code>memory</code></a> indexes long&#8209;term memories and searches them, and <a href="docs/commands/llm.html"><code>llm</code></a> encapsulates the interaction with LLM vendors.</p>
         <p>Every run starts in <code>main</code>. Another function runs when a function calls it with <code>func</code> or <code>parallel</code>, or when an LLM calls it as a tool.</p>
       </div>
     </div>
@@ -213,7 +213,7 @@
       <span class="al" data-n="1"><span class=key>&quot;args&quot;</span>: { <span class=key>&quot;orderId&quot;</span>: { <span class=key>&quot;type&quot;</span>: <span class=str>&quot;str&quot;</span> } },</span>
 <span class="al-note" style="margin-left:6ch"><span class="an">1</span>A function with a description and typed arguments can be given to an LLM as a tool. The LLM reads both, decides when it needs the function, and supplies the arguments.</span>      <span class=key>&quot;commands&quot;</span>: {
         <span class="al" data-n="2"><span class=key>&quot;progress&quot;</span>: <span class=str>&quot;Looking up the order&quot;</span>,</span>
-<span class="al-note" style="margin-left:8ch"><span class="an">2</span>Each of these two commands is a single line. The <code>progress</code> command shows the user a short message while the agent works. The <code>log</code> command writes a line to the agent server&rsquo;s log, which stays in the organization&rsquo;s environment.</span>        <span class=key>&quot;log&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;Order {orderId} requested by {sys.userEmail}&#x27; }</span>&quot;</span>,
+<span class="al-note" style="margin-left:8ch"><span class="an">2</span>Each of these two commands is a single line. The <code>progress</code> command shows the user a short message while the agent works. The <code>log</code> command writes a line to the agent server&rsquo;s log, which stays in the organization&rsquo;s environment.</span>        <span class=key>&quot;log&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;Order {orderId} for the request: {sys.request}&#x27; }</span>&quot;</span>,
         <span class="al" data-n="3"><span class=key>&quot;api&quot;</span>: {</span>
 <span class="al-note" style="margin-left:8ch"><span class="an">3</span>The <code>api</code> command calls the API named by the profile. The host, credentials and headers come from the profile. Only the path comes from the agent. The parsed response is stored as <code>result.api</code>.</span>          <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;orders&quot;</span>,
           <span class=key>&quot;path&quot;</span>: <span class=str>&quot;<span class=ex>{ f&#x27;/orders/{orderId}&#x27; }</span>&quot;</span>
@@ -293,12 +293,12 @@
     <div class="container">
       <div class="section-head">
         <h2>Systems and prompts are defined outside the agent code</h2>
-        <p>An agent names the systems it calls and the prompts it sends. The connection details are in platform-wide <a href="docs/profiles/overview.html">profiles</a>, and the text of each <a href="docs/agent-definition/prompts.html">prompt</a> is kept with the agent, outside its code. In Tactet, a prompt also keeps the message history of its exchange with the LLM. This agent lists a user&rsquo;s open IT tickets and has an LLM say where each one stands.</p>
+        <p>An agent names the systems it calls and the prompts it sends. The connection details are in platform-wide <a href="docs/profiles/overview.html">profiles</a>, and the text of each <a href="docs/agent-definition/prompts.html">prompt</a> is kept with the agent, outside its code. In Tactet, a prompt also keeps the message history of its exchange with the LLM. This agent finds the open IT tickets that match a request and has an LLM say where each one stands.</p>
       </div>
       <div class="pl-wrap">
-        <figure class="pl-fig" aria-label="A complete agent beside the three things it names. The file my_tickets.jsonc has one function, main, with three commands: an api command that lists the user&rsquo;s open tickets through the helpdesk profile, an llm command that names the openai_mini profile and the ticket_status prompt, and an output command that returns the LLM&rsquo;s answer. Three cards show what the names stand for: the helpdesk API profile with its URL, its key read from the secret vault and its connection pool; the openai_mini LLM profile with its vendor, model, key and prices; and the ticket_status prompt with its system text, its user text, which is a Python expression that reads the result of the api command, and its scope.">
+        <figure class="pl-fig" aria-label="A complete agent beside the three things it names. The file open_tickets.jsonc has one function, main, with three commands: an api command that searches the open tickets for the request through the helpdesk profile, an llm command that names the openai_mini profile and the ticket_status prompt, and an output command that returns the LLM&rsquo;s answer. Three cards show what the names stand for: the helpdesk API profile with its URL, its key read from the secret vault and its connection pool; the openai_mini LLM profile with its vendor, model, key and prices; and the ticket_status prompt with its system text, its user text, which is a Python expression that reads the result of the api command, and its scope.">
           <div class="codecard pl-code">
-            <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">my_tickets.jsonc</span><a class="pl-lang" href="docs/agent-definition/syntax.html">JSONC with Python expressions</a></div>
+            <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">open_tickets.jsonc</span><a class="pl-lang" href="docs/agent-definition/syntax.html">JSONC with Python expressions</a></div>
             <pre><code>{
   <span class=key>"functions"</span>: {
     <span class=key>"main"</span>: {
@@ -307,7 +307,7 @@
           <span class=key>"profile"</span>: <span class="str pl-ref" data-ref="helpdesk">"helpdesk"</span>,
           <span class=key>"path"</span>: <span class=str>"/tickets"</span>,
           <span class=key>"queryParams"</span>: {
-            <span class=key>"user"</span>: <span class=str>"<span class=ex>{ sys.userEmail }</span>"</span>,
+            <span class=key>"search"</span>: <span class=str>"<span class=ex>{ sys.request }</span>"</span>,
             <span class=key>"status"</span>: <span class=str>"open"</span>
           }
         },
@@ -327,7 +327,7 @@
               <span class="pl-name">helpdesk</span>
               <span class="pl-row"><span>URL</span><span><code>https://helpdesk.example.com/api</code></span></span>
               <span class="pl-row"><span>Header</span><span>Authorization: <code>{ f"Bearer {sys.secret.HELPDESK_KEY}" }</code></span></span>
-              <span class="pl-row"><span>Pool</span><span>8 connections, 10&nbsp;s timeout</span></span>
+              <span class="pl-row"><span>Pool</span><span>default</span></span>
               <span class="pl-foot">One profile for every agent that calls the help desk.</span>
             </div>
             <div class="pl-card" data-ref="openai_mini">

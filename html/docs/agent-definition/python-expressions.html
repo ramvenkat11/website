@@ -86,6 +86,11 @@
 <p>The result can be of any Python type: a number, a list, a dict, an object. A field that may hold either plain text or an expression is called a <em>dynamic string</em> in the command reference.</p>
 
 <figure class=code data-lang=jsonc><div class=bar><span>Dynamic strings in a var command</span></div><pre><code><span class=key>&quot;var&quot;</span>: {
+  <span class=key>&quot;city&quot;</span>: <span class=str>&quot;Oslo&quot;</span>,
+  <span class=key>&quot;temperature&quot;</span>: <span class=num>12</span>,
+  <span class=key>&quot;numbers&quot;</span>: [<span class=num>1</span>, <span class=num>2</span>, <span class=num>3</span>],
+  <span class=key>&quot;user_id&quot;</span>: <span class=str>&quot;u_1042&quot;</span>,
+  <span class=key>&quot;url&quot;</span>: <span class=str>&quot;https://example.com/feed&quot;</span>,
   <span class=key>&quot;greeting&quot;</span>: <span class=str>&quot;Hello, world!&quot;</span>,                  <span class=cm>// plain text</span>
   <span class=key>&quot;now&quot;</span>: <span class=str>&quot;{ datetime.now().isoformat() }&quot;</span>,      <span class=cm>// datetime must be on the allowlist</span>
   <span class=key>&quot;weather&quot;</span>: <span class=str>&quot;{ f&#x27;{city}: {temperature}&#x27; }&quot;</span>,    <span class=cm>// f-strings are common</span>
@@ -98,7 +103,7 @@
 
 <h2 id="where-expressions-can-be-used">Where expressions can be used</h2>
 <p>Most command fields take an expression. The fields of <a href="../commands/var.html">var</a>, <a href="../commands/if.html">if</a>, <a href="../commands/output.html">output</a> and <a href="../commands/api.html">api</a> are typical. The system and user text of a <a href="prompts.html">prompt</a> are expressions too.</p>
-<p>Some fields of the profiles in the configuration also take expressions: the URL and headers of an API profile, the connection string of a database profile. Profiles are shared by every agent in the account, so a secret usually appears there, for example <code>"{ f'Bearer {sys.secret[\"OPENAI_API_KEY\"]}' }"</code>.</p>
+<p>Some fields of the profiles in the configuration also take expressions: the URL and headers of an API profile, the connection string of a database profile. Profiles are shared by every agent in the account, so a secret usually appears there, for example <code>"{ f'Bearer {sys.secret.OPENAI_API_KEY}' }"</code>.</p>
 
 <h2 id="two-stages">Two stages</h2>
 <p>An expression is checked when the agent is validated, by the cloud service and then by the agent server, and evaluated each time its command runs, in a validation run as in any other.</p>

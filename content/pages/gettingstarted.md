@@ -9,7 +9,7 @@ Your license key appears here when you create your account.
 
 [form: Email, Name, Account name]
 
-I accept the Terms of Service and the Privacy Policy
+I accept the Terms of Service, the Software License and the Privacy Policy
 
 Create account
 

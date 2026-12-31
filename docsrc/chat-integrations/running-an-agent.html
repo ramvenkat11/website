@@ -30,7 +30,7 @@
 <p>Slack needs one extra step. A form there opens only in response to a click, and the ask arrives while the bot is handling a message event. Post a message with an Answer button, and open the form when that button is pressed.</p>
 
 <h2>Slow answers</h2>
-<p>Every chat application expects the bot to acknowledge an event quickly. Slack allows about three seconds; Microsoft Teams allows longer. Whatever the figure, an agent that calls a model usually answers in about five seconds and sometimes takes a minute or more, so no window covers it.</p>
+<p>Every chat application expects the bot to acknowledge an event quickly. Slack allows about three seconds; Microsoft Teams allows longer. An agent can take longer than either allows.</p>
 <p>The pattern is the same on both. Acknowledge the event at once. Post a short message saying the answer is coming. Post or edit the real answer when it arrives.</p>
 <p>Each application has its own way to send that later message. In Slack, post a message and edit it with <code>chat.update</code>. In Teams, keep the conversation reference and send a proactive message, or update the activity. Both also have a typing or progress indicator to use while the user waits.</p>
 <p>When a conversation turns out to have expired, the bot starts a new one and runs the request again. Reuse the message already posted rather than posting another. Otherwise the user sees two messages saying an answer is coming, for one request.</p>

@@ -21,6 +21,11 @@
 
 <x-code lang="jsonc" title="Dynamic strings in a var command">
 "var": {
+  "city": "Oslo",
+  "temperature": 12,
+  "numbers": [1, 2, 3],
+  "user_id": "u_1042",
+  "url": "https://example.com/feed",
   "greeting": "Hello, world!",                  // plain text
   "now": "{ datetime.now().isoformat() }",      // datetime must be on the allowlist
   "weather": "{ f'{city}: {temperature}' }",    // f-strings are common
@@ -34,7 +39,7 @@
 
 <h2>Where expressions can be used</h2>
 <p>Most command fields take an expression. The fields of <a href="../commands/var.html">var</a>, <a href="../commands/if.html">if</a>, <a href="../commands/output.html">output</a> and <a href="../commands/api.html">api</a> are typical. The system and user text of a <a href="prompts.html">prompt</a> are expressions too.</p>
-<p>Some fields of the profiles in the configuration also take expressions: the URL and headers of an API profile, the connection string of a database profile. Profiles are shared by every agent in the account, so a secret usually appears there, for example <code>"{ f'Bearer {sys.secret[\"OPENAI_API_KEY\"]}' }"</code>.</p>
+<p>Some fields of the profiles in the configuration also take expressions: the URL and headers of an API profile, the connection string of a database profile. Profiles are shared by every agent in the account, so a secret usually appears there, for example <code>"{ f'Bearer {sys.secret.OPENAI_API_KEY}' }"</code>.</p>
 
 <h2>Two stages</h2>
 <p>An expression is checked when the agent is validated, by the cloud service and then by the agent server, and evaluated each time its command runs, in a validation run as in any other.</p>

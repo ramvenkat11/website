@@ -70,9 +70,12 @@
 
 <h2 id="the-key">The key</h2>
 <p>Each vendor profile reads its key from the agent server's environment. Set the key for the vendor you use before starting the agent server:</p>
-<figure class=code data-lang=bash><pre><code><span class=ps1>$ </span>export OPENAI_API_KEY=...        <span class=cm># OpenAI</span>
+<figure class=code data-lang=bash><div class=bar><span>macOS / Linux</span></div><pre><code><span class=ps1>$ </span>export OPENAI_API_KEY=...        <span class=cm># OpenAI</span>
 <span class=ps1>$ </span>export ANTHROPIC_API_KEY=...     <span class=cm># Anthropic</span>
 <span class=ps1>$ </span>export GEMINI_API_KEY=...        <span class=cm># Gemini</span></code></pre></figure>
+<figure class=code data-lang=bash><div class=bar><span>Windows PowerShell</span></div><pre><code>PS&gt; $env:OPENAI_API_KEY=<span class=str>&quot;...&quot;</span>        <span class=cm># OpenAI</span>
+PS&gt; $env:ANTHROPIC_API_KEY=<span class=str>&quot;...&quot;</span>     <span class=cm># Anthropic</span>
+PS&gt; $env:GEMINI_API_KEY=<span class=str>&quot;...&quot;</span>        <span class=cm># Gemini</span></code></pre></figure>
 <p>Where a key is read from is configurable; see <a href="../security/secret-vault.html">Secret vault</a>. The profiles for models you host do not need a key.</p>
 
 <h2 id="the-seeded-profiles">The seeded profiles</h2>
@@ -89,7 +92,7 @@
 <tr><td><code>vllm_local</code></td><td>vLLM on the agent server's machine</td><td>Text, Qwen 2.5 7B</td></tr>
 <tr><td><code>sglang_local</code></td><td>SGLang on the agent server's machine</td><td>Text, Qwen 2.5 7B</td></tr>
 </tbody></table></div>
-<p>The prices on a vendor profile are the list prices when the account was created. Edit them to match your contract, so that the <a href="../reports/cost.html">LLM cost report</a> is accurate. The profiles for models you host are priced at zero.</p>
+<p>A vendor profile comes with list prices, and vendors change their prices. Edit the prices to match what you pay, so that the <a href="../reports/cost.html">LLM cost report</a> is accurate. The profiles for models you host are priced at zero.</p>
 
 <h2 id="a-profile-for-another-model">A profile for another model</h2>
 <p>A profile is one model at one vendor, so a second model needs a second profile. Create one under <strong>Profiles &gt; LLM</strong> in the UI and set:</p>

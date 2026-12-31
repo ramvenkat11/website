@@ -14,7 +14,17 @@ tactet/
 <p>Each user creates a token from their profile in the UI, as described in <a href="../chat-integrations/connecting-a-person.html">Connecting a user</a>. The token is never stored in the skill's files. Revoke a token when it is no longer needed, and revoke any token that has been pasted into a chat.</p>
 
 <h2>Installing</h2>
-<p>Copy the <code>skills/tactet</code> folder of the repository into the harness's skills directory. For Claude Code:</p>
+<p>There are three ways to install the skill.</p>
+<p>In Claude Code, as a plugin:</p>
+<x-code lang="text">
+/plugin marketplace add tactet-ai/tactet-skill
+/plugin install tactet@tactet
+</x-code>
+<p>In any other harness:</p>
+<x-code lang="text">
+npx skills add https://github.com/tactet-ai/tactet-skill --skill tactet
+</x-code>
+<p>Or copy the <code>skills/tactet</code> folder of the repository into the harness's skills directory. For Claude Code:</p>
 <x-code lang="text">
 cp -R skills/tactet ~/.claude/skills/
 </x-code>
@@ -32,9 +42,10 @@ chmod 600 ~/.tactet/token
 </x-code>
 
 <h2>Testing the skill</h2>
+<p>Run the script from where the skill was installed. After the copy step for Claude Code, the script is at <code>~/.claude/skills/tactet/scripts/tactet.py</code>:</p>
 <x-code lang="text">
-python3 skills/tactet/scripts/tactet.py search '{"request": "where is order 4182"}'
-python3 skills/tactet/scripts/tactet.py execAgent '{"agentName": "order_status", "inputs": {"request": "where is order 4182"}}'
+python3 ~/.claude/skills/tactet/scripts/tactet.py search '{"request": "where is order 4182"}'
+python3 ~/.claude/skills/tactet/scripts/tactet.py execAgent '{"agentName": "order_status", "inputs": {"request": "where is order 4182"}}'
 </x-code>
 <p>Each call prints one JSON object. A failed call prints a message and exits with a non-zero status, so the harness sees what went wrong: a refused token, a server it cannot reach, or a call the token may not make.</p>
 

@@ -768,7 +768,7 @@ def _expression_bounds():
 # ---- UI mock-ups --------------------------------------------------------------
 RAIL = ["#AGENTS", "Drafts", "Published", "Search", "#PROFILES", "LLM", "Prompt", "API", "Database", "MCP",
         "#GUARDRAILS", "Compile rules", "Allowlist", "Runtime"]
-RAIL2 = ["#OPERATIONS", "Agent servers", "Connection pools", "Secrets & encryption", "#REPORTS", "Performance", "Cost", "Errors", "Usage",
+RAIL2 = ["#OPERATIONS", "Agent servers", "Connection pools", "Secrets", "Encryption", "#REPORTS", "Performance", "Cost", "Errors", "Usage",
          "#ADMIN", "Users", "Service accounts", "Authentication", "License", "#BILLING", "Account", "Invoices"]
 
 

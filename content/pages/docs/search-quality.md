@@ -4,8 +4,8 @@ This page describes how we tested search and what we found. We built eleven cata
 
 ## Summary
 
-- **All answers.** Of the 11,000 answers that search gave, 5.2% were unacceptable. For GPT 6.2 Sol it was 16.7%, and for Gemini 4 Hydrogen it was 24.8%.
-- **Agents returned.** When search returned an agent, 95.7% of those agents were right or acceptable. For GPT 6.2 Sol it was 76.5%, and for Gemini 4 Hydrogen it was 68.6%.
+- **All answers.** Of the 11,000 answers that search gave, 5.2% were unacceptable. For GPT 6.2 Sol it was 16.8%, and for Gemini 4 Hydrogen it was 22.8%.
+- **Agents returned.** When search returned an agent, 95.9% of those agents were right or acceptable. For GPT 6.2 Sol it was 76.5%, and for Gemini 4 Hydrogen it was 70.6%.
 - **Speed.** A typical search takes about 0.35 seconds with up to 1,000 agents, and about 0.5 seconds with 10,000.
 - **Test data.** Every catalog, request, answer and judge's mark is in searchtests.zip, and you can reproduce all the numbers on this page.
 
@@ -47,9 +47,9 @@ Each model received the whole catalog and all 1,000 requests for that catalog in
 
 ### The judging
 
-For 5,404 of the 11,000 requests, all three systems gave the same answer: the same agent for 3,510 requests, and None for 1,894. These requests were not judged, because there is nothing to compare. The answer counts as right for all three systems.
+For 5,592 of the 11,000 requests, all three systems gave the same answer: the same agent for 3,555 requests, and None for 2,037. These requests were not judged, because there is nothing to compare. The answer counts as right for all three systems.
 
-Every other request was judged. That was 5,596 requests, with 11,848 different answers between them.
+Every other request was judged. That was 5,408 requests, with 11,458 different answers between them.
 
 - The judges were separate sessions of Anthropic's Claude Fable 5.2.
 - For each request, a judge read the request and the title and description of each agent that was given as an answer.
@@ -88,29 +88,29 @@ In every table, **right** counts the answers that all three systems gave togethe
 
 | System | Answers | Right | Acceptable | Unacceptable |
 |---|---|---|---|---|
-| Search | 11,000 | 86.8% | 8.1% | **5.2%** |
-| GPT 6.2 Sol | 11,000 | 73.6% | 9.7% | **16.7%** |
-| Gemini 4 Hydrogen | 11,000 | 65.1% | 10.1% | **24.8%** |
+| Search | 11,000 | 86.6% | 8.2% | **5.2%** |
+| GPT 6.2 Sol | 11,000 | 73.9% | 9.3% | **16.8%** |
+| Gemini 4 Hydrogen | 11,000 | 67.3% | 9.9% | **22.8%** |
 
 ### When the answer was an agent
 
 | System | Agents returned | Right | Acceptable | Unacceptable |
 |---|---|---|---|---|
-| Search | 4,613 | 92.3% | 3.4% | **4.3%** |
-| GPT 6.2 Sol | 7,708 | 64.3% | 12.2% | **23.5%** |
-| Gemini 4 Hydrogen | 8,001 | 57.3% | 11.2% | **31.4%** |
+| Search | 4,623 | 93.0% | 2.9% | **4.1%** |
+| GPT 6.2 Sol | 7,758 | 64.8% | 11.7% | **23.5%** |
+| Gemini 4 Hydrogen | 7,842 | 59.6% | 11.0% | **29.4%** |
 
-The models returned an agent more often than search did: GPT 6.2 Sol for 70.1% of the requests and Gemini 4 Hydrogen for 72.7%, against 41.9% for search.
+The models returned an agent more often than search did: GPT 6.2 Sol for 70.5% of the requests and Gemini 4 Hydrogen for 71.3%, against 42.0% for search.
 
 ### When the answer was None
 
 | System | None answers | Right | Acceptable | Unacceptable |
 |---|---|---|---|---|
-| Search | 6,387 | 82.8% | 11.4% | **5.8%** |
-| GPT 6.2 Sol | 3,292 | 95.4% | 3.9% | **0.8%** |
-| Gemini 4 Hydrogen | 2,999 | 86.0% | 7.1% | **6.9%** |
+| Search | 6,377 | 82.0% | 12.0% | **6.0%** |
+| GPT 6.2 Sol | 3,242 | 95.6% | 3.6% | **0.8%** |
+| Gemini 4 Hydrogen | 3,158 | 86.5% | 7.1% | **6.4%** |
 
-When search answered None, 94.2% of those answers were right or acceptable. For GPT 6.2 Sol it was 99.2%, and for Gemini 4 Hydrogen it was 93.1%.
+When search answered None, 94.0% of those answers were right or acceptable. For GPT 6.2 Sol it was 99.2%, and for Gemini 4 Hydrogen it was 93.6%.
 
 An unacceptable None means that the judge found another system's agent right or acceptable for that request.
 
@@ -126,36 +126,36 @@ For each catalog, the table gives the share of unacceptable answers in three way
 | Clinic | 50 | 1,000 | 44.1% | Agents | 0.5% | 13.2% | 18.1% |
 |  |  |  |  | None answers | 24.0% | 0.9% | 0.0% |
 |  |  |  |  | All answers | 13.6% | 10.5% | 16.1% |
-| Large corporation | 100 | 1,000 | 27.7% | Agents | 0.0% | 37.8% | 43.8% |
-|  |  |  |  | None answers | 0.3% | 0.0% | 0.0% |
-|  |  |  |  | All answers | 0.2% | 29.0% | 37.7% |
-| Supply chain | 100 | 1,000 | 21.8% | Agents | 2.3% | 45.4% | 64.2% |
-|  |  |  |  | None answers | 1.2% | 0.6% | 0.0% |
-|  |  |  |  | All answers | 1.4% | 24.6% | 52.8% |
-| Software company | 100 | 1,000 | 26.8% | Agents | 3.4% | 19.5% | 33.2% |
-|  |  |  |  | None answers | 0.5% | 0.0% | 0.0% |
-|  |  |  |  | All answers | 1.3% | 10.0% | 18.3% |
+| Large corporation | 100 | 1,000 | 30.2% | Agents | 0.3% | 21.5% | 23.0% |
+|  |  |  |  | None answers | 0.6% | 0.5% | 0.4% |
+|  |  |  |  | All answers | 0.5% | 17.1% | 17.2% |
 | Retailer 100 | 100 | 1,000 | 39.8% | Agents | 12.3% | 27.3% | 31.2% |
 |  |  |  |  | None answers | 0.8% | 0.2% | 0.6% |
 |  |  |  |  | All answers | 5.4% | 13.9% | 16.3% |
 | Hospital group | 100 | 1,000 | 46.0% | Agents | 10.2% | 33.5% | 30.4% |
 |  |  |  |  | None answers | 0.6% | 0.0% | 0.5% |
 |  |  |  |  | All answers | 5.0% | 22.6% | 19.5% |
+| Software company | 100 | 1,000 | 26.8% | Agents | 3.4% | 19.5% | 33.2% |
+|  |  |  |  | None answers | 0.5% | 0.0% | 0.0% |
+|  |  |  |  | All answers | 1.3% | 10.0% | 18.3% |
+| Supply chain | 100 | 1,000 | 21.0% | Agents | 1.4% | 53.2% | 56.4% |
+|  |  |  |  | None answers | 1.6% | 0.6% | 0.0% |
+|  |  |  |  | All answers | 1.6% | 28.3% | 32.8% |
 | State human services | 100 | 1,000 | 51.6% | Agents | 3.7% | 17.6% | 34.1% |
 |  |  |  |  | None answers | 10.3% | 0.4% | 1.9% |
 |  |  |  |  | All answers | 6.9% | 12.7% | 28.9% |
-| Retailer 500 | 500 | 1,000 | 56.8% | Agents | 3.0% | 14.1% | 11.2% |
-|  |  |  |  | None answers | 0.5% | 0.0% | 1.4% |
-|  |  |  |  | All answers | 1.9% | 10.1% | 7.8% |
-| Retailer 1,000 | 1,000 | 1,000 | 59.2% | Agents | 6.4% | 10.9% | 35.2% |
-|  |  |  |  | None answers | 1.2% | 0.4% | 0.0% |
-|  |  |  |  | All answers | 4.3% | 7.9% | 34.6% |
+| Retailer 500 | 500 | 1,000 | 56.9% | Agents | 3.7% | 22.0% | 35.3% |
+|  |  |  |  | None answers | 0.7% | 0.4% | 0.0% |
+|  |  |  |  | All answers | 2.4% | 16.7% | 33.4% |
+| Retailer 1,000 | 1,000 | 1,000 | 58.4% | Agents | 4.6% | 15.3% | 31.4% |
+|  |  |  |  | None answers | 1.9% | 0.0% | 0.0% |
+|  |  |  |  | All answers | 3.5% | 10.9% | 27.8% |
 | General internet assistant | 10,000 | 1,000 | 40.8% | Agents | 2.2% | 30.0% | 8.8% |
 |  |  |  |  | None answers | 15.2% | 9.2% | 27.2% |
 |  |  |  |  | All answers | 9.9% | 27.0% | 21.7% |
-| **All eleven catalogs** |  | **11,000** | **41.9%** | Agents | **4.3%** | **23.5%** | **31.4%** |
-|  |  |  |  | None answers | **5.8%** | **0.8%** | **6.9%** |
-|  |  |  |  | All answers | **5.2%** | **16.7%** | **24.8%** |
+| **All eleven catalogs** |  | **11,000** | **42.0%** | Agents | **4.1%** | **23.5%** | **29.4%** |
+|  |  |  |  | None answers | **6.0%** | **0.8%** | **6.4%** |
+|  |  |  |  | All answers | **5.2%** | **16.8%** | **22.8%** |
 
 ### Why search answers None more often than the models
 
@@ -173,10 +173,10 @@ We timed 100 requests on each of nine catalogs, one at a time, from our office n
 |---|---|---|---|---|
 | Campus | 50 | 360 ms | 485 ms | 555 ms |
 | Clinic | 50 | 339 ms | 437 ms | 541 ms |
-| Retailer 100 | 100 | 339 ms | 416 ms | 478 ms |
-| Supply chain | 100 | 340 ms | 462 ms | 525 ms |
 | Large corporation | 100 | 346 ms | 487 ms | 559 ms |
+| Retailer 100 | 100 | 339 ms | 416 ms | 478 ms |
 | Software company | 100 | 335 ms | 493 ms | 573 ms |
+| Supply chain | 100 | 340 ms | 462 ms | 525 ms |
 | Retailer 500 | 500 | 370 ms | 480 ms | 528 ms |
 | Retailer 1,000 | 1,000 | 373 ms | 473 ms | 509 ms |
 | General internet assistant | 10,000 | 493 ms | 639 ms | 682 ms |
@@ -193,7 +193,9 @@ Download searchtests.zip (2 MB) to check the results or to repeat the test. It c
 - A script that rebuilds the results tables from the catalog files.
 - A README that describes the files and the steps of the test.
 
-The models do not repeat themselves exactly, so a rerun does not give the same answer for every request.
+Search gives the same answer every time it gets the same request against the same catalog. The models do not. Given the same catalog and the same requests again, a model changes its answer for a noticeable share of the requests, even at temperature 0, and most of those changes are between an agent and None.
+
+So if you repeat the test, expect the models' figures for a catalog to differ from the ones here, and the figures for search to stay the same.
 
 ## Other languages
 
@@ -240,3 +242,5 @@ The English row is the result for the English requests in that test.
 > NOTE, NOT ON THE PAGE. 2026-12-27 (Ram, written here): "Where a model did better" is replaced with "Why search answers None more often than the models". The three paragraphs are his, with grammar fixes. He does not want the numbers repeated in the text; the table has them.
 >
 > NOTE, NOT ON THE PAGE. 2026-12-27 (Ram): the by-catalog table has one header row. The column that names the three rows is headed "Unacceptable" and its rows are "Agents", "None answers" and "All answers"; the "Answer" heading and the group heading over the three systems are gone.
+
+> NOTE, NOT ON THE PAGE. 2026-12-31 (Ram): Large corporation, Supply chain, Retailer 500 and Retailer 1,000 were run again on descriptions lengthened to at least 100 characters, and every figure in Summary, The judging and Results (except Speed) was recomputed from the new searchtests files. The two paragraphs on repeating the test under Test data replace the one sentence that was there; they do not mention the second run (Ram: of no concern to users). The home page boxes that quote this page (95.7%, 94.2%, 99.2%, 93.1%) are now 95.9%, 94.0%, 99.2%, 93.6% here and have not been changed on the home page. searchtests.zip must be rebuilt.

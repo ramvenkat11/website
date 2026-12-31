@@ -53,10 +53,11 @@
 <tr><td>Searches</td><td>300</td><td>300</td><td>Searches for an agent.</td></tr>
 <tr><td>AI assistance</td><td>100</td><td>100</td><td>Prompts to <a href="../development/build-with-ai.html">Build with AI</a>, questions <a href="asking-the-docs.html">asked of the docs</a>, and agent descriptions submitted for search.</td></tr>
 <tr><td>Memory lookups</td><td>300</td><td>300</td><td>Lookups of long-term memory, at most one for each run.</td></tr>
+<tr><td>Conversation state</td><td>600</td><td>600</td><td>Reads of a conversation's saved state.</td></tr>
 <tr><td>Reports</td><td>200</td><td>1,000</td><td>Requests for a report.</td></tr>
 <tr><td>Everything else</td><td>10,000</td><td>10,000</td><td>All other calls, including every call that the UI makes.</td></tr>
 </tbody></table></div>
-<p>The last three allowances exist to stop a runaway script. They follow from the first four, so normal use does not reach them.</p>
+<p>The last four allowances exist to stop a runaway script. They follow from the first four, so normal use does not reach them.</p>
 <p>At the limit:</p>
 <ul>
   <li><strong>Free.</strong> The account is stopped at its allowance until the next month.</li>
@@ -64,7 +65,7 @@
 </ul>
 
 <h2>Search requests</h2>
-<p>A search request can be up to 10,000 characters, and all of it is kept. Search uses the first 200 characters to find the agent.</p>
+<p>A search request can be up to 10,000 characters. Search uses the first 200 characters to find the agent.</p>
 
 <h2>When a change takes effect</h2>
 <p>A change of plan takes effect within 5 minutes. So does a suspension, when it is applied or lifted.</p>

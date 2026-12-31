@@ -16,7 +16,7 @@ https://tactet.example.com/ui
 <p>The provider then gives you a <strong>client ID</strong> and a <strong>client secret</strong>. Copy both before you leave the page; most providers show the secret only once. You also need the provider's <strong>issuer URL</strong>, the base address the provider publishes its configuration under. The exact form differs by provider; see the notes below.</p>
 
 <h2>Step 2: enter the details in Tactet</h2>
-<p>On the Admin &gt; Authentication page, choose OpenID Connect as the single sign-on method and fill in the settings. The issuer is all Tactet needs to find the provider: everything else about the provider is read from <code>&lt;issuer&gt;/.well-known/openid-configuration</code>. The default scopes, claims and verified-email rule suit almost every provider.</p>
+<p>On the Admin &gt; Authentication page, choose OpenID Connect as the single sign-on method and fill in the settings. The issuer is all Tactet needs to find the provider: everything else about the provider is read from <code>&lt;issuer&gt;/.well-known/openid-configuration</code>. The default scopes, claims and verified-email rule suit most providers; the notes below give the exceptions.</p>
 <!--fields:model:OidcAuthModel-->
 <p>The client secret is stored encrypted and never returned, so the settings page shows the field blank once the secret is saved. To replace the secret, type a new one. To change any other setting, leave the field blank and the stored secret is kept.</p>
 
@@ -31,7 +31,7 @@ https://tactet.example.com/ui
 <h2>Per-provider notes</h2>
 <p>The settings that differ by provider are the issuer and, occasionally, the email claim.</p>
 <ul>
-  <li><strong>Microsoft Entra ID.</strong> The issuer is <code>https://login.microsoftonline.com/&lt;tenant-id&gt;/v2.0</code>, with your tenant's id and the <code>/v2.0</code> on the end. Entra does not always send <code>email</code>; if sign-ins are refused for a missing email, set the email claim to <code>preferred_username</code>. Register the redirect URI under the Web platform.</li>
+  <li><strong>Microsoft Entra ID.</strong> The issuer is <code>https://login.microsoftonline.com/&lt;tenant-id&gt;/v2.0</code>, with your tenant's id and the <code>/v2.0</code> on the end. Entra does not always send <code>email</code>; if sign-ins are refused for a missing email, set the email claim to <code>preferred_username</code>. Entra does not send <code>email_verified</code>, so set <code>requireVerifiedEmail</code> to false; with the default, every sign-in is refused. Register the redirect URI under the Web platform.</li>
   <li><strong>Okta.</strong> The issuer is <code>https://&lt;your-org&gt;.okta.com</code>, or <code>https://&lt;your-org&gt;.okta.com/oauth2/default</code> if you use the default authorization server. Create an OIDC web application and enable the authorization code grant.</li>
   <li><strong>Google Workspace.</strong> The issuer is <code>https://accounts.google.com</code>. Create an OAuth client of type Web application in the Google Cloud console.</li>
 </ul>

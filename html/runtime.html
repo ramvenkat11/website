@@ -90,7 +90,7 @@
         <h3>Compilation</h3>
         <p><b>The agent code must match the schema.</b> Every command and field in an agent must be one that the agent schema allows.</p>
         <p><b>Unsafe Python is refused.</b> Each Python expression is compiled and checked for errors. An expression that breaks a rule is refused. See <a href="docs/agent-definition/python-expressions.html">Python expressions</a>.</p>
-        <p><b>Operators can be turned off or replaced.</b> Each arithmetic operator can be allowed, refused, or replaced with a function that the organization names. This is how the load that one expression can put on memory and the processor is controlled. See <a href="docs/runtime/compile-rules.html">Compile rules</a>.</p>
+        <p><b>Operators can be turned off or replaced.</b> Each binary operator can be allowed, refused, or replaced with a function that the organization names. This is how the load that one expression can put on memory and the processor is controlled. See <a href="docs/runtime/compile-rules.html">Compile rules</a>.</p>
         <p><b>Code written by an LLM is never run.</b> An LLM acts only through tool calls. It chooses among the functions that the agent provides and supplies their arguments. See <a href="docs/llm/code-from-llm.html">Executing code from an LLM</a>.</p>
         <p><b>Python is limited to an allowlist.</b> The <a href="docs/runtime/allowlist.html">allowlist</a> takes the place of Python&rsquo;s built-ins. A function, class or module is available to an agent only when the allowlist names it. An agent that uses any other name is refused.</p>
         <p><b>Systems are named in profiles.</b> An agent reaches an API, a database, an MCP server or an LLM only through a <a href="docs/profiles/overview.html">profile</a>. Every profile that an agent names must exist. The hosts an agent can reach are the ones set in the profiles.</p>
@@ -139,7 +139,7 @@
     <div class="container">
       <div class="section-head">
         <h2>What leaves the agent server</h2>
-        <p>The cloud service receives the search request in plain form, and search neither saves nor logs the unencrypted request. The conversation state is <a href="docs/security/encryption.html">encrypted</a> before it leaves the agent server. API, database, MCP and LLM traffic goes to the destinations specified by the profiles. What an agent handles during a run (API responses, database rows, credentials, variables) is not sent to the cloud service. <a href="docs/security/data-privacy.html">Data privacy</a> lists what the cloud service stores.</p>
+        <p>The cloud service receives the search request in plain form, and search neither saves nor logs the unencrypted request. The conversation state is <a href="docs/security/encryption.html">encrypted</a> before it leaves the agent server. API, database, MCP and LLM traffic goes to the destinations specified by the profiles. What an agent handles during a run (API responses, database rows, local variables) stays on the agent server, unless the agent writes it into its output, a conversation variable or a memory. Credentials are never sent to the cloud service. <a href="docs/security/data-privacy.html">Data privacy</a> lists what the cloud service stores.</p>
       </div>
     </div>
   </section>

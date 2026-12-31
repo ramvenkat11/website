@@ -57,7 +57,7 @@ An agent is a set of functions. Each function contains an ordered list of named 
 
 A command is a key, and its value contains the command’s fields: an object for most commands, and a single value for simple ones such as progress and trace. To use a command a second time in the same function, add a label after an underscore: api, then api_2. The syntax and structure pages explain all the rules.
 
-Many commands are platform features: ask saves the agent’s state and resumes after the user answers, memory indexes long‑term memories in a vector database and searches them, and llm encapsulates the interaction with LLM vendors.
+Many commands are platform features: ask saves the agent’s state and resumes after the user answers, memory indexes long‑term memories and searches them, and llm encapsulates the interaction with LLM vendors.
 
 Every run starts in main. Another function runs when a function calls it with func or parallel, or when an LLM calls it as a tool.
 
@@ -80,7 +80,7 @@ For the request “Book me business class from Oslo to Paris, window seat please
 
 ## Systems and prompts are defined outside the agent code
 
-An agent names the systems it calls and the prompts it sends. The connection details are in platform-wide profiles, and the text of each prompt is kept with the agent, outside its code. In Tactet, a prompt also keeps the message history of its exchange with the LLM. This agent lists a user’s open IT tickets and has an LLM say where each one stands.
+An agent names the systems it calls and the prompts it sends. The connection details are in platform-wide profiles, and the text of each prompt is kept with the agent, outside its code. In Tactet, a prompt also keeps the message history of its exchange with the LLM. This agent finds the open IT tickets that match a request and has an LLM say where each one stands.
 
 [figure: A complete agent beside the three things it names]
 

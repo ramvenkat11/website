@@ -1,21 +1,31 @@
 <p class="lead">The agent server is a FastAPI application served by Uvicorn. The <code>tactet</code> command starts it and passes any further options to Uvicorn.</p>
 
 <h2>Start</h2>
-<x-code lang="bash">
+<x-code lang="bash" title="macOS / Linux">
 $ export TACTET_LICENSE_KEY=your-license-key
 $ tactet                                       # 127.0.0.1:9020
 $ tactet --host 0.0.0.0 --port 8080
 
 $ TACTET_LICENSE_KEY=... ANTHROPIC_API_KEY=... tactet   # key, one LLM key, start
 </x-code>
+<x-code lang="bash" title="Windows PowerShell">
+PS> $env:TACTET_LICENSE_KEY="your-license-key"
+PS> tactet                                     # 127.0.0.1:9020
+PS> tactet --host 0.0.0.0 --port 8080
+</x-code>
 <p>Other command line options go to Uvicorn. The <code>--reload</code> family, <code>--factory</code> and <code>--workers</code> are refused: the server always runs one worker, and capacity comes from more servers rather than more workers. See <a href="../system-management/agent-servers.html">Agent servers</a>.</p>
 
 <h2>LLM keys</h2>
 <p>A new account comes with eight LLM profiles: two for OpenAI, two for Gemini, one for Anthropic, and one each for Ollama, vLLM and SGLang, which serve models on the agent server's own machine. A vendor profile reads its API key from an environment variable on the server. Set the variable for the vendor you use before starting:</p>
-<x-code lang="bash">
+<x-code lang="bash" title="macOS / Linux">
 $ export OPENAI_API_KEY=sk-...
 $ export ANTHROPIC_API_KEY=sk-ant-...
 $ export GEMINI_API_KEY=...
+</x-code>
+<x-code lang="bash" title="Windows PowerShell">
+PS> $env:OPENAI_API_KEY="sk-..."
+PS> $env:ANTHROPIC_API_KEY="sk-ant-..."
+PS> $env:GEMINI_API_KEY="..."
 </x-code>
 <p>One key is enough. A model served by Ollama, vLLM or SGLang needs no key, so the server can start without one; see <a href="../llm/vendors.html#models-you-host-ollama-vllm-and-sglang">LLM vendors</a>. For other LLMs, see <a href="../llm/llm-adapters.html">Connecting to other LLMs</a>. Secrets can come from a vault instead of environment variables; see <a href="../security/secret-vault.html">Secret vault</a>.</p>
 

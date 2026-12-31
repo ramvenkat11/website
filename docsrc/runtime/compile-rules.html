@@ -26,7 +26,7 @@
 <p>Besides a denied operator, validation refuses a set of constructs in any expression. <a href="../agent-definition/python-expressions.html#what-the-cloud-service-refuses">Python expressions</a> lists them.</p>
 
 <h2>When a rule changes</h2>
-<p>The rules are applied to a draft, at validation and at publishing, and at no other time. A published agent keeps the rules it was published under. A changed rule reaches that agent only when a developer creates a draft from it and publishes the draft again.</p>
+<p>The rules are applied when a draft is validated, and at no other time. Publishing publishes what validation checked. A published agent keeps the rules it was published under. A changed rule reaches that agent only when a developer creates a draft from it and publishes the draft again.</p>
 
 <h2>The API</h2>
 <p>The compile rules are the <code>compile</code> configuration part. A save carries the <code>configVersion</code> last read and is refused when someone else saved first; see <a href="overview.html#versions-and-concurrency">Runtime sync</a>.</p>

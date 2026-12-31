@@ -2,13 +2,13 @@
 
 A catalog does not have an agent for every request. So a good answer is sometimes an agent, and
 sometimes "no agent handles this". This page describes how we tested Tactet's search against two
-premier LLMs when all three may give either answer, and what we found. Figures are as of 2026-12-26.
+premier LLMs when all three may give either answer, and what we found. Figures are as of 2026-12-31.
 
 **Across all 11 catalogs and 11,000 requests, 5.2% of Search's answers were unacceptable. For
-OpenAI's gpt-6.2-sol it was 16.7%, and for Google's Gemini 4 Hydrogen 24.8%.**
+OpenAI's gpt-6.2-sol it was 16.8%, and for Google's Gemini 4 Hydrogen 22.8%.**
 
-**When Search returned an agent, 95.7% of those agents matched the models' answer or were judged
-right or acceptable. For gpt-6.2-sol it was 76.5%, and for Gemini 4 Hydrogen 68.6%.**
+**When Search returned an agent, 95.9% of those agents matched the models' answer or were judged
+right or acceptable. For gpt-6.2-sol it was 76.5%, and for Gemini 4 Hydrogen 70.6%.**
 
 ---
 
@@ -33,12 +33,12 @@ Each model received the whole catalog and all of that catalog's requests in a si
 ## How we evaluated
 
 **Requests where all three gave the same answer were not judged.** There is nothing to compare, so
-the answer counts as agreed for all three. This was 5,404 of the 11,000 requests: the same agent on
-3,510 (31.9%) and None on 1,894 (17.2%).
+the answer counts as agreed for all three. This was 5,592 of the 11,000 requests: the same agent on
+3,555 (32.3%) and None on 2,037 (18.5%).
 
-**Every other request was judged.** That was 5,596 requests, with 11,848 answers between them.
+**Every other request was judged.** That was 5,408 requests, with 11,458 answers between them.
 
-- The judges were separate sessions of **Anthropic's Claude Fable 5.2**, 60 in all.
+- The judges were separate sessions of **Anthropic's Claude Fable 5.2**, 54 in all.
 - For each request, a judge read the request and the title and description of each agent that was
   given as an answer.
 - The answers were labeled A, B and C in random order. The judge was not told which system had given
@@ -82,25 +82,25 @@ the answers a judge marked right. The three result columns add up to 100%.
 
 | System | Answers | Agreed or right | Acceptable | Unacceptable |
 |---|---|---|---|---|
-| Tactet search | 11,000 | 9,546 (86.8%) | 886 (8.1%) | 568 (5.2%) |
-| gpt-6.2-sol | 11,000 | 8,092 (73.6%) | 1,070 (9.7%) | 1,838 (16.7%) |
-| Gemini 4 Hydrogen | 11,000 | 7,163 (65.1%) | 1,114 (10.1%) | 2,723 (24.8%) |
+| Tactet search | 11,000 | 9,528 (86.6%) | 902 (8.2%) | 570 (5.2%) |
+| gpt-6.2-sol | 11,000 | 8,127 (73.9%) | 1,021 (9.3%) | 1,852 (16.8%) |
+| Gemini 4 Hydrogen | 11,000 | 7,405 (67.3%) | 1,089 (9.9%) | 2,506 (22.8%) |
 
 ### When the answer was an agent
 
 | System | Agents returned | Agreed or right | Acceptable | Unacceptable |
 |---|---|---|---|---|
-| Tactet search | 4,613 | 4,260 (92.3%) | 156 (3.4%) | 197 (4.3%) |
-| gpt-6.2-sol | 7,708 | 4,953 (64.3%) | 943 (12.2%) | 1,812 (23.5%) |
-| Gemini 4 Hydrogen | 8,001 | 4,585 (57.3%) | 900 (11.2%) | 2,516 (31.4%) |
+| Tactet search | 4,623 | 4,299 (93.0%) | 135 (2.9%) | 189 (4.1%) |
+| gpt-6.2-sol | 7,758 | 5,029 (64.8%) | 904 (11.7%) | 1,825 (23.5%) |
+| Gemini 4 Hydrogen | 7,842 | 4,673 (59.6%) | 866 (11.0%) | 2,303 (29.4%) |
 
 ### When the answer was None
 
 | System | None answers | Agreed or right | Acceptable | Unacceptable |
 |---|---|---|---|---|
-| Tactet search | 6,387 | 5,286 (82.8%) | 730 (11.4%) | 371 (5.8%) |
-| gpt-6.2-sol | 3,292 | 3,139 (95.4%) | 127 (3.9%) | 26 (0.8%) |
-| Gemini 4 Hydrogen | 2,999 | 2,578 (86.0%) | 214 (7.1%) | 207 (6.9%) |
+| Tactet search | 6,377 | 5,229 (82.0%) | 767 (12.0%) | 381 (6.0%) |
+| gpt-6.2-sol | 3,242 | 3,098 (95.6%) | 117 (3.6%) | 27 (0.8%) |
+| Gemini 4 Hydrogen | 3,158 | 2,732 (86.5%) | 223 (7.1%) | 203 (6.4%) |
 
 ### By catalog
 
@@ -111,16 +111,16 @@ answers, out of all 1,000 answers each system gave for the catalog.
 |---|---|---|---|---|---|---|---|---|
 | Campus | 50 | 1,000 | 467 (46.7%) | 2 (0.4%) | 67 (12.6%) | 69 (6.9%) | 155 (15.5%) | 186 (18.6%) |
 | Clinic | 50 | 1,000 | 441 (44.1%) | 2 (0.5%) | 134 (24.0%) | 136 (13.6%) | 105 (10.5%) | 161 (16.1%) |
-| Large corporation | 100 | 1,000 | 277 (27.7%) | 0 (0.0%) | 2 (0.3%) | 2 (0.2%) | 290 (29.0%) | 377 (37.7%) |
-| Supply chain | 100 | 1,000 | 218 (21.8%) | 5 (2.3%) | 9 (1.2%) | 14 (1.4%) | 246 (24.6%) | 528 (52.8%) |
+| Large corporation | 100 | 1,000 | 302 (30.2%) | 1 (0.3%) | 4 (0.6%) | 5 (0.5%) | 171 (17.1%) | 172 (17.2%) |
+| Supply chain | 100 | 1,000 | 210 (21.0%) | 3 (1.4%) | 13 (1.6%) | 16 (1.6%) | 283 (28.3%) | 328 (32.8%) |
 | Software company | 100 | 1,000 | 268 (26.8%) | 9 (3.4%) | 4 (0.5%) | 13 (1.3%) | 100 (10.0%) | 183 (18.3%) |
 | Retailer 100 | 100 | 1,000 | 398 (39.8%) | 49 (12.3%) | 5 (0.8%) | 54 (5.4%) | 139 (13.9%) | 163 (16.3%) |
 | Hospital group | 100 | 1,000 | 460 (46.0%) | 47 (10.2%) | 3 (0.6%) | 50 (5.0%) | 226 (22.6%) | 195 (19.5%) |
 | State human services | 100 | 1,000 | 516 (51.6%) | 19 (3.7%) | 50 (10.3%) | 69 (6.9%) | 127 (12.7%) | 289 (28.9%) |
-| Retailer 500 | 500 | 1,000 | 568 (56.8%) | 17 (3.0%) | 2 (0.5%) | 19 (1.9%) | 101 (10.1%) | 78 (7.8%) |
-| Retailer 1,000 | 1,000 | 1,000 | 592 (59.2%) | 38 (6.4%) | 5 (1.2%) | 43 (4.3%) | 79 (7.9%) | 346 (34.6%) |
+| Retailer 500 | 500 | 1,000 | 569 (56.9%) | 21 (3.7%) | 3 (0.7%) | 24 (2.4%) | 167 (16.7%) | 334 (33.4%) |
+| Retailer 1,000 | 1,000 | 1,000 | 584 (58.4%) | 27 (4.6%) | 8 (1.9%) | 35 (3.5%) | 109 (10.9%) | 278 (27.8%) |
 | General internet assistant | 10,000 | 1,000 | 408 (40.8%) | 9 (2.2%) | 90 (15.2%) | 99 (9.9%) | 270 (27.0%) | 217 (21.7%) |
-| **All eleven** |  | **11,000** | **4,613 (41.9%)** | **197 (4.3%)** | **371 (5.8%)** | **568 (5.2%)** | **1,838 (16.7%)** | **2,723 (24.8%)** |
+| **All eleven** |  | **11,000** | **4,623 (42.0%)** | **189 (4.1%)** | **381 (6.0%)** | **570 (5.2%)** | **1,852 (16.8%)** | **2,506 (22.8%)** |
 
 ### By catalog: unacceptable agents
 
@@ -130,16 +130,16 @@ Each cell gives the agents that a judge marked unacceptable, out of the agents t
 |---|---|---|---|---|
 | Campus | 50 | 2 of 467 (0.4%) | 150 of 927 (16.2%) | 183 of 959 (19.1%) |
 | Clinic | 50 | 2 of 441 (0.5%) | 103 of 782 (13.2%) | 161 of 891 (18.1%) |
-| Large corporation | 100 | 0 of 277 (0.0%) | 290 of 767 (37.8%) | 377 of 860 (43.8%) |
-| Supply chain | 100 | 5 of 218 (2.3%) | 243 of 535 (45.4%) | 528 of 823 (64.2%) |
+| Large corporation | 100 | 1 of 302 (0.3%) | 170 of 790 (21.5%) | 171 of 744 (23.0%) |
+| Supply chain | 100 | 3 of 210 (1.4%) | 280 of 526 (53.2%) | 328 of 582 (56.4%) |
 | Software company | 100 | 9 of 268 (3.4%) | 100 of 512 (19.5%) | 183 of 552 (33.2%) |
 | Retailer 100 | 100 | 49 of 398 (12.3%) | 138 of 506 (27.3%) | 160 of 512 (31.2%) |
 | Hospital group | 100 | 47 of 460 (10.2%) | 226 of 674 (33.5%) | 193 of 635 (30.4%) |
 | State human services | 100 | 19 of 516 (3.7%) | 126 of 716 (17.6%) | 286 of 838 (34.1%) |
-| Retailer 500 | 500 | 17 of 568 (3.0%) | 101 of 716 (14.1%) | 73 of 650 (11.2%) |
-| Retailer 1,000 | 1,000 | 38 of 592 (6.4%) | 78 of 715 (10.9%) | 346 of 984 (35.2%) |
+| Retailer 500 | 500 | 21 of 569 (3.7%) | 166 of 753 (22.0%) | 334 of 947 (35.3%) |
+| Retailer 1,000 | 1,000 | 27 of 584 (4.6%) | 109 of 714 (15.3%) | 278 of 885 (31.4%) |
 | General internet assistant | 10,000 | 9 of 408 (2.2%) | 257 of 858 (30.0%) | 26 of 297 (8.8%) |
-| **All eleven** |  | **197 of 4,613 (4.3%)** | **1,812 of 7,708 (23.5%)** | **2,516 of 8,001 (31.4%)** |
+| **All eleven** |  | **189 of 4,623 (4.1%)** | **1,825 of 7,758 (23.5%)** | **2,303 of 7,842 (29.4%)** |
 
 ### By catalog: unacceptable None answers
 
@@ -149,26 +149,32 @@ Each cell gives the None answers that a judge marked unacceptable, out of the No
 |---|---|---|---|---|
 | Campus | 50 | 67 of 533 (12.6%) | 5 of 73 (6.8%) | 3 of 41 (7.3%) |
 | Clinic | 50 | 134 of 559 (24.0%) | 2 of 218 (0.9%) | 0 of 109 (0.0%) |
-| Large corporation | 100 | 2 of 723 (0.3%) | 0 of 233 (0.0%) | 0 of 140 (0.0%) |
-| Supply chain | 100 | 9 of 782 (1.2%) | 3 of 465 (0.6%) | 0 of 177 (0.0%) |
+| Large corporation | 100 | 4 of 698 (0.6%) | 1 of 210 (0.5%) | 1 of 256 (0.4%) |
+| Supply chain | 100 | 13 of 790 (1.6%) | 3 of 474 (0.6%) | 0 of 418 (0.0%) |
 | Software company | 100 | 4 of 732 (0.5%) | 0 of 488 (0.0%) | 0 of 448 (0.0%) |
 | Retailer 100 | 100 | 5 of 602 (0.8%) | 1 of 494 (0.2%) | 3 of 488 (0.6%) |
 | Hospital group | 100 | 3 of 540 (0.6%) | 0 of 326 (0.0%) | 2 of 365 (0.5%) |
 | State human services | 100 | 50 of 484 (10.3%) | 1 of 284 (0.4%) | 3 of 162 (1.9%) |
-| Retailer 500 | 500 | 2 of 432 (0.5%) | 0 of 284 (0.0%) | 5 of 350 (1.4%) |
-| Retailer 1,000 | 1,000 | 5 of 408 (1.2%) | 1 of 285 (0.4%) | 0 of 16 (0.0%) |
+| Retailer 500 | 500 | 3 of 431 (0.7%) | 1 of 247 (0.4%) | 0 of 53 (0.0%) |
+| Retailer 1,000 | 1,000 | 8 of 416 (1.9%) | 0 of 286 (0.0%) | 0 of 115 (0.0%) |
 | General internet assistant | 10,000 | 90 of 592 (15.2%) | 13 of 142 (9.2%) | 191 of 703 (27.2%) |
-| **All eleven** |  | **371 of 6,387 (5.8%)** | **26 of 3,292 (0.8%)** | **207 of 2,999 (6.9%)** |
+| **All eleven** |  | **381 of 6,377 (6.0%)** | **27 of 3,242 (0.8%)** | **203 of 3,158 (6.4%)** |
 
 ## How to read the tables
 
 - "Search: unacceptable agents" is a share of the agents Search returned for that catalog. "Search:
   unacceptable None" is a share of its None answers. The two tables after it give the same two
   figures for all three systems.
-- The models returned an agent more often than Search did: gpt-6.2-sol on 70.1% of the requests and
-  Gemini 4 Hydrogen on 72.7%, against 41.9% for Search.
+- The models returned an agent more often than Search did: gpt-6.2-sol on 70.5% of the requests and
+  Gemini 4 Hydrogen on 71.3%, against 42.0% for Search.
 - An unacceptable None means the judge found that another system's agent was right or acceptable
   for that request.
+
+## Repeating the test
+
+Search gives the same answer every time it gets the same request against the same catalog. The models do not. Given the same catalog and the same requests again, a model changes its answer for a noticeable share of the requests, even at temperature 0, and most of those changes are between an agent and None.
+
+So if you repeat the test, expect the models' figures for a catalog to differ from the ones here, and the figures for Search to stay the same.
 
 ## The data
 

@@ -1,12 +1,19 @@
 <p class="lead">The agent server needs the account's license key to start. Give it the key through one of two environment variables.</p>
 
 <h2>The two variables</h2>
-<x-code lang="bash">
+<x-code lang="bash" title="macOS / Linux">
 # 1. The key itself
 $ export TACTET_LICENSE_KEY=your-license-key
 
 # 2. The path to a file that holds the key
 $ export TACTET_LICENSE_KEY_FILE=/etc/tactet/license.key
+</x-code>
+<x-code lang="bash" title="Windows PowerShell">
+# 1. The key itself
+PS> $env:TACTET_LICENSE_KEY="your-license-key"
+
+# 2. The path to a file that holds the key
+PS> $env:TACTET_LICENSE_KEY_FILE="C:\tactet\license.key"
 </x-code>
 <p>Set exactly one of the two. Setting both is an error. If neither is set, or the key is empty, the server exits at startup.</p>
 

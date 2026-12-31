@@ -5,7 +5,7 @@
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>type</th><th>value</th><th>When</th></tr></thead>
 <tbody>
-<tr><td><code>progress</code></td><td>A short string</td><td>Each <code>progress</code> command, as it runs.</td></tr>
+<tr><td><code>progress</code></td><td>A short string</td><td>Each <code>progress</code> command, as it runs. The agent server also sends one when a run fails or times out.</td></tr>
 <tr><td><code>data</code></td><td>One output part: text or image</td><td>Each part the agent appends to its output, including the streamed text of an <code>llm</code> command.</td></tr>
 <tr><td><code>trace</code></td><td><code>traceType</code>, and a value with <code>path</code>, <code>duration</code> and <code>message</code></td><td>Only on <code>validateDraftStream</code>: the execution trace, one line per event.</td></tr>
 <tr><td><code>agent</code></td><td>The same object a non-streaming call returns, without <code>output</code></td><td>Once, when the run ends. Carries <code>resultCode</code>, <code>convid</code>, <code>askInput</code> and <code>error</code>. On <code>validateDraftStream</code> this line has the type <code>draft</code> and carries the validation fields as well.</td></tr>

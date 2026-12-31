@@ -6,6 +6,7 @@
 
 <h2>Writing a hook</h2>
 <p>Every hook is an <code>async</code> function that takes one <code>dict</code>. The dict holds what is relevant to the call; the other pages of this section list its keys, hook by hook. The hooks called during an agent run include <code>isValidation</code>, which is <code>True</code> during a <a href="../development/trace-and-validation.html">validation run</a>: <code>onAgentStart</code>, <code>onAgentEnd</code>, <code>onAgentError</code>, <code>beforeLlmCall</code>, <code>afterLlmCall</code> and <code>beforeApiCall</code>. Only <code>vault</code> and <code>encryptionKey</code> return a value; what the other hooks return is ignored.</p>
+<p>A hook affects a run or a save in one way: it raises an exception. Hooks are not a way to change a request, a response, an agent's inputs or output, or a profile. To change what is sent to an LLM vendor, write an <a href="adapters-and-validators.html">LLM adapter</a>, which builds the request and reads the reply.</p>
 <p>To refuse, a hook raises an exception. The exception's message is shown as it is: to the user when an agent is stopped, to the person who is saving when a save is refused. Choose the words for that reader.</p>
 <x-code lang="python" title="mycompany/hooks.py">
 async def before_api_call(args):

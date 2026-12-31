@@ -53,6 +53,9 @@
   "functions": {
     "main": {
       "commands": {
+        // Prompt "chat"
+        //   System: { 'You support ' + const.product + '. Reply in ' + const.language + ', in at most ' + str(const.maxItems) + ' sentences.' }
+        //   User:   { sys.request }
         "llm": { "profile": "anthropic_mini", "prompt": "chat" },
         "output": "{ result.llm }"
       }

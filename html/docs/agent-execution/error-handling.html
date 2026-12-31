@@ -76,7 +76,6 @@
   <li><strong><code>llm</code>.</strong> A vendor error that survives the retries, a request that cannot be built, more tools than the profile allows, or an answer of the wrong shape for structured output.</li>
   <li><strong><code>ask</code>.</strong> A failure of the LLM call that an <code>ask</code> with a profile makes to read values from the request.</li>
   <li><strong>Loops.</strong> A <code>for</code> or <code>while</code> that exceeds the account's <em>max loop iterations</em> setting.</li>
-  <li><strong>Functions.</strong> A function called again while it is still running.</li>
   <li><strong>Hooks.</strong> A <a href="../hooks/overview.html">hook</a> that raises.</li>
 </ul>
 <p><a href="../development/trace-and-validation.html">Validation</a> catches many of these before the agent runs: a variable nothing sets, a prompt the agent does not have, a const key the const does not have, a function that is not on the allowlist. What remains depends on the data the agent meets at run time.</p>
@@ -137,7 +136,7 @@
 <p><code>fail</code> inside a tool ends the run with its message. <code>end</code> is not allowed in a tool. <code>ask</code> pauses the run, and the model's tool loop resumes when the user answers.</p>
 
 <h2 id="errors-in-parallel-branches">Errors in parallel branches</h2>
-<p>When a branch of a <a href="../commands/parallel.html"><code>parallel</code></a> command fails, the command fails with that error, and the function's <code>onError</code> can handle it. When several branches fail, their messages are combined into one. A stop, an LLM cost limit or an <code>ask</code> in any branch takes precedence over the failures of the others, which the trace still records.</p>
+<p>When a branch of a <a href="../commands/parallel.html"><code>parallel</code></a> command fails, the command fails with that error, and the function's <code>onError</code> can handle it. When several branches fail, their messages are combined into one. A stop, an LLM cost limit or a hook's refusal in any branch takes precedence over the failures of the others, which the trace still records. If one branch asks and another fails, the command fails and nothing is asked.</p>
 
 <h2 id="what-the-user-sees">What the user sees</h2>
 <p>An error that nothing handled ends the run with the result code <code>errorInAgent</code>. A Python exception that the agent server did not expect, raised inside a command, ends the run with the result code <code>unexpected</code>. By default the user reads <em>This agent could not complete your request. The problem has been reported to its developer.</em> When a call to an API, a database, an MCP server or an LLM failed, the user reads <em>The agent could not reach a service it needs. Please try again in a moment.</em> A <code>fail</code> shows its own message. A run past the time limit or the LLM cost limit says which limit it reached. A development lead can replace these texts; see <a href="../system-management/agent-servers.html#messages-to-users">Messages to users</a>.</p>

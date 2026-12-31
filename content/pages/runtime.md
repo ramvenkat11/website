@@ -12,7 +12,7 @@ An agent must be validated before it can be published. Validation has two parts:
 
 - **The agent code must match the schema.** Every command and field in an agent must be one that the agent schema allows.
 - **Unsafe Python is refused.** Each Python expression is compiled and checked for errors. An expression that breaks a rule is refused. See Python expressions.
-- **Operators can be turned off or replaced.** Each arithmetic operator can be allowed, refused, or replaced with a function that the organization names. This is how the load that one expression can put on memory and the processor is controlled. See Compile rules.
+- **Operators can be turned off or replaced.** Each binary operator can be allowed, refused, or replaced with a function that the organization names. This is how the load that one expression can put on memory and the processor is controlled. See Compile rules.
 - **Code written by an LLM is never run.** An LLM acts only through tool calls. It chooses among the functions that the agent provides and supplies their arguments. See Executing code from an LLM.
 - **Python is limited to an allowlist.** The allowlist takes the place of Python's built-ins. A function, class or module is available to an agent only when the allowlist names it. An agent that uses any other name is refused.
 - **Systems are named in profiles.** An agent reaches an API, a database, an MCP server or an LLM only through a profile. Every profile that an agent names must exist. The hosts an agent can reach are the ones set in the profiles.
@@ -46,7 +46,7 @@ Every control has a version, so two people cannot silently overwrite each other.
 
 ## What leaves the agent server
 
-The cloud service receives the search request in plain form, and search neither saves nor logs the unencrypted request. The conversation state is encrypted before it leaves the agent server. API, database, MCP and LLM traffic goes to the destinations specified by the profiles. What an agent handles during a run (API responses, database rows, credentials, variables) is not sent to the cloud service. Data privacy lists what the cloud service stores.
+The cloud service receives the search request in plain form, and search neither saves nor logs the unencrypted request. The conversation state is encrypted before it leaves the agent server. API, database, MCP and LLM traffic goes to the destinations specified by the profiles. What an agent handles during a run (API responses, database rows, local variables) stays on the agent server, unless the agent writes it into its output, a conversation variable or a memory. Credentials are never sent to the cloud service. Data privacy lists what the cloud service stores.
 
 ## Where to read more
 
