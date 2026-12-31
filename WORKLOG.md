@@ -5835,3 +5835,8 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31: Build with AI demo page, profiles note
 - Ram's md edit applied to html/demo-build.html:91: "This demo knows about a few profiles set up for the demo account and will use those to generate your agent." Meta description unchanged. Text-only, not rendered. Not deployed.
+
+## 2026-12-31: Build with AI demo page, two sentences
+- html/demo-build.html + content/pages/demo-build.md: Keep in mind bullet 1 adds "To run it, install the Tactet agent server and add your own LLM keys." (link to gettingstarted.html); profiles note ends "This demo knows a few profiles set up for a demo account and uses them to generate your agent."
+- Overflow tool clean at 9 widths; viewed guide cards at 1280 light and 384 dark.
+- Open, reported to Ram: bullet 2 "The AI does not write the prompts" may be out of date (product now writes prompts). Not deployed.
