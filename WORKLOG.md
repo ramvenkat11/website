@@ -5893,3 +5893,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - docsrc/search/search-quality.html now matches Ram's updated content/pages/docs/search-quality.md (every number compared by script; totals also match tables.py run on s2oserver/maintenance/searchtests): 5.2/16.8/22.8 unacceptable; agents 95.9/76.5/70.6; None 94.0/99.2/93.6; four catalog rows; "repeating the test" paragraphs. No mention of the second run on the page.
 - Home search figure (visible, aria-label, md lines 42-43) and docs What Tactet adds: 95.9, 70.6, 94.0, 93.6. Zip rebuilt with scripts/make_searchtests_zip.sh (local file only); no name or home path in it; README does not mention the second run.
 - Open: Other languages (Large corporation) and Speed tables predate the rewrite. Not deployed; home figure not rendered.
+
+## 2026-12-31 home search paragraph
+- Ram: "It also takes longer, gives inconsistent answers and makes access control harder." replaces "costs more, takes longer…" in html/index.html and content/pages/index.md. Meta text does not carry the sentence. Not deployed.
