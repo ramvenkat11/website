@@ -5798,3 +5798,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-30 exc moved into result (result.exc)
 - Ram: exc is now result.exc, a string holding the error's message; no runtime name can clash with user variables. Updated error-handling, variables (exc section and reserved name removed), functions, commands, namespaces (new bullet), python-expressions, controlled-execution, ask, var; figures.py variables figure. Docs rebuilt; examples 36/36 and compile clean. How long result.exc stays set after onError is open with Ram, so not stated. Not deployed.
+
+## 2026-12-30 Departments: separate agent servers
+- New section "Separate agent servers for each department" on security/multiple-environments (Ram's design: groups do not limit developers; one dev agent server per department with only its secrets; validation fails without the secret so no publish; "difficult, not impossible"; every publish is in the audit log). Secret vault page: an agent server does not need every secret, with a link. Docs rebuilt. Not deployed.
