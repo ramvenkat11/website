@@ -5888,3 +5888,8 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31 fifth round of review answers
 - html/legal/privacy.html section 4: the documentation-questions warning is now an ordinary sentence at the end of the section (Last Updated date not changed). Build your own UI page: Orval stays (Ram); the sentence naming the React hook and .tsx page of the UI repository now names only src/shared/ndjsonStream.ts. Rule from Ram: docs do not give React-specific advice for building a UI. Review file: only B5 open. Not deployed.
+
+## 2026-12-31 search figures after the four rewritten catalogs
+- docsrc/search/search-quality.html now matches Ram's updated content/pages/docs/search-quality.md (every number compared by script; totals also match tables.py run on s2oserver/maintenance/searchtests): 5.2/16.8/22.8 unacceptable; agents 95.9/76.5/70.6; None 94.0/99.2/93.6; four catalog rows; "repeating the test" paragraphs. No mention of the second run on the page.
+- Home search figure (visible, aria-label, md lines 42-43) and docs What Tactet adds: 95.9, 70.6, 94.0, 93.6. Zip rebuilt with scripts/make_searchtests_zip.sh (local file only); no name or home path in it; README does not mention the second run.
+- Open: Other languages (Large corporation) and Speed tables predate the rewrite. Not deployed; home figure not rendered.
