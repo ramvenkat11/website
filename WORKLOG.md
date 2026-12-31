@@ -5810,3 +5810,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31 result.exc: full rules from the agent server note
 - error-handling: result.exc exists only while the onError block runs; run-time error text outside a block; sys.exists('result','exc'); checking a failure afterwards with sys.exists('result','api') or a variable; nested onError blocks. namespaces line updated. Docs rebuilt. Not deployed.
+
+## 2026-12-31 result.exc outside onError: refused at validation
+- Ram: the editor and validation refuse result.exc outside an onError block, so the docs state that plainly; the run-time error bullet and the sys.exists('result','exc') test are removed from error-handling; namespaces line updated. Docs rebuilt. Not deployed.
