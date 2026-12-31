@@ -5847,3 +5847,7 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31: "Ask the docs" removed from the Demo menu
 - Removed the menu link from all 19 site pages (html/*.html incl. 404, html/legal/*.html) and from the docs nav template in gen/build.py; docs rebuilt (145 pages). No "Ask the docs" text remains under html/ or gen/. The docs page itself (docs/index.html) is unchanged. Not rendered (one menu row removed). Not deployed.
+
+## 2026-12-31: home hero figure: HR is a database; check lines 1 and 2 (Ram's md edit)
+- html/index.html: HR box sublabel API -> Database; check 1 back to "Agents are model-neutral, repeatable and observable"; check 2 "Conversations let multiple agents build on each other"; figure aria-label updated ("the ERP API, the HR database and the CRM MCP server"). content/pages/index.md figure note now says HR (Database).
+- Rendered at 9 widths light and dark; viewed whole hero 320 light and 700 dark, figure 1280 light, 412 light, 320 dark. "Database" fits its box at 320. Not deployed.
