@@ -5861,3 +5861,12 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31: Search tests docs page, description rule sentence
 - Ram's md edit with agreed wording: "every action that an agent takes, such as a search, a read, an update or a report, must be stated explicitly." in docsrc/search/search-quality.html and content/pages/docs/search-quality.md; docs rebuilt (145 pages). Not deployed.
+
+## 2026-12-31: full review of site pages and docs
+- Ram asked for a sweep for inconsistencies, wrong statements and anything embarrassing; fix what is certain, ask about the rest. Six read-only readers (site pages; docs in five groups) checked pages against search2o, s2oserver, ui1, search2o-skill; I verified their errors against the code before editing.
+- Findings document: content/site-review-2026-12-31.md (fixed list, questions A1-F20 with suggested answers, items for other projects, what was checked clean).
+- About 60 edits applied in 37 docs sources, gen/figures.py (group labels in sentence case; "the client runs it"), html/conversation.html, html/demo-search.html, html/gettingstarted.html and md copies (demo-search, gettingstarted, docs/search-quality, docs/tactet-agents). Docs rebuilt (145 pages); check_examples 36/0 invalid; compiler 36 compiled, same 7 context-only messages.
+- Own mechanical checks: all internal links/anchors resolve (165 pages); 203 of 204 external links 200 (orval.dev 403); sitemap matches; no stale names in visible text.
+- Corrected my own text from 2026-12-30: secret-vault "every developer can open every draft" (drafts are private to their developer, s2oserver/persistence/draft.py build_key) and the prompts.html half-converted example.
+- Viewed: Get started example cards 1280 and 320 light; encryption and one-agent-or-none docs figures 1280 (group labels hidden by header in crop). Not deployed.
+- Open: every question in the review document.
