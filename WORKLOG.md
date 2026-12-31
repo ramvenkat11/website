@@ -5858,3 +5858,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31: home How it works: "use different LLMs"
 - Ram: "run on different LLMs" reads as if agents run on the LLMs (my wording). Now "even when they use different LLMs." in html/index.html and content/pages/index.md. Not deployed.
+
+## 2026-12-31: Search tests docs page, description rule sentence
+- Ram's md edit with agreed wording: "every action that an agent takes, such as a search, a read, an update or a report, must be stated explicitly." in docsrc/search/search-quality.html and content/pages/docs/search-quality.md; docs rebuilt (145 pages). Not deployed.
