@@ -5,10 +5,7 @@ this file. Nothing is deployed.
 
 ## 1. Still open
 
-**Other languages and Speed tables on the Search tests page.** Both were measured before the
-four catalogs were rewritten. The Other languages test uses the Large corporation catalog (its
-English row says 93.5%), and the Speed table includes all four. Neither is in the new test
-files, so I left both as they were. Rerun them, or leave them?
+Nothing.
 
 ## 3. Choices I made while applying your answers (say if any is wrong)
 
