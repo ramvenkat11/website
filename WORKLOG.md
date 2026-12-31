@@ -5878,3 +5878,7 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31 second round of review answers
 - Home + md + docs Security index: "Conversations are encrypted by default" (requests and memories removed). "An audit log records changes." on home, md and What is Tactet. "Your first agent": orders API example dropped. Trace and validation and Controlled execution: "definition" -> "agent code" (Ram confirmed the 2026-12-09 term). Report mock-up menu now draws "Secrets" and "Encryption" (viewed usage figure 1280 light). Docs rebuilt. Review file trimmed; F3b and F14 reworded for clarity. Not deployed.
+
+## 2026-12-31 third round of review answers
+- memory page: "the cutoff is fixed" removed. Chat integrations: five-second line removed. REST pages: integration token refusals, failed-call example (403 message), 422 wording, progress line on failure. gen/build.py: tab titles "REST API: search/authentication"; types not in the agent server print as plain words (input, argument, JSON value). Legal meta descriptions fixed. Home meta/og description cut to 167 chars. Search tests: By catalog and Speed tables in the Catalogs table order (page + md). Examples: var block sets its variables, db example no longer uses sys.userEmail, prompts example without getOrder; "runs as written" removed. Docs rebuilt; 36 examples valid; compiler: 6 left, all "prompt does not exist".
+- Open in the review file: A4, B5, E4b, E5, privacy section 4 stray line, prompts beside examples. Not deployed.
