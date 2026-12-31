@@ -5840,3 +5840,7 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - html/demo-build.html + content/pages/demo-build.md: Keep in mind bullet 1 adds "To run it, install the Tactet agent server and add your own LLM keys." (link to gettingstarted.html); profiles note ends "This demo knows a few profiles set up for a demo account and uses them to generate your agent."
 - Overflow tool clean at 9 widths; viewed guide cards at 1280 light and 384 dark.
 - Open, reported to Ram: bullet 2 "The AI does not write the prompts" may be out of date (product now writes prompts). Not deployed.
+
+## 2026-12-31: Build with AI demo page, prompts bullet removed
+- Ram deleted "The AI does not write the prompts..." in demo-build.md (AI generates prompts now). Removed from html/demo-build.html; meta description and og:description now "...a fully formed Tactet agent, with the prompts it needs, that refers to your profiles by name."
+- Keep in mind card now has one bullet; viewed 1280 light, overflow tool clean at 1280/860/384. Not deployed.
