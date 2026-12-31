@@ -5807,3 +5807,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31 result.exc only inside its onError block
 - Ram reversed the lifetime rule: result.exc can be read only within the onError block that handles the error. error-handling and namespaces updated; docs rebuilt. Not deployed.
+
+## 2026-12-31 result.exc: full rules from the agent server note
+- error-handling: result.exc exists only while the onError block runs; run-time error text outside a block; sys.exists('result','exc'); checking a failure afterwards with sys.exists('result','api') or a variable; nested onError blocks. namespaces line updated. Docs rebuilt. Not deployed.
