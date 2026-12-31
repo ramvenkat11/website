@@ -5899,3 +5899,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31 review closed
 - Ram: leave the Speed and Other languages tables as they are (latency does not change; other languages not worth rerunning). The review file has no open items. Not deployed.
+
+## 2026-12-31 home search sentence, second wording
+- Ram chose: "It also takes longer, chooses agents inconsistently, and makes access control harder." (html/index.html and content/pages/index.md). Not deployed.
