@@ -5851,3 +5851,7 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 ## 2026-12-31: home hero figure: HR is a database; check lines 1 and 2 (Ram's md edit)
 - html/index.html: HR box sublabel API -> Database; check 1 back to "Agents are model-neutral, repeatable and observable"; check 2 "Conversations let multiple agents build on each other"; figure aria-label updated ("the ERP API, the HR database and the CRM MCP server"). content/pages/index.md figure note now says HR (Database).
 - Rendered at 9 widths light and dark; viewed whole hero 320 light and 700 dark, figure 1280 light, 412 light, 320 dark. "Database" fits its box at 320. Not deployed.
+
+## 2026-12-31: home hero figure, three check lines removed
+- Ram: remove all three lines (their messages repeat lower on the page, except "repeatable"). Removed the .dx-list block from html/index.html, the lines from the figure aria-label (now starts "Three clients, ...") and from content/pages/index.md. The .dx-list styles in styles.css are now unused and left in place.
+- Rendered hero at 9 widths light and dark; viewed 1280 light and 384 dark. Not deployed.
