@@ -5870,3 +5870,8 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - Corrected my own text from 2026-12-30: secret-vault "every developer can open every draft" (drafts are private to their developer, s2oserver/persistence/draft.py build_key) and the prompts.html half-converted example.
 - Viewed: Get started example cards 1280 and 320 light; encryption and one-agent-or-none docs figures 1280 (group labels hidden by header in crop). Not deployed.
 - Open: every question in the review document.
+
+## 2026-12-31 applied Ram's answers to the site review
+- From his answers in content/site-review-2026-12-31.md: about 80 edits in 32 docs sources, 6 site files (runtime, development, gettingstarted + js/site.js, conversation, search, legal/license) and md copies. Hooks pages follow the agent server note (raise only; returns ignored); ask default, parallel precedence, account limits (state row, 10,000 chars), describing an agent (third refusal, 15 seconds), Windows PowerShell blocks, skill install routes, dates removed from comparisons, Entra note, Responses API, license date Jan 1 2027, checkbox names the Software License, tickets example uses sys.request.
+- Docs rebuilt (145), 36 examples 0 invalid, links 0 bad. Renders viewed: tickets figure 1280 light/384 dark, conversation figure 1280 light/320 dark, sign-up card 1280/700 light and 320 dark (before the nbsp in "Privacy Policy"), running-the-server 1280, license-key 384 dark, installing-the-skill 1280.
+- Review file rewritten to hold only open items: A1, A4, A7 (home), B5 (short descriptions still in s2oserver/maintenance/searchtests), D4 (other dates), F8 (term conflict with 2026-12-09), D2, E4b, E5, F3b, F11-F20. Not deployed.
