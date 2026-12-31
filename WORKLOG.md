@@ -5855,3 +5855,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 ## 2026-12-31: home hero figure, three check lines removed
 - Ram: remove all three lines (their messages repeat lower on the page, except "repeatable"). Removed the .dx-list block from html/index.html, the lines from the figure aria-label (now starts "Three clients, ...") and from content/pages/index.md. The .dx-list styles in styles.css are now unused and left in place.
 - Rendered hero at 9 widths light and dark; viewed 1280 light and 384 dark. Not deployed.
+
+## 2026-12-31: home How it works: "use different LLMs"
+- Ram: "run on different LLMs" reads as if agents run on the LLMs (my wording). Now "even when they use different LLMs." in html/index.html and content/pages/index.md. Not deployed.
