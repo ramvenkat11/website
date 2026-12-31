@@ -5801,3 +5801,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-30 Departments: separate agent servers
 - New section "Separate agent servers for each department" on security/multiple-environments (Ram's design: groups do not limit developers; one dev agent server per department with only its secrets; validation fails without the secret so no publish; "difficult, not impossible"; every publish is in the audit log). Secret vault page: an agent server does not need every secret, with a link. Docs rebuilt. Not deployed.
+
+## 2026-12-30 result.exc lifetime; department section moved
+- Ram: result.exc stays until another error in the same function replaces it (stated on error-handling and namespaces). The department section moved from multiple-environments (different concept: accounts per environment) to security/secret-vault, with a two-sentence opening on secrets per agent server; my earlier Secret vault paragraph removed. Docs rebuilt. Not deployed.
