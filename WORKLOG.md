@@ -5804,3 +5804,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-30 result.exc lifetime; department section moved
 - Ram: result.exc stays until another error in the same function replaces it (stated on error-handling and namespaces). The department section moved from multiple-environments (different concept: accounts per environment) to security/secret-vault, with a two-sentence opening on secrets per agent server; my earlier Secret vault paragraph removed. Docs rebuilt. Not deployed.
+
+## 2026-12-31 result.exc only inside its onError block
+- Ram reversed the lifetime rule: result.exc can be read only within the onError block that handles the error. error-handling and namespaces updated; docs rebuilt. Not deployed.
