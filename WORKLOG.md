@@ -5896,3 +5896,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2026-12-31 home search paragraph
 - Ram: "It also takes longer, gives inconsistent answers and makes access control harder." replaces "costs more, takes longer…" in html/index.html and content/pages/index.md. Meta text does not carry the sentence. Not deployed.
+
+## 2026-12-31 review closed
+- Ram: leave the Speed and Other languages tables as they are (latency does not change; other languages not worth rerunning). The review file has no open items. Not deployed.
