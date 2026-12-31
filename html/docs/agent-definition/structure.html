@@ -90,7 +90,7 @@
 
 <h2 id="commands-are-keys">Commands are keys</h2>
 <p>Each command is a key-value pair. The key is the command name and the value carries the command's fields: an object for most commands, a single value for simple ones such as <code>progress</code> or <code>return</code>. Commands run in the order they are written.</p>
-<p>Keys in a JSON object must be unique, so a command that appears twice in one function takes a label after an underscore: <code>api</code>, <code>api_2</code>, <code>api_forecast</code>. No command name contains an underscore, so the command is the part of the key before the first underscore. A label holds letters, digits and underscores. The key appears in traces and error messages, and it names the command's result.</p>
+<p>Keys in a JSON object must be unique, so a command that appears twice in one function takes a label after an underscore: <code>api</code>, <code>api_2</code>, <code>api_forecast</code>. No command name contains an underscore, so the command is the part of the key before the first underscore. A label holds letters, digits and underscores, and starts and ends with a letter or a digit. The key appears in traces and error messages, and it names the command's result.</p>
 
 <h2 id="main">main</h2>
 <p>Every agent defines a function named <code>main</code>, and execution starts there. Other functions run when a function calls them with <code>func</code> or <code>parallel</code>, or when an LLM calls them as tools. <code>main</code> itself cannot be called.</p>

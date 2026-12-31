@@ -36,5 +36,5 @@
 <ol>
   <li>Install the class, with a constructor that takes no arguments, in the Python environment of every agent server.</li>
   <li>On the <a href="../hooks/adapters-and-validators.html">Hooks</a> page, under LLM adapters, add a line <code>mypackage.myadapter.MyAdapter</code> and save.</li>
-  <li>Restart the agent servers. Each builds the class once at startup and then offers the adapter under <em>Adapters</em> when a new LLM profile is created. A class that cannot be imported or built is written to the agent server's log, and that agent server refuses to run agents until the line is fixed.</li>
+  <li>Restart the agent servers. Each builds the class once at startup and then offers the adapter when a new LLM profile is created. A class that cannot be imported or built is written to the agent server's log, and that agent server refuses to run agents until the line is fixed.</li>
 </ol>

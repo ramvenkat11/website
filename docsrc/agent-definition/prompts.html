@@ -55,13 +55,12 @@
 "api": { "profile": "orders", "path": "{ f'/orders/{sys.request}' }" },
 "llm": { "profile": "openai_mini", "prompt": "summary" }
 </x-code>
-<p>The user text of the prompt named <code>summary</code> is <code>{ f'Summarize this order: {result.api}' }</code>.</p>
-<p>The prompt named <code>summary</code> then reads the variable in its user text:</p>
+<p>The prompt named <code>summary</code> reads the result in its user text:</p>
 <div class="tablewrap"><table class="fields">
 <tbody>
 <tr><td>Name</td><td><code>summary</code></td></tr>
 <tr><td>System</td><td><code>You write short, friendly summaries of orders for customers.</code></td></tr>
-<tr><td>User</td><td><code>{ f'Summarize this order: {order}' }</code></td></tr>
+<tr><td>User</td><td><code>{ f'Summarize this order: {result.api}' }</code></td></tr>
 <tr><td>Scope</td><td><code>local</code></td></tr>
 </tbody></table></div>
 

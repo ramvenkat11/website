@@ -6,7 +6,7 @@
 
 <h2>Writing a hook</h2>
 <p>Every hook is an <code>async</code> function that takes one <code>dict</code>. The dict holds what is relevant to the call; the other pages of this section list its keys, hook by hook. The hooks called during an agent run include <code>isValidation</code>, which is <code>True</code> during a <a href="../development/trace-and-validation.html">validation run</a>: <code>onAgentStart</code>, <code>onAgentEnd</code>, <code>onAgentError</code>, <code>beforeLlmCall</code>, <code>afterLlmCall</code> and <code>beforeApiCall</code>. Only <code>vault</code> and <code>encryptionKey</code> return a value; what the other hooks return is ignored.</p>
-<p>To refuse, a hook raises an exception. The exception's message is shown as it is: to the user when an agent is stopped, to the development lead when a save is refused. Choose the words for that reader.</p>
+<p>To refuse, a hook raises an exception. The exception's message is shown as it is: to the user when an agent is stopped, to the person who is saving when a save is refused. Choose the words for that reader.</p>
 <x-code lang="python" title="mycompany/hooks.py">
 async def before_api_call(args):
     if args["method"] != "GET" and args["userEmail"].endswith("@contractor.example.com"):

@@ -117,13 +117,12 @@
 <p>A prompt's text may read the result of a command by its key, for example <code>result.api</code>. Validation checks the read at every <code>llm</code> command that uses the prompt: a command with that key must come before the <code>llm</code> command in the same function.</p>
 <figure class=code data-lang=jsonc><pre><code><span class=key>&quot;api&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;orders&quot;</span>, <span class=key>&quot;path&quot;</span>: <span class=str>&quot;{ f&#x27;/orders/{sys.request}&#x27; }&quot;</span> },
 <span class=key>&quot;llm&quot;</span>: { <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>, <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;summary&quot;</span> }</code></pre></figure>
-<p>The user text of the prompt named <code>summary</code> is <code>{ f'Summarize this order: {result.api}' }</code>.</p>
-<p>The prompt named <code>summary</code> then reads the variable in its user text:</p>
+<p>The prompt named <code>summary</code> reads the result in its user text:</p>
 <div class="tablewrap"><table class="fields">
 <tbody>
 <tr><td>Name</td><td><code>summary</code></td></tr>
 <tr><td>System</td><td><code>You write short, friendly summaries of orders for customers.</code></td></tr>
-<tr><td>User</td><td><code>{ f'Summarize this order: {order}' }</code></td></tr>
+<tr><td>User</td><td><code>{ f'Summarize this order: {result.api}' }</code></td></tr>
 <tr><td>Scope</td><td><code>local</code></td></tr>
 </tbody></table></div>
 

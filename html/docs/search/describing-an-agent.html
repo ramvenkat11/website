@@ -144,7 +144,7 @@ It does not order tests or interpret results.</code></pre></figure>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>/api/dev/publishDescriptor</code></td><td>Developers and above</td><td>Saves an agent's description and indexes it for search. The call returns when indexing is done. A description under 100 characters fails with <code>descriptionTooShort</code> (HTTP 422).</td></tr>
+<tr><td><code>/api/dev/publishDescriptor</code></td><td>Developers and above</td><td>Saves an agent's description and indexes it for search. The call returns when indexing is done. A description under 100 characters is refused with HTTP 422 and a message that states the minimum.</td></tr>
 <tr><td><code>/api/dev/deleteDescriptor</code></td><td>Developers and above</td><td>Removes the agent from search.</td></tr>
 <tr><td><code>/api/dev/updateTitle</code></td><td>Developers and above</td><td>Changes an agent's title.</td></tr>
 </tbody></table></div>

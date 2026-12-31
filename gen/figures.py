@@ -144,7 +144,7 @@ def figure(name):
 @figure("architecture")
 def _architecture():
     f = Fig("architecture", 300, "What talks to what")
-    f.group(20, 20, 420, 260, "YOUR ORGANIZATION")
+    f.group(20, 20, 420, 260, "Your organization")
     f.box(40, 60, 120, 60, "Users", "browser · chat app", kind="soft")
     f.box(40, 190, 120, 60, "Developers", "browser", kind="soft")
     f.box(195, 100, 210, 110, "Agent server", "stateless · source available", kind="dark")
@@ -164,8 +164,8 @@ def _architecture():
 @figure("skill-flow")
 def _skill_flow():
     f = Fig("skill-flow", 276, "A skill in Claude Code asks Tactet; the systems and models stay behind Tactet")
-    f.group(8, 12, 704, 252, "YOUR ORGANIZATION")
-    f.group(24, 42, 206, 210, "CLAUDE CODE")
+    f.group(8, 12, 704, 252, "Your organization")
+    f.group(24, 42, 206, 210, "Claude Code")
     f.box(42, 70, 170, 52, "Claude Code", "", kind="soft")
     f.box(42, 144, 170, 52, "Tactet skill", "search · execAgent", kind="card")
     f.arrow(127, 122, 127, 144)
@@ -644,7 +644,7 @@ def _roles():
 @figure("encryption")
 def _encryption():
     f = Fig("encryption", 250, "Two ways to hold the encryption key")
-    f.group(20, 20, 330, 210, "BUILT-IN (DEFAULT)")
+    f.group(20, 20, 330, 210, "Built-in (default)")
     f.box(40, 60, 130, 50, "agent server", kind="dark", size=12)
     f.box(196, 60, 144, 50, "Tactet cloud service", "key per account", kind="accent", size=12)
     f.arrow(170, 78, 196, 78, both=True)
@@ -652,7 +652,7 @@ def _encryption():
     f.arrow(105, 110, 105, 150)
     f.box(40, 150, 130, 50, "AES-GCM", "encrypts state", kind="card", size=12)
     f.arrow(170, 175, 270, 110, "ciphertext only", dashed=True)
-    f.group(370, 20, 330, 210, "END-TO-END")
+    f.group(370, 20, 330, 210, "End-to-end")
     f.box(390, 60, 130, 50, "agent server", kind="dark", size=12)
     f.box(560, 60, 120, 50, "encryptionKey", "hook", kind="card", size=12)
     f.arrow(520, 78, 560, 78, both=True)
@@ -685,7 +685,7 @@ SCALE_FIRST_POINT_INSET = 40
 def _search_results():
     f = Fig("search-results", 200, "One agent, or none")
     f.box(20, 40, 330, 110, "one agent", "a description covers the request", kind="ok")
-    f.text(185, 128, "runs at once", size=11, anchor="middle")
+    f.text(185, 128, "the client runs it", size=11, anchor="middle")
     f.box(370, 40, 330, 110, "none", "outside every description", kind="soft")
     f.text(535, 128, "nothing runs", size=11, anchor="middle")
     f.text(20, 178, "Semantic matching answers in under a second; the description is the only input a developer controls.", size=11)

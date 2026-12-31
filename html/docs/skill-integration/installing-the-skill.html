@@ -107,7 +107,7 @@ python3 skills/tactet/scripts/tactet.py execAgent &#x27;{&quot;agentName&quot;: 
 <h3 id="tag-scoping">Tag scoping</h3>
 <p><code>search</code> accepts a <a href="../search/tags.html">tag</a> and searches only the agents that carry it. An organization that wants narrower triggers can install two copies of the skill, one for support agents and one for finance agents, each with its own name, its own description, and instructions that pass its tag to <code>search</code>.</p>
 <h3 id="long-running-agents">Long-running agents</h3>
-<p>The script waits up to 60 minutes for an agent to finish. To change that, set the number of seconds in <code>TACTET_TIMEOUT</code> or in <code>~/.tactet/timeout</code>. Each agent has its own <a href="../runtime/time-and-cost-bounds.html">time limit</a>, set with the draft.</p>
+<p>The script waits until the agent finishes. Each agent has its own <a href="../runtime/time-and-cost-bounds.html">time limit</a>, set with the draft.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../skill-integration/finding-and-running-an-agent.html'><small>Previous</small>What the skill does</a><a class=next href='../comparisons/index.html'><small>Next</small>Comparisons</a></nav>

@@ -107,7 +107,7 @@
 <p>A user opening Tactet is sent to your identity provider to sign in, and returns to Tactet signed in, without typing a Tactet password. When both sign-in methods are on, the user is offered the choice.</p>
 
 <h2 id="roles-and-membership">Roles and membership</h2>
-<p>The identity provider says only who the user is. The user's <a href="users-and-roles.html">role</a> is set in Tactet, and signing in through the provider changes nobody's role. A user created automatically by the <em>Create user</em> setting starts with the <code>user</code> role; an administrator promotes the user from the Users page.</p>
+<p>The identity provider says only who the user is. The user's <a href="users-and-roles.html">role</a> is set in Tactet, and signing in through the provider changes nobody's role. A user created automatically, when <code>provisioning</code> is <code>createUser</code>, starts with the <code>user</code> role; an administrator promotes the user from the Users page.</p>
 
 <h2 id="groups-from-the-identity-provider">Groups from the identity provider</h2>
 <p>A user's <a href="groups.html">groups</a> can come from the identity provider. Two settings decide this. <strong>Groups claim</strong> (<code>groupsClaim</code>, <code>groups</code> by default) names the claim in the token that holds the user's groups, as a list of names. <strong>Groups from the provider</strong> (<code>groupsFromProvider</code>) says what Tactet does with them:</p>

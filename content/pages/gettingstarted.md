@@ -69,7 +69,7 @@ The two examples below the steps use public APIs that need no key, so you can fo
 
 1. Choose an LLM profile. Agents call LLMs through an LLM profile. Use an existing profile or create a new one.
 
-2. Create an API profile. Agents call an API through an API profile, which holds the URL of the API. Create one under Profiles > API profiles. Its doc tells Build with AI how to call the API.
+2. Create an API profile. Agents call an API through an API profile, which holds the URL of the API. Create one under Profiles > API. Its documentation tells Build with AI how to call the API.
 
 3. Draft an agent. Open Agents > Drafts and create a draft. Select your LLM profile and your API profile, then describe the agent you want in Build with AI. An agent takes the values it needs from the request with the ask command, and asks the user only for what the request did not say.
 
@@ -85,7 +85,7 @@ Profile name: holidays
 
 Profile URL: https://date.nager.at/api/v3
 
-Profile doc: Public holidays by country. GET /PublicHolidays/{year}/{countryCode} returns the holidays of that year. countryCode is a two-letter ISO code, for example DE.
+Documentation: Public holidays by country. GET /PublicHolidays/{year}/{countryCode} returns the holidays of that year. countryCode is a two-letter ISO code, for example DE.
 
 Prompt: An agent that lists the public holidays of a country for a year. It needs the country and the year. It calls the holidays API and returns the date and the name of each holiday.
 
@@ -101,7 +101,7 @@ Profile name: rates
 
 Profile URL: https://api.frankfurter.dev/v2
 
-Profile doc: Currency exchange rates. GET /rate/{base}/{quote} returns the rate from the base currency to the quote currency. Both are three-letter ISO codes, for example USD and EUR.
+Documentation: Currency exchange rates. GET /rate/{base}/{quote} returns the rate from the base currency to the quote currency. Both are three-letter ISO codes, for example USD and EUR.
 
 Prompt: An agent that converts an amount from one currency to another. It needs the amount and the two currencies. It calls the rates API and returns the converted amount and the rate.
 

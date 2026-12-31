@@ -82,7 +82,7 @@ The judges followed written rules, which were fixed before any judging began. Th
 
 ## Results
 
-In every table, **right** counts the answers that all three systems gave together with the answers that a judge marked right. The three result columns of a row add up to 100%.
+In every table, **right** counts the answers that all three systems gave together with the answers that a judge marked right. The three result columns of a row add up to 100%, apart from rounding.
 
 ### All answers
 

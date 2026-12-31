@@ -74,7 +74,7 @@
 
 <h2 id="writing-a-hook">Writing a hook</h2>
 <p>Every hook is an <code>async</code> function that takes one <code>dict</code>. The dict holds what is relevant to the call; the other pages of this section list its keys, hook by hook. The hooks called during an agent run include <code>isValidation</code>, which is <code>True</code> during a <a href="../development/trace-and-validation.html">validation run</a>: <code>onAgentStart</code>, <code>onAgentEnd</code>, <code>onAgentError</code>, <code>beforeLlmCall</code>, <code>afterLlmCall</code> and <code>beforeApiCall</code>. Only <code>vault</code> and <code>encryptionKey</code> return a value; what the other hooks return is ignored.</p>
-<p>To refuse, a hook raises an exception. The exception's message is shown as it is: to the user when an agent is stopped, to the development lead when a save is refused. Choose the words for that reader.</p>
+<p>To refuse, a hook raises an exception. The exception's message is shown as it is: to the user when an agent is stopped, to the person who is saving when a save is refused. Choose the words for that reader.</p>
 <figure class=code data-lang=python><div class=bar><span>mycompany/hooks.py</span></div><pre><code><span class=kw>async</span> <span class=kw>def</span> before_api_call(args):
     <span class=kw>if</span> args[<span class=str>&quot;method&quot;</span>] != <span class=str>&quot;GET&quot;</span> <span class=kw>and</span> args[<span class=str>&quot;userEmail&quot;</span>].endswith(<span class=str>&quot;@contractor.example.com&quot;</span>):
         <span class=kw>raise</span> Exception(<span class=str>&quot;Contractors may read from this API but not write to it.&quot;</span>)

@@ -39,7 +39,7 @@
 <h2>Two stages</h2>
 <p>An expression is checked when the agent is validated, by the cloud service and then by the agent server, and evaluated each time its command runs, in a validation run as in any other.</p>
 <ol>
-  <li><strong>When the agent is validated.</strong> The cloud service reads each expression and refuses the agent if an expression breaks a rule. The agent server then checks that the names and secrets the expressions use exist.</li>
+  <li><strong>When the agent is validated.</strong> The cloud service reads each expression and refuses the agent if an expression breaks a rule. The agent server then checks that the names the expressions use are on its allowlist and that the const has the keys they read.</li>
   <li><strong>When the agent runs.</strong> The agent server evaluates the expression in the agent runtime.</li>
 </ol>
 <p>The agent server runs the version of each expression that passed the first stage. The agent runtime adds its own protection: an expression sees only the allowlist, never Python's builtins.</p>
@@ -70,7 +70,7 @@
 </table>
 </div>
 
-<p>Each refusal is reported with the path of the command that holds the expression. For a loop variable the message is <code>A loop variable must be a plain name</code> or, for one of the seven names above, <code>'sys' cannot be used as a loop variable</code>. For <code>yield</code> the message is <code>yield is not allowed in expressions</code>. Each message is followed by a colon and the expression.</p>
+<p>Each refusal is reported with the path of the command that holds the expression. For a loop variable the message is <code>A loop variable must be a plain name</code> or, for one of the six names above, <code>'sys' cannot be used as a loop variable</code>. For <code>yield</code> the message is <code>yield is not allowed in expressions</code>. Each message is followed by a colon and the expression.</p>
 <p>The check on <code>format</code> and <code>format_map</code> is on the attribute name alone and is made before anything runs, so a class of your own with a legitimate <code>format</code> method is refused too. To make such a method callable, bind it to a module-level name in your package, for example <code>render_report = Report.format</code>, add that name to the allowlist, and call <code>render_report(report, ...)</code>.</p>
 <p>The account's settings for comprehensions and operators are under <a href="../runtime/compile-rules.html">Compile rules</a>. The functions to keep off the allowlist are under <a href="../runtime/allowlist.html#functions-to-keep-off-the-allowlist">Allowlist</a>.</p>
 
@@ -87,9 +87,9 @@
 <p>The account can map an operator to a function. When <code>**</code> is mapped to <code>bounded_pow</code>, the expression <code>a ** b</code> runs as <code>bounded_pow(a, b)</code>. An account uses this to bound an operation such as a very large power. The function must be on the allowlist and take two values.</p>
 
 <h3>What the agent server checks</h3>
-<p>The cloud service does not know which functions the agent server provides or which secrets it holds. The cloud service therefore gives the agent server the names the expressions use and the secrets they read.</p>
-<p>The agent server refuses the agent when a name is not on the allowlist or a secret cannot be found. For a secret the message is <code>Secret 'NAME' was not found.</code> Each message gives the path of the first place the name or secret is used.</p>
-<p>Secrets from environment variables and files are stored on one machine. The check therefore tells a developer that the secret exists on the agent server that validated the agent. Another agent server in the same account must have the same secrets, and the same vault when secrets come from one.</p>
+<p>The cloud service does not know which functions the agent server provides. The cloud service therefore gives the agent server the names the expressions use. The agent server refuses the agent when a name is not on the allowlist, and the message gives the path of the first place the name is used.</p>
+<p>A secret is checked in two places. The cloud service refuses an agent that reads a secret whose name is not declared in the Secrets settings: <code>Secret 'NAME' is not declared in the secrets settings.</code> A declared secret that this agent server does not hold fails the validation run when an expression reads it: <code>Secret 'NAME' not found</code>.</p>
+<p>Secrets from environment variables and files are stored on one machine. The validation run therefore tells a developer that the secret exists on the agent server that validated the agent. Another agent server in the same account must have the same secrets, and the same vault when secrets come from one.</p>
 
 <h3>The validation run</h3>
 <p>Validation also runs the agent once with the developer's validation request. An expression that fails on real data fails here, before the agent can be published. See <a href="../development/trace-and-validation.html">Trace and validation</a>.</p>

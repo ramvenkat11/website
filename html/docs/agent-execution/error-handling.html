@@ -70,7 +70,7 @@
 
 <h2 id="where-errors-come-from">Where errors come from</h2>
 <ul>
-  <li><strong>Expressions.</strong> A name that is not set, a missing dict key, an index out of range, a wrong type. The message names the command's path and the Python error: <code>Could not evaluate the Python expression at main.commands.var: 'phone'</code>. A field that evaluates to the wrong type is refused the same way: <code>The expression at prompts.chat.system is expected to evaluate to str but it evaluated to int.</code></li>
+  <li><strong>Expressions.</strong> A name that is not set, a missing dict key, an index out of range, a wrong type. The message gives the Python error, and the error carries the path of the command: <code>Could not evaluate the Python expression: 'phone'</code>, at <code>main.commands.var</code>. A field that evaluates to the wrong type is refused the same way: <code>The expression at prompts.chat.system is expected to evaluate to str but it evaluated to int.</code></li>
   <li><strong><code>api</code>.</strong> A path, header or query parameter the API profile does not allow, a timeout, or a connection failure. The command does not check the HTTP status code. A response with status 404 or 500 is a result like any other: the response body, or the status code as a number when the body is empty.</li>
   <li><strong><code>db</code>.</strong> An unknown profile, a timeout, a connection or SQL error, or more rows than the account's row limit.</li>
   <li><strong><code>llm</code>.</strong> A vendor error that survives the retries, a request that cannot be built, more tools than the profile allows, or an answer of the wrong shape for structured output.</li>

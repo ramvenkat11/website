@@ -153,7 +153,7 @@
           <p>The two examples below the steps use public APIs that need no key, so you can follow the steps before you connect your own systems.</p>
           <ol>
             <li><strong>Choose an LLM profile.</strong> Agents call LLMs through an <a href="docs/profiles/llm-profiles.html">LLM profile</a>. Use an existing profile or create a new one.</li>
-            <li><strong>Create an API profile.</strong> Agents call an API through an <a href="docs/profiles/api-profiles.html">API profile</a>, which holds the URL of the API. Create one under <strong>Profiles &gt; API profiles</strong>. Its doc tells Build with AI how to call the API.</li>
+            <li><strong>Create an API profile.</strong> Agents call an API through an <a href="docs/profiles/api-profiles.html">API profile</a>, which holds the URL of the API. Create one under <strong>Profiles &gt; API</strong>. Its documentation tells Build with AI how to call the API.</li>
             <li><strong>Draft an agent.</strong> Open <strong>Agents &gt; Drafts</strong> and create a draft. Select your LLM profile and your API profile, then describe the agent you want in <strong>Build with AI</strong>. An agent takes the values it needs from the request with the <a href="docs/commands/ask.html"><code>ask</code> command</a>, and asks the user only for what the request did not say.</li>
             <li><strong>Validate and publish it.</strong> Then add a plain-language description so that search can find the agent.</li>
             <li><strong>Make a request.</strong> Type it in the search box. The matching agent runs and returns an answer.</li>
@@ -163,7 +163,7 @@
             <dl>
               <dt>Profile name</dt><dd><code>holidays</code></dd>
               <dt>Profile URL</dt><dd><code>https://<wbr>date.nager.at<wbr>/api/v3</code></dd>
-              <dt>Profile doc</dt><dd>Public holidays by country. GET <code>/PublicHolidays/<wbr>{year}/<wbr>{countryCode}</code> returns the holidays of that year. <code>countryCode</code> is a two-letter ISO code, for example DE.</dd>
+              <dt>Documentation</dt><dd>Public holidays by country. GET <code>/PublicHolidays/<wbr>{year}/<wbr>{countryCode}</code> returns the holidays of that year. <code>countryCode</code> is a two-letter ISO code, for example DE.</dd>
               <dt>Prompt</dt><dd>An agent that lists the public holidays of a country for a year. It needs the country and the year. It calls the holidays API and returns the date and the name of each holiday.</dd>
               <dt>Description</dt><dd>Lists the public holidays of a country for a given year, with the date and the name of each holiday. Use it to plan meetings, travel and deliveries.</dd>
               <dt>Request</dt><dd>Which days are banks shut in Germany?</dd>
@@ -174,7 +174,7 @@
             <dl>
               <dt>Profile name</dt><dd><code>rates</code></dd>
               <dt>Profile URL</dt><dd><code>https://<wbr>api.frankfurter.dev<wbr>/v2</code></dd>
-              <dt>Profile doc</dt><dd>Currency exchange rates. GET <code>/rate/<wbr>{base}/<wbr>{quote}</code> returns the rate from the base currency to the quote currency. Both are three-letter ISO codes, for example USD and EUR.</dd>
+              <dt>Documentation</dt><dd>Currency exchange rates. GET <code>/rate/<wbr>{base}/<wbr>{quote}</code> returns the rate from the base currency to the quote currency. Both are three-letter ISO codes, for example USD and EUR.</dd>
               <dt>Prompt</dt><dd>An agent that converts an amount from one currency to another. It needs the amount and the two currencies. It calls the rates API and returns the converted amount and the rate.</dd>
               <dt>Description</dt><dd>Converts an amount of money from one currency to another at the latest exchange rate, and returns the converted amount with the rate that was used.</dd>
               <dt>Request</dt><dd>How much is 250 dollars in euros?</dd>
