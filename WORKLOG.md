@@ -5819,3 +5819,8 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - Changed: html/focused-agents.html figure End rows + aria-label (and content/pages/focused-agents.md); html/why.html:86 (and why.md); docsrc/runtime/time-and-cost-bounds.html (lead, heading now "Open-ended work", "one run"); docsrc/comparisons/langchain.html:2; docsrc/introduction/tactet-agents.html:48. Docs rebuilt (145 pages).
 - Figure rendered at 9 widths light and dark, overflow tool clean; viewed 1280 light, 700 dark, 384 light, 320 dark.
 - Left as is: chat page "about five seconds", skill page "Long-running agents" section. Not deployed.
+
+## 2026-12-31: home hero lead and second check line (Ram's md edit)
+- html/index.html: hero lead now "Each Tactet agent handles a single business task in response to a natural language request. Built-in search finds the right agent for each request, even among thousands. Agents run centrally in your organization in a controlled runtime."; second check "Agents build on each other in a conversation". Meta description, og:description and the figure aria-label updated to match.
+- Meta descriptions now say search finds the agent among thousands twice (new lead sentence + older "Search finds the right agent among thousands in under a second"); reported to Ram, not changed.
+- Hero rendered at 9 widths light and dark; viewed 1280 light, 860 dark, 384 light, 320 dark. Overflow tool flags .sx-arrow span in #search at every width (section not touched). Not deployed.
