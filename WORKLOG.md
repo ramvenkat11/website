@@ -5844,3 +5844,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 ## 2026-12-31: Build with AI demo page, prompts bullet removed
 - Ram deleted "The AI does not write the prompts..." in demo-build.md (AI generates prompts now). Removed from html/demo-build.html; meta description and og:description now "...a fully formed Tactet agent, with the prompts it needs, that refers to your profiles by name."
 - Keep in mind card now has one bullet; viewed 1280 light, overflow tool clean at 1280/860/384. Not deployed.
+
+## 2026-12-31: "Ask the docs" removed from the Demo menu
+- Removed the menu link from all 20 site pages (html/*.html incl. 404, html/legal/*.html) and from the docs nav template in gen/build.py; docs rebuilt (145 pages). No "Ask the docs" text remains under html/ or gen/. The docs page itself (docs/index.html) is unchanged. Not rendered (one menu row removed). Not deployed.
