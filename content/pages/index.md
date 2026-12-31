@@ -8,18 +8,18 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 # A safe way to open your enterprise systems to AI
 
-Agents, each focused on a single business task, run centrally. Any client can find the right agent for a request and run it. Agents execute in a controlled runtime.
+Each Tactet agent handles a single business task in response to a natural language request. Built-in search finds the right agent for each request, even among thousands. Agents run centrally in your organization in a controlled runtime.
 
 [figure: one card with three marked lines and a drawing.
-The card: green check "Agents are model-neutral, repeatable and observable"; green check "Semantic search picks the right agent even among thousands"; green check "Users can run only the agents their groups allow". Drawing: three boxes in a row, "Agent harness", "Chat" and "Your own apps", three blue lines that join into one blue arrow labeled "Find and run", down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to three systems: ERP (API), HR (API), CRM (MCP).]
+The card: green check "Agents are model-neutral and observable workflows"; green check "Agents build on each other in a conversation"; green check "Users find and run only the agents their groups allow". Drawing: three boxes in a row, "Agent harness", "Chat" and "Your own apps", three blue lines that join into one blue arrow labeled "Find and run", down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to three systems: ERP (API), HR (API), CRM (MCP).]
 
 [two buttons under the figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
 ## How it works
 
-Developers build focused agents and describe what the agents do. Search matches user requests to those descriptions. Agents build on each other in a conversation.
+Developers build focused agents in the built-in development environment and describe what the agents do. Search matches user requests to those descriptions. Agents in a conversation share their prompts and LLM responses, so they build on each other, even when they run on different LLMs.
 
-[an ordinary subtitle under the heading, one paragraph; links: "focused" to focused-agents.html, "search" to search.html, "build on each other" to conversation.html]
+[an ordinary subtitle under the heading, one paragraph; links: "focused" to focused-agents.html, "development environment" to development.html, "search" to search.html, "build on each other" to conversation.html]
 
 [figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Focused agents".
 Left arrows: "Build, validate, publish agents" and "Describe what each agent does" (Travel desk: Books flights and hotels for work travel, within company policy … Expenses: Files an expense report and sends it to the manager for approval … Each ends with an ellipsis to show that it is the start of a description; a real one must be at least 100 characters.)
@@ -27,13 +27,15 @@ Right arrows: "Book my trip for Tuesday's meeting in New York" (Travel desk: UA1
 
 ## Create agents with AI-assisted development
 
-A development environment is built into the platform. Explain a workflow, and build a focused agent interactively with AI. An agent is a simple JSON structure with Python expressions and 20 built-in commands. You don't need to learn all these commands to start. The structure and commands follow a JSON schema, so AI writes a correct agent dependably and the code editor provides code completion. Try the Build with AI demo.
+An agent is a simple JSON structure with Python expressions and 20 built-in commands. You don't need to learn all of them to start. The structure and commands follow a JSON schema, so AI writes a correct agent dependably and the code editor provides code completion. Explain a workflow, and build a focused agent interactively with AI.
+
+[link: "build a focused agent interactively" to the Build with AI demo]
 
 [figure, titled "An agent is defined in JSON with Python expressions.": the JSONC outline of an agent beside the 20 commands in nine groups. Notes beside the outline, as full sentences: "An agent is a set of functions." "Execution starts at the main function." "Commands run in the order declared." "A Python expression is limited to your allowlist." "Another function is called from main." On phones the notes shorten to: Agent, Function, Commands in order, Called from main.]
 
 ## Search finds the right agent among thousands
 
-Search matches a request to a single agent, or to none, in under a second. A frontier LLM that reads every agent description for each request does not scale. It costs more, takes longer and makes access control harder.
+Search matches a request to a single agent, or to none, in under a second. An LLM that reads every agent description for each request does not scale. It also costs more, takes longer and makes access control harder.
 
 [link: the first word, "Search", to search.html]
 
