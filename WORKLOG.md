@@ -5795,3 +5795,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - html/development.html + md: four code figures converted (my_tickets has three commands now), notes and aria-label updated.
 - Checks: gen/check_examples.py 36/36; full AgentCompiler on all 36 docs examples and the 4 Agent development figures: only missing-prompt/sys-var context errors. Rendered development.html sections; viewed values-from-the-request 1280 light + 1000 dark, outside-the-agent 1280 light, second-agent 1280 light.
 - Not done / open: secrets "not required on every server" (no docs sentence states the old rule); demo build example refusal belongs to s2odemo; docs svg figures not viewed; nothing deployed. Backups in scratchpad lang/.
+
+## 2026-12-30 exc moved into result (result.exc)
+- Ram: exc is now result.exc, a string holding the error's message; no runtime name can clash with user variables. Updated error-handling, variables (exc section and reserved name removed), functions, commands, namespaces (new bullet), python-expressions, controlled-execution, ask, var; figures.py variables figure. Docs rebuilt; examples 36/36 and compile clean. How long result.exc stays set after onError is open with Ram, so not stated. Not deployed.
