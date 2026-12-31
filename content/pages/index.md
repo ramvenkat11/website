@@ -10,14 +10,13 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 Each Tactet agent handles a single business task in response to a natural language request. Built-in search finds the right agent for each request, even among thousands. Agents run centrally in your organization in a controlled runtime.
 
-[figure: one card with three marked lines and a drawing.
-The card: green check "Agents are model-neutral and observable workflows"; green check "Agents build on each other in a conversation"; green check "Users find and run only the agents their groups allow". Drawing: three boxes in a row, "Agent harness", "Chat" and "Your own apps", three blue lines that join into one blue arrow labeled "Find and run", down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to three systems: ERP (API), HR (API), CRM (MCP).]
+[figure: one card with a drawing: three boxes in a row, "Agent harness", "Chat" and "Your own apps", three blue lines that join into one blue arrow labeled "Find and run", down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to three systems: ERP (API), HR (Database), CRM (MCP).]
 
 [two buttons under the figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
 ## How it works
 
-Developers build focused agents in the built-in development environment and describe what the agents do. Search matches user requests to those descriptions. Agents in a conversation share their prompts and LLM responses, so they build on each other, even when they run on different LLMs.
+Developers build focused agents in the built-in development environment and describe what the agents do. Search matches user requests to those descriptions. Agents in a conversation share their prompts and LLM responses, so they build on each other, even when they use different LLMs.
 
 [an ordinary subtitle under the heading, one paragraph; links: "focused" to focused-agents.html, "development environment" to development.html, "search" to search.html, "build on each other" to conversation.html]
 

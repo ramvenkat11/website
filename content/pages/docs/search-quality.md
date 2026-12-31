@@ -159,7 +159,7 @@ For each catalog, the table gives the share of unacceptable answers in three way
 
 ### Why search answers None more often than the models
 
-We have a strict rule for descriptions: every action that an agent takes must be stated explicitly. Some agents only read data and some can change it, and search does not assume either when it matches a request.
+We have a strict rule for descriptions: every action that an agent takes, such as a search, a read, an update or a report, must be stated explicitly. Some agents only read data and some can change it, and search does not assume either when it matches a request.
 
 LLMs are trained to match less strictly, so the models return an agent for some requests where search answers None. The judge is also an LLM, and it marks some of those agents as the right answer.
 
