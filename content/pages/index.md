@@ -10,7 +10,7 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 Each Tactet agent handles a single business task in response to a natural language request. Built-in search finds the right agent for each request, even among thousands. Agents run centrally in your organization in a controlled runtime.
 
-[figure: one card with a drawing: three boxes in a row, "Agent harness", "Chat" and "Your own apps", three blue lines that join into one blue arrow labeled "Find and run", down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to three systems: ERP (API), HR (Database), CRM (MCP).]
+[figure: one card with a drawing: three boxes in a row, "Agent harness" (Claude Code · Codex), "Chat" (Slack · Teams) and "Your own apps", three blue lines that join into one blue arrow labeled "Find and run", down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to three systems: ERP (API), HR (Database), CRM (MCP).]
 
 [two buttons under the figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
@@ -39,9 +39,9 @@ Search matches a request to a single agent, or to none, in under a second. An LL
 [link: the first word, "Search", to search.html]
 
 [figure, about 760px wide: two cards side by side, stacked on phones.
-Left card: the request "Why did I get less money in March?", a blue arrow labeled "Search", a stack of four agents (Benefits, Pay stubs, Expenses, Payroll setup) in which "Pay stubs" is lit with a check and the others are dimmed, then "95.9%" (precision) and a small line "GPT 6.2 Sol 76.5% · Gemini 4 Hydrogen 70.6%".
-Right card: the request "Order lunch for Friday's offsite", the same arrow, a stack (Travel desk, No matching agent, Expenses, Meeting rooms) in which "No matching agent" has a dashed border and the others are dimmed, then "94.0%" (precision) and a small line "GPT 6.2 Sol 99.2%  Gemini 4 Hydrogen 93.6%".
-Under the cards: "< 1 second" (for each search), then "11,000 requests across 11 catalogs, as judged by Claude Fable 5.2".
+Left card: the request "Why did I get less money in March?", a blue arrow labeled "Search", a stack of four agents (Benefits, Pay stubs, Expenses, Payroll setup) in which "Pay stubs" is lit with a check and the others are dimmed, then "95.9%" (precision).
+Right card: the request "Order lunch for Friday's offsite", the same arrow, a stack (Travel desk, No matching agent, Expenses, Meeting rooms) in which "No matching agent" has a dashed border and the others are dimmed, then "94.0%" (precision).
+Under the cards: "< 1 second latency".
 Last line: "See Search tests" (link to docs/search/search-quality.html).]
 
 ## How it fits in your organization
