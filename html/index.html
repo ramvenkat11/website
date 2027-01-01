@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Tactet — A complete platform to build and run focused AI agents</title>
-<meta name="description" content="Tactet is a complete platform to build and run focused AI agents. Each agent handles a single business task, and built-in search finds the right agent among thousands.">
+<meta name="description" content="Tactet is a complete platform to build and run focused AI agents. Each agent is focused on one business function, and built-in search finds the right agent among thousands.">
 <meta property="og:title" content="Tactet — A complete platform to build and run focused AI agents">
-<meta property="og:description" content="Tactet is a complete platform to build and run focused AI agents. Each agent handles a single business task, and built-in search finds the right agent among thousands.">
+<meta property="og:description" content="Tactet is a complete platform to build and run focused AI agents. Each agent is focused on one business function, and built-in search finds the right agent among thousands.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://tactet.com/">
 <meta property="og:url" content="https://tactet.com/">
@@ -69,7 +69,7 @@
       <div class="hv-head">
         <p class="hv-tag">A complete platform to build and run focused AI&nbsp;agents</p>
         <h1 class="hv-title">A safe way to open your enterprise systems to&nbsp;AI</h1>
-        <p class="hv-lead">Each Tactet agent handles a single business task in response to a natural language request. Built-in search finds the right agent for each request, even among thousands. Agents run centrally in your organization in a controlled&nbsp;runtime.</p>
+        <p class="hv-lead">Each Tactet agent is focused on one business function and runs in response to a natural language request. Built-in search finds the right agent for each request, even among thousands. Agents run centrally in your organization in a controlled&nbsp;runtime.</p>
       </div>
       <div class="dx" role="img" aria-label="Three clients, an agent harness such as Claude Code or Codex, chat in a browser, Slack or Teams, and custom apps, find and run focused agents on the Tactet agent platform, and only the agents reach the systems, here the ERP API, the HR database and the CRM MCP server.">
         <div class="dx-card is-yes">
@@ -122,7 +122,7 @@
         <h2>Create agents with AI&#8209;assisted&nbsp;development</h2>
         <p>An agent is a simple JSON structure with Python expressions and 20 built&#8209;in&nbsp;commands. You don&rsquo;t need to learn all of them to start. The structure and commands follow a JSON schema, so AI writes a correct agent dependably and the code editor provides code&nbsp;completion. Explain a workflow, and <a href="demo-build.html">build a focused agent interactively</a> with&nbsp;AI.</p>
       </div>
-      <div class="fr" aria-label="The structure of an agent and the 20 commands. An agent is defined in JSON with Python expressions. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to statistics.mean([4, 8]), a Python expression that is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Instrumentation.">
+      <div class="fr" aria-label="The structure of an agent and the 20 commands. An agent is defined in JSON with Python expressions. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets total to sum([1, 2, 3]), a Python expression that is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Instrumentation.">
         <div class="fr-map"><span class="fr-map-t">An agent is defined in JSON with Python&nbsp;expressions.</span>
           <div class="fr-body">
             <div class="fr-out">
@@ -133,7 +133,7 @@
               <code>      <span class=key>"commands"</span>: {</code>
               <code>        <span class=key>"api"</span>: { <span class=dim>&hellip;</span> },</code>
               <code>        <span class=key>"var"</span>: {</code>
-              <code class="fr-wide">          <span class=key>"avg"</span>: <span class=ex>"{ statistics.mean([4, 8]) }"</span></code>
+              <code class="fr-wide">          <span class=key>"total"</span>: <span class=ex>"{ sum([1, 2, 3]) }"</span></code>
               <code>        },</code>
               <code>        <span class=key>"llm"</span>: { <span class=dim>&hellip;</span> }</code>
               <code>      }</code>

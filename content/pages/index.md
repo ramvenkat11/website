@@ -8,7 +8,7 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 # A safe way to open your enterprise systems to AI
 
-Each Tactet agent handles a single business task in response to a natural language request. Built-in search finds the right agent for each request, even among thousands. Agents run centrally in your organization in a controlled runtime.
+Each Tactet agent is focused on one business function and runs in response to a natural language request. Built-in search finds the right agent for each request, even among thousands of agents. Agents run centrally in your organization in a controlled runtime.
 
 [figure: one card with a drawing: three boxes in a row, "Agent harness" (Claude Code · Codex), "Chat" (Browser · Slack · Teams) and "Custom apps", three blue lines that join into one blue arrow labeled "Find and run", down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to three systems: ERP (API), HR (Database), CRM (MCP).]
 
