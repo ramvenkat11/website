@@ -5921,3 +5921,4 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - Ram: use only requests verified in the demo. Home how-it-works figure (label + aria + index.md) and conversation.html figure now "Get me to Tuesday's meeting in New York". Viewed home figure 1280/700 light, 412/320 dark; conversation figure 412/320 dark. Not changed: focused-agents.html short label "Book my trip" (+aria, md), docs writing-an-orchestrator example request; asked Ram.
 - gui/building-a-ui: restored "The first lines of tactet.ts name the schema version…" (Ram fixed the Orval header; right version from 0.22.1 on).
 - Privacy page "Last Updated" now January 1, 2027 (Ram).
+- Focused agents drawing label "Get me to New&nbsp;York" (+aria, md); docs writing-an-orchestrator request "Get me to Tuesday's meeting in New York and get me reimbursed", part 1 same wording. Ram approved both wordings.
