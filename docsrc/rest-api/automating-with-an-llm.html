@@ -17,7 +17,7 @@ $ curl http://127.0.0.1:9020/openapi.json > tactet-openapi.json
 <ul>
   <li><strong>Reporting.</strong> "Which agents failed most last week, and with what error?" The model calls <code>getAgentErrorReport</code> for the window and reads the result; a follow-up calls <code>getAgentErrorDetailReport</code> for one agent.</li>
   <li><strong>User administration.</strong> "Add these twelve people as developers." The model calls <code>addUsers</code> with the list, up to 25 at a time.</li>
-  <li><strong>Agent housekeeping.</strong> "Retag every agent that mentions finance in its title as <code>corporate</code>." The model lists agents with <code>getAgentList</code>, then calls <code>updateTag</code> for each match.</li>
+  <li><strong>Agent housekeeping.</strong> "Retag every agent that mentions finance in its title as <code>corporate</code>." The model lists agents with <code>getAgentList</code>, then calls <code>updateAgentTag</code> for each match.</li>
   <li><strong>Running agents.</strong> "Run the morning briefing for the payments team and send me the answer." The model calls <code>execAgent</code> without <code>stream</code> and returns the output; see <a href="running-agents.html">Running agents</a>.</li>
 </ul>
 

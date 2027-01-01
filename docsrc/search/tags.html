@@ -1,22 +1,49 @@
-<p class="lead">Tags categorize agents and filter searches. Every agent carries exactly one tag. A search that names a tag matches only agents carrying that tag. A search that names no tag matches every agent.</p>
+<p class="lead">Tags sort an account's agents into categories, such as one for each department or one for each line of business. Every agent carries exactly one tag. A search that names a tag matches only the agents carrying that tag. A search that names no tag matches every agent.</p>
+<p>A tag carries no permissions. <a href="../access-control/groups.html">Groups</a> decide who can find and run an agent; a tag only narrows a search. Users and service accounts are not given tags.</p>
+
+<h2>Ways to use tags</h2>
+<p>An account with a handful of agents can ignore tags: every agent carries the tag <code>general</code>, and every search covers all of them. As the number of agents grows, tags can narrow a search in many ways. Three examples follow.</p>
+<h3>Users pick a category</h3>
+<p>Each tag has a label and a description written for end users. A client shows them, the user picks one, and the client sends that tag with the search. A user who knows that the request is about payroll searches only the payroll agents.</p>
+<h3>One UI for each department</h3>
+<p>One Tactet platform can serve several departments, each through its own UI. Each UI sends its department's tag with every search, and its users never see a tag. For the Tactet UI, the tag is the <code>search.tag</code> setting of an agent server configuration, so two agent servers in one account can serve the UI with different tags; see <a href="search-settings.html">Search settings</a>. A <a href="../gui/building-a-ui-with-an-ai-assistant.html">UI of your own</a> sends the tag with its <a href="../rest-api/search.html"><code>search</code></a> calls.</p>
+<h3>One skill or chat integration for each tag</h3>
+<p>A <a href="../skill-integration/overview.html">Tactet skill</a> and a <a href="../chat-integrations/index.html">chat integration</a> search the same way. An organization can install one skill for support agents and another for finance agents, each searching its own tag. See <a href="../skill-integration/installing-the-skill.html#tag-scoping">Tag scoping</a>.</p>
+
+<h2>The account's tags</h2>
+<p>An account keeps a list of its tags, up to 200. A tag must be on the list before an agent can carry it. A tag has three parts:</p>
+<div class="tablewrap"><table class="fields">
+<thead><tr><th>Part</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><code>name</code></td><td>1 to 16 characters: lowercase letters and digits, with single underscores between them, such as <code>general</code>, <code>hr_internal</code>, <code>eu_support</code>.</td></tr>
+<tr><td><code>label</code></td><td>Optional text shown to end users, up to 50 characters.</td></tr>
+<tr><td><code>description</code></td><td>Optional text shown to end users, up to 200 characters.</td></tr>
+</tbody></table></div>
+<p>A client reads the list with <code>getTags</code> to show the labels and descriptions to its users.</p>
+<p>Development leads and above create tags, change their labels and descriptions, rename them and delete them. Renaming a tag renames it everywhere it is used: on the list, on every agent, in every draft of every user and in search. Past versions of agents keep the old name. A tag can be deleted when no agent carries it. Drafts and past versions of agents do not block a delete.</p>
 
 <h2>The general tag</h2>
-<p>An agent's tag defaults to <code>general</code>, and the search box sets no tag by default, so an account that never sets a tag searches all its agents and has nothing to set up.</p>
+<p>Every account has the tag <code>general</code>. A new draft is given it, and the search box of the Tactet UI sets no tag by default. The <code>general</code> tag cannot be renamed or deleted; its label and description can be changed.</p>
 
-<h2>Using tags</h2>
-<p>Give agents a tag to search them separately: <code>corporate</code> for internal-only agents, <code>support</code> for the help desk, <code>pilot</code> for agents under evaluation. The search box still searches every tag, unless the UI is set to one tag; see <a href="search-settings.html">Search settings</a>. An agent's tag is changed from the agent's page, and the change is live at once.</p>
+<h2>Changing an agent's tag</h2>
+<p>An agent's tag is changed from the agent's page, and the change is live at once.</p>
 
-<h2>Letting users choose a tag</h2>
-<p>The <a href="../rest-api/search.html"><code>search</code></a> call of the REST API takes a <code>tag</code>, so a client of your own can offer tags to its users, as a drop-down of tags for example, or search every tag with an empty string.</p>
-<p>A <a href="../skill-integration/overview.html">Tactet skill</a> searches the same way. The skill's search call can name a tag, so an organization can install one skill per tag, one for support agents and one for finance agents, each searching its own tag. See <a href="../skill-integration/installing-the-skill.html#tag-scoping">Tag scoping</a>.</p>
-
-<h2>Shape</h2>
-<p>A tag is 1 to 16 characters: lowercase letters and digits, with single underscores between them, such as <code>general</code>, <code>hr_internal</code>, <code>eu_support</code>.</p>
+<h2>Where a tag is checked</h2>
+<ul>
+  <li><strong>On an agent.</strong> Changing an agent's tag to one that is not on the list is refused, with a message that names the tag.</li>
+  <li><strong>In a draft.</strong> Saving a draft does not check its tag. A draft of a new agent whose tag is not on the list fails validation and cannot be published. A draft of a published agent takes the agent's own tag when it is published.</li>
+  <li><strong>In a search.</strong> A search that names a tag that is not on the list finds no agent, without an error.</li>
+</ul>
 
 <h2>The API</h2>
-<p>The tag of a published agent can be changed through the <a href="../rest-api/overview.html">REST API</a>. A search names a tag in its request; see <a href="../rest-api/search.html">Search</a>.</p>
+<p>Tags are managed through the <a href="../rest-api/overview.html">REST API</a>. Each of the first five calls returns the account's full list, in the order the tags were created, each tag as its <code>name</code>, <code>label</code> and <code>description</code>. A search names a tag in its request; see <a href="../rest-api/search.html">Search</a>.</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>/api/dev/updateTag</code></td><td>Developers and above</td><td>Changes an agent's tag.</td></tr>
+<tr><td><code>/api/admin/getTags</code></td><td>Any signed-in user</td><td>Returns the account's tags.</td></tr>
+<tr><td><code>/api/admin/createTags</code></td><td>Development leads and above</td><td>Creates up to 200 tags in one call. A tag that already exists is left as it is, label and description included. Refused when the account would have more than 200 tags.</td></tr>
+<tr><td><code>/api/admin/updateTag</code></td><td>Development leads and above</td><td>Changes a tag's label and description.</td></tr>
+<tr><td><code>/api/admin/renameTag</code></td><td>Development leads and above</td><td>Renames a tag. Refused when the tag is not on the list, when the new name already exists, or when the tag is <code>general</code>. Two tags are never merged.</td></tr>
+<tr><td><code>/api/admin/deleteTag</code></td><td>Development leads and above</td><td>Deletes a tag. Refused when an agent carries the tag, or when the tag is <code>general</code>.</td></tr>
+<tr><td><code>/api/dev/updateAgentTag</code></td><td>Developers and above</td><td>Changes an agent's tag.</td></tr>
 </tbody></table></div>

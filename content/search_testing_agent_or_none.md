@@ -176,6 +176,43 @@ Search gives the same answer every time it gets the same request against the sam
 
 So if you repeat the test, expect the models' figures for a catalog to differ from the ones here, and the figures for Search to stay the same.
 
+## Claude Fable 5.2 as a fourth system
+
+The judge in this test is Anthropic's Claude Fable 5.2. We also asked it to do what the two models
+did, and then judged all four sets of answers together. These figures are as of 2027-01-01.
+
+**How Fable answered.** Fable received the same prompt as the two models, with the same catalog, the
+same agent numbers and the same requests in the same order. It answered each request with one agent
+or None. Two things differed from the models' calls:
+
+- Fable ran as a Claude Code session that read the prompt from a file and wrote its answers to a
+  file, one session per catalog. The two models each answered in a single API call.
+- The 10,000-agent catalog is too large for one session, so it was done in two rounds. Ten sessions
+  each answered all 1,000 requests from a random tenth of the catalog. A last session then chose
+  among the agents picked for the 159 requests that had more than one. Fable's result for that
+  catalog is for this method, not for a single reading of the whole catalog.
+
+**How the four were judged.** On 5,066 of the 11,000 requests all four systems gave the same answer,
+and those were not judged. The other 5,934 were judged afresh by 29 separate sessions of Claude
+Fable 5.2, under the same rules as before. The answers were labeled A to D in random order, and the
+judge was not told which system had given which answer, its own included.
+
+**How the judge marked each system's answer, on the 5,934 judged requests**
+
+| System | Right | Acceptable | Unacceptable |
+|---|---|---|---|
+| Claude Fable 5.2 | 4,214 (71.0%) | 1,299 (21.9%) | 421 (7.1%) |
+| Search | 4,013 (67.6%) | 1,236 (20.8%) | 685 (11.5%) |
+| gpt-6.2-sol | 2,846 (48.0%) | 1,314 (22.1%) | 1,774 (29.9%) |
+| Gemini 4 Hydrogen | 2,109 (35.5%) | 1,375 (23.2%) | 2,450 (41.3%) |
+
+- Fable and Search are close to each other, and both are well ahead of the other two models.
+- The judge here is marking answers from the same model as itself. It marked Fable's answer as the
+  best of those shown on 71.0% of these requests and as unacceptable on 7.1%.
+- A mark compares the answers shown for a request with each other. These requests were marked with
+  four answers shown, so the figures in this section are not comparable with the tables above, which
+  were marked with three.
+
 ## The data
 
 The requests, every system's answer, the judges' marks and reasons, the prompt given to the models
