@@ -5987,3 +5987,4 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - Not written: the "existing accounts were not migrated" paragraph; refusal message texts (cloud's to state).
 - These docs must not go live before the tags change is released.
 - Tags page restructured at Ram's direction: lead says tags sort agents into categories (one tag per agent, one tag per search); new section "Ways to use tags" (users pick a category from labels/descriptions; one UI for each department via search.tag or a custom UI; one skill or chat integration for each tag); then the list, general tag, changing an agent's tag, checks, API. Ram: demo gets tag selection later on 2027-01-01. Stays in the Search section of the docs.
+- Tags page: the three uses are presented as examples ("tags can narrow a search in many ways. Three examples follow.") at Ram's word.
