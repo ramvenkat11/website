@@ -14,7 +14,7 @@ Agents with what an enterprise needs around them. The platform provides these fo
 - Central access to systems. Agents reach your enterprise systems from one central place, not from each person's laptop.
 - Access by group. Each user finds and runs only the agents that their groups allow.
 - Found by search. Users ask for what they need, and the right agent runs.
-- Open to every client. Chat, an agent harness and your own applications use the same agents.
+- Open to every client. Chat, an agent harness and custom applications use the same agents.
 - Low cost. Tokens are spent only in the steps that need a model.
 
 

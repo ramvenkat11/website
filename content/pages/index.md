@@ -10,7 +10,7 @@ Edit this file. Text in [brackets] describes a figure or cards and is not page t
 
 Each Tactet agent handles a single business task in response to a natural language request. Built-in search finds the right agent for each request, even among thousands. Agents run centrally in your organization in a controlled runtime.
 
-[figure: one card with a drawing: three boxes in a row, "Agent harness" (Claude Code · Codex), "Chat" (Browser · Slack · Teams) and "Your own apps", three blue lines that join into one blue arrow labeled "Find and run", down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to three systems: ERP (API), HR (Database), CRM (MCP).]
+[figure: one card with a drawing: three boxes in a row, "Agent harness" (Claude Code · Codex), "Chat" (Browser · Slack · Teams) and "Custom apps", three blue lines that join into one blue arrow labeled "Find and run", down to a box with the dark header "Tactet agent platform" and a field of small shapes labeled "Focused agents", three gray arrows down to three systems: ERP (API), HR (Database), CRM (MCP).]
 
 [two buttons under the figure: "Get started free" (links to Get started) and "Try the live demo" (links to the Chat with agents demo)]
 
@@ -48,7 +48,7 @@ Last line: "See Search tests" (link to docs/search/search-quality.html).]
 
 You download and run the Tactet agent server in your organization. It includes a UI for both developers and end users. The agent server runs the agents and uses the Tactet cloud service for state, search and reports. The agent server is source-available and free. You pay only for the cloud service.
 
-[figure: the architecture diagram. Your organization (four client tiles; the box "Agent server" with "Standalone or cluster" under its name; enterprise systems; local LLMs), the box "Tactet cloud service" (State · Search · Reports) and external LLMs. The tiles: Browser (dark, with "Developers · Users" inside the box; links to the UI docs); Agent harness ("Claude Code · Codex", chip tactet-skill); Chat apps ("Slack · Teams", chip Bot); Your own UI/apps (links to Build your own UI, no chip). The chip "REST API" sits on the top edge of the Agent server box, where the lines from all four tiles arrive. No group labels above the tiles. The subtitle has no links.]
+[figure: the architecture diagram. Your organization (four client tiles; the box "Agent server" with "Standalone or cluster" under its name; enterprise systems; local LLMs), the box "Tactet cloud service" (State · Search · Reports) and external LLMs. The tiles: Browser (dark, with "Developers · Users" inside the box; links to the UI docs); Agent harness ("Claude Code · Codex", chip tactet-skill); Chat apps ("Slack · Teams", chip Bot); Custom apps (links to Build your own UI, no chip). The chip "REST API" sits on the top edge of the Agent server box, where the lines from all four tiles arrive. No group labels above the tiles. The subtitle has no links.]
 
 ## Built for enterprise operations
 
