@@ -5939,3 +5939,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2027-01-01 — rebuild after cloud fixes
 - Rebuilt docs from ../s2oserver: no page changed beyond the two edits of 2026-12-31 (lifecycle, structure); the four model descriptions and `agentDefinition` are gone from the built pages. Examples and links clean.
+
+## 2027-01-01 — home search figure: "< 1 second latency"
+- html/index.html: line under the two cards is now "< 1 second latency"; the "11,000 requests across 11 catalogs, as judged by…" line removed (Ram: details belong in the docs). aria-label and content/pages/index.md updated. Viewed at 1280, 700, 412, 320 light and dark.
