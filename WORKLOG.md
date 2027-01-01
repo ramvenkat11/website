@@ -5911,3 +5911,4 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - Next: Ram answers the pass-2 file. Nothing deployed.
 - Pass-2 file reorganized at Ram's request: 7 important questions at top, his 12 answers listed (not yet applied), small items settled by me (8 to do, 11 left alone).
 - Pass-2: Ram closed items 4 (zip sentence stays; Speed/Other languages tables are not important) and 5 (skill page "for every request" stands).
+- Pass-2 answers applied: SSO paragraph on rest-api/authentication; error-report paragraph on security/data-privacy ("to maintain and improve the product"); parallel page says other calls are canceled (designed behavior). Trace masking is being fixed in the agent server. Open: Get started examples, for-unpack, file deletion, Ram's 12 earlier answers not yet applied.
