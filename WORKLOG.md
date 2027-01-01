@@ -5980,3 +5980,9 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2027-01-01 — hero subtitle first sentence (Ram picked)
 - "Each Tactet agent is focused on one business function and runs in response to a natural language request." in html/index.html and content/pages/index.md. Ram dislikes "handles" and "single task" (a task can query, write, etc.); no examples, no empty words.
+
+## 2027-01-01 — tags are a declared list (Ram's note; on dev, NOT released)
+- docsrc/search/tags.html rewritten: tag = search filter without permissions; the account's list (max 200; name/label/description); general tag; where a tag is checked; six API calls (getTags, createTags, updateTag, renameTag, deleteTag under /api/admin; /api/dev/updateAgentTag).
+- Also: publishing.html (updateAgentTag; new agent's tag must be on the list), automating-with-an-llm.html (updateAgentTag), account-limits.html (Tags per account 200), audit-log.html (Tags entries), users-and-roles.html (development lead manages tags). Rebuilt; links clean.
+- Not written: the "existing accounts were not migrated" paragraph; refusal message texts (cloud's to state).
+- These docs must not go live before the tags change is released.
