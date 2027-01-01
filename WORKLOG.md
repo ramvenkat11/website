@@ -5909,3 +5909,4 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - Questions (S1-S16, D1-D24), fixes and other-project items are in content/site-review-2026-12-31-pass2.md. Search figures recomputed by a reader: no difference.
 - Viewed: report errors figure 1280 light only. Not viewed: other changed figures, phone widths.
 - Next: Ram answers the pass-2 file. Nothing deployed.
+- Pass-2 file reorganized at Ram's request: 7 important questions at top, his 12 answers listed (not yet applied), small items settled by me (8 to do, 11 left alone).
