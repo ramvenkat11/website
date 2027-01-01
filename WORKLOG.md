@@ -5955,3 +5955,4 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2027-01-01 — home search subtitle (Ram's edit)
 - Ram rewrote the second sentence in content/pages/index.md: "Using an LLM to match an agent does not scale. It also takes longer, chooses inconsistently, and makes access control harder." Applied as written to html/index.html. Flagged "match an agent" (an LLM matches a request to an agent).
+- Ram chose "Using an LLM for this match does not scale."; html/index.html now matches content/pages/index.md.
