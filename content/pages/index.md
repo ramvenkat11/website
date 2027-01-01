@@ -34,7 +34,7 @@ An agent is a simple JSON structure with Python expressions and 20 built-in comm
 
 ## Search finds the right agent among thousands
 
-Search matches a request to a single agent, or to none, in under a second. An LLM that reads every agent description for each request does not scale. It also takes longer, chooses agents inconsistently, and makes access control harder.
+Search matches a request to a single agent, or to none, in under a second. Using an LLM for this match does not scale. It also takes longer, chooses inconsistently, and makes access control harder.
 
 [link: the first word, "Search", to search.html]
 
