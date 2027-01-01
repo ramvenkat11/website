@@ -5936,3 +5936,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - docsrc/hooks/lifecycle.html: onAgentPublish receives `agentCode`. docsrc/agent-definition/structure.html: length limit "including comments". Rebuilt.
 - Docs already said: version changes only with the agent code; the limit counts the agent code only. No other `agentDefinition` in docs sources or site pages.
 - ../s2oserver/api.py still had `agentDefinition` at the time; rebuild the docs when the rename lands there.
+
+## 2027-01-01 — rebuild after cloud fixes
+- Rebuilt docs from ../s2oserver: no page changed beyond the two edits of 2026-12-31 (lifecycle, structure); the four model descriptions and `agentDefinition` are gone from the built pages. Examples and links clean.
