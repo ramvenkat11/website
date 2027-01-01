@@ -5922,3 +5922,12 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - gui/building-a-ui: restored "The first lines of tactet.ts name the schema version…" (Ram fixed the Orval header; right version from 0.22.1 on).
 - Privacy page "Last Updated" now January 1, 2027 (Ram).
 - Focused agents drawing label "Get me to New&nbsp;York" (+aria, md); docs writing-an-orchestrator request "Get me to Tuesday's meeting in New York and get me reimbursed", part 1 same wording. Ram approved both wordings.
+
+## 2026-12-31 — figure review on all screen sizes
+- html/legal/terms.html: "Effective Date: January 1, 2027".
+- Viewed every site figure at 1280/1000/860/700 light and 412/384/375/360/320 dark, and all 30 docs drawings at 1280 light and 384 dark.
+- Fixes: gen/figures.py report menu text scales with row pitch (RAIL_* constants); error detail table widths and shorter message; skill figure "Tactet agent server".
+  html/development.html profile cards: `<wbr>` and `&nbsp;` so the URL, header and key break at sensible points on phones.
+  styles.css: Focused agents orchestrator row no longer wraps between 821 and 980; removed `text-wrap: pretty` from `#conversations .cv-note` (uneven lines on desktop).
+- Not changed, reported to Ram: docs drawings are very small on phones; home hero "Claude Code · Codex" wraps at 360/320.
+- All-pages automatic check (ov3.mjs) was still running at the end.
