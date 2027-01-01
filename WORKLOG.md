@@ -5952,3 +5952,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2027-01-01 — hero figure: Chat box "Browser · Slack · Teams"
 - html/index.html hero figure Chat box now lists Browser, Slack, Teams (Ram); aria-label and content/pages/index.md updated. Viewed 1280, 860, 701, 700, 600, 561 light; 560, 480, 412, 375, 360, 320 dark.
+
+## 2027-01-01 — home search subtitle (Ram's edit)
+- Ram rewrote the second sentence in content/pages/index.md: "Using an LLM to match an agent does not scale. It also takes longer, chooses inconsistently, and makes access control harder." Applied as written to html/index.html. Flagged "match an agent" (an LLM matches a request to an agent).
