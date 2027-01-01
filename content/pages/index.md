@@ -21,7 +21,7 @@ Developers build focused agents in the built-in development environment and desc
 [an ordinary subtitle under the heading, one paragraph; links: "focused" to focused-agents.html, "development environment" to development.html, "search" to search.html, "build on each other" to conversation.html]
 
 [figure: Developers on the left, Clients on the right, the Tactet agent platform in the middle. Inside the platform box, a field of small shapes with the label "Focused agents".
-Left arrows: "Build, validate, publish agents" and "Describe what each agent does" (Travel desk: Books flights and hotels for work travel, within company policy … Expenses: Files an expense report and sends it to the manager for approval … Each ends with an ellipsis to show that it is the start of a description; a real one must be at least 100 characters.)
+Left arrows: "Build, validate, publish agents" and "Describe what each agent does" (Travel desk: Arranges flights and hotels for work travel, within company policy … Expenses: Files an expense report and sends it to the manager for approval … Each ends with an ellipsis to show that it is the start of a description; a real one must be at least 100 characters.)
 Right arrows: "Get me to Tuesday's meeting in New York" (Travel desk: UA1191 and one hotel night come to $1,240. Book it? Two choices under the question, Book (chosen) and Hold. Travel desk: Booked.) and "Now get me reimbursed." (Expenses: Filed $1,240 for the New York trip. Sent to your manager.) The amount and the city are highlighted in the answers.]
 
 ## Create agents with AI-assisted development

@@ -108,7 +108,7 @@
           <div class="as-flow r"><span class="lbl">Build, validate, publish agents</span><i class="ln"></i></div>
         </div>
         <div class="as-lane as-left as-r2">
-          <div class="as-flow r"><span class="lbl">Describe what each agent does</span><i class="ln"></i><span class="sub"><b class="as-agent">Travel desk</b>: Books flights and hotels for work travel, within company policy&nbsp;&hellip;</span><span class="sub"><b class="as-agent">Expenses</b>: Files an expense report and sends it to the manager for approval&nbsp;&hellip;</span></div>
+          <div class="as-flow r"><span class="lbl">Describe what each agent does</span><i class="ln"></i><span class="sub"><b class="as-agent">Travel desk</b>: Arranges flights and hotels for work travel, within company policy&nbsp;&hellip;</span><span class="sub"><b class="as-agent">Expenses</b>: Files an expense report and sends it to the manager for approval&nbsp;&hellip;</span></div>
         </div>
         <div class="as-lane as-right as-r2">
           <div class="as-flow l"><span class="lbl">Now get me reimbursed.</span><i class="ln"></i><span class="sub"><b class="as-agent">Expenses</b>: Filed <mark>$1,240</mark> for the <mark>New&nbsp;York</mark> trip. Sent to your manager.</span></div>
@@ -122,7 +122,7 @@
         <h2>Create agents with AI&#8209;assisted&nbsp;development</h2>
         <p>An agent is a simple JSON structure with Python expressions and 20 built&#8209;in&nbsp;commands. You don&rsquo;t need to learn all of them to start. The structure and commands follow a JSON schema, so AI writes a correct agent dependably and the code editor provides code&nbsp;completion. Explain a workflow, and <a href="demo-build.html">build a focused agent interactively</a> with&nbsp;AI.</p>
       </div>
-      <div class="fr" aria-label="The structure of an agent and the 20 commands. An agent is defined in JSON with Python expressions. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to numpy.mean([1, 2, 3]), a Python expression that uses the NumPy package and is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Instrumentation.">
+      <div class="fr" aria-label="The structure of an agent and the 20 commands. An agent is defined in JSON with Python expressions. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to statistics.mean([4, 8]), a Python expression that is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Instrumentation.">
         <div class="fr-map"><span class="fr-map-t">An agent is defined in JSON with Python&nbsp;expressions.</span>
           <div class="fr-body">
             <div class="fr-out">
@@ -133,7 +133,7 @@
               <code>      <span class=key>"commands"</span>: {</code>
               <code>        <span class=key>"api"</span>: { <span class=dim>&hellip;</span> },</code>
               <code>        <span class=key>"var"</span>: {</code>
-              <code class="fr-wide">          <span class=key>"avg"</span>: <span class=ex>"{ numpy.mean([1, 2, 3]) }"</span></code>
+              <code class="fr-wide">          <span class=key>"avg"</span>: <span class=ex>"{ statistics.mean([4, 8]) }"</span></code>
               <code>        },</code>
               <code>        <span class=key>"llm"</span>: { <span class=dim>&hellip;</span> }</code>
               <code>      }</code>
@@ -312,7 +312,7 @@
       </nav>
     </div>
     <div class="footer-base">
-      <span>&copy; <span id="year">2026</span> Tactet, Inc. &middot; Virginia, USA</span>
+      <span>&copy; <span id="year">2027</span> Tactet, Inc. &middot; Virginia, USA</span>
     </div>
   </div>
 </footer>

@@ -852,7 +852,7 @@ def _report_performance_detail():
                    "Acme Corp / Reports / Performance / order_lookup",
                    [("53", "executions"), ("6", "users"), ("94%", "success"), ("3.4 s", "average"), ("6.8 s", "p95")],
                    ["Version", "Executions", "Users", "Success", "Avg", "P95", "Cost", "Last run"],
-                   [["Aug 24 09:12", "31", "6", "97%", "3.1 s", "5.9 s", "$0.13", "Aug 27"], ["Aug 12 16:40", "22", "4", "91%", "3.8 s", "7.2 s", "$0.09", "Aug 24"]],
+                   [["Aug 24 09:12", "31", "6", "90%", "3.1 s", "5.9 s", "$0.13", "Aug 27"], ["Aug 12 16:40", "22", "4", "100%", "3.8 s", "7.2 s", "$0.09", "Aug 24"]],
                    [95, 65, 45, 55, 50, 50, 50, 60], ["Executions", "Duration", "Users"], height=260)
 
 

@@ -10,7 +10,7 @@ A client runs the agent that search returns, or tells the user that nothing matc
 
 A developer describes each agent in plain language after publishing it. Most major languages are supported. Search indexes that description and matches every request against it. A request such as "Get me to Tuesday's meeting in New York" matches this one.
 
-[figure: The description of the Travel desk agent. Unchanged.]
+[figure: The description of the Travel desk agent, as in the demo: exec_travel, "Arranges flights and hotels for work travel, within company policy. It shows the cost of the trip and books it or holds it, as you choose."]
 
 A description should be written with the user in mind. It should explain what the agent does for the user. A description that names only the mechanism, such as "calls the travel API and summarizes the JSON", matches poorly because users do not ask for a mechanism. Name what the agent works on in the words your users use, and state every action it takes, one by one. An action that the description does not state is not matched. See Describing an agent.
 

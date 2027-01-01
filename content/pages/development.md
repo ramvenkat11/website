@@ -6,7 +6,7 @@ A focused agent is a simple JSON structure with Python expressions. The 20 built
 
 ## Build, edit, validate, publish, describe
 
-The UI includes a complete development environment for agents. An agent goes through five steps before users can run it.
+The UI includes a complete development environment for agents. An agent goes through five steps before users can find and run it.
 
 
 ## Build with AI
@@ -35,7 +35,7 @@ Publishing gives the agent a version and makes it ready to run. When several dev
 
 ## Describe
 
-A published agent cannot be matched by search until it is described in plain language. Search indexes that description and makes the agent available to users.
+A published agent cannot be matched by search until it is described in plain language. Search indexes that description, and users can then find the agent.
 
 
 

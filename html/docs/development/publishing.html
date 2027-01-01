@@ -124,7 +124,7 @@
 <h3 id="when-a-draft-cannot-be-merged">When a draft cannot be merged</h3>
 <ul>
 <li>A draft that is not valid JSON cannot be merged. Fix the draft first.</li>
-<li>The agent code may be at most 20,480 characters by default. If the merged draft would be longer, the merge is refused, and the draft must be merged by hand.</li>
+<li>If the merged agent code would be longer than 20,480 characters, the merge is refused, and the draft must be merged by hand.</li>
 </ul>
 
 <h2 id="the-api">The API</h2>
@@ -132,7 +132,7 @@
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><code>/api/dev/publishDraft</code></td><td>Developers and above</td><td>Publishes a validated draft. When another agent took a new draft's name after the draft was validated, the reply is HTTP 200 with <code>success</code> false and <code>validationErrors</code>, a list in the same shape as the one <code>validateDraft</code> returns.</td></tr>
+<tr><td><code>/api/dev/publishDraft</code></td><td>Developers and above</td><td>Publishes a validated draft. When another agent took a new draft's name after the draft was validated, the reply is HTTP 200 with <code>success</code> false and <code>validationErrors</code>, a list in the same shape as the one <code>validateDraftStream</code> returns.</td></tr>
 <tr><td><code>/api/dev/mergeDraft</code></td><td>Developers and above</td><td>Merges a draft with the version of its agent that was published after the draft was created.</td></tr>
 <tr><td><code>/api/dev/getAgentList</code></td><td>Developers and above</td><td>Returns the published agents.</td></tr>
 <tr><td><code>/api/dev/getAgent</code></td><td>Developers and above</td><td>Returns one agent with its code, meta and description.</td></tr>
@@ -152,7 +152,7 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-base">
-      <span>&copy; <span id="year">2026</span> Tactet, Inc. &middot; Virginia, USA</span>
+      <span>&copy; <span id="year">2027</span> Tactet, Inc. &middot; Virginia, USA</span>
       <span><a href="../../about.html#contact">Contact</a></span>
     </div>
   </div>

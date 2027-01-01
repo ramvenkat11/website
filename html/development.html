@@ -68,7 +68,7 @@
     <div class="container">
       <div class="section-head">
         <h2>Build, edit, validate, publish, describe</h2>
-        <p>The UI includes a complete development environment for agents. An agent goes through five steps before users can run it.</p>
+        <p>The UI includes a complete development environment for agents. An agent goes through five steps before users can find and run it.</p>
       </div>
       <div class="numbered">
         <div class="step-sec">
@@ -91,7 +91,7 @@
         </div>
         <div class="step-sec">
           <h2>Describe</h2>
-          <p>A published agent cannot be matched by search until it is <a href="docs/search/describing-an-agent.html">described</a> in plain language. <a href="docs/search/index.html">Search</a> indexes that description and makes the agent available to users.</p>
+          <p>A published agent cannot be matched by search until it is <a href="docs/search/describing-an-agent.html">described</a> in plain language. <a href="docs/search/index.html">Search</a> indexes that description, and users can then find the agent.</p>
         </div>
       </div>
     </div>
@@ -145,7 +145,7 @@
         <h2>Every agent has the same structure</h2>
         <p>An agent is a set of functions. Each function contains an ordered list of named commands. The commands run in the order in which they are declared.</p>
       </div>
-      <figure class="fr-map fw-map" id="commands" aria-label="The structure of an agent and the 20 commands. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to numpy.mean([1, 2, 3]), a Python expression that uses the NumPy package and is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Instrumentation."><span class="fr-map-t">Agent structure</span>
+      <figure class="fr-map fw-map" id="commands" aria-label="The structure of an agent and the 20 commands. The structure is shown as a JSONC outline with a label beside each level. An agent is a set of functions. The outline has two functions, main and order_status. Every run starts in main. The order_status function runs when it is called from main. Each function holds commands that run in the order they are declared: api, var and llm in main, and db and return in order_status. The var command is shown in full: it sets avg to statistics.mean([4, 8]), a Python expression that is limited to your allowlist. Beside the outline is a list headed Commands. The 20 commands are in nine groups: Variables, Flow control, External systems, LLM interaction, Long-term memory, Human-in-the-loop, Agent output, Agent termination, Instrumentation."><span class="fr-map-t">Agent structure</span>
         <div class="fr-body">
           <div class="fr-out">
             <div class="fr-lines">
@@ -155,7 +155,7 @@
             <code>      <span class=key>"commands"</span>: {</code>
             <code>        <span class=key>"api"</span>: { <span class=dim>&hellip;</span> },</code>
             <code>        <span class=key>"var"</span>: {</code>
-            <code class="fr-wide">          <span class=key>"avg"</span>: <span class=ex>"{ numpy.mean([1, 2, 3]) }"</span></code>
+            <code class="fr-wide">          <span class=key>"avg"</span>: <span class=ex>"{ statistics.mean([4, 8]) }"</span></code>
             <code>        },</code>
             <code>        <span class=key>"llm"</span>: { <span class=dim>&hellip;</span> }</code>
             <code>      }</code>
@@ -384,7 +384,7 @@
       </nav>
     </div>
     <div class="footer-base">
-      <span>&copy; <span id="year">2026</span> Tactet, Inc. &middot; Virginia, USA</span>
+      <span>&copy; <span id="year">2027</span> Tactet, Inc. &middot; Virginia, USA</span>
     </div>
   </div>
 </footer>

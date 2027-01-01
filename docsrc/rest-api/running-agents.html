@@ -74,7 +74,7 @@ $ curl -s -X POST http://127.0.0.1:9020/api/exec/execAgent \
 <p>Leaving a question unanswered is not an error. The run that asked stays in the history and in reports with the result code <code>ask</code>.</p>
 
 <h3>Answers that are refused</h3>
-<p>Answers are refused with the result code <code>unknownConversation</code>. The default message is "There is no question waiting for an answer in this conversation." when:</p>
+<p>Answers are refused with the result code <code>unknownConversation</code> and, by default, the message "There is no question waiting for an answer in this conversation." in these cases:</p>
 <ul>
   <li>the conversation is not waiting for answers, for example because a later request succeeded;</li>
   <li>the answers name a different agent than the one that asked;</li>

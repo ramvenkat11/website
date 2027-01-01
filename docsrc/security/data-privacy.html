@@ -21,11 +21,11 @@
 </tbody></table></div>
 
 <h2>What leaves and is stored in plain form</h2>
-<p>Everything else. The cloud service works with these directly: it checks definitions, indexes descriptions for search, serves configuration and profiles to your agent servers, and aggregates execution records into the reports. Passwords and license keys are stored as hashes. The SSO client secret is stored encrypted and never returned. Service account keys and integration tokens are not stored. The cloud service keeps only an ID for each, and the key or token is shown once, when it is made.</p>
+<p>Everything else. The cloud service works with these directly: it checks agent code, indexes descriptions for search, serves configuration and profiles to your agent servers, and aggregates execution records into the reports. Passwords and license keys are stored as hashes. The SSO client secret is stored encrypted and never returned. Service account keys and integration tokens are not stored. The cloud service keeps only an ID for each, and the key or token is shown once, when it is made.</p>
 <div class="tablewrap"><table class="fields data">
 <thead><tr><th>Data</th><th>Who can read it</th><th>Kept for</th></tr></thead>
 <tbody>
-<tr><td>Agent definitions<br><small>with titles, descriptions, tags, prompts and past versions</small></td><td>Developers and above</td><td>Life of the agent; past versions for the retention period</td></tr>
+<tr><td>Agent code<br><small>with titles, descriptions, tags, prompts and past versions</small></td><td>Developers and above</td><td>Life of the agent; past versions for the retention period</td></tr>
 <tr><td>Drafts</td><td>The developer who owns the draft</td><td>Until published or deleted</td></tr>
 <tr><td>Execution records<br><small>the user, agent name and version, result code, error message, command path, duration, LLM cost</small></td><td>Developers, in the reports; administrators, in the User usage report</td><td>The retention period</td></tr>
 <tr><td>Configuration<br><small>agent servers, allowlist, limits, authentication</small></td><td>Developers and above; the sign-in settings, administrators only</td><td>Life of the account</td></tr>

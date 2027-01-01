@@ -94,7 +94,7 @@
   <li>Each profile page in the UI shows which agents use the profile. A profile in use cannot be deleted; remove the reference from the agents first.</li>
   <li>Each kind of profile has a limit on how many an account may hold: 25 LLM profiles, 25 MCP profiles, 100 API profiles and 100 database profiles. The UI shows the limit on the profile's page.</li>
   <li>A profile is open to a set of <a href="../access-control/groups.html#groups-on-a-profile">groups</a>, or to everyone. A new profile is open to everyone. An agent can be offered only to groups that every profile it uses is open to.</li>
-  <li>A profile carries a note. <a href="../development/build-with-ai.html">Build with AI</a> reads the note to learn what the API serves or what the database holds, so a useful note leads to a better draft.</li>
+  <li>A profile carries documentation. <a href="../development/build-with-ai.html">Build with AI</a> reads it to learn what the API serves or what the database holds, so useful documentation leads to a better draft.</li>
   <li>Profiles are versioned like every configuration part: a save is refused when someone else changed the profile first, and every create, update and delete produces an <a href="../system-management/audit-log.html">audit log entry</a>. See <a href="../runtime/overview.html">Runtime sync</a>.</li>
 </ul>
 
@@ -106,7 +106,7 @@
 <tr><td><code>/api/admin/getAgentConfigPart</code></td><td>Developers and above</td><td>Returns every profile of one kind with its groups, its <code>configVersion</code> and the agents that use it.</td></tr>
 <tr><td><code>/api/admin/upsertAgentConfigPart</code></td><td>Developers and above</td><td>Adds or updates one profile, and optionally sets its groups.</td></tr>
 <tr><td><code>/api/admin/deleteAgentConfigPart</code></td><td>Developers and above</td><td>Deletes one profile that no agent uses.</td></tr>
-<tr><td><code>/api/dev/getProfiles</code></td><td>Developers and above</td><td>Returns the name, note and groups of each profile, by kind, for writing agents. A profile that reads a secret this agent server cannot find is left out.</td></tr>
+<tr><td><code>/api/dev/getProfiles</code></td><td>Developers and above</td><td>Returns the name, documentation and groups of each profile, by kind, for writing agents. A profile that reads a secret this agent server cannot find is left out.</td></tr>
 </tbody></table></div>
 
     </article>
@@ -117,7 +117,7 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-base">
-      <span>&copy; <span id="year">2026</span> Tactet, Inc. &middot; Virginia, USA</span>
+      <span>&copy; <span id="year">2027</span> Tactet, Inc. &middot; Virginia, USA</span>
       <span><a href="../../about.html#contact">Contact</a></span>
     </div>
   </div>
