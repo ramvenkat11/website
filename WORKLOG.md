@@ -5959,3 +5959,8 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2027-01-01 — hero figure: platform box outline
 - styles.css `.dx-plat`: border 1.5px in a slate mix (was 1px `--line`), because Ram could not see the outline on his phone. Viewed 1280, 412, 320 light and dark.
+
+## 2027-01-01 — "Custom apps" replaces "Your own apps" (Ram)
+- html/index.html: hero box "Custom apps" (+ aria), architecture tile "Custom UI/apps" (+ aria "a custom UI or custom apps"); html/why.html + md "custom applications"; docsrc/introduction/parts-of-the-system.html "custom applications"; content/pages/index.md. Rebuilt.
+- Left as is: "your own code" in docs (allowlist, REST overview, error handling, how the GUI runs) — it means code, not apps.
+- Viewed hero and architecture figures at 1280, 860, 700 light; 560, 412, 375, 360, 320 dark (top part of each).
