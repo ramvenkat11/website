@@ -5965,3 +5965,9 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - Left as is: "your own code" in docs (allowlist, REST overview, error handling, how the GUI runs) — it means code, not apps.
 - Viewed hero and architecture figures at 1280, 860, 700 light; 560, 412, 375, 360, 320 dark (top part of each).
 - Architecture tile is now plain "Custom apps" (Ram); aria-label "or from custom apps"; index.md updated. Viewed 1280, 860, 700 light; 412, 360, 320 dark.
+
+## 2027-01-01 — third review pass (four readers + mechanical checks)
+- Reports: scratchpad review/pass3/out_site.md, out_docs_language.md, out_docs_api.md, out_docs_rest.md. Mechanical checks clean.
+- Fixed: development.html + md (publishing makes an agent runnable; describing makes it findable); footer year fallback 2027 (all pages + gen/build.py); build-with-ai "Code" tab; publishing `validateDraftStream`, merge limit sentence; trace-and-validation "four stages" sentence; profiles/overview "documentation"; agent-definition/commands adds `parallel`; "agent code" for "definition" in data-privacy (2), parts-of-the-system, how-it-fits-together; what-is-tactet "Every run of a published agent"; running-agents broken sentence; gen/figures.py performance detail success 90%/100% to agree with the error detail drawing.
+- Reported to Ram, not changed: home Travel desk sample vs Search page card; numpy in the home code sample; privacy "documentation questions" sentence; search.html "this problem"; Secure cookie over plain HTTP and SameSite Lax for cross-site clients (unverified); GPT 6.1 Terra wrote the General internet assistant requests per content/search_tests2.md.
+- Other projects: ui1 "cancelled" strings; model description of onAgentPublish says "definition"; profile `doc` description says "notes".
