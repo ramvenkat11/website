@@ -11,43 +11,21 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the feedback style in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "How do you like feedback written?",
+          "inputs": [
+            { "name": "feedbackStyle", "type": "str", "label": "Feedback style", "description": "For example Brief or Detailed." }
+          ]
         },
-        "var.3": {
-          "feedbackStyle": "{ facts['feedbackStyle'] if 'feedbackStyle' in facts and facts['feedbackStyle'] else feedbackStyle }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ feedbackStyle == '' }",
-          "then": {
-            "ask": {
-              "message": "How do you like feedback written?",
-              "inputs": [ { "name": "feedbackStyle", "type": "str", "description": "For example Brief or Detailed." } ]
-            },
-            "var": { "feedbackStyle": "{ result['feedbackStyle'] }" }
-          }
-        },
+        "var_2": { "feedbackStyle": "{ result.ask.feedbackStyle }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.feedbackStyle": "{ feedbackStyle }" },
+        "var_3": { "conv.feedbackStyle": "{ feedbackStyle }" },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that helps a manager or employee prepare for a performance review: summarizes goals, drafts self-assessment and feedback text, and explains the rating scale and review timeline...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records how the user wants review feedback written.",
-      "args": {
-        "feedbackStyle": { "type": "str", "required": false, "description": "How the user wants the review feedback written, for example brief or detailed with examples. Empty if unknown." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that helps a manager or employee prepare for a performance review: summarizes goals, drafts self-assessment and feedback text, and explains the rating scale and review timeline...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

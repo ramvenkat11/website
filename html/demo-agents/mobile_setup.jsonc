@@ -7,59 +7,37 @@
         "var": { "company": "Northwind Corp" },
 
         // What this or another agent already learned in this conversation.
-        "var.2": {
+        "var_2": {
           "device": "{ conv.device if sys.exists('conv', 'device') else '' }"
         },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the device being set up in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.3": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which device?",
+          "inputs": [
+            { "name": "device", "type": "str", "label": "Device", "description": "For example Any, iPhone, Android or iPad." }
+          ]
         },
-        "var.4": {
-          "device": "{ facts['device'] if 'device' in facts and facts['device'] else device }"
-        },
+        "var_3": { "device": "{ result.ask.device }" },
 
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ device == '' }",
-          "then": {
-            "ask": {
-              "message": "Which device?",
-              "inputs": [ { "name": "device", "type": "str", "description": "For example Any, iPhone, Android or iPad." } ]
-            },
-            "var": { "device": "{ result['device'] }" }
-          }
-        },
-
-        "var.5": { "deviceScope": "{ 'any' if device.strip().lower() == 'any' else ('one device' if device else 'not stated') }" },
+        "var_4": { "deviceScope": "{ 'any' if device.strip().lower() == 'any' else ('one device' if device else 'not stated') }" },
 
         // Branch on a condition.
-        "if.3": {
+        "if": {
           "condition": "{ deviceScope == 'any' }",
           "then": { "var": { "focus": " Focus on any device." } },
           "else": { "var": { "focus": "{ f' Focus on {device.lower()}.' if device else '' }" } }
         },
 
         // Shared with every agent in the conversation.
-        "var.6": { "conv.device": "{ device }" },
+        "var_5": { "conv.device": "{ device }" },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that sets up a work phone or tablet: installing company email, calendar and apps, enrolling the device and meeting the security requirements...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the device the user is setting up.",
-      "args": {
-        "device": { "type": "str", "required": false, "description": "The device the user is setting up, for example an iPhone or a Pixel 8, or any when the user says any device. Empty if unknown." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that sets up a work phone or tablet: installing company email, calendar and apps, enrolling the device and meeting the security requirements...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

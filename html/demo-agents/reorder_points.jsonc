@@ -7,7 +7,7 @@
         "func": { "name": "reorder_level", "args": { "dailyUse": 42, "leadDays": 12, "safetyStock": 150 } },
 
         // Use the value the function returned.
-        "var": { "level": "{ result }" },
+        "var": { "level": "{ result.func }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to generate mock data as an agent that works out the stock level at which a product should be reordered and how much to order, from daily usage, supplier lead time and safety stock...",

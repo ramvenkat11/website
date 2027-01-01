@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Connecting to other LLMs — Tactet docs</title>
-<meta name="description" content="An adapter connects Tactet to an LLM. Six are bundled: three for every endpoint that speaks OpenAI&#x27;s Responses API, or the Anthropic or Gemini protocol, and …">
+<meta name="description" content="An adapter connects Tactet to an LLM. Six are bundled: one each for OpenAI&#x27;s Responses API, the Anthropic protocol and the Gemini protocol, which serve every…">
 <link rel="canonical" href="https://tactet.com/docs/llm/llm-adapters.html">
 <meta property="og:title" content="Connecting to other LLMs — Tactet docs">
-<meta property="og:description" content="An adapter connects Tactet to an LLM. Six are bundled: three for every endpoint that speaks OpenAI&#x27;s Responses API, or the Anthropic or Gemini protocol, and …">
+<meta property="og:description" content="An adapter connects Tactet to an LLM. Six are bundled: one each for OpenAI&#x27;s Responses API, the Anthropic protocol and the Gemini protocol, which serve every…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/llm/llm-adapters.html">
 <meta property="og:image" content="https://tactet.com/images/og17.png">
@@ -66,7 +66,7 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../llm/index.html'>LLM</a></div>
     <article class="docs-article">
       <h1>Connecting to other LLMs</h1>
-      <p class="lead">An adapter connects Tactet to an LLM. Six are bundled: three for every endpoint that speaks OpenAI's Responses API, or the Anthropic or Gemini protocol, and three for models you host with Ollama, vLLM or SGLang. An LLM with a protocol of its own needs an adapter class, written in Python and named on the Hooks page.</p>
+      <p class="lead">An adapter connects Tactet to an LLM. Six are bundled: one each for OpenAI's Responses API, the Anthropic protocol and the Gemini protocol, which serve every endpoint that speaks one of them, and one each for models you host with Ollama, vLLM or SGLang. An LLM with a protocol of its own needs an adapter class, written in Python and named on the Hooks page.</p>
 
 <h2 id="first-try-a-bundled-adapter">First, try a bundled adapter</h2>
 <p>A private deployment, a gateway, or a vendor whose API is compatible with OpenAI's Responses API does not need code: create an <a href="../profiles/llm-profiles.html">LLM profile</a> under <strong>Profiles &gt; LLM</strong>, choose the adapter that matches the protocol (<code>openai</code>, <code>anthropic</code> or <code>gemini</code>), and set the URL, the headers and the model. A model served by Ollama, vLLM or SGLang takes the <code>ollama</code>, <code>vllm</code> or <code>sglang</code> adapter. See <a href="vendors.html">LLM vendors</a>.</p>
@@ -98,7 +98,7 @@
 
 <h3 id="llmadapter-for-anything-else">LlmAdapter, for anything else</h3>
 <p><code>tactet.llm.llmadapter.LlmAdapter</code> is the bare interface, for a protocol so different that the assembly above does not help. An adapter that extends it implements all five methods: <code>name</code>, <code>description</code>, <code>process_request</code> (an <code>LlmRequestModel</code> in, the request body out), <code>process_response</code> (the response in, an <code>LlmResponseModel</code> out), and <code>get_error</code>.</p>
-<p>The bundled adapters in <code>tactet.llm</code> are the reference implementations, and each is a short file: <code>openaiadapter.py</code>, <code>anthropicadapter.py</code> and <code>geminiadapter.py</code>. <code>ollamaadapter.py</code>, <code>vllmadapter.py</code> and <code>sglangadapter.py</code> extend the OpenAI adapter.</p>
+<p>The bundled adapters in <code>tactet.llm</code> are the reference implementations, and each is one file: <code>openaiadapter.py</code>, <code>anthropicadapter.py</code> and <code>geminiadapter.py</code>. <code>ollamaadapter.py</code>, <code>vllmadapter.py</code> and <code>sglangadapter.py</code> extend the OpenAI adapter.</p>
 
 <h2 id="registering-an-adapter">Registering an adapter</h2>
 <ol>

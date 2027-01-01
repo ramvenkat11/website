@@ -88,7 +88,7 @@
 <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
 <tbody>
 <tr><td><code>resultCode</code></td><td>How the run ended; the values are listed below.</td></tr>
-<tr><td><code>convid</code></td><td>The conversation. Send it back to continue.</td></tr>
+<tr><td><code>convid</code></td><td>The conversation. Send it back to continue. Null when the run failed; keep the id you already have.</td></tr>
 <tr><td><code>success</code></td><td>True when the run succeeded. A run that paused on <code>ask</code> also has <code>success</code> true, with the result code <code>ask</code>.</td></tr>
 <tr><td><code>agentName</code></td><td>The agent that ran.</td></tr>
 <tr><td><code>agentTitle</code></td><td>The title of the agent that ran. Show the title to the user as the name of the agent.</td></tr>
@@ -162,7 +162,7 @@
 <p>Run one agent at a time in a conversation. The agent server does not refuse a second run that starts while another run is in progress in the same conversation, but only the run that finishes first is saved. The other run completes, so its effects on outside systems happen. It then fails when it saves the conversation's state, with the result code <code>conversationChanged</code>: its state and memories are not saved, and it returns no output. The user reads <em>This conversation changed while the agent was running, so its result was not saved. Please try again.</em> Start a new conversation for each run that must happen at the same time as another.</p>
 
 <h2 id="validating-a-draft">Validating a draft</h2>
-<p><code>POST /api/dev/validateDraftStream</code> runs a developer's draft against its validation request, with tracing on. The request names the <code>draftid</code> and takes the same <code>inputs</code> and <code>stream</code> fields. The response adds <code>validationSuccess</code>, <code>validationErrors</code> and <code>runtimeError</code> to the fields above. When the cloud service refuses the call, the response has <code>success</code> false, the result code <code>mustLogin</code> or <code>callFailed</code>, and the cloud service's message, as for <code>execAgent</code>. The UI's validation view is this call with <code>stream: true</code>. An ask during validation arrives as the same blocks, and a call with <code>followup: true</code> and the answers in <code>inputs</code> continues the run.</p>
+<p><code>POST /api/dev/validateDraftStream</code> runs a developer's draft against its validation request. With <code>stream</code> true, the response also carries the trace. The request names the <code>draftid</code> and takes the same <code>inputs</code> and <code>stream</code> fields. The response adds <code>validationSuccess</code>, <code>validationErrors</code> and <code>runtimeError</code> to the fields above. When the cloud service refuses the call, the response has <code>success</code> false, the result code <code>mustLogin</code> or <code>callFailed</code>, and the cloud service's message, as for <code>execAgent</code>. The UI's validation view is this call with <code>stream: true</code>. An ask during validation arrives as the same blocks, and a call with <code>followup: true</code> and the answers in <code>inputs</code> continues the run.</p>
 
     </article>
     <nav class=prevnext><a class=prev href='../rest-api/authentication.html'><small>Previous</small>Authentication</a><a class=next href='../rest-api/streaming.html'><small>Next</small>Streaming</a></nav>

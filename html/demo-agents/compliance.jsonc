@@ -7,63 +7,36 @@
         "var": { "company": "Northwind Corp" },
 
         // What this or another agent already learned in this conversation.
-        "var.2": {
+        "var_2": {
           "regulationArea": "{ conv.regulationArea if sys.exists('conv', 'regulationArea') else '' }"
         },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the area of regulation in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.3": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which rule?",
+          "inputs": [
+            { "name": "regulationArea", "type": "str", "label": "Regulation area", "description": "For example Any, Anti-bribery, Data protection or Competition." }
+          ]
         },
-        "var.4": {
-          "regulationArea": "{ facts['regulationArea'] if 'regulationArea' in facts and facts['regulationArea'] else regulationArea }"
-        },
-        "var.5": { "regulationAreaScope": "{ 'not stated' if regulationArea == '' else ('any' if regulationArea.strip().lower() == 'any' else 'one rule') }" },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ regulationArea == '' }",
-          "then": {
-            "ask": {
-              "message": "Which rule?",
-              "inputs": [
-              { "name": "regulationArea", "type": "str", "description": "For example Any, Anti-bribery, Data protection or Competition." }
-            ]
-            },
-            "var": {
-              "regulationArea": "{ result['regulationArea'] }",
-              "regulationAreaScope": "{ 'any' if result['regulationArea'].strip().lower() == 'any' else 'one rule' }"
-            }
-          }
-        },
+        "var_3": { "regulationArea": "{ result.ask.regulationArea }" },
+        "var_4": { "regulationAreaScope": "{ 'not stated' if regulationArea == '' else ('any' if regulationArea.strip().lower() == 'any' else 'one rule') }" },
 
         // Branch on a condition.
-        "if.3": {
+        "if": {
           "condition": "{ regulationAreaScope == 'any' }",
           "then": { "var": { "focus": " Focus on any rule." } },
           "else": { "var": { "focus": "{ f' Focus on {regulationArea.lower()}.' if regulationArea else '' }" } }
         },
 
         // Shared with every agent in the conversation.
-        "var.6": { "conv.regulationArea": "{ regulationArea }" },
+        "var_5": { "conv.regulationArea": "{ regulationArea }" },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that answers questions about the regulations the company must follow, such as anti-bribery, data protection and industry rules, and what they require in a given situation...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records which area of regulation the user asks about.",
-      "args": {
-        "regulationArea": { "type": "str", "required": false, "description": "The area of regulation the user asks about, for example data protection, anti-bribery or competition, or 'any' when the user says any rule. Empty if unknown." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that answers questions about the regulations the company must follow, such as anti-bribery, data protection and industry rules, and what they require in a given situation...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

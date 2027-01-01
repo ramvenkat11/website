@@ -1,7 +1,7 @@
 {
   "extract": {
     "scope": "local",
-    "system": "Read the user's message and the facts already known from this conversation. Call facts with the currency to convert from and the currency to convert to. Use what the message says when it says it, otherwise the known fact. If the message is clearly about a different case than the known facts (another bug, item, request or person), ignore the known facts. Leave a field empty when neither has it. Never guess.",
+    "system": "Read the user's message and the facts already known from this conversation. Find the currency to convert from and the currency to convert to. Use what the message says when it says it, otherwise the known fact. If the message is clearly about a different case than the known facts (another bug, item, request or person), ignore the known facts. Leave a field empty when neither has it. Never guess.",
     "user": "{ f'Message: {sys.request}\\nKnown currency to convert from: {fromCurrency or \"unknown\"}\\nKnown currency to convert to: {toCurrency or \"unknown\"}' }",
     "doc": "Finds the currencies to convert from and to in the message or in what the conversation already knows."
   },

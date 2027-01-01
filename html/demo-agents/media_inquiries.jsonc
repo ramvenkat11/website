@@ -14,43 +14,21 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find when the reporter needs a reply in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Is the reporter on deadline?",
+          "inputs": [
+            { "name": "replyDeadline", "type": "str", "label": "Reply deadline", "description": "For example Today, This week or No deadline." }
+          ]
         },
-        "var.3": {
-          "replyDeadline": "{ facts['replyDeadline'] if 'replyDeadline' in facts and facts['replyDeadline'] else replyDeadline }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ replyDeadline == '' }",
-          "then": {
-            "ask": {
-              "message": "Is the reporter on deadline?",
-              "inputs": [ { "name": "replyDeadline", "type": "str", "description": "For example Today, This week or No deadline." } ]
-            },
-            "var": { "replyDeadline": "{ result['replyDeadline'] }" }
-          }
-        },
+        "var_2": { "replyDeadline": "{ result.ask.replyDeadline }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.replyDeadline": "{ replyDeadline }" },
+        "var_3": { "conv.replyDeadline": "{ replyDeadline }" },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that handles a question from a journalist: who should respond, what can be said on the record, and a short draft reply...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records when the reporter needs a reply.",
-      "args": {
-        "replyDeadline": { "type": "str", "required": false, "description": "When the reporter needs a reply, for example today or Friday noon, or no deadline. Empty if unknown." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that handles a question from a journalist: who should respond, what can be said on the record, and a short draft reply...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "extract": {
     "scope": "local",
-    "system": "Read the user's message and the facts already known from this conversation. Call facts with what the user plans to do with the data. Use what the message says when it says it, otherwise the known fact. If the message is clearly about a different case than the known facts (another bug, item, request or person), ignore the known facts. Leave a field empty when neither has it. Never guess.",
+    "system": "Read the user's message and the facts already known from this conversation. Find what the user plans to do with the data. Use what the message says when it says it, otherwise the known fact. If the message is clearly about a different case than the known facts (another bug, item, request or person), ignore the known facts. Leave a field empty when neither has it. Never guess.",
     "user": "{ f'Message: {sys.request}\\nKnown planned action: {dataAction or \"unknown\"}' }",
     "doc": "Finds what the user plans to do with the data in the message or in what the conversation already knows."
   },

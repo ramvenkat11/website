@@ -12,7 +12,7 @@
           "do": {
             "var": { "offset": "{ offset + 1 }" },
             "continue": "{ (datetime.now().date() + timedelta(days=offset)).weekday() >= 5 }",
-            "var.2": { "slots": "{ slots + [['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][(datetime.now().date() + timedelta(days=offset)).weekday()] + ' ' + (datetime.now().date() + timedelta(days=offset)).isoformat()] }" },
+            "var_2": { "slots": "{ slots + [['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][(datetime.now().date() + timedelta(days=offset)).weekday()] + ' ' + (datetime.now().date() + timedelta(days=offset)).isoformat()] }" },
             "break": "{ len(slots) >= 3 }"
           }
         },

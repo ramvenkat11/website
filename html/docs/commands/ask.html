@@ -82,7 +82,7 @@
 <span class=cm>//   System: Read the travel details from the request.</span>
 <span class=cm>//   User:   { sys.request }</span>
 <span class=key>&quot;ask&quot;</span>: {
-  <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;fast&quot;</span>,
+  <span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>,
   <span class=key>&quot;prompt&quot;</span>: <span class=str>&quot;travelEntities&quot;</span>,
   <span class=key>&quot;message&quot;</span>: <span class=str>&quot;Where and when do you want to travel?&quot;</span>,
   <span class=key>&quot;inputs&quot;</span>: [
@@ -173,7 +173,7 @@
   <li><code>ask</code> is not allowed inside a <code>for</code> block or in error handling, nor in any function called from those places, with or without a <code>profile</code>. The agent fails validation.</li>
   <li><code>ask</code> is allowed in a function run by <a href="parallel.html#asking-from-a-branch"><code>parallel</code></a>. The command waits for every branch, sends the questions of all the paused branches together, and resumes each branch with its own answers.</li>
   <li><code>ask</code> is allowed inside a function that the LLM calls as a tool. The tool loop resumes where the agent paused.</li>
-  <li>Values typed as <code>password</code> are masked in the UI but are ordinary strings to the agent. Keep them out of agent and conversation variables.</li>
+  <li>Values typed as <code>password</code> are masked in the UI and in a <a href="../development/trace-and-validation.html#what-a-trace-masks">trace</a>, but are ordinary strings to the agent. Keep them out of agent and conversation variables.</li>
 </ul>
 
     </article>

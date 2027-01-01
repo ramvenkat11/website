@@ -7,60 +7,36 @@
         "var": { "company": "Northwind Corp" },
 
         // What this or another agent already learned in this conversation.
-        "var.2": {
+        "var_2": {
           "insurancePolicy": "{ conv.insurancePolicy if sys.exists('conv', 'insurancePolicy') else '' }"
         },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the insurance policy in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.3": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which policy?",
+          "inputs": [
+            { "name": "insurancePolicy", "type": "str", "label": "Insurance policy", "description": "For example All, Property, Liability, Cyber or Travel." }
+          ]
         },
-        "var.4": {
-          "insurancePolicy": "{ facts['insurancePolicy'] if 'insurancePolicy' in facts and facts['insurancePolicy'] else insurancePolicy }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ insurancePolicy == '' }",
-          "then": {
-            "ask": {
-              "message": "Which policy?",
-              "inputs": [
-                { "name": "insurancePolicy", "type": "str", "description": "For example All, Property, Liability, Cyber or Travel." }
-              ]
-            },
-            "var": { "insurancePolicy": "{ result['insurancePolicy'] }" }
-          }
-        },
-        "var.5": { "policyScope": "{ 'all' if insurancePolicy.strip().lower() == 'all' else ('one policy' if insurancePolicy else 'not stated') }" },
+        "var_3": { "insurancePolicy": "{ result.ask.insurancePolicy }" },
+        "var_4": { "policyScope": "{ 'all' if insurancePolicy.strip().lower() == 'all' else ('one policy' if insurancePolicy else 'not stated') }" },
 
         // Branch on a condition.
-        "if.3": {
+        "if": {
           "condition": "{ policyScope == 'all' }",
           "then": { "var": { "focus": " Focus on every policy." } },
           "else": { "var": { "focus": "{ f' Focus on {insurancePolicy.lower()}.' if insurancePolicy else '' }" } }
         },
 
         // Shared with every agent in the conversation.
-        "var.6": { "conv.insurancePolicy": "{ insurancePolicy }" },
+        "var_5": { "conv.insurancePolicy": "{ insurancePolicy }" },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that explains what the company's own insurance covers - property, liability, cyber and travel - and what to do and whom to contact when something needs to be claimed...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the insurance policy the user is asking about.",
-      "args": {
-        "insurancePolicy": { "type": "str", "required": false, "description": "The insurance policy the user asks about, for example cyber, property or travel, or all when the user asks about every policy. Empty if unknown." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that explains what the company's own insurance covers - property, liability, cyber and travel - and what to do and whom to contact when something needs to be claimed...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

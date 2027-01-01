@@ -11,58 +11,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the test audience, and whether it is existing customers at renewal, in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which customers would see the test?",
+          "inputs": [
+            { "name": "priceTestAudience", "type": "str", "label": "Price test audience", "description": "For example New sign-ups, Trial users or Existing customers at renewal." },
+            { "name": "atRenewal", "type": "chooseOne", "label": "At renewal", "description": "Yes if the test would show to existing customers at renewal.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "priceTestAudience": "{ facts['priceTestAudience'] if 'priceTestAudience' in facts and facts['priceTestAudience'] else priceTestAudience }",
-          "atRenewal": "{ facts['atRenewal'] if 'atRenewal' in facts and facts['atRenewal'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ priceTestAudience == '' }",
-          "then": {
-            "ask": {
-              "message": "Which customers would see the test?",
-              "inputs": [ { "name": "priceTestAudience", "type": "str", "description": "For example New sign-ups, Trial users or Existing customers at renewal." } ]
-            },
-            "var": { "priceTestAudience": "{ result['priceTestAudience'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the test audience, and whether it is existing customers at renewal, in your answer...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "atRenewal": "{ facts['atRenewal'] if 'atRenewal' in facts and facts['atRenewal'] is not None else None }" }
-          }
+        "var_2": {
+          "priceTestAudience": "{ result.ask.priceTestAudience }",
+          "atRenewal": "{ True if result.ask.atRenewal == 'yes' else False if result.ask.atRenewal == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.priceTestAudience": "{ priceTestAudience }" },
+        "var_3": { "conv.priceTestAudience": "{ priceTestAudience }" },
 
         // Stop with an error the user sees.
-        "if.3": {
+        "if": {
           "condition": "{ atRenewal == True }",
           "then": { "fail": "Price tests on existing customers at renewal need approval from the pricing committee first." }
         },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that plans a pricing or packaging test: which customers see which price, how long it runs, what to measure and the risks to watch for...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records which customers would see the price test.",
-      "args": {
-        "priceTestAudience": { "type": "str", "required": false, "description": "Which customers would see the price test, for example trial users or enterprise accounts. Empty if unknown." },
-        "atRenewal": { "type": "bool | null", "required": false, "description": "True if the test would show to existing customers at renewal, false if it would show to other customers, null when neither the message nor the known facts say." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that plans a pricing or packaging test: which customers see which price, how long it runs, what to measure and the risks to watch for...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

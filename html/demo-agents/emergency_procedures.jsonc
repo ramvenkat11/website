@@ -10,7 +10,7 @@
         },
 
         // parallel returns a dict keyed by function name.
-        "var": { "stepsView": "{ result['steps'] }", "contactsView": "{ result['contacts'] }" },
+        "var": { "stepsView": "{ result.parallel.steps }", "contactsView": "{ result.parallel.contacts }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that explains what to do in an office emergency - fire, medical incident, severe weather or a security threat - including evacuation routes and whom to call...",
@@ -24,7 +24,7 @@
         "progress": "Asking OpenAI gpt-6-luna to list the steps to take right now (mock data)...",
         "llm": { "profile": "openai_mini", "prompt": "steps" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -34,7 +34,7 @@
         "progress": "Asking OpenAI gpt-6-luna to list whom to call (mock data)...",
         "llm": { "profile": "openai_mini", "prompt": "contacts" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     }
   }

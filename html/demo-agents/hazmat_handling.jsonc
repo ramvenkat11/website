@@ -11,58 +11,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the hazardous material in your message, and whether you do not know what it is...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What material?",
+          "inputs": [
+            { "name": "hazardousMaterial", "type": "str", "label": "Hazardous material", "description": "For example Batteries, Paint or Cleaning products." },
+            { "name": "unknownMaterial", "type": "chooseOne", "label": "Unknown material", "description": "Yes if the user says they do not know what the material is.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "hazardousMaterial": "{ facts['hazardousMaterial'] if 'hazardousMaterial' in facts and facts['hazardousMaterial'] else hazardousMaterial }",
-          "unknownMaterial": "{ facts['unknownMaterial'] if 'unknownMaterial' in facts and facts['unknownMaterial'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ hazardousMaterial == '' }",
-          "then": {
-            "ask": {
-              "message": "What material?",
-              "inputs": [ { "name": "hazardousMaterial", "type": "str", "description": "For example Batteries, Paint, Cleaning products or Unknown." } ]
-            },
-            "var": { "hazardousMaterial": "{ result['hazardousMaterial'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the hazardous material in your answer, and whether you do not know what it is...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "unknownMaterial": "{ facts['unknownMaterial'] if 'unknownMaterial' in facts and facts['unknownMaterial'] is not None else None }" }
-          }
+        "var_2": {
+          "hazardousMaterial": "{ result.ask.hazardousMaterial }",
+          "unknownMaterial": "{ True if result.ask.unknownMaterial == 'yes' else False if result.ask.unknownMaterial == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.hazardousMaterial": "{ hazardousMaterial }" },
+        "var_3": { "conv.hazardousMaterial": "{ hazardousMaterial }" },
 
         // Stop with an error the user sees.
-        "if.3": {
+        "if": {
           "condition": "{ unknownMaterial == True }",
           "then": { "fail": "Do not touch it. Call the safety officer." }
         },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that explains how to store, label, ship and dispose of hazardous materials such as chemicals and batteries, and what to do after a spill...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the hazardous material the user is asking about.",
-      "args": {
-        "hazardousMaterial": { "type": "str", "required": false, "description": "The hazardous material in question, for example paint or solvent, or Unknown when the user does not know what it is. Empty if not described." },
-        "unknownMaterial": { "type": "bool | null", "required": false, "description": "True if the user says they do not know what the material is, False if they know, null when neither the message nor the known facts say." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that explains how to store, label, ship and dispose of hazardous materials such as chemicals and batteries, and what to do after a spill...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

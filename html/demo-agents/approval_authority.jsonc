@@ -11,41 +11,22 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the decision and whether it is a contract in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What needs approval?",
+          "inputs": [
+            { "name": "approvalDecision", "type": "str", "label": "Approval decision", "description": "For example Spending, Hiring, Contract signing or Pricing change." },
+            { "name": "isContract", "type": "chooseOne", "label": "Is contract", "description": "Yes if the decision is signing a contract.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "approvalDecision": "{ facts['approvalDecision'] if 'approvalDecision' in facts and facts['approvalDecision'] else approvalDecision }",
-          "isContract": "{ facts['isContract'] if 'isContract' in facts and facts['isContract'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ approvalDecision == '' }",
-          "then": {
-            "ask": {
-              "message": "What needs approval?",
-              "inputs": [ { "name": "approvalDecision", "type": "str", "description": "For example Spending, Hiring, Contract signing or Pricing change." } ]
-            },
-            "var": { "approvalDecision": "{ result['approvalDecision'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the decision and whether it is a contract in your answer...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "isContract": "{ facts['isContract'] if 'isContract' in facts and facts['isContract'] is not None else None }" }
-          }
+        "var_2": {
+          "approvalDecision": "{ result.ask.approvalDecision }",
+          "isContract": "{ True if result.ask.isContract == 'yes' else False if result.ask.isContract == 'no' else None }"
         },
 
         // Branch on a condition.
-        "if.3": {
+        "if": {
           "condition": "{ isContract == True }",
           "then": { "var": { "note": " Contracts also need a legal review before signing." } },
           "else": {
@@ -58,18 +39,10 @@
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.approvalDecision": "{ approvalDecision }" },
+        "var_3": { "conv.approvalDecision": "{ approvalDecision }" },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that tells a manager who is allowed to approve a decision, such as spending, hiring or signing a contract, and the limits each level of the company can approve alone...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the decision the user needs approved.",
-      "args": {
-        "approvalDecision": { "type": "str", "required": false, "description": "The kind of decision that needs approval, for example hiring or spending. Empty if unknown." },
-        "isContract": { "type": "bool | null", "required": false, "description": "True if the decision is signing a contract, False if it is something else, null when neither the message nor the known facts say." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that tells a manager who is allowed to approve a decision, such as spending, hiring or signing a contract, and the limits each level of the company can approve alone...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

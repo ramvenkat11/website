@@ -9,43 +9,21 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find your team in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which team are you in?",
+          "inputs": [
+            { "name": "team", "type": "str", "label": "Team", "description": "For example Engineering, Sales, Finance or HR." }
+          ]
         },
-        "var.3": {
-          "team": "{ facts['team'] if 'team' in facts and facts['team'] else team }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ team == '' }",
-          "then": {
-            "ask": {
-              "message": "Which team are you in?",
-              "inputs": [ { "name": "team", "type": "str", "description": "For example Engineering, Sales, Finance or HR." } ]
-            },
-            "var": { "team": "{ result['team'] }" }
-          }
-        },
+        "var_2": { "team": "{ result.ask.team }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.team": "{ team }" },
+        "var_3": { "conv.team": "{ team }" },
 
-        "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that requests a license for a software application an employee needs, checks whether one is already available, and routes it for approval...",
-        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the team of the user asking for a software license.",
-      "args": {
-        "team": { "type": "str", "required": false, "description": "The team the user is in, for example Engineering or Sales. Empty if unknown." }
+        "progress_2": "Asking Google gemini-3.6-flash to generate mock data as an agent that requests a license for a software application an employee needs, checks whether one is already available, and routes it for approval...",
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

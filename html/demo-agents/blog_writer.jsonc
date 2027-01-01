@@ -10,7 +10,7 @@
         },
 
         // parallel returns a dict keyed by function name.
-        "var": { "outlineView": "{ result['outline'] }", "headlinesView": "{ result['headlines'] }" },
+        "var": { "outlineView": "{ result.parallel.outline }", "headlinesView": "{ result.parallel.headlines }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that drafts a company blog article from a topic and key points, with a headline, introduction, sections and a closing call to action...",
@@ -24,7 +24,7 @@
         "progress": "Asking Anthropic claude-haiku-4-5 to write a short outline (mock data)...",
         "llm": { "profile": "anthropic_mini", "prompt": "outline" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -34,7 +34,7 @@
         "progress": "Asking Anthropic claude-haiku-4-5 to suggest three headlines (mock data)...",
         "llm": { "profile": "anthropic_mini", "prompt": "headlines" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     }
   }

@@ -9,7 +9,7 @@
           "originCountry": "{ conv.originCountry if sys.exists('conv', 'originCountry') else '' }",
           "destinationCountry": "{ conv.destinationCountry if sys.exists('conv', 'destinationCountry') else '' }"
         },
-        "var.3": {
+        "var_3": {
           "known": "{ (' Known from this conversation:' + (f' shipping mode {shippingMode}.' if shippingMode else '') + (f' origin country {originCountry}.' if originCountry else '') + (f' destination country {destinationCountry}.' if destinationCountry else '')) if shippingMode or originCountry or destinationCountry else '' }"
         },
 
@@ -20,7 +20,7 @@
         },
 
         // Copy the result into a variable right away.
-        "var.2": { "costView": "{ result['cost'] }", "reliabilityView": "{ result['reliability'] }" },
+        "var_2": { "costView": "{ result.parallel.cost }", "reliabilityView": "{ result.parallel.reliability }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to generate mock data as an agent that compares shipping carriers for a route on price, on-time delivery and damage rates, and recommends which one to book...",
@@ -34,7 +34,7 @@
         "progress": "Asking Google gemini-3.6-flash to compare three carriers on price for this lane (mock data)...",
         "llm": { "profile": "gemini_mini", "prompt": "cost" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -44,7 +44,7 @@
         "progress": "Asking Google gemini-3.6-flash to compare three carriers on on-time delivery and damage rates (mock data)...",
         "llm": { "profile": "gemini_mini", "prompt": "reliability" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     }
   }

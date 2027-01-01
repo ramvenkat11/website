@@ -11,43 +11,21 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find which investor update you want in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which update?",
+          "inputs": [
+            { "name": "investorUpdate", "type": "str", "label": "Investor update", "description": "For example Monthly, Quarterly or Annual letter." }
+          ]
         },
-        "var.3": {
-          "investorUpdate": "{ facts['investorUpdate'] if 'investorUpdate' in facts and facts['investorUpdate'] else investorUpdate }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ investorUpdate == '' }",
-          "then": {
-            "ask": {
-              "message": "Which update?",
-              "inputs": [ { "name": "investorUpdate", "type": "str", "description": "For example Monthly, Quarterly or Annual letter." } ]
-            },
-            "var": { "investorUpdate": "{ result['investorUpdate'] }" }
-          }
-        },
+        "var_2": { "investorUpdate": "{ result.ask.investorUpdate }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.investorUpdate": "{ investorUpdate }" },
+        "var_3": { "conv.investorUpdate": "{ investorUpdate }" },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that drafts a monthly or quarterly update to investors covering growth, key wins, spending and what the company is asking investors for help with...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the investor update the user wants.",
-      "args": {
-        "investorUpdate": { "type": "str", "required": false, "description": "The investor update the user wants, for example Monthly, Quarterly or Annual letter. Empty if unknown." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that drafts a monthly or quarterly update to investors covering growth, key wins, spending and what the company is asking investors for help with...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

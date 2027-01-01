@@ -1,10 +1,10 @@
-<p class="lead">Two boxes on the Hooks page take classes and functions that extend what the agent server accepts: adapter classes for LLM vendors the bundled adapters do not support, and one validator function per kind of profile, called before a profile is saved.</p>
+<p class="lead">The Hooks page also takes classes and functions that extend what the agent server accepts: adapter classes for LLM vendors the bundled adapters do not support, and one validator function per kind of profile, called before a profile is saved.</p>
 
 <h2>LLM adapters</h2>
-<p>The <code>llmAdapters</code> box takes one import path per line, each naming a class that extends <code>LlmAdapter</code>. Each class is built once, with no arguments, when the agent server starts, and the adapters are then offered when an LLM profile is created. See <a href="../llm/llm-adapters.html">Connecting to other LLMs</a>.</p>
+<p>The <code>llmAdapters</code> setting takes one import path per line, each naming a class that extends <code>LlmAdapter</code>. Each class is built once, with no arguments, when the agent server starts, and the adapters are then offered when an LLM profile is created. See <a href="../llm/llm-adapters.html">Connecting to other LLMs</a>.</p>
 
 <h2>Profile validators</h2>
-<p>One function for each kind of profile: LLM, API, MCP server and database. The <code>agentConfigValidators</code> box takes a map from the kind of profile (<code>llm</code>, <code>api</code>, <code>mcp</code> or <code>db</code>) to the import path of its function:</p>
+<p>One function for each kind of profile: LLM, API, MCP server and database. The Hooks page has one field for each kind. In the API, <code>agentConfigValidators</code> is a map from the kind of profile (<code>llm</code>, <code>api</code>, <code>mcp</code> or <code>db</code>) to the import path of its function:</p>
 <x-code lang="json" nocheck>
 {
   "llm": "mycompany.validators.check_llm_profile",

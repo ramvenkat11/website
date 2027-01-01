@@ -114,7 +114,7 @@ async function ask(request: string, convid?: string) {
 <h2 id="generating-the-client-for-your-own-ui">Generating the client for your own UI</h2>
 <p>There are two ways to get the generated client.</p>
 <ul>
-  <li><strong>Copy it.</strong> Take <code>src/orval/tactet.ts</code> and <code>src/orval/tactet.schemas.ts</code> from the UI repository and put them in <code>src/api/</code> in your project. The first lines of <code>tactet.ts</code> name the schema version they were generated from. Use this when that version is the version of your agent server.</li>
+  <li><strong>Copy it.</strong> Take <code>src/orval/tactet.ts</code> and <code>src/orval/tactet.schemas.ts</code> from the UI repository and put them in <code>src/api/</code> in your project. <code>tactet.ts</code> imports its fetcher from <code>../shared/orvalFetcher</code>; change that line to <code>import { fetcher as orvalFetcher } from "./fetcher";</code> and write the fetcher below. Use this when the files were generated from the version of your agent server.</li>
   <li><strong>Generate it.</strong> Run Orval on the schema of your own agent server. The UI repository holds the generated files but not the Orval configuration, so add the two files below. They write the client to <code>src/api/</code> in your project.</li>
 </ul>
 <figure class=code data-lang=bash><pre><code><span class=ps1>$ </span>npm install --save-dev orval
@@ -189,6 +189,10 @@ async function run(body: ExecuteAgentModel, onLine: (line: Line) =&gt; void, sig
     body: JSON.stringify({ ...body, stream: true }),
     signal,
   });
+  if (!res.ok) {
+    onLine({ type: &quot;agent&quot;, value: (await res.json()) as ExecAgentResponseModel });
+    return;
+  }
   const reader = res.body!.getReader();
   const decoder = new TextDecoder();
   let buffer = &quot;&quot;;
@@ -204,7 +208,7 @@ async function run(body: ExecuteAgentModel, onLine: (line: Line) =&gt; void, sig
     }
   }
 }</code></pre></figure>
-<p><code>Line</code> is the one type you declare by hand. Each line type is also a model in the OpenAPI schema, such as <code>StreamProgressEnvelope</code>, <code>StreamDataEnvelope</code> and <code>StreamAgentEnvelope</code>, and its parts are generated types: a <code>data</code> line carries a <code>ContentPartApi</code>, and the <code>agent</code> line carries an <code>ExecAgentResponseModel</code> with <code>resultCode</code>, <code>convid</code> and <code>askInput</code>. A response that is not a stream, such as status 401 or 422, has an ordinary JSON body with <code>error.message</code>. Aborting the signal closes the connection, which stops the agent. See <a href="../rest-api/streaming.html">Streaming</a> for every line type.</p>
+<p><code>Line</code> is the one type you declare by hand. Each line type is also a model in the OpenAPI schema, such as <code>StreamProgressEnvelope</code>, <code>StreamDataEnvelope</code> and <code>StreamAgentEnvelope</code>, and its parts are generated types: a <code>data</code> line carries a <code>ContentPartApi</code>, and the <code>agent</code> line carries an <code>ExecAgentResponseModel</code> with <code>resultCode</code>, <code>convid</code> and <code>askInput</code>. A response that is not a stream, such as status 422, has an ordinary JSON body with <code>error.message</code>, which the example passes on as the <code>agent</code> line. An expired session arrives on the <code>agent</code> line of the stream, with the result code <code>mustLogin</code>. Aborting the signal closes the connection, which stops the agent. See <a href="../rest-api/streaming.html">Streaming</a> for every line type.</p>
 <p>In the UI repository, the code that reads the stream is in <code>src/shared/ndjsonStream.ts</code>.</p>
 
 <h2 id="instructions-to-start-from">Instructions to start from</h2>

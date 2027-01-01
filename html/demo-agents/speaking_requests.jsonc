@@ -9,58 +9,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the audience of the speaking event in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Who is the audience?",
+          "inputs": [
+            { "name": "speakingAudience", "type": "str", "label": "Speaking audience", "description": "For example Customers, Industry conference, Press or Political event." },
+            { "name": "politicalEvent", "type": "chooseOne", "label": "Political event", "description": "Yes if the event is a political event.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "speakingAudience": "{ facts['speakingAudience'] if 'speakingAudience' in facts and facts['speakingAudience'] else speakingAudience }",
-          "politicalEvent": "{ facts['politicalEvent'] if 'politicalEvent' in facts and facts['politicalEvent'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ speakingAudience == '' }",
-          "then": {
-            "ask": {
-              "message": "Who is the audience?",
-              "inputs": [ { "name": "speakingAudience", "type": "str", "description": "For example Customers, Industry conference, Press or Political event." } ]
-            },
-            "var": { "speakingAudience": "{ result['speakingAudience'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the audience of the speaking event in your answer...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "politicalEvent": "{ facts['politicalEvent'] if 'politicalEvent' in facts and facts['politicalEvent'] is not None else None }" }
-          }
+        "var_2": {
+          "speakingAudience": "{ result.ask.speakingAudience }",
+          "politicalEvent": "{ True if result.ask.politicalEvent == 'yes' else False if result.ask.politicalEvent == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.speakingAudience": "{ speakingAudience }" },
+        "var_3": { "conv.speakingAudience": "{ speakingAudience }" },
 
         // Finish early with a message; no LLM call needed.
-        "if.3": {
+        "if": {
           "condition": "{ politicalEvent == True }",
           "then": { "end": "Executives do not speak at political events. The request has been declined." }
         },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that reviews an invitation for an executive to speak at an event, says whether it fits the company's priorities and drafts a reply accepting or declining it...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the speaking event the user is asking about.",
-      "args": {
-        "speakingAudience": { "type": "str", "required": false, "description": "Who the audience of the speaking event is, for example customers or an industry conference. Empty if unknown." },
-        "politicalEvent": { "type": "bool | null", "required": false, "description": "True if the event is a political event, false if it is not, null when neither the message nor the known facts say." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that reviews an invitation for an executive to speak at an event, says whether it fits the company's priorities and drafts a reply accepting or declining it...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

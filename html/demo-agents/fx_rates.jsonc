@@ -12,51 +12,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the currencies to convert from and to in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Converting to which currency?",
+          "inputs": [
+            { "name": "toCurrency", "type": "str", "label": "To currency", "description": "For example USD, EUR, GBP or JPY." },
+            { "name": "fromCurrency", "type": "str", "label": "From currency", "description": "The currency the user is converting from, as its code, for example USD or EUR.", "required": false }
+          ]
         },
-        "var.3": {
-          "fromCurrency": "{ facts['fromCurrency'] if 'fromCurrency' in facts and facts['fromCurrency'] else fromCurrency }",
-          "toCurrency": "{ facts['toCurrency'] if 'toCurrency' in facts and facts['toCurrency'] else toCurrency }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ toCurrency == '' }",
-          "then": {
-            "ask": {
-              "message": "Converting to which currency?",
-              "inputs": [ { "name": "toCurrency", "type": "str", "description": "For example USD, EUR, GBP or JPY." } ]
-            },
-            "var": { "toCurrency": "{ result['toCurrency'] }" }
-          }
+        "var_2": {
+          "fromCurrency": "{ result.ask.fromCurrency or fromCurrency }",
+          "toCurrency": "{ result.ask.toCurrency }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.fromCurrency": "{ fromCurrency }", "conv.toCurrency": "{ toCurrency }" },
+        "var_3": { "conv.fromCurrency": "{ fromCurrency }", "conv.toCurrency": "{ toCurrency }" },
 
         // Finish early with a message; no LLM call needed.
-        "if.3": {
+        "if": {
           "condition": "{ toCurrency.strip().upper() == 'USD' and fromCurrency.strip().upper() in ['USD', ''] }",
           "then": { "end": "Our books are already in USD, so no conversion is needed." }
         },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that gives current and past foreign exchange rates between currencies and converts amounts, using the rates the company uses for its books...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the currencies the user is converting between.",
-      "args": {
-        "fromCurrency": { "type": "str", "required": false, "description": "The currency the user is converting from, as its code, for example USD or EUR. Empty if unknown." },
-        "toCurrency": { "type": "str", "required": false, "description": "The currency the user wants to convert to, or get the rate in, as its code, for example USD or JPY. Empty if unknown." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that gives current and past foreign exchange rates between currencies and converts amounts, using the rates the company uses for its books...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

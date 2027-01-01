@@ -11,43 +11,21 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find what to check in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What do you want to check?",
+          "inputs": [
+            { "name": "accessibilityCheck", "type": "str", "label": "Accessibility check", "description": "For example Screen reader, Keyboard navigation, Color contrast or Captions." }
+          ]
         },
-        "var.3": {
-          "accessibilityCheck": "{ facts['accessibilityCheck'] if 'accessibilityCheck' in facts and facts['accessibilityCheck'] else accessibilityCheck }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ accessibilityCheck == '' }",
-          "then": {
-            "ask": {
-              "message": "What do you want to check?",
-              "inputs": [ { "name": "accessibilityCheck", "type": "str", "description": "For example Screen reader, Keyboard navigation, Color contrast or Captions." } ]
-            },
-            "var": { "accessibilityCheck": "{ result['accessibilityCheck'] }" }
-          }
-        },
+        "var_2": { "accessibilityCheck": "{ result.ask.accessibilityCheck }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.accessibilityCheck": "{ accessibilityCheck }" },
+        "var_3": { "conv.accessibilityCheck": "{ accessibilityCheck }" },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that explains how to test a screen or page for accessibility, such as screen reader, keyboard and color contrast checks, and what counts as a pass...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records what the user wants to check for accessibility.",
-      "args": {
-        "accessibilityCheck": { "type": "str", "required": false, "description": "What the user wants to check for accessibility, for example color contrast or keyboard navigation. Empty if unknown." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that explains how to test a screen or page for accessibility, such as screen reader, keyboard and color contrast checks, and what counts as a pass...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

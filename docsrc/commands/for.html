@@ -32,7 +32,8 @@
 <h2>Rules</h2>
 <ul>
   <li><code>iter</code> may also be a literal JSON list or object. An expression inside such a literal is evaluated like any other.</li>
-  <li>When an element is a tuple and several loop variables are given, the tuple is unpacked into the variables in order. A single loop variable over pairs, such as <code>{ prices.items() }</code>, gets the whole pair.</li>
+  <li>When an element is a tuple or a list and several loop variables are given, the element is unpacked into the variables in order. When the element has fewer values than there are variables, the extra variables are <code>None</code>; extra values are dropped. A single loop variable over pairs, such as <code>{ prices.items() }</code>, gets the whole pair.</li>
+  <li>Leave out <code>loopVar</code> when the body does not use the element. The body still runs once for each element.</li>
   <li>The loop variables are locals of the function, removed when the loop ends. They follow the rules for variable names: no reserved name, no Python keyword.</li>
   <li>A <code>for</code> nested inside another <code>for</code> may not reuse the outer loop's variable names.</li>
   <li><code>maxIterations</code> stops the loop quietly when the count is reached, and <code>0</code> means zero iterations. The <em>max loop iterations</em> setting in <a href="../runtime/runtime-limits.html">Runtime limits</a> applies to every loop, with or without <code>maxIterations</code>: a loop that reaches that setting fails the run with a message, as <code>while</code> does. So the loop runs at most the smaller of the two numbers.</li>

@@ -9,7 +9,7 @@
         },
 
         // kg CO2 per tonne-km for each mode; truck when the mode is not known.
-        "var.2": {
+        "var_2": {
           "factors": { "ocean": 0.008, "rail": 0.022, "truck": 0.062, "air": 0.6 },
           "mode": "{ shippingMode.strip().lower() if shippingMode.strip().lower() in ['ocean', 'rail', 'truck', 'air'] else 'truck' }"
         },
@@ -18,7 +18,7 @@
         "func": { "name": "emissions", "args": { "tonnes": 18.0, "km": 2400.0, "factor": "{ factors[mode] }" } },
 
         // Use the value the function returned.
-        "var.3": { "co2": "{ result }" },
+        "var_3": { "co2": "{ result.func }" },
 
         // Shown only when the agent is validated.
         "trace": "{ 'Estimated kg CO2: ' + str(co2) }",

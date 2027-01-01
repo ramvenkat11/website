@@ -10,7 +10,7 @@
         },
 
         // parallel returns a dict keyed by function name.
-        "var": { "securityView": "{ result['security'] }", "financialView": "{ result['financial'] }" },
+        "var": { "securityView": "{ result.parallel.security }", "financialView": "{ result.parallel.financial }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that assesses the risk of working with a vendor or partner, covering their security, privacy and financial health, and gives an overall risk rating...",
@@ -24,7 +24,7 @@
         "progress": "Asking Anthropic claude-haiku-4-5 to rate the vendor's security and privacy risk from its questionnaire answers (mock data)...",
         "llm": { "profile": "anthropic_mini", "prompt": "security" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -34,7 +34,7 @@
         "progress": "Asking Anthropic claude-haiku-4-5 to rate the vendor's financial stability and dependency risk (mock data)...",
         "llm": { "profile": "anthropic_mini", "prompt": "financial" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     }
   }

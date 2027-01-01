@@ -7,7 +7,7 @@
         "func": { "name": "target_rps", "args": { "daily_users": 40000, "peak_factor": 3.0 } },
 
         // Use the value the function returned.
-        "var": { "figure": "{ result }" },
+        "var": { "figure": "{ result.func }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to generate mock data as an agent that plans a performance or load test: the traffic to simulate, the target response times and the pass or fail thresholds for a service...",

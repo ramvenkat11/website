@@ -2,7 +2,7 @@
 
 <h2>Where errors come from</h2>
 <ul>
-  <li><strong>Expressions.</strong> A name that is not set, a missing dict key, an index out of range, a wrong type. The message gives the Python error, and the error carries the path of the command: <code>Could not evaluate the Python expression: 'phone'</code>, at <code>main.commands.var</code>. A field that evaluates to the wrong type is refused the same way: <code>The expression at prompts.chat.system is expected to evaluate to str but it evaluated to int.</code></li>
+  <li><strong>Expressions.</strong> A name that is not set, a missing dict key, an index out of range, a wrong type. The message gives the Python error, and the error carries the path of the command: <code>Could not evaluate the Python expression: 'phone'</code>, at <code>main.commands.var.total</code>. A field that evaluates to the wrong type is refused the same way: <code>The expression at prompts.chat.system is expected to evaluate to str but it evaluated to int.</code></li>
   <li><strong><code>api</code>.</strong> A path, header or query parameter the API profile does not allow, a timeout, or a connection failure. The command does not check the HTTP status code. A response with status 404 or 500 is a result like any other: the response body, or the status code as a number when the body is empty.</li>
   <li><strong><code>db</code>.</strong> An unknown profile, a timeout, a connection or SQL error, or more rows than the account's row limit.</li>
   <li><strong><code>llm</code>.</strong> A vendor error that survives the retries, a request that cannot be built, more tools than the profile allows, or an answer of the wrong shape for structured output.</li>
@@ -63,7 +63,7 @@
   <li>The agent's <a href="../runtime/time-and-cost-bounds.html">LLM cost limit</a>. Exceeding it ends the run after that LLM call, inside an <code>onError</code>, a tool call or a <code>parallel</code> branch alike.</li>
   <li>The agent's <a href="../runtime/time-and-cost-bounds.html">time limit</a>. The run is ended from outside with the result code <code>timedOut</code>.</li>
   <li><code>fail</code>, a stop by the user, and an error from the cloud service.</li>
-  <li>A hook that refuses the run. Inside a function that the model called as a tool, a refusal by <code>beforeLlmCall</code>, <code>afterLlmCall</code> or <code>beforeApiCall</code> is an ordinary error, which <code>onError</code> can handle.</li>
+  <li>A hook that refuses the run. Inside a function that the model called as a tool, a refusal by <code>beforeLlmCall</code>, <code>afterLlmCall</code> or <code>beforeApiCall</code> fails the tool call. The <code>onError</code> of the <code>llm</code> command that offered the function, or of the function that holds that command, can handle the error.</li>
 </ul>
 
 <h2>Errors in tools</h2>
@@ -72,7 +72,7 @@
 <p><code>fail</code> inside a tool ends the run with its message. <code>end</code> is not allowed in a tool. <code>ask</code> pauses the run, and the model's tool loop resumes when the user answers.</p>
 
 <h2>Errors in parallel branches</h2>
-<p>When a branch of a <a href="../commands/parallel.html"><code>parallel</code></a> command fails, the command fails with that error, and the function's <code>onError</code> can handle it. When several branches fail, their messages are combined into one. A stop, an LLM cost limit or a hook's refusal in any branch takes precedence over the failures of the others, which the trace still records. If one branch asks and another fails, the command fails and nothing is asked.</p>
+<p>When a branch of a <a href="../commands/parallel.html"><code>parallel</code></a> command fails, the command fails with that error, and the function's <code>onError</code> can handle it. When several branches fail, their messages are combined into one. A hook's refusal in any branch takes precedence over everything else. A stop or an LLM cost limit takes precedence over the failures of the other branches, which the trace still records. If one branch asks and another fails, the command fails and nothing is asked.</p>
 
 <h2>What the user sees</h2>
 <p>An error that nothing handled ends the run with the result code <code>errorInAgent</code>. A Python exception that the agent server did not expect, raised inside a command, ends the run with the result code <code>unexpected</code>. By default the user reads <em>This agent could not complete your request. The problem has been reported to its developer.</em> When a call to an API, a database, an MCP server or an LLM failed, the user reads <em>The agent could not reach a service it needs. Please try again in a moment.</em> A <code>fail</code> shows its own message. A run past the time limit or the LLM cost limit says which limit it reached. A development lead can replace these texts; see <a href="../system-management/agent-servers.html#messages-to-users">Messages to users</a>.</p>

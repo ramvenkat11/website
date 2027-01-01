@@ -7,7 +7,7 @@
         "func": { "name": "quote_total", "args": { "seats": 50, "pricePerSeat": 40.0, "discount": 0.1 } },
 
         // Use the value the function returned.
-        "var": { "figure": "{ result }" },
+        "var": { "figure": "{ result.func }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that builds a price quote for a customer from the products, quantities and contract length they want, applying list prices and standard volume discounts...",

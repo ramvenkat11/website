@@ -7,66 +7,39 @@
         "var": { "company": "Northwind Corp", "standardLimit": 5000 },
 
         // What this or another agent already learned in this conversation.
-        "var.2": {
+        "var_2": {
           "cardRequest": "{ conv.cardRequest if sys.exists('conv', 'cardRequest') else '' }"
         },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the card request, and whether it is for a higher limit, in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.3": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What do you need?",
+          "inputs": [
+            { "name": "cardRequest", "type": "str", "label": "Card request", "description": "For example New card, Higher limit or Allowed purchases." },
+            { "name": "higherLimit", "type": "chooseOne", "label": "Higher limit", "description": "Yes if the user wants a higher card limit.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.4": {
-          "cardRequest": "{ facts['cardRequest'] if 'cardRequest' in facts and facts['cardRequest'] else cardRequest }",
-          "higherLimit": "{ facts['higherLimit'] if 'higherLimit' in facts and facts['higherLimit'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ cardRequest == '' }",
-          "then": {
-            "ask": {
-              "message": "What do you need?",
-              "inputs": [ { "name": "cardRequest", "type": "str", "description": "For example New card, Higher limit or Allowed purchases." } ]
-            },
-            "var": { "cardRequest": "{ result['cardRequest'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the card request, and whether it is for a higher limit, in your answer...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "higherLimit": "{ facts['higherLimit'] if 'higherLimit' in facts and facts['higherLimit'] is not None else None }" }
-          }
+        "var_3": {
+          "cardRequest": "{ result.ask.cardRequest }",
+          "higherLimit": "{ True if result.ask.higherLimit == 'yes' else False if result.ask.higherLimit == 'no' else None }"
         },
 
         // Branch on a condition.
-        "if.3": {
+        "if": {
           "condition": "{ higherLimit == True }",
           "then": { "var": { "focus": "{ ' The user asks about a monthly limit above the standard ' + str(standardLimit) + ' dollars.' }" } },
           "else": { "var": { "focus": "{ f' The user asks about {cardRequest.lower()}.' if cardRequest else '' }" } }
         },
 
         // Shared with every agent in the conversation.
-        "var.5": { "conv.cardRequest": "{ cardRequest }" },
+        "var_4": { "conv.cardRequest": "{ cardRequest }" },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that requests a new company purchasing card or a higher monthly limit on an existing one, and explains which purchases the card may and may not be used for...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records what the user needs for a purchasing card.",
-      "args": {
-        "cardRequest": { "type": "str", "required": false, "description": "What the user needs for a purchasing card, for example a higher limit or a replacement for a lost card. Empty if unknown." },
-        "higherLimit": { "type": "bool | null", "required": false, "description": "True if the user wants a higher card limit, false if they want something else, null when neither the message nor the known facts say." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that requests a new company purchasing card or a higher monthly limit on an existing one, and explains which purchases the card may and may not be used for...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

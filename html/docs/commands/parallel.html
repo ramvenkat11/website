@@ -106,7 +106,7 @@
   <li>Each function runs in its own scope, with its own local variables and its own results. It reads neither the caller's results nor those of the other functions. Agent and conversation variables are shared, so two parallel functions should not write the same variable.</li>
   <li>Branches that run <code>llm</code> commands at the same time must use different <a href="../agent-definition/prompts.html#prompts-in-functions-loops-tools-and-parallel-branches">prompts</a>.</li>
   <li>A function that runs in parallel may <code>ask</code>, and may call a function that asks; see below.</li>
-  <li>If any call fails, the whole command fails with that error. <code>onError</code> on the calling function can handle it.</li>
+  <li>If any call fails, the calls still running are canceled, and the whole command fails with that error. What a canceled call has already done in other systems stays done. <code>onError</code> on the calling function can handle it.</li>
 </ul>
 
 <h2 id="asking-from-a-branch">Asking from a branch</h2>

@@ -11,58 +11,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the kind of lab work in your message, and whether it involves an unknown substance...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What kind of work are you planning?",
+          "inputs": [
+            { "name": "labWork", "type": "str", "label": "Lab work", "description": "For example Chemicals, Lasers, High voltage or Biological samples." },
+            { "name": "unknownSubstance", "type": "chooseOne", "label": "Unknown substance", "description": "Yes if the user says the work involves a substance they cannot identify.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "labWork": "{ facts['labWork'] if 'labWork' in facts and facts['labWork'] else labWork }",
-          "unknownSubstance": "{ facts['unknownSubstance'] if 'unknownSubstance' in facts and facts['unknownSubstance'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ labWork == '' }",
-          "then": {
-            "ask": {
-              "message": "What kind of work are you planning?",
-              "inputs": [ { "name": "labWork", "type": "str", "description": "For example Chemicals, Lasers, High voltage or Biological samples." } ]
-            },
-            "var": { "labWork": "{ result['labWork'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the kind of lab work in your answer, and whether it involves an unknown substance...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "unknownSubstance": "{ facts['unknownSubstance'] if 'unknownSubstance' in facts and facts['unknownSubstance'] is not None else None }" }
-          }
+        "var_2": {
+          "labWork": "{ result.ask.labWork }",
+          "unknownSubstance": "{ True if result.ask.unknownSubstance == 'yes' else False if result.ask.unknownSubstance == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.labWork": "{ labWork }" },
+        "var_3": { "conv.labWork": "{ labWork }" },
 
         // Finish early with a message; no LLM call needed.
-        "if.3": {
+        "if": {
           "condition": "{ unknownSubstance == True }",
           "then": { "end": "Do not handle an unknown substance. Seal it and call the lab safety officer on extension 4400." }
         },
 
-        "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that tells a researcher what protective equipment, training and approvals are needed before working with chemicals, lasers, high voltage or biological samples...",
-        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the lab work the user is planning.",
-      "args": {
-        "labWork": { "type": "str", "required": false, "description": "The kind of lab work the user is planning, for example lasers or radioactive sources. Empty if unknown." },
-        "unknownSubstance": { "type": "bool | null", "required": false, "description": "True if the user says the work involves a substance they cannot identify, False if the work is described and involves none, null when neither the message nor the known facts say." }
+        "progress_2": "Asking Google gemini-3.6-flash to generate mock data as an agent that tells a researcher what protective equipment, training and approvals are needed before working with chemicals, lasers, high voltage or biological samples...",
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

@@ -10,7 +10,7 @@
         },
 
         // parallel returns a dict keyed by function name.
-        "var": { "responsibilitiesView": "{ result['responsibilities'] }", "qualificationsView": "{ result['qualifications'] }" },
+        "var": { "responsibilitiesView": "{ result.parallel.responsibilities }", "qualificationsView": "{ result.parallel.qualifications }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that writes a job posting from a role's title, team and requirements, with responsibilities, qualifications and a short description of the team, ready to publish...",
@@ -24,7 +24,7 @@
         "progress": "Asking OpenAI gpt-6-luna to list the role's responsibilities (mock data)...",
         "llm": { "profile": "openai_mini", "prompt": "responsibilities" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -34,7 +34,7 @@
         "progress": "Asking OpenAI gpt-6-luna to list the qualifications required (mock data)...",
         "llm": { "profile": "openai_mini", "prompt": "qualifications" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     }
   }

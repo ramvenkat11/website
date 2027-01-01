@@ -11,58 +11,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the incident and whether it is a pending lawsuit in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What kind of incident is it?",
+          "inputs": [
+            { "name": "crisisIncident", "type": "str", "label": "Crisis incident", "description": "For example Service outage, Data breach, Product safety or Pending lawsuit." },
+            { "name": "lawsuit", "type": "chooseOne", "label": "Lawsuit", "description": "Yes if the incident is about a pending lawsuit.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "crisisIncident": "{ facts['crisisIncident'] if 'crisisIncident' in facts and facts['crisisIncident'] else crisisIncident }",
-          "lawsuit": "{ facts['lawsuit'] if 'lawsuit' in facts and facts['lawsuit'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ crisisIncident == '' }",
-          "then": {
-            "ask": {
-              "message": "What kind of incident is it?",
-              "inputs": [ { "name": "crisisIncident", "type": "str", "description": "For example Service outage, Data breach, Product safety or Pending lawsuit." } ]
-            },
-            "var": { "crisisIncident": "{ result['crisisIncident'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the incident and whether it is a pending lawsuit in your answer...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "lawsuit": "{ facts['lawsuit'] if 'lawsuit' in facts and facts['lawsuit'] is not None else None }" }
-          }
+        "var_2": {
+          "crisisIncident": "{ result.ask.crisisIncident }",
+          "lawsuit": "{ True if result.ask.lawsuit == 'yes' else False if result.ask.lawsuit == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.crisisIncident": "{ crisisIncident }" },
+        "var_3": { "conv.crisisIncident": "{ crisisIncident }" },
 
         // Finish early with a message; no LLM call needed.
-        "if.3": {
+        "if": {
           "condition": "{ lawsuit == True }",
           "then": { "end": "Statements about pending lawsuits must come from the legal team. Please contact legal before saying anything publicly." }
         },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that drafts a calm holding statement during an outage, data breach or product safety incident, saying what happened, what we are doing and when we will update...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the incident the crisis statement is about.",
-      "args": {
-        "crisisIncident": { "type": "str", "required": false, "description": "The kind of incident the statement is about, for example a data breach or a service outage. Empty if unknown." },
-        "lawsuit": { "type": "bool | null", "required": false, "description": "True if the incident is about a pending lawsuit, False if it is about something else, null when neither the message nor the known facts say." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that drafts a calm holding statement during an outage, data breach or product safety incident, saying what happened, what we are doing and when we will update...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

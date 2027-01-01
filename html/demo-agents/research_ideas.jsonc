@@ -10,7 +10,7 @@
         },
 
         // parallel returns a dict keyed by function name.
-        "var": { "feasibilityView": "{ result['feasibility'] }", "noveltyView": "{ result['novelty'] }" },
+        "var": { "feasibilityView": "{ result.parallel.feasibility }", "noveltyView": "{ result.parallel.novelty }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that judges a new research idea on whether we can build it and how new it is compared with past projects and known work elsewhere...",
@@ -24,7 +24,7 @@
         "progress": "Asking OpenAI gpt-6-luna to judge whether the idea can be built with the skills, equipment and budget Northwind has (mock data)...",
         "llm": { "profile": "openai_mini", "prompt": "feasibility" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -34,7 +34,7 @@
         "progress": "Asking OpenAI gpt-6-luna to say how the idea differs from past Northwind projects and known work elsewhere (mock data)...",
         "llm": { "profile": "openai_mini", "prompt": "novelty" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     }
   }

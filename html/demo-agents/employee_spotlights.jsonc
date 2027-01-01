@@ -11,49 +11,27 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find notes about the person in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Tell me about the person being featured.",
+          "inputs": [
+            { "name": "spotlightNotes", "type": "text", "label": "Notes", "description": "Role, team, what they did, a fun fact." }
+          ]
+        },
+        "var_2": { "spotlightNotes": "{ result.ask.spotlightNotes }" },
 
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
+        // Stop with an error the user sees.
         "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
-        },
-        "var.3": {
-          "spotlightNotes": "{ facts['spotlightNotes'] if 'spotlightNotes' in facts and facts['spotlightNotes'] else spotlightNotes }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ spotlightNotes == '' }",
-          "then": {
-            "ask": {
-              "message": "Tell me about the person being featured.",
-              "inputs": [ { "name": "spotlightNotes", "type": "text", "label": "Notes", "description": "Role, team, what they did, a fun fact." } ]
-            },
-            "var": { "spotlightNotes": "{ result['spotlightNotes'] }" },
-
-            // Stop with an error the user sees.
-            "if": {
-              "condition": "{ len(spotlightNotes.strip()) == 0 }",
-              "then": { "fail": "Please give a few notes about the person." }
-            }
-          }
+          "condition": "{ len(spotlightNotes.strip()) == 0 }",
+          "then": { "fail": "Please give a few notes about the person." }
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.spotlightNotes": "{ spotlightNotes }" },
+        "var_3": { "conv.spotlightNotes": "{ spotlightNotes }" },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that turns a few notes about a colleague into a warm short profile for the intranet celebrating their work...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the notes about the person being featured.",
-      "args": {
-        "spotlightNotes": { "type": "str", "required": false, "description": "Notes about the person being featured, such as their role, team, what they did or a fun fact. Empty if unknown." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that turns a few notes about a colleague into a warm short profile for the intranet celebrating their work...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

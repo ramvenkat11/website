@@ -7,7 +7,7 @@
         "func": { "name": "build_cost", "args": { "units": 12, "partsPerUnit": 340.0, "labHours": 60, "hourlyRate": 85.0 } },
 
         // Use the value the function returned.
-        "var": { "total": "{ result }" },
+        "var": { "total": "{ result.func }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that estimates what it will cost to build a batch of prototypes from parts, lab hours and labor rates, and breaks the total down...",

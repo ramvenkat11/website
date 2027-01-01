@@ -9,49 +9,27 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find your skill level in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What level are you?",
+          "inputs": [
+            { "name": "skillLevel", "type": "chooseOne", "label": "Skill level", "options": ["Beginner", "Intermediate", "Advanced", "Not sure"] }
+          ]
         },
-        "var.3": {
-          "skillLevel": "{ facts['skillLevel'] if 'skillLevel' in facts and facts['skillLevel'] else skillLevel }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ skillLevel == '' }",
-          "then": {
-            "ask": {
-              "message": "What level are you?",
-              "inputs": [ { "name": "skillLevel", "type": "chooseOne", "options": ["Beginner", "Intermediate", "Advanced", "Not sure"] } ]
-            },
-            "var": { "skillLevel": "{ result['skillLevel'] }" }
-          }
-        },
+        "var_2": { "skillLevel": "{ result.ask.skillLevel }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.skillLevel": "{ skillLevel }" },
+        "var_3": { "conv.skillLevel": "{ skillLevel }" },
 
         // Finish early with a message; no LLM call needed.
-        "if.3": {
+        "if": {
           "condition": "{ skillLevel == 'Not sure' }",
           "then": { "end": "Take the skills check in the learning portal first, then ask again." }
         },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that recommends internal training courses and certifications for a skill or role, with their length, format and how to sign up...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the skill level of the user looking for training.",
-      "args": {
-        "skillLevel": { "type": "str", "required": false, "description": "The user's skill level, exactly one of: Beginner (new to the subject), Intermediate (some experience), Advanced (advanced or an expert), Not sure (the user says they do not know their level). Empty if not stated." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that recommends internal training courses and certifications for a skill or role, with their length, format and how to sign up...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

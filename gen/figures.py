@@ -330,7 +330,7 @@ def _request_lifecycle():
 @figure("build-pipeline")
 def _build_pipeline():
     f = Fig("build-pipeline", 170, "From a draft to a searchable agent",
-            description="The four steps of building an agent: a draft is written in the code editor or with Build with AI, the draft is validated by "
+            description="The four steps of building an agent: a draft is written in the agent editor or with Build with AI, the draft is validated by "
             "checks and a traced run, it is published as a new version, and its description is indexed for search. "
             "A change to a published agent starts from a new draft.")
     _step_flow(f, [("Draft", "editor or Build with AI"), ("Validate", "checks, then a traced run"),
@@ -354,7 +354,7 @@ SYNC_NOTE_LEFT = 500
 def _config_sync():
     f = Fig("config-sync", 330, "How a configuration change reaches every agent server",
             description="A development lead changes the configuration in the UI. The UI sends the change to an agent server, which is stateless and stores it in the "
-            "cloud service. The cloud service holds all state. Before every agent run, each agent server asks the cloud service for the time of the latest change, "
+            "cloud service. The cloud service holds all state. Before every agent run, each agent server reports the run to the cloud service, learns the time of the latest change, "
             "fetches only what changed, and rebuilds its runtime.")
     server_gap = (SYNC_COLUMN_WIDTH - 3 * SYNC_SERVER_WIDTH) / 2
     server_bottom = SYNC_SERVER_TOP + SYNC_BOX_HEIGHT
@@ -630,7 +630,7 @@ def _roles():
     f = Fig("roles", 266, "Five roles; each includes the ones below it")
     roles = [("User", "search, converse, own profile", "soft"), ("Developer", "+ agents, profiles, agent reports, read settings", "card"),
              ("Development lead", "+ system settings", "card"),
-             ("Administrator", "+ users, groups, sign-in, license, usage report", "dark"), ("Account owner", "+ owner role, billing", "accent")]
+             ("Administrator", "+ users, groups, sign-in, license, usage report", "dark"), ("Owner", "+ owner role, billing", "accent")]
     for i, (a, b, k) in enumerate(roles):
         w = 380 + i * 75
         f.box(20, 216 - i * 46, w, 40, "", kind=k)
@@ -688,7 +688,7 @@ def _search_results():
     f.text(185, 128, "the client runs it", size=11, anchor="middle")
     f.box(370, 40, 330, 110, "none", "outside every description", kind="soft")
     f.text(535, 128, "nothing runs", size=11, anchor="middle")
-    f.text(20, 178, "Semantic matching answers in under a second; the description is the only input a developer controls.", size=11)
+    f.text(20, 178, "Semantic matching answers in under a second; the title and the description are what a developer controls.", size=11)
     return f.render()
 
 
@@ -766,10 +766,10 @@ def _expression_bounds():
 
 
 # ---- UI mock-ups --------------------------------------------------------------
-RAIL = ["#AGENTS", "Drafts", "Published", "Search", "#PROFILES", "LLM", "Prompt", "API", "Database", "MCP",
-        "#GUARDRAILS", "Compile rules", "Allowlist", "Runtime"]
-RAIL2 = ["#OPERATIONS", "Agent servers", "Connection pools", "Secrets", "Encryption", "#REPORTS", "Performance", "Cost", "Errors", "Usage",
-         "#ADMIN", "Users", "Service accounts", "Authentication", "License", "#BILLING", "Account", "Invoices"]
+RAIL = ["#Agents", "Drafts", "Published", "#Profiles", "LLM", "API", "Database", "MCP",
+        "#Guardrails", "Compile rules", "Allowlist", "System variables", "Runtime"]
+RAIL2 = ["#Operations", "Agent servers", "Connection pools", "Secrets", "Encryption", "Hooks", "#Reports", "Performance", "Cost", "Errors", "Usage",
+         "#Admin", "Users", "Groups", "Authentication", "Service accounts", "License", "#Billing", "Account", "Invoices"]
 
 
 def _report(name, title, header_cols, rows, widths, trend_labels):
@@ -798,7 +798,7 @@ def _report_performance():
 def _report_errors():
     return _report("report-errors", "Errors: failures per agent, by result code, with the messages behind them",
                    ["Agent", "Errors", "Executions", "Rate", "Users", "Codes", "Last"],
-                   [["order_lookup", "3", "53", "5.7%", "2", "callFailed", "Aug 26"], ["hr_policy", "1", "58", "1.7%", "1", "timedOut", "Aug 25"]],
+                   [["order_lookup", "3", "53", "5.7%", "2", "errorInAgent", "Aug 26"], ["hr_policy", "1", "58", "1.7%", "1", "timedOut", "Aug 25"]],
                    [95, 55, 70, 50, 50, 90, 60], ["Errors", "Executions", "Users affected"])
 
 
@@ -854,8 +854,8 @@ def _report_errors_detail():
                    "Acme Corp / Reports / Errors / order_lookup",
                    [("3", "errors"), ("53", "executions"), ("5.7%", "error rate"), ("2", "users affected"), ("2", "messages")],
                    ["Version · code", "Message", "Path", "Count", "Users", "Last"],
-                   [["Aug 24 · callFailed", "HTTP 503 from orders API", "main.api.orders", "2", "2", "Aug 26"],
-                    ["Aug 24 · callFailed", "timeout after 8 s", "main.api.orders", "1", "1", "Aug 25"]],
+                   [["Aug 24 · errorInAgent", "HTTP 503 from orders API", "main.commands.api", "2", "2", "Aug 26"],
+                    ["Aug 24 · errorInAgent", "timeout after 8 s", "main.commands.api", "1", "1", "Aug 25"]],
                    [108, 172, 102, 46, 46, 50], ["Errors", "Executions", "Users affected"], height=260)
 
 

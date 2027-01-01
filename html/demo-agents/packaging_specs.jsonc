@@ -11,58 +11,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the item being packed, and whether it is hazardous, in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What kind of item are you packing?",
+          "inputs": [
+            { "name": "packedItem", "type": "str", "label": "Packed item", "description": "For example Fragile, Heavy, Temperature sensitive or Hazardous." },
+            { "name": "isHazardous", "type": "chooseOne", "label": "Is hazardous", "description": "Yes if the item being packed is hazardous.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "packedItem": "{ facts['packedItem'] if 'packedItem' in facts and facts['packedItem'] else packedItem }",
-          "isHazardous": "{ facts['isHazardous'] if 'isHazardous' in facts and facts['isHazardous'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ packedItem == '' }",
-          "then": {
-            "ask": {
-              "message": "What kind of item are you packing?",
-              "inputs": [ { "name": "packedItem", "type": "str", "description": "For example Fragile, Heavy, Temperature sensitive or Hazardous." } ]
-            },
-            "var": { "packedItem": "{ result['packedItem'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the item being packed, and whether it is hazardous, in your answer...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "isHazardous": "{ facts['isHazardous'] if 'isHazardous' in facts and facts['isHazardous'] is not None else None }" }
-          }
+        "var_2": {
+          "packedItem": "{ result.ask.packedItem }",
+          "isHazardous": "{ True if result.ask.isHazardous == 'yes' else False if result.ask.isHazardous == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.packedItem": "{ packedItem }" },
+        "var_3": { "conv.packedItem": "{ packedItem }" },
 
         // Finish early with a message; no LLM call needed.
-        "if.3": {
+        "if": {
           "condition": "{ isHazardous == True }",
           "then": { "end": "Hazardous items follow separate rules. Ask the hazardous materials agent instead." }
         },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that tells warehouse and shipping staff how to pack an item - box strength, cushioning, pallet layout and labels - so it arrives undamaged...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the item the user is packing.",
-      "args": {
-        "packedItem": { "type": "str", "required": false, "description": "The kind of item being packed, for example fragile glassware or frozen food. Empty if unknown." },
-        "isHazardous": { "type": "bool | null", "required": false, "description": "True if the item being packed is hazardous, false if it is not, null when neither the message nor the known facts say." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that tells warehouse and shipping staff how to pack an item - box strength, cushioning, pallet layout and labels - so it arrives undamaged...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

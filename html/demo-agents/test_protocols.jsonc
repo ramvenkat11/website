@@ -9,50 +9,28 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the stage of the product being tested in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What are you testing?",
+          "inputs": [
+            { "name": "productStage", "type": "chooseOne", "label": "Product stage", "options": ["Early prototype", "Pre-production unit", "Final design"], "default": "Early prototype" }
+          ]
         },
-        "var.3": {
-          "productStage": "{ facts['productStage'] if 'productStage' in facts and facts['productStage'] else productStage }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ productStage == '' }",
-          "then": {
-            "ask": {
-              "message": "What are you testing?",
-              "inputs": [ { "name": "productStage", "type": "chooseOne", "options": ["Early prototype", "Pre-production unit", "Final design"], "default": "Early prototype" } ]
-            },
-            "var": { "productStage": "{ result['productStage'] }" }
-          }
-        },
+        "var_2": { "productStage": "{ result.ask.productStage }" },
 
         // Branch on a condition.
-        "if.3": {
+        "if": {
           "condition": "{ productStage == 'Final design' }",
           "then": { "var": { "depth": "full qualification with pass and fail limits" } },
           "else": { "var": { "depth": "a short exploratory test plan" } }
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.productStage": "{ productStage }" },
+        "var_3": { "conv.productStage": "{ productStage }" },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that writes a test protocol for a prototype or final design, with the setup, steps, measurements and pass or fail criteria...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the stage of the product the user is testing.",
-      "args": {
-        "productStage": { "type": "str", "required": false, "description": "The stage of the product being tested, exactly one of: Early prototype (an early prototype or a proof of concept), Pre-production unit, Final design. Empty if not stated." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that writes a test protocol for a prototype or final design, with the setup, steps, measurements and pass or fail criteria...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

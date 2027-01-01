@@ -15,7 +15,7 @@
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Setting</th><th>How the AI uses it</th></tr></thead>
 <tbody>
-<tr><td>The profiles you selected</td><td>The AI names only the profiles you have selected, exactly, in the command of their type. It reads each profile's notes to learn what the API serves or what the database holds.</td></tr>
+<tr><td>The profiles you selected</td><td>The AI names only the profiles you have selected, exactly, in the command of their type. It reads each profile's documentation to learn what the API serves or what the database holds.</td></tr>
 <tr><td>Expression allowlist</td><td>Expressions call only names on the allowlist. If your prompt needs a function that is not there, the AI leaves that value empty and says the function must be added to the allowlist first.</td></tr>
 <tr><td>Compile rules</td><td>The AI avoids an operator your account disallows. It writes the value another way, or leaves the value empty with a note naming the operator.</td></tr>
 <tr><td>System variables</td><td>The AI reads only the <code>sys</code> variables your account makes available. <code>sys.inputs</code>, <code>sys.request</code>, <code>sys.secret</code> and <code>sys.exists</code> are always available.</td></tr>
@@ -51,7 +51,7 @@
 <h2>Tips</h2>
 <ul>
   <li><strong>Ask for one change at a time.</strong> "Add an ask for the order number before the lookup" is easier to check than a whole agent rewritten at once.</li>
-  <li><strong>Select the profiles first, and keep their notes useful.</strong> A profile's notes are what the AI knows about your system. "Orders database: orders, order_lines, customers" leads to a better draft than an empty note.</li>
+  <li><strong>Select the profiles first, and keep their documentation useful.</strong> A profile's documentation is what the AI knows about your system. "Orders database: orders, order_lines, customers" leads to a better draft than no documentation.</li>
   <li><strong>If something is refused at validation,</strong> say what the error was in your next prompt, or fix it in the editor. A validation error names the place in the agent code it is about.</li>
 </ul>
 

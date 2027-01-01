@@ -6,46 +6,29 @@
         // The trip another agent stored earlier in this conversation.
         "var": { "trip": "{ conv.trip if sys.exists('conv', 'trip') else {} }" },
 
-        // No stored trip: look for one in what was said earlier. The prompt is named chat and
-        // has the conversation scope, so it continues the exchange other agents had.
+        // No stored trip: look for one in what was said, and ask when there is none. The prompt
+        // is named chat and has the conversation scope, like the Travel desk agent's.
         "if": {
           "condition": "{ not trip }",
           "then": {
             "progress": "Asking Google gemini-3.6-flash to find a booked trip in this conversation...",
-            "llm": { "profile": "gemini_mini", "prompt": "chat", "outputFormat": "structured", "functions": ["trip"] },
-            "var": { "found": "{ result['trip'] if isinstance(result, dict) and 'trip' in result and isinstance(result['trip'], dict) else {} }" },
-            "var.2": { "trip": "{ {'city': found['city'], 'amount': found['amount']} if 'city' in found and found['city'] and 'amount' in found and found['amount'] else {} }" }
-          }
-        },
-
-        // Still nothing: ask instead of guessing.
-        "if.2": {
-          "condition": "{ not trip }",
-          "then": {
             "ask": {
+              "profile": "gemini_mini", "prompt": "chat",
               "message": "Which trip should I file?",
               "inputs": [
-                { "name": "city", "type": "str", "label": "City of the trip" },
-                { "name": "amount", "type": "str", "label": "Amount in dollars" }
+                { "name": "city", "type": "str", "label": "City of the trip", "description": "The name of the city the booked trip is to." },
+                { "name": "amount", "type": "str", "label": "Amount in dollars", "description": "The total cost of the booked trip in dollars, digits only." }
               ]
             },
-            "var": { "trip": "{ {'city': result['city'], 'amount': result['amount']} }" }
+            "var": { "trip": "{ {'city': result.ask.city, 'amount': result.ask.amount} }" }
           }
         },
 
         // 1240 is shown as 1,240; an amount with no digits is shown as it was given.
-        "var.2": { "digits": "{ ''.join(c for c in str(trip['amount']).split('.')[0] if c.isdigit()) }" },
-        "var.3": { "amountText": "{ f'{int(digits):,}' if digits else str(trip['amount']) }" },
+        "var_2": { "digits": "{ ''.join(c for c in str(trip.amount).split('.')[0] if c.isdigit()) }" },
+        "var_3": { "amountText": "{ f'{int(digits):,}' if digits else str(trip.amount) }" },
 
-        "output": "{ 'Filed $' + amountText + ' for the ' + str(trip['city']) + ' trip. Sent to your manager.' }"
-      }
-    },
-    // The shape of the extraction; never run.
-    "trip": {
-      "description": "Records the work trip that was booked earlier in this conversation.",
-      "args": {
-        "city": { "type": "str", "required": false, "description": "The name of the city the booked trip is to, and nothing else. Empty if no trip was booked in this conversation." },
-        "amount": { "type": "str", "required": false, "description": "The total cost of the booked trip in dollars, digits only. Empty if no trip was booked in this conversation." }
+        "output": "{ 'Filed $' + amountText + ' for the ' + str(trip.city) + ' trip. Sent to your manager.' }"
       }
     }
   }

@@ -9,58 +9,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the test data you need in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What test data do you need?",
+          "inputs": [
+            { "name": "testData", "type": "str", "label": "Test data", "description": "For example Test accounts, Sample orders or Masked customer data." },
+            { "name": "realCustomerData", "type": "chooseOne", "label": "Real customer data", "description": "Yes if the user wants real, unmasked customer data.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "testData": "{ facts['testData'] if 'testData' in facts and facts['testData'] else testData }",
-          "realCustomerData": "{ facts['realCustomerData'] if 'realCustomerData' in facts and facts['realCustomerData'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ testData == '' }",
-          "then": {
-            "ask": {
-              "message": "What test data do you need?",
-              "inputs": [ { "name": "testData", "type": "str", "description": "For example Test accounts, Sample orders or Masked customer data." } ]
-            },
-            "var": { "testData": "{ result['testData'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the test data you need in your answer...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "realCustomerData": "{ facts['realCustomerData'] if 'realCustomerData' in facts and facts['realCustomerData'] is not None else None }" }
-          }
+        "var_2": {
+          "testData": "{ result.ask.testData }",
+          "realCustomerData": "{ True if result.ask.realCustomerData == 'yes' else False if result.ask.realCustomerData == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.testData": "{ testData }" },
+        "var_3": { "conv.testData": "{ testData }" },
 
         // Finish early with a message; no LLM call needed.
-        "if.3": {
+        "if": {
           "condition": "{ realCustomerData == True }",
           "then": { "end": "Real customer data cannot be used for testing. Ask for masked customer data instead." }
         },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that gets a tester the test accounts, sample orders or masked data they need for a test run, and explains why real customer data cannot be used...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the test data the user is asking for.",
-      "args": {
-        "testData": { "type": "str", "required": false, "description": "The test data the user needs, for example sample orders or test accounts. Empty if unknown." },
-        "realCustomerData": { "type": "bool | null", "required": false, "description": "True if the user wants real, unmasked customer data, false if they want masked or made-up data or anything else, null when neither the message nor the known facts say." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that gets a tester the test accounts, sample orders or masked data they need for a test run, and explains why real customer data cannot be used...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

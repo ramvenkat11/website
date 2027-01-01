@@ -11,58 +11,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the kind of data and whether it includes personal data in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What kind of data do you need?",
+          "inputs": [
+            { "name": "dataKind", "type": "str", "label": "Data kind", "description": "For example Aggregated reports, Raw event data or Finance tables." },
+            { "name": "personalData", "type": "chooseOne", "label": "Personal data", "description": "Yes if the data needed includes customer personal data.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "dataKind": "{ facts['dataKind'] if 'dataKind' in facts and facts['dataKind'] else dataKind }",
-          "personalData": "{ facts['personalData'] if 'personalData' in facts and facts['personalData'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ dataKind == '' }",
-          "then": {
-            "ask": {
-              "message": "What kind of data do you need?",
-              "inputs": [ { "name": "dataKind", "type": "str", "description": "For example Aggregated reports, Raw event data or Finance tables." } ]
-            },
-            "var": { "dataKind": "{ result['dataKind'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the kind of data and whether it includes personal data in your answer...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "personalData": "{ facts['personalData'] if 'personalData' in facts and facts['personalData'] is not None else None }" }
-          }
+        "var_2": {
+          "dataKind": "{ result.ask.dataKind }",
+          "personalData": "{ True if result.ask.personalData == 'yes' else False if result.ask.personalData == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.dataKind": "{ dataKind }" },
+        "var_3": { "conv.dataKind": "{ dataKind }" },
 
         // Finish early with a message; no LLM call needed.
-        "if.3": {
+        "if": {
           "condition": "{ personalData == True }",
           "then": { "end": "Access to customer personal data goes through the privacy office. Please file a privacy review first." }
         },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that helps an employee request read access to a dataset or warehouse schema, telling them who approves it, how long it takes and which datasets need extra privacy review...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the data the user needs access to.",
-      "args": {
-        "dataKind": { "type": "str", "required": false, "description": "The kind of data the user needs, for example raw event data or finance tables. Empty if unknown." },
-        "personalData": { "type": "bool | null", "required": false, "description": "True if the data needed includes customer personal data, False if it does not, null when neither the message nor the known facts say." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that helps an employee request read access to a dataset or warehouse schema, telling them who approves it, how long it takes and which datasets need extra privacy review...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

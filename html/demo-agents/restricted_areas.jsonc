@@ -9,58 +9,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the area you want access to in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which area?",
+          "inputs": [
+            { "name": "restrictedArea", "type": "str", "label": "Restricted area", "description": "For example Server room, Research lab, Executive floor or Data center." },
+            { "name": "unescortedDataCenter", "type": "chooseOne", "label": "Unescorted data center", "description": "Yes if the user asks to enter the data center without an escort.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "restrictedArea": "{ facts['restrictedArea'] if 'restrictedArea' in facts and facts['restrictedArea'] else restrictedArea }",
-          "unescortedDataCenter": "{ facts['unescortedDataCenter'] if 'unescortedDataCenter' in facts and facts['unescortedDataCenter'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ restrictedArea == '' }",
-          "then": {
-            "ask": {
-              "message": "Which area?",
-              "inputs": [ { "name": "restrictedArea", "type": "str", "description": "For example Server room, Research lab, Executive floor or Data center." } ]
-            },
-            "var": { "restrictedArea": "{ result['restrictedArea'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the area you want access to in your answer...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "unescortedDataCenter": "{ facts['unescortedDataCenter'] if 'unescortedDataCenter' in facts and facts['unescortedDataCenter'] is not None else None }" }
-          }
+        "var_2": {
+          "restrictedArea": "{ result.ask.restrictedArea }",
+          "unescortedDataCenter": "{ True if result.ask.unescortedDataCenter == 'yes' else False if result.ask.unescortedDataCenter == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.restrictedArea": "{ restrictedArea }" },
+        "var_3": { "conv.restrictedArea": "{ restrictedArea }" },
 
         // Stop with an error the user sees.
-        "if.3": {
+        "if": {
           "condition": "{ unescortedDataCenter == True }",
           "then": { "fail": "Unescorted data center access is only granted to the infrastructure team." }
         },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that requests badge access for an employee to a restricted area such as the server room, the lab or the executive floor, and explains who must approve it and for how long it lasts...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the restricted area access the user is asking for.",
-      "args": {
-        "restrictedArea": { "type": "str", "required": false, "description": "The area the user wants access to, for example the server room or the data center. Empty if unknown." },
-        "unescortedDataCenter": { "type": "bool | null", "required": false, "description": "True if the user asks to enter the data center without an escort, false if they ask for another area or for escorted access to the data center, null when neither the message nor the known facts say." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that requests badge access for an employee to a restricted area such as the server room, the lab or the executive floor, and explains who must approve it and for how long it lasts...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

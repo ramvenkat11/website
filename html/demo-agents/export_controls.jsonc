@@ -11,58 +11,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the destination country in your message, and whether it is embargoed...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Where is it going?",
+          "inputs": [
+            { "name": "destinationCountry", "type": "str", "label": "Destination country", "description": "For example Canada, Germany or Japan." },
+            { "name": "embargoed", "type": "chooseOne", "label": "Embargoed", "description": "Yes if the destination country is under a trade embargo.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "destinationCountry": "{ facts['destinationCountry'] if 'destinationCountry' in facts and facts['destinationCountry'] else destinationCountry }",
-          "embargoed": "{ facts['embargoed'] if 'embargoed' in facts and facts['embargoed'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ destinationCountry == '' }",
-          "then": {
-            "ask": {
-              "message": "Where is it going?",
-              "inputs": [ { "name": "destinationCountry", "type": "str", "description": "For example Canada, Germany or Japan." } ]
-            },
-            "var": { "destinationCountry": "{ result['destinationCountry'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the destination country in your answer, and whether it is embargoed...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "embargoed": "{ facts['embargoed'] if 'embargoed' in facts and facts['embargoed'] is not None else None }" }
-          }
+        "var_2": {
+          "destinationCountry": "{ result.ask.destinationCountry }",
+          "embargoed": "{ True if result.ask.embargoed == 'yes' else False if result.ask.embargoed == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.destinationCountry": "{ destinationCountry }" },
+        "var_3": { "conv.destinationCountry": "{ destinationCountry }" },
 
         // Stop with an error the user sees.
-        "if.3": {
+        "if": {
           "condition": "{ embargoed == True }",
           "then": { "fail": "Shipping to embargoed countries is not allowed." }
         },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that checks whether a product or technology can be shipped or shared with a given country or customer under export control and sanctions rules...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records where the goods are going.",
-      "args": {
-        "destinationCountry": { "type": "str", "required": false, "description": "The country the goods are going to, for example Brazil or Germany. Empty if unknown." },
-        "embargoed": { "type": "bool | null", "required": false, "description": "True if the destination country is under a trade embargo, False if it is not, null when neither the message nor the known facts say." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that checks whether a product or technology can be shipped or shared with a given country or customer under export control and sanctions rules...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

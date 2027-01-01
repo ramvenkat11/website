@@ -7,60 +7,36 @@
         "var": { "company": "Northwind Corp" },
 
         // What this or another agent already learned in this conversation.
-        "var.2": {
+        "var_2": {
           "warehouse": "{ conv.warehouse if sys.exists('conv', 'warehouse') else '' }"
         },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the warehouse in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.3": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which warehouse?",
+          "inputs": [
+            { "name": "warehouse", "type": "str", "label": "Warehouse", "description": "For example All, Chicago, Dallas or Newark." }
+          ]
         },
-        "var.4": {
-          "warehouse": "{ facts['warehouse'] if 'warehouse' in facts and facts['warehouse'] else warehouse }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ warehouse == '' }",
-          "then": {
-            "ask": {
-              "message": "Which warehouse?",
-              "inputs": [
-                { "name": "warehouse", "type": "str", "description": "For example All, Chicago, Dallas or Newark." }
-              ]
-            },
-            "var": { "warehouse": "{ result['warehouse'] }" }
-          }
-        },
-        "var.5": { "warehouseScope": "{ 'all' if warehouse.strip().lower() == 'all' else ('one warehouse' if warehouse else 'not stated') }" },
+        "var_3": { "warehouse": "{ result.ask.warehouse }" },
+        "var_4": { "warehouseScope": "{ 'all' if warehouse.strip().lower() == 'all' else ('one warehouse' if warehouse else 'not stated') }" },
 
         // Branch on a condition.
-        "if.3": {
+        "if": {
           "condition": "{ warehouseScope == 'all' }",
           "then": { "var": { "focus": " Focus on every warehouse." } },
           "else": { "var": { "focus": "{ f' Focus on {warehouse.lower()}.' if warehouse else '' }" } }
         },
 
         // Shared with every agent in the conversation.
-        "var.6": { "conv.warehouse": "{ warehouse }" },
+        "var_5": { "conv.warehouse": "{ warehouse }" },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that tracks shipments coming from suppliers to our warehouses: where they are, when they will arrive and whether they are delayed...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the warehouse the user is asking about.",
-      "args": {
-        "warehouse": { "type": "str", "required": false, "description": "The warehouse the user asks about, for example Dallas or Chicago, or all when the user asks about every warehouse. Empty if unknown." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that tracks shipments coming from suppliers to our warehouses: where they are, when they will arrive and whether they are delayed...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

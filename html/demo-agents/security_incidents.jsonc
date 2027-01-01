@@ -9,58 +9,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find what happened in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What happened?",
+          "inputs": [
+            { "name": "securityIncident", "type": "str", "label": "Security incident", "description": "For example Lost or stolen device, Malware warning or Attack in progress." },
+            { "name": "attackInProgress", "type": "chooseOne", "label": "Attack in progress", "description": "Yes if an attack is happening right now.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "securityIncident": "{ facts['securityIncident'] if 'securityIncident' in facts and facts['securityIncident'] else securityIncident }",
-          "attackInProgress": "{ facts['attackInProgress'] if 'attackInProgress' in facts and facts['attackInProgress'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ securityIncident == '' }",
-          "then": {
-            "ask": {
-              "message": "What happened?",
-              "inputs": [ { "name": "securityIncident", "type": "str", "description": "For example Lost or stolen device, Malware warning or Attack in progress." } ]
-            },
-            "var": { "securityIncident": "{ result['securityIncident'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find what happened in your answer...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "attackInProgress": "{ facts['attackInProgress'] if 'attackInProgress' in facts and facts['attackInProgress'] is not None else None }" }
-          }
+        "var_2": {
+          "securityIncident": "{ result.ask.securityIncident }",
+          "attackInProgress": "{ True if result.ask.attackInProgress == 'yes' else False if result.ask.attackInProgress == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.securityIncident": "{ securityIncident }" },
+        "var_3": { "conv.securityIncident": "{ securityIncident }" },
 
         // Finish early with a message; no LLM call needed.
-        "if.3": {
+        "if": {
           "condition": "{ attackInProgress == True }",
           "then": { "end": "Call the security operations hotline now on extension 5000. Do not turn off the affected computer." }
         },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that takes a report of a suspected security incident, such as a lost laptop, malware or a leaked password, tells the employee what to do right away, and writes up the report for the security team...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the security incident the user is reporting.",
-      "args": {
-        "securityIncident": { "type": "str", "required": false, "description": "What happened, for example a lost or stolen device or a malware warning. Empty if unknown." },
-        "attackInProgress": { "type": "bool | null", "required": false, "description": "True if an attack is happening right now, false if not, null when neither the message nor the known facts say." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that takes a report of a suspected security incident, such as a lost laptop, malware or a leaked password, tells the employee what to do right away, and writes up the report for the security team...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

@@ -9,13 +9,13 @@
         },
 
         // Past monthly sales.
-        "var.2": { "history": [1180, 1245, 1310, 1290, 1402, 1455] },
+        "var_2": { "history": [1180, 1245, 1310, 1290, 1402, 1455] },
 
         // Call a function with arguments.
         "func": { "name": "trend", "args": { "units": "{ history }" } },
 
         // Use the value the function returned.
-        "var.3": { "growth": "{ result }" },
+        "var_3": { "growth": "{ result.func }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that forecasts how many units of a product customers will order over the next few months from past sales and trends, so planners know how much to make or buy...",

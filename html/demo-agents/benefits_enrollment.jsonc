@@ -7,63 +7,36 @@
         "var": { "company": "Northwind Corp" },
 
         // What this or another agent already learned in this conversation.
-        "var.2": {
+        "var_2": {
           "benefit": "{ conv.benefit if sys.exists('conv', 'benefit') else '' }"
         },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the benefit in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.3": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which benefit?",
+          "inputs": [
+            { "name": "benefit", "type": "str", "label": "Benefit", "description": "For example All, Health, Dental, Vision or Retirement." }
+          ]
         },
-        "var.4": {
-          "benefit": "{ facts['benefit'] if 'benefit' in facts and facts['benefit'] else benefit }"
-        },
-        "var.5": { "benefitScope": "{ 'not stated' if benefit == '' else ('all' if benefit.strip().lower() == 'all' else 'one benefit') }" },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ benefit == '' }",
-          "then": {
-            "ask": {
-              "message": "Which benefit?",
-              "inputs": [
-              { "name": "benefit", "type": "str", "description": "For example All, Health, Dental, Vision or Retirement." }
-            ]
-            },
-            "var": {
-              "benefit": "{ result['benefit'] }",
-              "benefitScope": "{ 'all' if result['benefit'].strip().lower() == 'all' else 'one benefit' }"
-            }
-          }
-        },
+        "var_3": { "benefit": "{ result.ask.benefit }" },
+        "var_4": { "benefitScope": "{ 'not stated' if benefit == '' else ('all' if benefit.strip().lower() == 'all' else 'one benefit') }" },
 
         // Branch on a condition.
-        "if.3": {
+        "if": {
           "condition": "{ benefitScope == 'all' }",
           "then": { "var": { "focus": " Focus on every benefit." } },
           "else": { "var": { "focus": "{ f' Focus on {benefit.lower()}.' if benefit else '' }" } }
         },
 
         // Shared with every agent in the conversation.
-        "var.6": { "conv.benefit": "{ benefit }" },
+        "var_5": { "conv.benefit": "{ benefit }" },
 
-        "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that walks an employee through choosing health, dental, vision and retirement plans during open enrollment or after a life event, and explains what each option costs per paycheck...",
-        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records which benefit the user asks about.",
-      "args": {
-        "benefit": { "type": "str", "required": false, "description": "The benefit the user asks about, for example dental, health or retirement, or 'all' when the user asks about every benefit. Empty if unknown." }
+        "progress_2": "Asking Google gemini-3.6-flash to generate mock data as an agent that walks an employee through choosing health, dental, vision and retirement plans during open enrollment or after a life event, and explains what each option costs per paycheck...",
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

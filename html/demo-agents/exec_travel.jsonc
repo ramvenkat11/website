@@ -6,43 +6,28 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the day and the city of the trip in your message...",
 
-        // The prompt is named chat and has the conversation scope, so a later agent with a
-        // prompt of the same name continues this exchange.
-        "llm": { "profile": "gemini_mini", "prompt": "chat", "outputFormat": "structured", "functions": ["trip"] },
-        "var": { "facts": "{ result['trip'] if isinstance(result, dict) and 'trip' in result and isinstance(result['trip'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The city and the day come from the message; the user is asked only for a missing city.
+        // The prompt is named chat and has the conversation scope, like the Expenses agent's.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "chat",
+          "message": "Which city is the trip to?",
+          "inputs": [
+            { "name": "city", "type": "str", "label": "City", "description": "The name of the city the trip is to." },
+            { "name": "day", "type": "str", "label": "Day", "description": "The day of the trip, for example Tuesday.", "required": false }
+          ]
         },
-        "var.2": {
-          "day": "{ facts['day'] if 'day' in facts and facts['day'] else '' }",
-          "city": "{ facts['city'] if 'city' in facts and facts['city'] else '' }"
-        },
-
-        // Ask only for what the message does not say.
-        "if.2": {
-          "condition": "{ city == '' }",
-          "then": {
-            "ask": {
-              "message": "Which city is the trip to?",
-              "inputs": [ { "name": "city", "type": "str", "label": "City" } ]
-            },
-            "var": { "city": "{ result['city'] }" }
-          }
-        },
+        "var": { "city": "{ result.ask.city }", "day": "{ result.ask.day or '' }" },
 
         // Mock data: the same flight and price for every trip.
-        "var.3": { "flight": "UA1191", "amount": "{ 1240 }" },
+        "var_2": { "flight": "UA1191", "amount": "{ 1240 }" },
 
         // Nothing is booked before the user agrees.
-        "ask": {
+        "ask_2": {
           "message": "UA1191 and one hotel night come to $1,240. Book it?",
           "inputs": [ { "name": "choice", "type": "chooseOne", "label": "Your choice", "options": ["Book", "Hold"] } ]
         },
-        "if.3": {
-          "condition": "{ result['choice'] == 'Book' }",
+        "if": {
+          "condition": "{ result.ask_2.choice == 'Book' }",
           "then": {
             // Shared with every agent in the conversation.
             "var": { "conv.trip": "{ {'city': city, 'amount': amount, 'flight': flight} }" },
@@ -52,14 +37,6 @@
             "output": "{ 'Held ' + flight + ' and the hotel night' + (' for ' + day if day else '') + '. Nothing is booked yet.' }"
           }
         }
-      }
-    },
-    // The shape of the extraction; never run.
-    "trip": {
-      "description": "Records the day and the city of the work trip.",
-      "args": {
-        "day": { "type": "str", "required": false, "description": "The day of the trip as the user wrote it, for example Tuesday. Empty if the message does not say." },
-        "city": { "type": "str", "required": false, "description": "The name of the city the trip is to, and nothing else. Empty if the message does not say." }
       }
     }
   }

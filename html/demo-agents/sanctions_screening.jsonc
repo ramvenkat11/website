@@ -9,52 +9,30 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the name to screen in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Who should be screened?",
+          "inputs": [
+            { "name": "screenedParty", "type": "str", "label": "Name", "description": "A person or company name" }
+          ]
+        },
+        "var_2": { "screenedParty": "{ result.ask.screenedParty.strip() }" },
 
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
+        // Stop with an error the user sees.
         "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
-        },
-        "var.3": {
-          "screenedParty": "{ facts['screenedParty'] if 'screenedParty' in facts and facts['screenedParty'] else screenedParty }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ screenedParty == '' }",
-          "then": {
-            "ask": {
-              "message": "Who should be screened?",
-              "inputs": [ { "name": "screenedParty", "type": "str", "label": "Name", "description": "A person or company name" } ]
-            },
-            "var": { "screenedParty": "{ result['screenedParty'].strip() }" },
-
-            // Stop with an error the user sees.
-            "if": {
-              "condition": "{ len(screenedParty) < 2 }",
-              "then": { "fail": "Enter a person or company name to screen." }
-            }
-          }
+          "condition": "{ len(screenedParty) < 2 }",
+          "then": { "fail": "Enter a person or company name to screen." }
         },
 
         // Write to the agent server's log.
         "log": { "level": "info", "message": "{ 'sanctions screening requested for a name of length ' + str(len(screenedParty)) }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.screenedParty": "{ screenedParty }" },
+        "var_3": { "conv.screenedParty": "{ screenedParty }" },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that screens a person or company name against sanctions and denied-party lists before doing business with them, and says what to do on a match...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the person or company the user wants screened.",
-      "args": {
-        "screenedParty": { "type": "str", "required": false, "description": "The name of the person or company to screen. Empty if unknown." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that screens a person or company name against sanctions and denied-party lists before doing business with them, and says what to do on a match...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

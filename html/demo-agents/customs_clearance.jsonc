@@ -12,34 +12,20 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the origin country and the goods in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which country are the goods coming from?",
+          "inputs": [
+            { "name": "originCountry", "type": "str", "label": "Origin country", "description": "For example China, Mexico, Germany or Vietnam." },
+            { "name": "goods", "type": "str", "label": "Goods", "description": "The goods being imported, for example cotton shirts.", "required": false }
+          ]
+        },
+        "var_2": {
+          "originCountry": "{ result.ask.originCountry }",
+          "goods": "{ result.ask.goods or goods }"
+        },
         "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
-        },
-        "var.3": {
-          "originCountry": "{ facts['originCountry'] if 'originCountry' in facts and facts['originCountry'] else originCountry }",
-          "goods": "{ facts['goods'] if 'goods' in facts and facts['goods'] else goods }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ originCountry == '' }",
-          "then": {
-            "ask": {
-              "message": "Which country are the goods coming from?",
-              "inputs": [
-                { "name": "originCountry", "type": "str", "description": "For example China, Mexico, Germany or Vietnam." }
-              ]
-            },
-            "var": { "originCountry": "{ result['originCountry'] }" }
-          }
-        },
-        "if.3": {
           "condition": "{ goods == '' }",
           "then": {
             "ask": {
@@ -48,7 +34,7 @@
                 { "name": "goods", "type": "str", "label": "Goods", "description": "For example: steel brackets, cotton shirts" }
               ]
             },
-            "var": { "goods": "{ result['goods'] }" },
+            "var": { "goods": "{ result.ask.goods }" },
 
             // Stop with an error the user sees.
             "if": {
@@ -59,18 +45,10 @@
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.originCountry": "{ originCountry }", "conv.goods": "{ goods }" },
+        "var_3": { "conv.originCountry": "{ originCountry }", "conv.goods": "{ goods }" },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that helps get imported goods through customs: the likely tariff code, the duty to expect, and the documents the customs broker needs...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the import shipment the user is asking about.",
-      "args": {
-        "originCountry": { "type": "str", "required": false, "description": "The country the goods are imported from, for example Vietnam. Empty if unknown." },
-        "goods": { "type": "str", "required": false, "description": "The goods being imported, for example cotton shirts. Empty if unknown." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that helps get imported goods through customs: the likely tariff code, the duty to expect, and the documents the customs broker needs...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

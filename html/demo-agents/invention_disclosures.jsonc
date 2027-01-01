@@ -11,43 +11,21 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the inventor's research lab in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which lab are you in?",
+          "inputs": [
+            { "name": "researchLab", "type": "str", "label": "Research lab", "description": "For example Materials, Electronics, Software or Biotech." }
+          ]
         },
-        "var.3": {
-          "researchLab": "{ facts['researchLab'] if 'researchLab' in facts and facts['researchLab'] else researchLab }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ researchLab == '' }",
-          "then": {
-            "ask": {
-              "message": "Which lab are you in?",
-              "inputs": [ { "name": "researchLab", "type": "str", "description": "For example Materials, Electronics, Software or Biotech." } ]
-            },
-            "var": { "researchLab": "{ result['researchLab'] }" }
-          }
-        },
+        "var_2": { "researchLab": "{ result.ask.researchLab }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.researchLab": "{ researchLab }" },
+        "var_3": { "conv.researchLab": "{ researchLab }" },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that helps an inventor write up a new idea for the patent team, covering the problem, the solution, what is new about it and who contributed...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the research lab the inventor works in.",
-      "args": {
-        "researchLab": { "type": "str", "required": false, "description": "The research lab the inventor works in, for example Electronics or Biotech. Empty if unknown." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that helps an inventor write up a new idea for the patent team, covering the problem, the solution, what is new about it and who contributed...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

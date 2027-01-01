@@ -98,7 +98,7 @@
   <li>You can change the agent in the middle of a conversation. Every run checks the draft as it is now, so you can fix what the second turn exposed and ask the same follow-up again.</li>
   <li>A follow-up is a full validation. It goes through the same checks, and a follow-up that runs marks the draft as validated.</li>
   <li>A failed run ends the conversation in the editor. After check errors or a runtime error, the box goes back to the validation request, and the next run starts the conversation again from the first request.</li>
-  <li><strong>Start over with the validation request</strong> leaves the conversation; the next run makes the saved request in a fresh conversation. Reloading the page does the same.</li>
+  <li><strong>Start over with the validation request</strong> leaves the conversation; the next run sends the saved validation request in a new conversation. Reloading the page does the same.</li>
   <li>Publishing or deleting the draft deletes its validation conversation.</li>
 </ul>
 <p>Two messages can appear. <em>Type a follow-up request, or start a new conversation</em>: the follow-up box is empty. <em>Validation cannot be run on the follow-up request as the stored state could not be found</em>: the conversation the follow-up was meant to continue is no longer stored; start over with the validation request.</p>
@@ -150,22 +150,19 @@
   <li>Filters change only what you see. They never re-run anything.</li>
 </ul>
 <p><strong>Clear</strong> empties the console and removes the errors shown for the last run. It does not change whether the draft is validated: if the last run failed, the status chip goes back to showing the stored status. Validation runs are your own testing and are not counted in the reports.</p>
-<h3 id="sensitive-values-are-masked">Sensitive values are masked</h3>
-<p>A trace masks credentials and nothing else. Ordinary values stay visible: counts, statuses, page tokens, IDs and prose. Four kinds of values are masked.</p>
+<h3 id="what-a-trace-masks">What a trace masks</h3>
+<p>A trace masks two kinds of values, wherever they appear in it:</p>
 <ul>
-  <li><strong>The run's own secrets.</strong> Any value the agent read with <code>sys.secret</code> is replaced wherever it appears in the trace. That covers API, LLM, database and MCP calls, function arguments and results, <code>var</code>, <code>return</code>, <code>end</code>, <code>fail</code>, <code>ask</code> answers, <code>parallel</code> results, and the agent's own <code>trace</code> command.</li>
-  <li><strong>Values under a credential name.</strong> Examples are <code>password</code>, <code>api_key</code>, <code>client_secret</code>, <code>Authorization</code>, <code>x-api-key</code>, <code>session_id</code>, <code>refresh_token</code>, <code>cookie</code>, <code>signature</code>, and recovery and MFA codes. An ordinary name that only contains one of those words stays visible: <code>token_count</code>, <code>page_token</code>, <code>progressToken</code>, <code>idempotency_key</code>, <code>thoughtSignature</code>, <code>password_last_changed</code>. A value under the bare name <code>key</code> is masked only when the value looks like a credential.</li>
-  <li><strong>Recognizable token formats.</strong> Keys and tokens from OpenAI, Anthropic, GitHub, AWS, Stripe, Slack, Google and about 20 other vendors, and Telegram, Slack and Discord webhook URLs.</li>
-  <li><strong>Passwords in URLs and connection strings.</strong> The password is masked in place, and the rest is shown. A plain username is not masked.</li>
+  <li><strong>The run's secrets.</strong> A value the agent read with <code>sys.secret</code> is shown as <code>[masked: secret NAME]</code>, for example <code>[masked: secret OPENAI_API_KEY]</code>. A secret shorter than 6 characters is not masked.</li>
+  <li><strong>Passwords a user typed.</strong> The answer to an <a href="../commands/ask.html"><code>ask</code></a> input of type <code>password</code> is shown as <code>[masked: password]</code>. Copying the password into another variable can make it visible in a trace, for example in a later run of the same conversation.</li>
 </ul>
-<p>A masked value is shown as <code>[masked: reason]</code>, so a developer can see why it was hidden: <code>[masked: secret OPENAI_API_KEY]</code>, <code>[masked: password]</code> or <code>[masked: GitHub token]</code>.</p>
-<p>A key with no recognizable format, or a plain password, is masked only under a credential name or when it is one of the run's secrets. Keep credentials in the <a href="../security/secret-vault.html">secret vault</a> and read them through <code>sys.secret</code>, so that they are always masked.</p>
+<p>Everything else is shown as it is, including tokens that an API returns, cookies, and credentials written into a URL or a connection string. Keep credentials in the <a href="../security/secret-vault.html">secret vault</a> and read them through <code>sys.secret</code>, so that they are always masked.</p>
 
 
 <h2 id="why-validation-errors-are-not-fixed-by-ai">Why validation errors are not fixed by AI</h2>
 <p>The agent editor has Build with AI, which can write and edit the agent. A button that sends a failed validation to the AI would be easy to add. We have deliberately left it out.</p>
 <p>A validation run is a real run against your own systems. Its output, trace and runtime errors carry whatever those systems returned: rows from your databases and bodies from your APIs; what your LLMs said, and the text that was sent to them; the validation request, and values such as the user's email address or cookies when the agent reads them; error messages, which often quote the value that caused them.</p>
-<p>Tactet does not send your agent's output to an LLM. Build with AI receives the draft's agent code, your prompt, the notes of the profiles the draft uses, the names, scopes and docs of the agent's prompts, and the account's allowlist, disallowed operators and available <code>sys</code> variables. Nothing produced by running the agent is included: no output, no trace, no runtime error, and no validation request. An automatic fix would have to break that, so it is not offered. Instead:</p>
+<p>Tactet does not send your agent's output to an LLM. Build with AI receives the draft's agent code, your prompt, the documentation of the profiles the draft uses, the names, scopes and docs of the agent's prompts, and the account's allowlist, disallowed operators and available <code>sys</code> variables. Nothing produced by running the agent is included: no output, no trace, no runtime error, and no validation request. An automatic fix would have to break that, so it is not offered. Instead:</p>
 <ul>
   <li><strong>Fix it in the editor.</strong> Validation errors point at the command they are about.</li>
   <li><strong>Describe the problem to Build with AI yourself</strong>, for example "the <code>for</code> loop contains an <code>ask</code>, which is not allowed". Agent code errors describe the agent code, not your data, so repeating one in your prompt is safe. Anything you type into the prompt is sent, so keep output and trace lines out of it.</li>
@@ -183,7 +180,7 @@
     </article>
     <nav class=prevnext><a class=prev href='../development/build-with-ai.html'><small>Previous</small>Build with AI</a><a class=next href='../development/publishing.html'><small>Next</small>Publishing</a></nav>
   </main>
-  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-validation-checks'>What validation checks</a></li><li class=l2><a href='#running-a-validation'>Running a validation</a></li><li class=l3><a href='#follow-up-requests'>Follow-up requests</a></li><li class=l3><a href='#when-the-agent-asks-for-input'>When the agent asks for input</a></li><li class=l2><a href='#reading-the-result'>Reading the result</a></li><li class=l3><a href='#validation-errors'>Validation errors</a></li><li class=l3><a href='#runtime-errors'>Runtime errors</a></li><li class=l2><a href='#the-validation-output'>The validation output</a></li><li class=l3><a href='#sensitive-values-are-masked'>Sensitive values are masked</a></li><li class=l2><a href='#why-validation-errors-are-not-fixed-by-ai'>Why validation errors are not fixed by AI</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
+  <aside class=pagetoc><div class=label>On this page</div><ul><li class=l2><a href='#what-validation-checks'>What validation checks</a></li><li class=l2><a href='#running-a-validation'>Running a validation</a></li><li class=l3><a href='#follow-up-requests'>Follow-up requests</a></li><li class=l3><a href='#when-the-agent-asks-for-input'>When the agent asks for input</a></li><li class=l2><a href='#reading-the-result'>Reading the result</a></li><li class=l3><a href='#validation-errors'>Validation errors</a></li><li class=l3><a href='#runtime-errors'>Runtime errors</a></li><li class=l2><a href='#the-validation-output'>The validation output</a></li><li class=l3><a href='#what-a-trace-masks'>What a trace masks</a></li><li class=l2><a href='#why-validation-errors-are-not-fixed-by-ai'>Why validation errors are not fixed by AI</a></li><li class=l2><a href='#the-api'>The API</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="container">

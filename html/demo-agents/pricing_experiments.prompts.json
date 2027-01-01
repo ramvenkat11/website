@@ -1,7 +1,7 @@
 {
   "extract": {
     "scope": "local",
-    "system": "Read the user's message and the facts already known from this conversation. Call facts with which customers would see the price test and whether they are existing customers at renewal. Use what the message says when it says it, otherwise the known fact. If the message is clearly about a different case than the known facts (another bug, item, request or person), ignore the known facts. Leave a field empty when neither has it. Never guess.",
+    "system": "Read the user's message and the facts already known from this conversation. Find which customers would see the price test and whether they are existing customers at renewal. Use what the message says when it says it, otherwise the known fact. If the message is clearly about a different case than the known facts (another bug, item, request or person), ignore the known facts. Leave a field empty when neither has it. Never guess.",
     "user": "{ f'Message: {sys.request}\\nKnown price test audience: {priceTestAudience or \"unknown\"}' }",
     "doc": "Finds the test audience, and whether it is existing customers at renewal, in the message or in what the conversation already knows."
   },

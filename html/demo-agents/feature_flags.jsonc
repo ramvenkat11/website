@@ -11,43 +11,21 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find your environment in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which environment do you use?",
+          "inputs": [
+            { "name": "deployEnvironment", "type": "str", "label": "Deploy environment", "description": "For example Development, Staging or Production." }
+          ]
         },
-        "var.3": {
-          "deployEnvironment": "{ facts['deployEnvironment'] if 'deployEnvironment' in facts and facts['deployEnvironment'] else deployEnvironment }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ deployEnvironment == '' }",
-          "then": {
-            "ask": {
-              "message": "Which environment do you use?",
-              "inputs": [ { "name": "deployEnvironment", "type": "str", "description": "For example Development, Staging or Production." } ]
-            },
-            "var": { "deployEnvironment": "{ result['deployEnvironment'] }" }
-          }
-        },
+        "var_2": { "deployEnvironment": "{ result.ask.deployEnvironment }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.deployEnvironment": "{ deployEnvironment }" },
+        "var_3": { "conv.deployEnvironment": "{ deployEnvironment }" },
 
-        "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that turns product feature flags on or off for customers, regions or percentages of users, and shows which flags are currently active...",
-        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the environment the user works in.",
-      "args": {
-        "deployEnvironment": { "type": "str", "required": false, "description": "The environment the user works in, for example Staging or Production. Empty if unknown." }
+        "progress_2": "Asking Google gemini-3.6-flash to generate mock data as an agent that turns product feature flags on or off for customers, regions or percentages of users, and shows which flags are currently active...",
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

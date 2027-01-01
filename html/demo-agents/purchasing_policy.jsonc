@@ -11,54 +11,34 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the purchase amount in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "How much will it cost, in US dollars?",
+          "inputs": [
+            { "name": "purchaseAmount", "type": "str", "label": "Purchase amount", "description": "The total in US dollars, for example 15000 or $15k." }
+          ]
+        },
+        "var_2": { "amountText": "{ result.ask.purchaseAmount.lower().replace('$', '').replace(',', '').strip() }" },
 
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
+        // Stop with an error the user sees.
         "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+          "condition": "{ not amountText.rstrip('k').replace('.', '', 1).isdigit() }",
+          "then": { "fail": "Please give the amount as a number, for example 15000." }
         },
-        "var.3": {
-          "purchaseAmount": "{ float(facts['purchaseAmount']) if 'purchaseAmount' in facts and facts['purchaseAmount'] else purchaseAmount }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ purchaseAmount <= 0 }",
-          "then": {
-            "ask": {
-              "message": "How much will it cost, in US dollars?",
-              "inputs": [ { "name": "purchaseAmount", "type": "str", "description": "The total in US dollars, for example 15000 or $15k." } ]
-            },
-            "var": { "amountText": "{ result['purchaseAmount'].lower().replace('$', '').replace(',', '').strip() }" },
-            "if": {
-              "condition": "{ not amountText.rstrip('k').replace('.', '', 1).isdigit() }",
-              "then": { "fail": "Please give the amount as a number, for example 15000." }
-            },
-            "var.2": { "purchaseAmount": "{ float(amountText.rstrip('k')) * (1000 if amountText.endswith('k') else 1) }" }
-          }
-        },
+        "var_3": { "purchaseAmount": "{ float(amountText.rstrip('k')) * (1000 if amountText.endswith('k') else 1) }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.purchaseAmount": "{ purchaseAmount }" },
+        "var_4": { "conv.purchaseAmount": "{ purchaseAmount }" },
 
         // Finish early with a message; no LLM call needed.
-        "if.3": {
+        "if_2": {
           "condition": "{ purchaseAmount < 1000 }",
           "then": { "end": "Purchases under $1,000 need no approval. Use your purchasing card or the catalog." }
         },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that tells an employee who must approve a purchase of a given size, how many quotes they need, and whether it has to go out to a formal tender...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the cost of the purchase.",
-      "args": {
-        "purchaseAmount": { "type": "float | null", "required": false, "description": "The total cost of the purchase in US dollars, for example 15000 for $15k. Empty if not stated." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that tells an employee who must approve a purchase of a given size, how many quotes they need, and whether it has to go out to a formal tender...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

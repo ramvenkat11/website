@@ -101,7 +101,7 @@
   <li>local variables set earlier in the same function: <code>{ city }</code>;</li>
   <li>the function's arguments: <code>{ topic }</code> in a function called with <code>topic</code>;</li>
   <li>agent and conversation variables: <code>{ agent.mood }</code>, <code>{ conv.lang }</code>;</li>
-  <li>the <code>sys</code> namespace: <code>{ sys.request }</code>, <code>{ sys.userEmail }</code>;</li>
+  <li>the <code>sys</code> namespace: <code>{ sys.request }</code>, <code>{ sys.inputs.city }</code>;</li>
   <li>the agent's <a href="const.html">const</a>: <code>{ const.city }</code>.</li>
 </ul>
 <figure class=code data-lang=jsonc><pre><code><span class=key>&quot;system&quot;</span>: <span class=str>&quot;{ &#x27;You answer questions about &#x27; + const.product + &#x27;. Reply in &#x27; + const.language + &#x27;.&#x27; }&quot;</span>,

@@ -86,10 +86,11 @@ AUTHENTICATION
   Three calls need no token at all: startConnect, getConnectRequest, getConnectToken.
 
 ERRORS
-  A failure is HTTP 4xx or 5xx with a body of:
+  A call that is refused is HTTP 4xx or 5xx with a body of:
       { &quot;success&quot;: false, &quot;error&quot;: { &quot;message&quot;: &quot;...&quot;, &quot;cause&quot;: &quot;...&quot;, &quot;data&quot;: {} } }
-  Show error.message. There is no error code to branch on. A 401 means the token no
-  longer works.
+  Show error.message. A 401 means the token no longer works.
+  execAgent is different: a run that fails answers with HTTP 200, &quot;success&quot;: false,
+  a resultCode and error.message. See RUNNING AN AGENT.
 
 CONNECTING A PERSON  (run once per person, no password is ever handled by the bot)
   1. POST BASE/api/auth/startConnect
@@ -177,12 +178,11 @@ RULES YOU MUST FOLLOW
   - Keep your own record of which chat thread belongs to which convid. Tactet holds no
     link to the chat application.
   - When a request returns unknownConversation, forget the stored convid, start a
-    new conversation and continue. It is not an error to report.
+    new conversation and continue. It is not an error to report. Reuse the message
+    you already posted for the retry. Do not post a second one.
   - Never log a token, never put one in a URL, never post one into a channel.
   - An answer is markdown. Convert it to the chat application&#x27;s own format.
-  - image parts are base64. Upload them using the chat application&#x27;s file API.
-  - When a request returns unknownConversation, reuse the message you already posted for
-    the retry. Do not post a second one.</code></pre></figure>
+  - image parts are base64. Upload them using the chat application&#x27;s file API.</code></pre></figure>
 
 <h2 id="the-instructions-for-slack">The instructions for Slack</h2>
 <figure class=code data-lang=text><div class=bar><span>Slack</span></div><pre><code>Write a Slack bot in &lt;your language&gt; using the reference above.

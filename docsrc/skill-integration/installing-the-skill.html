@@ -25,25 +25,25 @@ tactet/
 npx skills add https://github.com/tactet-ai/tactet-skill --skill tactet
 </x-code>
 <p>Or copy the <code>skills/tactet</code> folder of the repository into the harness's skills directory. For Claude Code:</p>
-<x-code lang="text">
+<x-code lang="text" title="macOS / Linux">
 cp -R skills/tactet ~/.claude/skills/
 </x-code>
 <p>Then give the script the agent server's address and the token, either as environment variables:</p>
-<x-code lang="text">
+<x-code lang="text" title="macOS / Linux">
 export TACTET_SERVER=https://tactet.example.com
-export TACTET_TOKEN=<the integration token>
+export TACTET_TOKEN=your-integration-token
 </x-code>
 <p>or as files, for a harness that does not keep environment variables between sessions:</p>
-<x-code lang="text">
+<x-code lang="text" title="macOS / Linux">
 mkdir -p ~/.tactet
 echo -n https://tactet.example.com > ~/.tactet/server
-echo -n <the integration token> > ~/.tactet/token
+echo -n your-integration-token > ~/.tactet/token
 chmod 600 ~/.tactet/token
 </x-code>
 
 <h2>Testing the skill</h2>
 <p>Run the script from where the skill was installed. After the copy step for Claude Code, the script is at <code>~/.claude/skills/tactet/scripts/tactet.py</code>:</p>
-<x-code lang="text">
+<x-code lang="text" title="macOS / Linux">
 python3 ~/.claude/skills/tactet/scripts/tactet.py search '{"request": "where is order 4182"}'
 python3 ~/.claude/skills/tactet/scripts/tactet.py execAgent '{"agentName": "order_status", "inputs": {"request": "where is order 4182"}}'
 </x-code>

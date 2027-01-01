@@ -11,43 +11,21 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find who the announcement is for in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Who is the announcement for?",
+          "inputs": [
+            { "name": "announcementAudience", "type": "str", "label": "Announcement audience", "description": "For example All employees, One department, Managers only or One office." }
+          ]
         },
-        "var.3": {
-          "announcementAudience": "{ facts['announcementAudience'] if 'announcementAudience' in facts and facts['announcementAudience'] else announcementAudience }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ announcementAudience == '' }",
-          "then": {
-            "ask": {
-              "message": "Who is the announcement for?",
-              "inputs": [ { "name": "announcementAudience", "type": "str", "description": "For example All employees, One department, Managers only or One office." } ]
-            },
-            "var": { "announcementAudience": "{ result['announcementAudience'] }" }
-          }
-        },
+        "var_2": { "announcementAudience": "{ result.ask.announcementAudience }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.announcementAudience": "{ announcementAudience }" },
+        "var_3": { "conv.announcementAudience": "{ announcementAudience }" },
 
-        "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that writes an announcement for employees about a change, with a clear headline, what is changing, when it happens and who to ask...",
-        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records who the announcement is for.",
-      "args": {
-        "announcementAudience": { "type": "str", "required": false, "description": "Who the announcement is for, for example all employees or the London office. Empty if unknown." }
+        "progress_2": "Asking Google gemini-3.6-flash to generate mock data as an agent that writes an announcement for employees about a change, with a clear headline, what is changing, when it happens and who to ask...",
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

@@ -10,7 +10,7 @@
         },
 
         // parallel returns a dict keyed by function name.
-        "var": { "factsView": "{ result['facts'] }", "toneView": "{ result['tone'] }" },
+        "var": { "factsView": "{ result.parallel.facts }", "toneView": "{ result.parallel.tone }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that checks a draft statement against the company's approved key messages and voice, and points out anything that contradicts or goes beyond them...",
@@ -24,7 +24,7 @@
         "progress": "Asking OpenAI gpt-6-luna to point out any statement in the draft that contradicts made-up key messages...",
         "llm": { "profile": "openai_mini", "prompt": "facts" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -34,7 +34,7 @@
         "progress": "Asking OpenAI gpt-6-luna to say whether the draft sounds like Northwind: plain, confident and never dismissive...",
         "llm": { "profile": "openai_mini", "prompt": "tone" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     }
   }

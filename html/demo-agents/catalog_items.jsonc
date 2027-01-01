@@ -11,54 +11,29 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the catalog in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which catalog?",
+          "inputs": [
+            { "name": "catalog", "type": "str", "label": "Catalog", "description": "For example Any, IT equipment, Furniture, Lab supplies or Printing." }
+          ]
         },
-        "var.3": {
-          "catalog": "{ facts['catalog'] if 'catalog' in facts and facts['catalog'] else catalog }"
-        },
-        "var.4": { "catalogScope": "{ 'not stated' if catalog == '' else ('any' if catalog.strip().lower() == 'any' else 'one catalog') }" },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ catalog == '' }",
-          "then": {
-            "ask": {
-              "message": "Which catalog?",
-              "inputs": [ { "name": "catalog", "type": "str", "description": "For example Any, IT equipment, Furniture, Lab supplies or Printing." } ]
-            },
-            "var": {
-              "catalog": "{ result['catalog'] }",
-              "catalogScope": "{ 'any' if result['catalog'].strip().lower() == 'any' else 'one catalog' }"
-            }
-          }
-        },
+        "var_2": { "catalog": "{ result.ask.catalog }" },
+        "var_3": { "catalogScope": "{ 'not stated' if catalog == '' else ('any' if catalog.strip().lower() == 'any' else 'one catalog') }" },
 
         // Branch on a condition.
-        "if.3": {
+        "if": {
           "condition": "{ catalogScope == 'any' }",
           "then": { "var": { "focus": " Search every approved catalog." } },
           "else": { "var": { "focus": "{ f' Search the {catalog.lower()} catalog.' if catalog else '' }" } }
         },
 
         // Shared with every agent in the conversation.
-        "var.5": { "conv.catalog": "{ catalog }" },
+        "var_4": { "conv.catalog": "{ catalog }" },
 
-        "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that finds the approved catalog item for something an employee wants to buy, with the preferred supplier, contract price and delivery time, so they order the right thing without a quote...",
-        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records which catalog the user wants to search.",
-      "args": {
-        "catalog": { "type": "str", "required": false, "description": "The catalog the user wants to search, for example furniture, IT equipment or lab supplies, or 'any' when the user wants every catalog searched. Empty if unknown." }
+        "progress_2": "Asking Google gemini-3.6-flash to generate mock data as an agent that finds the approved catalog item for something an employee wants to buy, with the preferred supplier, contract price and delivery time, so they order the right thing without a quote...",
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

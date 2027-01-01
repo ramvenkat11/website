@@ -11,43 +11,21 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the metric's business area in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which area is the metric from?",
+          "inputs": [
+            { "name": "businessArea", "type": "str", "label": "Business area", "description": "For example Revenue, Customers, Product usage or Operations." }
+          ]
         },
-        "var.3": {
-          "businessArea": "{ facts['businessArea'] if 'businessArea' in facts and facts['businessArea'] else businessArea }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ businessArea == '' }",
-          "then": {
-            "ask": {
-              "message": "Which area is the metric from?",
-              "inputs": [ { "name": "businessArea", "type": "str", "description": "For example Revenue, Customers, Product usage or Operations." } ]
-            },
-            "var": { "businessArea": "{ result['businessArea'] }" }
-          }
-        },
+        "var_2": { "businessArea": "{ result.ask.businessArea }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.businessArea": "{ businessArea }" },
+        "var_3": { "conv.businessArea": "{ businessArea }" },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that explains exactly how a business metric such as active users, churn or gross margin is defined and calculated at the company, including its source tables and known caveats...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the business area of the metric the user asks about.",
-      "args": {
-        "businessArea": { "type": "str", "required": false, "description": "The business area the metric belongs to, for example revenue or product usage. Empty if unknown." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that explains exactly how a business metric such as active users, churn or gross margin is defined and calculated at the company, including its source tables and known caveats...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

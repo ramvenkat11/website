@@ -7,58 +7,34 @@
         "var": { "company": "Northwind Corp" },
 
         // What this or another agent already learned in this conversation.
-        "var.2": { "productProblem": "{ conv.productProblem if sys.exists('conv', 'productProblem') else '' }" },
+        "var_2": { "productProblem": "{ conv.productProblem if sys.exists('conv', 'productProblem') else '' }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find what happened to the product in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.3": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What happened to the product?",
+          "inputs": [
+            { "name": "productProblem", "type": "str", "label": "Product problem", "description": "For example Any, Stopped working, Broken part or Cosmetic damage." }
+          ]
         },
-        "var.4": {
-          "productProblem": "{ facts['productProblem'] if 'productProblem' in facts and facts['productProblem'] else productProblem }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ productProblem == '' }",
-          "then": {
-            "ask": {
-              "message": "What happened to the product?",
-              "inputs": [
-                { "name": "productProblem", "type": "str", "description": "For example Any, Stopped working, Broken part or Cosmetic damage." }
-              ]
-            },
-            "var": { "productProblem": "{ result['productProblem'] }" }
-          }
-        },
-        "var.5": { "anyProblem": "{ productProblem.strip().lower() in ['any', 'any problem', 'anything', 'all'] }" },
+        "var_3": { "productProblem": "{ result.ask.productProblem }" },
+        "var_4": { "anyProblem": "{ productProblem.strip().lower() in ['any', 'any problem', 'anything', 'all'] }" },
 
         // Branch on a condition.
-        "if.3": {
+        "if": {
           "condition": "{ anyProblem == True }",
           "then": { "var": { "focus": " Focus on any problem." } },
           "else": { "var": { "focus": "{ f' Focus on {productProblem.lower()}.' if productProblem else '' }" } }
         },
 
         // Shared with every agent in the conversation.
-        "var.6": { "conv.productProblem": "{ productProblem }" },
+        "var_5": { "conv.productProblem": "{ productProblem }" },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that checks whether a customer's product is still under warranty, what the warranty covers, and how to file a claim for a repair or replacement...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the product problem the user is asking about.",
-      "args": {
-        "productProblem": { "type": "str", "required": false, "description": "What happened to the product, for example a broken part or it stopped working, or Any when the user asks about any kind of problem. Empty if unknown." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that checks whether a customer's product is still under warranty, what the warranty covers, and how to file a claim for a repair or replacement...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

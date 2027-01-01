@@ -8,7 +8,7 @@ A client runs the agent that search returns, or tells the user that nothing matc
 
 ## The description is what search matches against
 
-A developer describes each agent in plain language after publishing it. Most major languages are supported. Search indexes that description and matches every request against it. A request such as "Book a trip to New York" matches this one.
+A developer describes each agent in plain language after publishing it. Most major languages are supported. Search indexes that description and matches every request against it. A request such as "Get me to Tuesday's meeting in New York" matches this one.
 
 [figure: The description of the Travel desk agent. Unchanged.]
 

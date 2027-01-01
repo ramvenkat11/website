@@ -10,7 +10,7 @@
         },
 
         // parallel returns a dict keyed by function name.
-        "var": { "cheapestView": "{ result['cheapest'] }", "fastestView": "{ result['fastest'] }" },
+        "var": { "cheapestView": "{ result.parallel.cheapest }", "fastestView": "{ result.parallel.fastest }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to generate mock data as an agent that compares quotes from several suppliers for the same item on price, delivery time and terms, and recommends the best one...",
@@ -24,7 +24,7 @@
         "progress": "Asking Google gemini-3.6-flash to name the cheapest supplier (mock data)...",
         "llm": { "profile": "gemini_mini", "prompt": "cheapest" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -34,7 +34,7 @@
         "progress": "Asking Google gemini-3.6-flash to name the fastest supplier (mock data)...",
         "llm": { "profile": "gemini_mini", "prompt": "fastest" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     }
   }

@@ -9,58 +9,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the test environment in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which test environment?",
+          "inputs": [
+            { "name": "testEnvironment", "type": "str", "label": "Test environment", "description": "For example QA-1, QA-2, Staging or Production." },
+            { "name": "production", "type": "chooseOne", "label": "Production", "description": "Yes if the environment the user wants is production.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "testEnvironment": "{ facts['testEnvironment'] if 'testEnvironment' in facts and facts['testEnvironment'] else testEnvironment }",
-          "production": "{ facts['production'] if 'production' in facts and facts['production'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ testEnvironment == '' }",
-          "then": {
-            "ask": {
-              "message": "Which test environment?",
-              "inputs": [ { "name": "testEnvironment", "type": "str", "description": "For example QA-1, QA-2, Staging or Production." } ]
-            },
-            "var": { "testEnvironment": "{ result['testEnvironment'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the test environment in your answer...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "production": "{ facts['production'] if 'production' in facts and facts['production'] is not None else None }" }
-          }
+        "var_2": {
+          "testEnvironment": "{ result.ask.testEnvironment }",
+          "production": "{ True if result.ask.production == 'yes' else False if result.ask.production == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.testEnvironment": "{ testEnvironment }" },
+        "var_3": { "conv.testEnvironment": "{ testEnvironment }" },
 
         // Stop with an error the user sees.
-        "if.3": {
+        "if": {
           "condition": "{ production == True }",
           "then": { "fail": "Testing is not allowed in production. Book QA-1, QA-2 or Staging." }
         },
 
-        "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that books a shared QA or staging environment for a test run, shows who has it now and when it frees up, and refuses test runs against production...",
-        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the test environment the user wants to book.",
-      "args": {
-        "testEnvironment": { "type": "str", "required": false, "description": "The environment the user wants to book, for example Staging or QA-1. Empty if unknown." },
-        "production": { "type": "bool | null", "required": false, "description": "True if the environment the user wants is production, false if it is something else, null when neither the message nor the known facts say." }
+        "progress_2": "Asking Google gemini-3.6-flash to generate mock data as an agent that books a shared QA or staging environment for a test run, shows who has it now and when it frees up, and refuses test runs against production...",
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

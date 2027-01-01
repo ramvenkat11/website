@@ -11,43 +11,21 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find your sales region in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which region do you follow?",
+          "inputs": [
+            { "name": "salesRegion", "type": "str", "label": "Sales region", "description": "For example North America, Europe, Asia Pacific or Latin America." }
+          ]
         },
-        "var.3": {
-          "salesRegion": "{ facts['salesRegion'] if 'salesRegion' in facts and facts['salesRegion'] else salesRegion }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ salesRegion == '' }",
-          "then": {
-            "ask": {
-              "message": "Which region do you follow?",
-              "inputs": [ { "name": "salesRegion", "type": "str", "description": "For example North America, Europe, Asia Pacific or Latin America." } ]
-            },
-            "var": { "salesRegion": "{ result['salesRegion'] }" }
-          }
-        },
+        "var_2": { "salesRegion": "{ result.ask.salesRegion }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.salesRegion": "{ salesRegion }" },
+        "var_3": { "conv.salesRegion": "{ salesRegion }" },
 
-        "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that explains the latest sales forecast for a region: the expected numbers for the quarter, what changed since the last forecast and which assumptions drive it...",
-        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the sales region the user follows.",
-      "args": {
-        "salesRegion": { "type": "str", "required": false, "description": "The sales region the user follows, for example Europe or North America. Empty if unknown." }
+        "progress_2": "Asking Google gemini-3.6-flash to generate mock data as an agent that explains the latest sales forecast for a region: the expected numbers for the quarter, what changed since the last forecast and which assumptions drive it...",
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

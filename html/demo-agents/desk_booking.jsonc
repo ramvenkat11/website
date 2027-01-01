@@ -11,43 +11,21 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the floor in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which floor do you prefer?",
+          "inputs": [
+            { "name": "floor", "type": "str", "label": "Floor", "description": "For example Floor 1, Floor 2 or Floor 3." }
+          ]
         },
-        "var.3": {
-          "floor": "{ facts['floor'] if 'floor' in facts and facts['floor'] else floor }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ floor == '' }",
-          "then": {
-            "ask": {
-              "message": "Which floor do you prefer?",
-              "inputs": [ { "name": "floor", "type": "str", "description": "For example Floor 1, Floor 2 or Floor 3." } ]
-            },
-            "var": { "floor": "{ result['floor'] }" }
-          }
-        },
+        "var_2": { "floor": "{ result.ask.floor }" },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.floor": "{ floor }" },
+        "var_3": { "conv.floor": "{ floor }" },
 
-        "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that reserves a desk in the office for the days an employee plans to come in, and shows which desks near their team are free...",
-        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the floor the user wants a desk on.",
-      "args": {
-        "floor": { "type": "str", "required": false, "description": "The floor the user wants a desk on, for example Floor 2. Empty if unknown." }
+        "progress_2": "Asking Google gemini-3.6-flash to generate mock data as an agent that reserves a desk in the office for the days an employee plans to come in, and shows which desks near their team are free...",
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

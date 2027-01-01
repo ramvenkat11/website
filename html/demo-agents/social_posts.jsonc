@@ -7,58 +7,34 @@
         "var": { "company": "Northwind Corp" },
 
         // What this or another agent already learned in this conversation.
-        "var.2": { "socialPlatform": "{ conv.socialPlatform if sys.exists('conv', 'socialPlatform') else '' }" },
+        "var_2": { "socialPlatform": "{ conv.socialPlatform if sys.exists('conv', 'socialPlatform') else '' }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the platform the post is for in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.3": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Which platform?",
+          "inputs": [
+            { "name": "socialPlatform", "type": "str", "label": "Social platform", "description": "For example All, LinkedIn, X or Instagram." }
+          ]
         },
-        "var.4": {
-          "socialPlatform": "{ facts['socialPlatform'] if 'socialPlatform' in facts and facts['socialPlatform'] else socialPlatform }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ socialPlatform == '' }",
-          "then": {
-            "ask": {
-              "message": "Which platform?",
-              "inputs": [
-                { "name": "socialPlatform", "type": "str", "description": "For example All, LinkedIn, X or Instagram." }
-              ]
-            },
-            "var": { "socialPlatform": "{ result['socialPlatform'] }" }
-          }
-        },
-        "var.5": { "allPlatforms": "{ socialPlatform.strip().lower() in ['all', 'all platforms', 'every platform', 'any'] }" },
+        "var_3": { "socialPlatform": "{ result.ask.socialPlatform }" },
+        "var_4": { "allPlatforms": "{ socialPlatform.strip().lower() in ['all', 'all platforms', 'every platform', 'any'] }" },
 
         // Branch on a condition.
-        "if.3": {
+        "if": {
           "condition": "{ allPlatforms == True }",
           "then": { "var": { "focus": " Focus on every platform." } },
           "else": { "var": { "focus": "{ f' Focus on {socialPlatform.lower()}.' if socialPlatform else '' }" } }
         },
 
         // Shared with every agent in the conversation.
-        "var.6": { "conv.socialPlatform": "{ socialPlatform }" },
+        "var_5": { "conv.socialPlatform": "{ socialPlatform }" },
 
-        "progress.2": "Asking Google gemini-3.6-flash to generate mock data as an agent that writes social media posts for LinkedIn, X and Instagram about an announcement or topic, in the company's voice and within each platform's length limits...",
-        "llm.2": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the social media post the user wants written.",
-      "args": {
-        "socialPlatform": { "type": "str", "required": false, "description": "The platform the post is for, for example LinkedIn or Instagram, or All when the user wants every platform. Empty if unknown." }
+        "progress_2": "Asking Google gemini-3.6-flash to generate mock data as an agent that writes social media posts for LinkedIn, X and Instagram about an announcement or topic, in the company's voice and within each platform's length limits...",
+        "llm": { "profile": "gemini_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

@@ -10,7 +10,7 @@ This demo answers your request in the same way as the Chat with agents demo, and
 
 - Every step the agent took for your request
 - What each step did, including the input and output of each call
-- Sensitive information, masked
+- Secrets and typed passwords, masked
 
 
 ## How to use it

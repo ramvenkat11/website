@@ -10,7 +10,7 @@
         },
 
         // parallel returns a dict keyed by function name.
-        "var": { "themesView": "{ result['themes'] }", "fixesView": "{ result['fixes'] }" },
+        "var": { "themesView": "{ result.parallel.themes }", "fixesView": "{ result.parallel.fixes }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking OpenAI gpt-6-luna to generate mock data as an agent that groups customer complaints about a product into recurring quality problems and suggests which fixes would remove the most complaints...",
@@ -24,7 +24,7 @@
         "progress": "Asking OpenAI gpt-6-luna to group the customer complaints into recurring quality themes (mock data)...",
         "llm": { "profile": "openai_mini", "prompt": "themes" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -34,7 +34,7 @@
         "progress": "Asking OpenAI gpt-6-luna to suggest the quality fixes for the top themes (mock data)...",
         "llm": { "profile": "openai_mini", "prompt": "fixes" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     }
   }

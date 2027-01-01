@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var t=localStorage.getItem("s2o-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Adapters and validators — Tactet docs</title>
-<meta name="description" content="Two boxes on the Hooks page take classes and functions that extend what the agent server accepts: adapter classes for LLM vendors the bundled adapters do not…">
+<meta name="description" content="The Hooks page also takes classes and functions that extend what the agent server accepts: adapter classes for LLM vendors the bundled adapters do not suppor…">
 <link rel="canonical" href="https://tactet.com/docs/hooks/adapters-and-validators.html">
 <meta property="og:title" content="Adapters and validators — Tactet docs">
-<meta property="og:description" content="Two boxes on the Hooks page take classes and functions that extend what the agent server accepts: adapter classes for LLM vendors the bundled adapters do not…">
+<meta property="og:description" content="The Hooks page also takes classes and functions that extend what the agent server accepts: adapter classes for LLM vendors the bundled adapters do not suppor…">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://tactet.com/docs/hooks/adapters-and-validators.html">
 <meta property="og:image" content="https://tactet.com/images/og17.png">
@@ -66,13 +66,13 @@
     <div class="crumbs"><a href='../index.html'>Docs</a> <span>/</span> <a href='../hooks/index.html'>Hooks</a></div>
     <article class="docs-article">
       <h1>Adapters and validators</h1>
-      <p class="lead">Two boxes on the Hooks page take classes and functions that extend what the agent server accepts: adapter classes for LLM vendors the bundled adapters do not support, and one validator function per kind of profile, called before a profile is saved.</p>
+      <p class="lead">The Hooks page also takes classes and functions that extend what the agent server accepts: adapter classes for LLM vendors the bundled adapters do not support, and one validator function per kind of profile, called before a profile is saved.</p>
 
 <h2 id="llm-adapters">LLM adapters</h2>
-<p>The <code>llmAdapters</code> box takes one import path per line, each naming a class that extends <code>LlmAdapter</code>. Each class is built once, with no arguments, when the agent server starts, and the adapters are then offered when an LLM profile is created. See <a href="../llm/llm-adapters.html">Connecting to other LLMs</a>.</p>
+<p>The <code>llmAdapters</code> setting takes one import path per line, each naming a class that extends <code>LlmAdapter</code>. Each class is built once, with no arguments, when the agent server starts, and the adapters are then offered when an LLM profile is created. See <a href="../llm/llm-adapters.html">Connecting to other LLMs</a>.</p>
 
 <h2 id="profile-validators">Profile validators</h2>
-<p>One function for each kind of profile: LLM, API, MCP server and database. The <code>agentConfigValidators</code> box takes a map from the kind of profile (<code>llm</code>, <code>api</code>, <code>mcp</code> or <code>db</code>) to the import path of its function:</p>
+<p>One function for each kind of profile: LLM, API, MCP server and database. The Hooks page has one field for each kind. In the API, <code>agentConfigValidators</code> is a map from the kind of profile (<code>llm</code>, <code>api</code>, <code>mcp</code> or <code>db</code>) to the import path of its function:</p>
 <figure class=code data-lang=json><pre><code>{
   &quot;llm&quot;: &quot;mycompany.validators.check_llm_profile&quot;,
   &quot;api&quot;: &quot;mycompany.validators.check_api_profile&quot;,

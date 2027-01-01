@@ -73,7 +73,7 @@
       <div class="numbered">
         <div class="step-sec">
           <h2>Build with AI</h2>
-          <p><a href="docs/development/build-with-ai.html">Build with AI</a> writes or modifies an agent from the prompts you write. It works from the same schema that the editor and validation use. It receives your prompt, the draft with the agent&rsquo;s prompts, the documentation of each profile that the draft uses (not the profile itself), and the account&rsquo;s allowlist, compile rules and system variables. It never sees the organization&rsquo;s APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.</p>
+          <p><a href="docs/development/build-with-ai.html">Build with AI</a> writes or modifies an agent from the prompts you write. It works from the same schema that the editor and validation use. It receives your prompt, the draft, the name, scope and documentation of each of the agent&rsquo;s prompts (not their text), the documentation of each profile that the draft uses (not the profile itself), and the account&rsquo;s allowlist, compile rules and system variables. It never sees the organization&rsquo;s APIs and databases, so it leaves paths, queries and parameters empty, with a comment that says what belongs there.</p>
           <p>Try the <a href="demo-build.html">Build with AI demo</a> with a description of an agent or one of the examples.</p>
         </div>
         <div class="step-sec">
@@ -254,13 +254,13 @@
         <h2>An agent takes its values from the request</h2>
         <p>An agent receives its request as one plain-language string. The <code>ask</code> command takes the values that the agent needs from the request, and asks the user only for what the request did not say.</p>
       </div>
-      <figure class="anno" aria-label="A complete agent with four notes. The agent has one function, main, with two commands. The ask command names the LLM profile fast and three inputs: city, cabin, which is a choice of economy or business, and note, which is not required. One LLM call reads the values from the user&rsquo;s request, and the agent asks the user only when a required input has no value. The progress command then shows the city and the cabin.">
+      <figure class="anno" aria-label="A complete agent with four notes. The agent has one function, main, with two commands. The ask command names the LLM profile openai_mini and three inputs: city, cabin, which is a choice of economy or business, and note, which is not required. One LLM call reads the values from the user&rsquo;s request, and the agent asks the user only when a required input has no value. The progress command then shows the city and the cabin.">
         <div class="codecard"><div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="fname">flights.jsonc</span></div><pre><code>{
   <span class=key>&quot;functions&quot;</span>: {
     <span class=key>&quot;main&quot;</span>: {
       <span class=key>&quot;commands&quot;</span>: {
         <span class=key>&quot;ask&quot;</span>: {
-          <span class="al" data-n="1"><span class=key>&quot;profile&quot;</span>: <span class=str>&quot;fast&quot;</span>,</span>
+          <span class="al" data-n="1"><span class=key>&quot;profile&quot;</span>: <span class=str>&quot;openai_mini&quot;</span>,</span>
 <span class="al-note" style="margin-left:10ch"><span class="an">1</span>Naming an LLM profile makes the <code>ask</code> command read the values of its inputs from the user&rsquo;s request, with one LLM call.</span>          <span class=key>&quot;message&quot;</span>: <span class=str>&quot;A few details for your flight:&quot;</span>,
           <span class=key>&quot;inputs&quot;</span>: [
             <span class="al" data-n="2">{ <span class=key>&quot;name&quot;</span>: <span class=str>&quot;city&quot;</span>, <span class=key>&quot;label&quot;</span>: <span class=str>&quot;Destination city&quot;</span> },</span>

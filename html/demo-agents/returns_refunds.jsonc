@@ -9,58 +9,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the reason for the return in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "Why are you returning it?",
+          "inputs": [
+            { "name": "returnReason", "type": "str", "label": "Return reason", "description": "For example Damaged, Wrong item, Changed my mind or Used for over a year." },
+            { "name": "usedOverAYear", "type": "chooseOne", "label": "Used over a year", "description": "Yes if the message says the item was used for over a year.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "returnReason": "{ facts['returnReason'] if 'returnReason' in facts and facts['returnReason'] else returnReason }",
-          "usedOverAYear": "{ facts['usedOverAYear'] if 'usedOverAYear' in facts and facts['usedOverAYear'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ returnReason == '' }",
-          "then": {
-            "ask": {
-              "message": "Why are you returning it?",
-              "inputs": [ { "name": "returnReason", "type": "str", "description": "For example Damaged, Wrong item, Changed my mind or Used for over a year." } ]
-            },
-            "var": { "returnReason": "{ result['returnReason'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the reason for the return in your answer...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "usedOverAYear": "{ facts['usedOverAYear'] if 'usedOverAYear' in facts and facts['usedOverAYear'] is not None else None }" }
-          }
+        "var_2": {
+          "returnReason": "{ result.ask.returnReason }",
+          "usedOverAYear": "{ True if result.ask.usedOverAYear == 'yes' else False if result.ask.usedOverAYear == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.returnReason": "{ returnReason }" },
+        "var_3": { "conv.returnReason": "{ returnReason }" },
 
         // Stop with an error the user sees.
-        "if.3": {
+        "if": {
           "condition": "{ usedOverAYear == True }",
           "then": { "fail": "Items used for over a year cannot be returned." }
         },
 
-        "progress.2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that handles a customer's return: checks whether the item is eligible, explains how to send it back, and says when and how the refund will arrive...",
-        "llm.2": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records the return the user is asking about.",
-      "args": {
-        "returnReason": { "type": "str", "required": false, "description": "Why the user is returning the item, for example it is damaged or arrived late. Empty if unknown." },
-        "usedOverAYear": { "type": "bool | null", "required": false, "description": "True if the message says the item was used for over a year, false if it says a year or less or not used at all, null when neither the message nor the known facts say." }
+        "progress_2": "Asking Anthropic claude-haiku-4-5 to generate mock data as an agent that handles a customer's return: checks whether the item is eligible, explains how to send it back, and says when and how the refund will arrive...",
+        "llm": { "profile": "anthropic_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }

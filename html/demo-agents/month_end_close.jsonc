@@ -10,7 +10,7 @@
         },
 
         // parallel returns a dict keyed by function name.
-        "var": { "doneView": "{ result['done'] }", "openView": "{ result['open'] }" },
+        "var": { "doneView": "{ result.parallel.done }", "openView": "{ result.parallel.open }" },
 
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to generate mock data as an agent that shows the status of the month-end close: which reconciliations and journal entries are done, which are late, and who owns each remaining task...",
@@ -24,7 +24,7 @@
         "progress": "Asking Google gemini-3.6-flash to list the close tasks already completed (mock data)...",
         "llm": { "profile": "gemini_mini", "prompt": "done" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     },
     // Takes one argument; parallel runs it alongside the other function.
@@ -34,7 +34,7 @@
         "progress": "Asking Google gemini-3.6-flash to list the close tasks still open and who owns them (mock data)...",
         "llm": { "profile": "gemini_mini", "prompt": "open" },
         // Hand the result back to the caller.
-        "return": "{ result }"
+        "return": "{ result.llm }"
       }
     }
   }

@@ -11,58 +11,31 @@
         // Tell the user what is happening before each wait for an LLM.
         "progress": "Asking Google gemini-3.6-flash to find the concern and whether someone is in danger in your message...",
 
-        // The message wins over what was known; a field neither has comes back empty.
-        "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-        "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-
-        // An extraction failure must show in the log; the agent then asks instead of guessing.
-        "if": {
-          "condition": "{ len(facts) == 0 }",
-          "then": { "log": { "level": "error", "message": "Extraction returned no facts" } }
+        // The message wins over what was known. The user is asked only for what is still missing.
+        "ask": {
+          "profile": "gemini_mini", "prompt": "extract",
+          "message": "What is your concern about?",
+          "inputs": [
+            { "name": "ethicsTopic", "type": "str", "label": "Ethics topic", "description": "For example Fraud, Harassment, Safety or Conflict of interest." },
+            { "name": "danger", "type": "chooseOne", "label": "Danger", "description": "Yes if someone is in danger right now.", "options": ["yes", "no"], "required": false }
+          ]
         },
-        "var.3": {
-          "ethicsTopic": "{ facts['ethicsTopic'] if 'ethicsTopic' in facts and facts['ethicsTopic'] else ethicsTopic }",
-          "danger": "{ facts['danger'] if 'danger' in facts and facts['danger'] is not None else None }"
-        },
-
-        // Ask only for what neither the message nor the conversation has.
-        "if.2": {
-          "condition": "{ ethicsTopic == '' }",
-          "then": {
-            "ask": {
-              "message": "What is your concern about?",
-              "inputs": [ { "name": "ethicsTopic", "type": "str", "description": "For example Fraud, Harassment, Safety or Conflict of interest." } ]
-            },
-            "var": { "ethicsTopic": "{ result['ethicsTopic'] }" },
-
-            "progress": "Asking Google gemini-3.6-flash to find the concern and whether someone is in danger in your answer...",
-
-            // Check the typed answer as well.
-            "llm": { "profile": "gemini_mini", "prompt": "extract", "outputFormat": "structured", "functions": ["facts"] },
-            "var.2": { "facts": "{ result['facts'] if isinstance(result, dict) and 'facts' in result and isinstance(result['facts'], dict) else {} }" },
-            "var.3": { "danger": "{ facts['danger'] if 'danger' in facts and facts['danger'] is not None else None }" }
-          }
+        "var_2": {
+          "ethicsTopic": "{ result.ask.ethicsTopic }",
+          "danger": "{ True if result.ask.danger == 'yes' else False if result.ask.danger == 'no' else None }"
         },
 
         // Shared with every agent in the conversation.
-        "var.4": { "conv.ethicsTopic": "{ ethicsTopic }" },
+        "var_3": { "conv.ethicsTopic": "{ ethicsTopic }" },
 
         // Finish early with a message; no LLM call needed.
-        "if.3": {
+        "if": {
           "condition": "{ danger == True }",
           "then": { "end": "Call emergency services now, then Northwind Security on extension 5555." }
         },
 
-        "progress.2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that helps an employee raise a concern about fraud, harassment or other misconduct, explains how to report it anonymously, and what happens next...",
-        "llm.2": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
-      }
-    },
-    // The shape of the extraction; never run.
-    "facts": {
-      "description": "Records what the user's ethics concern is about.",
-      "args": {
-        "ethicsTopic": { "type": "str", "required": false, "description": "What the user's concern is about, for example harassment or fraud. Empty if unknown." },
-        "danger": { "type": "bool | null", "required": false, "description": "True if someone is in danger right now, False if nobody is, null when neither the message nor the known facts say." }
+        "progress_2": "Asking OpenAI gpt-6-luna to generate mock data as an agent that helps an employee raise a concern about fraud, harassment or other misconduct, explains how to report it anonymously, and what happens next...",
+        "llm": { "profile": "openai_mini", "prompt": "default", "streamOutput": true }
       }
     }
   }
