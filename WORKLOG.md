@@ -5931,3 +5931,8 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
   styles.css: Focused agents orchestrator row no longer wraps between 821 and 980; removed `text-wrap: pretty` from `#conversations .cv-note` (uneven lines on desktop).
 - Not changed, reported to Ram: docs drawings are very small on phones; home hero "Claude Code · Codex" wraps at 360/320.
 - All-pages automatic check (ov3.mjs) was still running at the end.
+
+## 2026-12-31 — agentDefinition renamed agentCode (Ram's note)
+- docsrc/hooks/lifecycle.html: onAgentPublish receives `agentCode`. docsrc/agent-definition/structure.html: length limit "including comments". Rebuilt.
+- Docs already said: version changes only with the agent code; the limit counts the agent code only. No other `agentDefinition` in docs sources or site pages.
+- ../s2oserver/api.py still had `agentDefinition` at the time; rebuild the docs when the rename lands there.
