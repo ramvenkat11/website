@@ -5949,3 +5949,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2027-01-01 — home search figure: model figures removed
 - html/index.html search cards: the "GPT 6.2 Sol … Gemini 4 Hydrogen …" lines under both precision figures removed (Ram). aria-label and content/pages/index.md updated. Viewed 1280, 700 light; 412, 320 dark.
+
+## 2027-01-01 — hero figure: Chat box "Browser · Slack · Teams"
+- html/index.html hero figure Chat box now lists Browser, Slack, Teams (Ram); aria-label and content/pages/index.md updated. Viewed 1280, 860, 701, 700, 600, 561 light; 560, 480, 412, 375, 360, 320 dark.
