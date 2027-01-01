@@ -5942,3 +5942,7 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 
 ## 2027-01-01 — home search figure: "< 1 second latency"
 - html/index.html: line under the two cards is now "< 1 second latency"; the "11,000 requests across 11 catalogs, as judged by…" line removed (Ram: details belong in the docs). aria-label and content/pages/index.md updated. Viewed at 1280, 700, 412, 320 light and dark.
+
+## 2027-01-01 — hero figure: example names in the client boxes
+- html/index.html hero figure: "Agent harness" carries "Claude Code · Codex", "Chat" carries "Slack · Teams" (Ram). At 560 and narrower the two names stack without the dot (styles.css `.dx-clients .dx-node span`). aria-label and content/pages/index.md updated.
+- Viewed 1280, 1000, 860, 700, 600, 561, 560, 481 light; 480, 412, 384, 375, 360, 320 dark.
