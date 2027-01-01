@@ -118,7 +118,7 @@ A focused agent does not call another agent. Work that spans several tasks is co
 **In a conversation**
 One request after another
 
-[drawing: "Book my trip" with an arrow to the agent "Travel desk"; "Now get me reimbursed" with an arrow to the agent "Expenses"]
+[drawing: "Get me to New York" with an arrow to the agent "Travel desk"; "Now get me reimbursed" with an arrow to the agent "Expenses"]
 
 Each request finds its own agent, and each agent builds on the earlier ones. See [Conversation].
 

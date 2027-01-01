@@ -50,7 +50,7 @@ async function ask(request: string, convid?: string) {
 <h2>Generating the client for your own UI</h2>
 <p>There are two ways to get the generated client.</p>
 <ul>
-  <li><strong>Copy it.</strong> Take <code>src/orval/tactet.ts</code> and <code>src/orval/tactet.schemas.ts</code> from the UI repository and put them in <code>src/api/</code> in your project. <code>tactet.ts</code> imports its fetcher from <code>../shared/orvalFetcher</code>; change that line to <code>import { fetcher as orvalFetcher } from "./fetcher";</code> and write the fetcher below. Use this when the files were generated from the version of your agent server.</li>
+  <li><strong>Copy it.</strong> Take <code>src/orval/tactet.ts</code> and <code>src/orval/tactet.schemas.ts</code> from the UI repository and put them in <code>src/api/</code> in your project. <code>tactet.ts</code> imports its fetcher from <code>../shared/orvalFetcher</code>; change that line to <code>import { fetcher as orvalFetcher } from "./fetcher";</code> and write the fetcher below. The first lines of <code>tactet.ts</code> name the schema version they were generated from. Use this when that version is the version of your agent server.</li>
   <li><strong>Generate it.</strong> Run Orval on the schema of your own agent server. The UI repository holds the generated files but not the Orval configuration, so add the two files below. They write the client to <code>src/api/</code> in your project.</li>
 </ul>
 <x-code lang="bash">

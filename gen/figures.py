@@ -11,6 +11,12 @@ import html
 W = 720  # canvas width; the page scales it
 
 
+RAIL_MAX_PITCH = 17
+RAIL_ITEM_SIZE = 9.5
+RAIL_TEXT_TO_PITCH = 0.74
+RAIL_GROUP_TO_ITEM = 0.9
+
+
 class Fig:
     def __init__(self, name: str, height: int, title: str, width: int = W, description: str = ""):
         self.name, self.w, self.h, self.title = name, width, height, title
@@ -106,15 +112,17 @@ class Fig:
         self.parts.append(f'<path d="M{x + 12},{y} h{rw - 12} v{h} h-{rw - 12} a12,12 0 0 1 -12,-12 v-{h - 24} a12,12 0 0 1 12,-12z" fill="var(--navy)"/>')
         self.text(x + 14, y + 20, "Tactet", size=11, weight=800, fill="white")
         ry = y + 44
-        pitch = min(17, (h - 52) / len(rail))
+        pitch = min(RAIL_MAX_PITCH, (h - 52) / len(rail))
+        item_size = min(RAIL_ITEM_SIZE, pitch * RAIL_TEXT_TO_PITCH)
+        group_size = item_size * RAIL_GROUP_TO_ITEM
         for item in rail:
             if item.startswith("#"):
-                self.text(x + 14, ry, item[1:], size=8.5, weight=700, fill="white")
+                self.text(x + 14, ry, item[1:], size=group_size, weight=700, fill="white")
                 self.parts[-1] = self.parts[-1].replace('fill="#fff"', 'fill="rgba(255,255,255,.55)"')
             else:
                 if item == active:
                     self.parts.append(f'<rect x="{x + 8}" y="{ry - 8}" width="{rw - 16}" height="16" rx="5" fill="var(--teal)" opacity=".85"/>')
-                self.text(x + 14, ry, item, size=9.5, weight=500 if item != active else 700, fill="white")
+                self.text(x + 14, ry, item, size=item_size, weight=500 if item != active else 700, fill="white")
             ry += pitch
         self.line(x + rw, y + 30, x + w, y + 30)
         self.text(x + rw + 14, y + 16, header, size=10, weight=600, fill="ink")
@@ -170,7 +178,7 @@ def _skill_flow():
     f.box(42, 144, 170, 52, "Tactet skill", "search · execAgent", kind="card")
     f.arrow(127, 122, 127, 144)
     f.box(275, 115, 200, 110, kind="dark")
-    f.text(375, 133, "Tactet Agent Server", size=13, fill="white", weight=700, anchor="middle")
+    f.text(375, 133, "Tactet agent server", size=13, fill="white", weight=700, anchor="middle")
     f.box(290, 147, 170, 64, "Agent runtime", "agents run here", kind="soft")
     f.arrow(212, 170, 275, 170, both=True)
     f.text(243.5, 188, "request", size=11, anchor="middle")
@@ -854,9 +862,9 @@ def _report_errors_detail():
                    "Acme Corp / Reports / Errors / order_lookup",
                    [("3", "errors"), ("53", "executions"), ("5.7%", "error rate"), ("2", "users affected"), ("2", "messages")],
                    ["Version · code", "Message", "Path", "Count", "Users", "Last"],
-                   [["Aug 24 · errorInAgent", "HTTP 503 from orders API", "main.commands.api", "2", "2", "Aug 26"],
+                   [["Aug 24 · errorInAgent", "HTTP 503 from API", "main.commands.api", "2", "2", "Aug 26"],
                     ["Aug 24 · errorInAgent", "timeout after 8 s", "main.commands.api", "1", "1", "Aug 25"]],
-                   [108, 172, 102, 46, 46, 50], ["Errors", "Executions", "Users affected"], height=260)
+                   [132, 130, 126, 40, 42, 54], ["Errors", "Executions", "Users affected"], height=260)
 
 
 @figure("report-cost-detail")

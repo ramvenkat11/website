@@ -601,7 +601,7 @@ p { margin: 0; }
 #conversations .cv .by { display: flex; align-items: center; gap: 5px; margin: 0 0 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
 #conversations .cv .by svg { color: var(--blue); }
 #conversations .cv .msg.ask .by { flex: 1 0 100%; }
-#conversations .cv-note { grid-column: 2; margin: 0; padding: 8px 11px 9px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg-soft); color: var(--body); font-size: 12.5px; line-height: 1.45; text-wrap: pretty; }
+#conversations .cv-note { grid-column: 2; margin: 0; padding: 8px 11px 9px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg-soft); color: var(--body); font-size: 12.5px; line-height: 1.45; }
 #conversations .cv-note::before { content: ""; position: absolute; left: -6px; top: 50%; margin-top: -5px; width: 10px; height: 10px; transform: rotate(45deg); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-soft); }
 #conversations .cv-note b { display: block; margin-bottom: 3px; font-size: 13px; color: var(--blue-ink); }
 #conversations .cv-note b a { color: inherit; font-weight: 600; }
@@ -2455,6 +2455,11 @@ a.arch-lbl { color: var(--blue-ink); }
   .fg-p { display: block; grid-row: auto; }
   .fa-pts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fa-ways { grid-template-columns: 1fr; gap: 18px; }
+}
+@media (min-width: 821px) and (max-width: 980px) {
+  .fa-way-d { padding: 20px 10px; }
+  .fa-way-d .fa-row { gap: 6px; }
+  .fa-way-d .fa-req, .fa-way-d .fa-chip, .fa-way-d .fa-orch { padding: 6px 8px; font-size: 12.5px; white-space: nowrap; }
 }
 @media (max-width: 560px) {
   .fa-pts, .fa-pts.is-2 { grid-template-columns: 1fr; }

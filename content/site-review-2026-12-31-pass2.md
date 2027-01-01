@@ -138,6 +138,3 @@ Shared models (field descriptions that feed the generated tables)
   error report)".
 - Type names: `profile` and `prompt` are "string" on the llm page and "profile name" / "name" on
   the ask page; `PromptText` is shown on the prompts page.
-
-UI (ui1)
-- The Orval header no longer names the schema version.
