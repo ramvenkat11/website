@@ -5910,3 +5910,4 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - Viewed: report errors figure 1280 light only. Not viewed: other changed figures, phone widths.
 - Next: Ram answers the pass-2 file. Nothing deployed.
 - Pass-2 file reorganized at Ram's request: 7 important questions at top, his 12 answers listed (not yet applied), small items settled by me (8 to do, 11 left alone).
+- Pass-2: Ram closed items 4 (zip sentence stays; Speed/Other languages tables are not important) and 5 (skill page "for every request" stands).
