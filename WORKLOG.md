@@ -5977,3 +5977,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - Code sample on home and Development: `numpy.mean([1, 2, 3])` → `statistics.mean([4, 8])` (on the default allowlist; the list is short so the line fits on phones). aria-labels updated. Outline viewed at 700 light and 412, 384, 375, 360, 320 dark.
 - Ram: Search tests requests were written by GPT 5.2 (page is right); privacy sentence is OK.
 - Code sample changed again at Ram's word ("something normal Python people use"): `"total": "{ sum([1, 2, 3]) }"` on home and Development; aria-labels updated. Automatic check clean at 1280, 700, 412, 375, 320.
+
+## 2027-01-01 — hero subtitle first sentence (Ram picked)
+- "Each Tactet agent is focused on one business function and runs in response to a natural language request." in html/index.html and content/pages/index.md. Ram dislikes "handles" and "single task" (a task can query, write, etc.); no examples, no empty words.
