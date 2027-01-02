@@ -1,17 +1,10 @@
 <p class="lead">Tags sort an account's agents into categories, such as one for each department or one for each line of business. Every agent carries exactly one tag. A search that names a tag matches only the agents carrying that tag. A search that names no tag matches every agent.</p>
 <p>A tag carries no permissions. <a href="../access-control/groups.html">Groups</a> decide who can find and run an agent; a tag only narrows a search. Users and service accounts are not given tags.</p>
 
-<h2>Ways to use tags</h2>
-<p>An account with a handful of agents can ignore tags: every agent carries the tag <code>general</code>, and every search covers all of them. As the number of agents grows, tags can narrow a search in many ways. Three examples follow.</p>
-<h3>Users pick a category</h3>
-<p>Each tag has a label and a description written for end users. A client shows them, the user picks one, and the client sends that tag with the search. A user who knows that the request is about payroll searches only the payroll agents.</p>
-<h3>One UI for each department</h3>
-<p>One Tactet platform can serve several departments, each through its own UI. Each UI sends its department's tag with every search, and its users never see a tag. For the Tactet UI, the tag is the <code>search.tag</code> setting of an agent server configuration, so two agent servers in one account can serve the UI with different tags; see <a href="search-settings.html">Search settings</a>. A <a href="../gui/building-a-ui-with-an-ai-assistant.html">UI of your own</a> sends the tag with its <a href="../rest-api/search.html"><code>search</code></a> calls.</p>
-<h3>One skill or chat integration for each tag</h3>
-<p>A <a href="../skill-integration/overview.html">Tactet skill</a> and a <a href="../chat-integrations/index.html">chat integration</a> search the same way. An organization can install one skill for support agents and another for finance agents, each searching its own tag. See <a href="../skill-integration/installing-the-skill.html#tag-scoping">Tag scoping</a>.</p>
+<p>A tag must be created on the account before an agent can carry it. Every account starts with one tag, <code>general</code>, which every new draft is given.</p>
 
 <h2>The account's tags</h2>
-<p>An account keeps a list of its tags, up to 200. A tag must be on the list before an agent can carry it. A tag has three parts:</p>
+<p>An account keeps a list of its tags, up to 200. Development leads and above create the tags; a developer can then give an agent any tag on the list. A tag has three parts:</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Part</th><th>What it holds</th></tr></thead>
 <tbody>
@@ -20,13 +13,24 @@
 <tr><td><code>description</code></td><td>Optional text shown to end users, up to 200 characters.</td></tr>
 </tbody></table></div>
 <p>A client reads the list with <code>getTags</code> to show the labels and descriptions to its users.</p>
-<p>Development leads and above create tags, change their labels and descriptions, rename them and delete them. Renaming a tag renames it everywhere it is used: on the list, on every agent, in every draft of every user and in search. Past versions of agents keep the old name. A tag can be deleted when no agent carries it. Drafts and past versions of agents do not block a delete.</p>
+<p>Development leads and above also change a tag's label and description, rename tags and delete them. Renaming a tag renames it everywhere it is used: on the list, on every agent, in every draft of every user and in search. Past versions of agents keep the old name. A tag can be deleted when no agent carries it. Drafts and past versions of agents do not block a delete.</p>
+<p>In the Tactet UI, tags are managed on the Tags page. Developers and above see the list.</p>
 
 <h2>The general tag</h2>
 <p>Every account has the tag <code>general</code>. A new draft is given it, and the search box of the Tactet UI sets no tag by default. The <code>general</code> tag cannot be renamed or deleted; its label and description can be changed.</p>
 
+<h2>Ways to use tags</h2>
+<p>An account with a handful of agents can leave every agent on <code>general</code>, and every search covers all of them. As the number of agents grows, tags can narrow a search in many ways. Three examples follow.</p>
+<h3>Users pick a category</h3>
+<p>Each tag has a label and a description written for end users. A client shows them, the user picks one, and the client sends that tag with the search. A user who knows that the request is about payroll searches only the payroll agents.</p>
+<h3>One UI for each department</h3>
+<p>One Tactet platform can serve several departments, each through its own UI. Each UI sends its department's tag with every search, and its users never see a tag. For the Tactet UI, the tag is the <code>search.tag</code> setting of an agent server configuration, so two agent servers in one account can serve the UI with different tags; see <a href="search-settings.html">Search settings</a>. A <a href="../gui/building-a-ui-with-an-ai-assistant.html">UI of your own</a> sends the tag with its <a href="../rest-api/search.html"><code>search</code></a> calls.</p>
+<h3>One skill or chat integration for each tag</h3>
+<p>A <a href="../skill-integration/overview.html">Tactet skill</a> and a <a href="../chat-integrations/index.html">chat integration</a> search the same way. An organization can install one skill for support agents and another for finance agents, each searching its own tag. See <a href="../skill-integration/installing-the-skill.html#tag-scoping">Tag scoping</a>.</p>
+
 <h2>Changing an agent's tag</h2>
-<p>An agent's tag is changed from the agent's page, and the change is live at once.</p>
+<p>An agent's tag is changed from the agent's page, by choosing one of the account's tags. The change is live at once.</p>
+<p>An agent published before tags were a list can carry a tag that is not on the list. Searches that name the tag still find the agent. To keep the tag, create it on the account.</p>
 
 <h2>Where a tag is checked</h2>
 <ul>
@@ -36,7 +40,7 @@
 </ul>
 
 <h2>The API</h2>
-<p>Tags are managed through the <a href="../rest-api/overview.html">REST API</a>. Each of the first five calls returns the account's full list, in the order the tags were created, each tag as its <code>name</code>, <code>label</code> and <code>description</code>. A search names a tag in its request; see <a href="../rest-api/search.html">Search</a>.</p>
+<p>Tags can also be managed through the <a href="../rest-api/overview.html">REST API</a>. Each of the first five calls returns the account's full list, in the order the tags were created, each tag as its <code>name</code>, <code>label</code> and <code>description</code>. A search names a tag in its request; see <a href="../rest-api/search.html">Search</a>.</p>
 <div class="tablewrap"><table class="fields">
 <thead><tr><th>Call</th><th>Who may call it</th><th>What it does</th></tr></thead>
 <tbody>
