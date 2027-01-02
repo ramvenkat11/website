@@ -5990,3 +5990,6 @@ Docs page Describing an agent: "It does not" example lengthened (133 chars), exa
 - Tags page: the three uses are presented as examples ("tags can narrow a search in many ways. Three examples follow.") at Ram's word.
 - Tags page reordered at Ram's word: "a tag must be created before an agent can carry it" and the default tag come first (new paragraph under the lead, then "The account's tags" and "The general tag"), then the examples of use.
 - Applied ui1/docs/website-prompt-tags-ui.md: Tags page (managed on the UI's Tags page; agent's tag chosen from the list; agents with an old tag not on the list; API intro "can also be managed"), drafts.html (new agent's tag chosen from the account's tags), audit-log.html (tag entries are administrator-only). UI work is not released: publish with the tags release.
+
+## 2027-01-02 - profile URL and connection string mandatory
+Ram: url is mandatory and non-empty for llm, api, mcp profiles; same for the database connection string (cloud release 76, models/systemconfig.py). Added "The URL is required and cannot be empty." to docsrc/profiles/llm-profiles, api-profiles, mcp-servers and "The connection string is required and cannot be empty." to db-profiles. Rebuild also marks connectionString required in the db-profiles field table. Build and links clean. Uncommitted, not deployed.
