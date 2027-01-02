@@ -5996,3 +5996,6 @@ Ram: url is mandatory and non-empty for llm, api, mcp profiles; same for the dat
 
 ## 2027-01-02 - demo has two sets of agents (ui1 note website-prompt-demo-tags.md)
 Facts from s2oserver WORKLOG/docs/demo/publicapi: tag labels "Sample company agents" (mock, 200) and "Live public data" (publicapi, 8, live public services). scripts/refresh-demo-agents.sh now merges docs/demo/publicapi (list + definitions); ran it: html/demo-agents.json has 208, 16 new files in html/demo-agents. Rewrote demo-search.html and demo-trace.html (meta/og, lead, How to use it, Keep in mind, empty text, new data-search-disclaimer-publicapi) + md copies; demo-agents.html title/og/h1 "The agents in the live demo", meta and note (21 groups); search.html and conversation.html "more than 200 agents" + md. Overflow check clean 9 widths light+dark; viewed hero blocks 1280/860/384 light, Public data group 1280 light. Labels not verified against the live account. Publish only with the new demo.js/demo.css. Uncommitted.
+
+## 2027-01-02 - demo-search: Search tests line removed
+Ram: not needed on the demo page. Removed the "See Search tests..." note from html/demo-search.html and content/pages/demo-search.md. Uncommitted.
