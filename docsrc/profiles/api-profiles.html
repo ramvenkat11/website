@@ -2,7 +2,7 @@
 
 <h2>Settings</h2>
 <!--fields:model:ApiServerModel-->
-<p>The URL, the header values and the query parameter values are dynamic strings, so credentials can come from <code>sys.secret</code> instead of being stored in the profile.</p>
+<p>The URL is required and cannot be empty. The URL, the header values and the query parameter values are dynamic strings, so credentials can come from <code>sys.secret</code> instead of being stored in the profile.</p>
 
 <h2>What a command may add</h2>
 <p>The profile decides how far an <code>api</code> command may go beyond it. The <em>path add</em> setting says whether a command may add a path to the base URL, may not, or must. A path the command adds is relative: an absolute URL, or a path that steps outside the base URL with <code>..</code>, fails the call.</p>
