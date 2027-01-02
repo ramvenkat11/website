@@ -1,0 +1,77 @@
+// Chemical compound facts - anthropic_mini.
+// Shows: var, ask, api, if, llm with structured output, a local prompt, llm with streamed output.
+{
+  "functions": {
+    // Used for structured output: the model fills in these arguments and the function is not run.
+    "classification": {
+      "description": "Records what kind of substance a chemical compound is.",
+      "args": {
+        "kind": { "type": "str", "description": "One of: medicine, food or drink ingredient, household chemical, industrial chemical, natural substance, other." },
+        "known_for": { "type": "str", "description": "What the compound is best known for, in under 12 words." }
+      },
+      "commands": {
+        "return": "{ None }"
+      }
+    },
+
+    "main": {
+      "commands": {
+        // 'facts' is read by the 'chat' prompt; it is filled in after the API call.
+        "var": { "facts": "" },
+
+        "ask": {
+          "profile": "anthropic_mini",
+          "prompt": "chat",
+          "message": "Which chemical compound?",
+          "inputs": [
+            { "name": "compound", "label": "Compound", "description": "Common name, such as caffeine" }
+          ]
+        },
+        "var_inputs": {
+          "compound": "{ re.sub('[^A-Za-z0-9 ,()-]', '', result.ask.compound).strip() }"
+        },
+
+        // An unknown name answers with a Fault object.
+        "api": {
+          "profile": "pubchem",
+          "path": "{ '/compound/name/' + compound.replace(' ', '%20') + '/property/MolecularFormula,MolecularWeight,IUPACName/JSON' }"
+        },
+        "var_table": { "table": "{ result.api }" },
+        "if": {
+          "condition": "{ isinstance(table, dict) and 'PropertyTable' in table }",
+          "then": {
+            "var": {
+              "props": "{ table.PropertyTable.Properties[0] }",
+              "kind": "other",
+              "known_for": ""
+            },
+
+            // One-time work inside the run: the 'classify' prompt has the local scope, so this
+            // call stays out of the shared 'chat' history. With structured output the answer is
+            // a typed dict, keyed by the function's name, with no text to parse.
+            "llm": {
+              "profile": "anthropic_mini",
+              "prompt": "classify",
+              "functions": ["classification"],
+              "outputFormat": "structured",
+              "onError": { "log": "{ f'Classification failed: {result.exc}' }", "var": { "kind": "" } }
+            },
+            "var_kind": {
+              "kind": "{ result.llm['classification'].kind if kind else 'other' }",
+              "known_for": "{ result.llm['classification'].known_for if kind else '' }"
+            },
+            "var_facts": {
+              "facts": "{ f' PubChem facts for {compound}: molecular formula {props.MolecularFormula}, molecular weight {props.MolecularWeight} g/mol, IUPAC name {props.IUPACName}. Kind of substance: {kind}. Best known for: {known_for}.' }"
+            }
+          },
+          "else": {
+            "var": { "facts": "{ f' PubChem found no compound named {compound}.' }" }
+          }
+        },
+
+        // The answer streams to the user as the model writes it, so no output command is needed.
+        "llm_answer": { "profile": "anthropic_mini", "prompt": "chat", "streamOutput": true }
+      }
+    }
+  }
+}

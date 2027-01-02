@@ -24,7 +24,7 @@ Search builds a semantic index from the description of each agent, and matches e
 
 ## Ask for something, in your own words
 
-The Chat with agents demo runs in a live Tactet account with 200 agents, from human resources and finance to engineering and sales. Ask for something, and the matched agent runs and answers with mock data.
+The Chat with agents demo runs in a live Tactet account with more than 200 agents, from human resources and finance to engineering and sales. Ask for something, and the matched agent runs and answers. Most of the agents answer with mock data.
 
 ## Where to read more
 

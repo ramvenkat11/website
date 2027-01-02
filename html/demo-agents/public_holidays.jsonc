@@ -1,0 +1,55 @@
+// Public holidays - gemini_mini.
+// Shows: var, ask, api, for, if, break, llm, output.
+{
+  "functions": {
+    "main": {
+      "commands": {
+        // 'facts' is read by the 'chat' prompt; it is filled in after the API call.
+        "var": { "facts": "", "today": "{ datetime.now().date().isoformat() }" },
+
+        // The year is optional: without one, the current year is used.
+        "ask": {
+          "profile": "gemini_mini",
+          "prompt": "chat",
+          "message": "Which country?",
+          "inputs": [
+            { "name": "country", "label": "Country", "description": "The country, as its two-letter ISO code" },
+            { "name": "year", "label": "Year", "description": "Four digits, such as 2027", "required": false }
+          ]
+        },
+        "var_inputs": {
+          "answers": "{ result.ask }",
+          "country": "{ re.sub('[^A-Za-z]', '', answers.country).upper() }",
+          "year": "{ int(re.sub('[^0-9]', '', answers.year or '') or datetime.now().year) }"
+        },
+
+        // An unknown country answers with an error object, not a list.
+        "api": { "profile": "holidays", "path": "{ f'/PublicHolidays/{year}/{country}' }" },
+        "var_list": {
+          "holidays": "{ result.api if isinstance(result.api, list) else [] }",
+          "lines": "{ [d.date + ' ' + d.name + ('' if d['global'] else ' (some regions only)') for d in holidays] }",
+          "upcoming": ""
+        },
+
+        // Find the first holiday that has not passed, then stop looking.
+        "for": {
+          "iter": "{ holidays }",
+          "loopVar": "day",
+          "do": {
+            "if": {
+              "condition": "{ day.date >= today }",
+              "then": { "var": { "upcoming": "{ day.date + ' ' + day.name }" } }
+            },
+            "break": "{ upcoming != '' }"
+          }
+        },
+
+        "var_facts": {
+          "facts": "{ (f' Public holidays in {country} in {year}: ' + '; '.join(lines) + '. ' + (f'Today is {today}. The next one is {upcoming}.' if upcoming else f'Today is {today}. All of them have passed.')) if holidays else ' The holidays API does not know that country.' }"
+        },
+        "llm": { "profile": "gemini_mini", "prompt": "chat" },
+        "output": "{ result.llm }"
+      }
+    }
+  }
+}

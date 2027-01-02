@@ -56,7 +56,7 @@ Live demo
 
 ## Ask for something, then follow up
 
-The Chat with agents demo runs in a live Tactet account with 200 agents, from human resources and finance to engineering and sales. Ask for something, then ask a follow-up and watch the conversation move to another agent that knows what the first one found. Each request runs the agent that search finds, or the demo says that nothing matched.
+The Chat with agents demo runs in a live Tactet account with more than 200 agents, from human resources and finance to engineering and sales. Ask for something, then ask a follow-up and watch the conversation move to another agent that knows what the first one found. Each request runs the agent that search finds, or the demo says that nothing matched.
 
 
 ## Where to read more

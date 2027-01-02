@@ -1,0 +1,73 @@
+// Software support dates - anthropic_mini.
+// Shows: var, ask with an optional input, llm with a function as a tool, func arguments, log,
+// if/else, api, return, onError, output.
+{
+  "functions": {
+    // The model calls this function as a tool. It has a description and typed arguments,
+    // because the model reads those to decide when and how to call it.
+    "support_dates": {
+      "description": "Looks up the support dates of one release line of a software product on endoflife.date. Returns release (the release line), releaseDate, eol (the date support ends, or false when no end is set) and latest (the latest patch release), or an error when the product or the release line is not known. Without a version it returns the newest release line.",
+      "args": {
+        "product": { "type": "str", "description": "The product's name on endoflife.date, in lower case, such as python, nodejs, ubuntu, postgresql or debian." },
+        "version": { "type": "str", "description": "The release line, such as 3.9 for Python, 13 for PostgreSQL or 22.04 for Ubuntu. Leave it out for the newest release line.", "required": false }
+      },
+      "commands": {
+        "var": {
+          "p": "{ re.sub('[^a-z0-9-]', '', product.lower()) }",
+          "v": "{ re.sub('[^a-z0-9.]', '', (version or '').lower()) }"
+        },
+        // The log stays on the agent server.
+        "log": "{ f'endoflife lookup: {p} {v}' }",
+        "if": {
+          "condition": "{ v == '' }",
+          "then": {
+            // Every release line of the product, newest first. An unknown product answers with
+            // a web page, not a list.
+            "api": { "profile": "endoflife", "path": "{ f'/{p}.json' }" },
+            "return": "{ {'release': result.api[0].cycle, 'releaseDate': result.api[0].get('releaseDate'), 'eol': result.api[0].get('eol'), 'latest': result.api[0].get('latest'), 'note': 'No version was asked for. This is the newest release line.'} if isinstance(result.api, list) and result.api else {'error': 'The product was not found.'} }"
+          },
+          "else": {
+            "api": { "profile": "endoflife", "path": "{ f'/{p}/{v}.json' }" },
+            "return": "{ {'release': v, 'releaseDate': result.api.get('releaseDate'), 'eol': result.api.get('eol'), 'latest': result.api.get('latest')} if isinstance(result.api, dict) else {'error': 'The product or the release line was not found.'} }"
+          }
+        }
+      },
+      // A tool that should let the model recover returns a value that says what went wrong.
+      "onError": {
+        "return": "{ {'error': 'The lookup failed. Try again later.'} }"
+      }
+    },
+
+    "main": {
+      "commands": {
+        // 'facts' is read by the 'chat' prompt; it is filled in after the ask.
+        "var": { "facts": "" },
+
+        // The product is required. The version is optional: without one, the agent reports on
+        // the newest release line and does not stop to ask.
+        "ask": {
+          "profile": "anthropic_mini",
+          "prompt": "chat",
+          "message": "Which software product?",
+          "inputs": [
+            { "name": "product", "label": "Product", "description": "Such as Python, Node.js or Ubuntu" },
+            { "name": "version", "label": "Version", "description": "Release line, such as 3.9", "required": false }
+          ]
+        },
+        "var_inputs": {
+          "facts": "{ f' Product: {result.ask.product}.' + (f' Version: {result.ask.version}.' if result.ask.version else ' No version was given, so report on the newest release line.') }"
+        },
+
+        // The model calls the tool, with the product's name as endoflife.date spells it,
+        // and writes the answer from what the tool returns.
+        "llm": {
+          "profile": "anthropic_mini",
+          "prompt": "chat",
+          "functions": ["support_dates"],
+          "maxToolCallLoops": 4
+        },
+        "output": "{ result.llm }"
+      }
+    }
+  }
+}

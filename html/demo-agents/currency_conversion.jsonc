@@ -1,0 +1,69 @@
+// Currency conversion - openai_mini.
+// Shows: memory, ask, var, api, if, fail, llm, output.
+{
+  "functions": {
+    "main": {
+      "commands": {
+        // Long-term memory: the currency this user converted to last time, if any.
+        "memory": {
+          "query": "the currency the user usually converts to",
+          "thisAgentOnly": true,
+          "label": "target_currency",
+          "limit": 1
+        },
+        // 'usual' is that currency's code, or None. 'facts' is read by the 'chat' prompt; it is
+        // filled in after the API call.
+        "var": {
+          "usual": "{ result.memory[0].text[-3:] if result.memory else None }",
+          "facts": ""
+        },
+
+        // Take the three values from the request or from the conversation so far.
+        // The user is asked only for what is missing. When the request names no target
+        // currency, the remembered one is used: a default can be an expression.
+        "ask": {
+          "profile": "openai_mini",
+          "prompt": "chat",
+          "message": "What do you want to convert?",
+          "inputs": [
+            { "name": "amount", "label": "Amount", "description": "The amount of money to convert, as a number only" },
+            { "name": "source", "label": "From currency", "description": "The currency to convert from, as its three-letter ISO code" },
+            { "name": "target", "label": "To currency", "description": "The currency to convert to, as its three-letter ISO code", "default": "{ usual }" }
+          ]
+        },
+        "var_inputs": {
+          "answers": "{ result.ask }",
+          "amount": "{ float(re.sub('[^0-9.]', '', answers.amount) or 0) }",
+          "source": "{ re.sub('[^A-Za-z]', '', answers.source).upper() }",
+          "target": "{ re.sub('[^A-Za-z]', '', answers.target).upper() }"
+        },
+
+        // The api command does not check the status code, so check the answer itself.
+        "api": { "profile": "rates", "path": "{ f'/rate/{source}/{target}' }" },
+        "var_quote": { "quote": "{ result.api }" },
+        "if": {
+          "condition": "{ not isinstance(quote, dict) or 'rate' not in quote }",
+          "then": {
+            "fail": "I could not find a rate for those two currencies. Use three-letter codes such as USD, EUR or JPY."
+          }
+        },
+
+        // The arithmetic is done here, not by the LLM.
+        "var_answer": {
+          "converted": "{ round(amount * quote.rate, 2) }",
+          "facts": "{ f' Computed result: {amount} {source} = {converted} {target}, at a rate of {quote.rate} dated {quote.date}.' }"
+        },
+
+        // Remember the target currency. Stores are applied when the run ends successfully.
+        "memory_store": {
+          "store": { "target_currency": "{ f'The currency the user usually converts to is {target}' }" }
+        },
+
+        // One LLM call words the answer and puts it in the shared 'chat' history,
+        // where the next agent in the conversation finds it.
+        "llm": { "profile": "openai_mini", "prompt": "chat" },
+        "output": "{ result.llm }"
+      }
+    }
+  }
+}

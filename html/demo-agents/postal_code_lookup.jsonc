@@ -1,0 +1,63 @@
+// Postal code lookup - gemini_mini.
+// Shows: var, ask with a choice, api with onError, log, if, end, llm, output.
+{
+  "functions": {
+    "main": {
+      "commands": {
+        // 'facts' is read by the 'chat' prompt; it is filled in after the API call.
+        "var": {
+          "facts": "",
+          "codes": {
+            "United States": "us", "Germany": "de", "France": "fr", "Spain": "es",
+            "Italy": "it", "Mexico": "mx", "India": "in", "Japan": "jp"
+          }
+        },
+
+        // The country is one of a fixed list, shown to the user as a choice.
+        "ask": {
+          "profile": "gemini_mini",
+          "prompt": "chat",
+          "message": "Which postal code, and in which country?",
+          "inputs": [
+            { "name": "code", "label": "Postal code", "description": "Such as 90210" },
+            {
+              "name": "country", "type": "chooseOne", "label": "Country",
+              "options": ["United States", "Germany", "France", "Spain", "Italy", "Mexico", "India", "Japan"]
+            }
+          ]
+        },
+        "var_inputs": {
+          "answers": "{ result.ask }",
+          "code": "{ re.sub('[^A-Za-z0-9-]', '', answers.code) }",
+          "reached": true
+        },
+
+        // onError runs when the service cannot be reached. A postal code that does not exist is
+        // not an error: the API answers with an empty object.
+        "api": {
+          "profile": "postcodes",
+          "path": "{ f'/{codes[answers.country]}/{code}' }",
+          "onError": {
+            "log": "{ f'Postal code lookup failed: {result.exc}' }",
+            "var": { "reached": false }
+          }
+        },
+        "if": {
+          "condition": "{ not reached }",
+          "then": { "end": "The postal code service did not answer. Please try again in a moment." }
+        },
+        "var_place": { "place": "{ result.api }" },
+        "if_found": {
+          "condition": "{ not isinstance(place, dict) or not place.get('places') }",
+          "then": { "end": "{ f'I could not find the postal code {code} in {answers.country}.' }" }
+        },
+
+        "var_facts": {
+          "facts": "{ f' Lookup result: the postal code {code} in {answers.country} is ' + ' / '.join([p['place name'] + ', ' + p['state'] for p in place.places]) + '.' }"
+        },
+        "llm": { "profile": "gemini_mini", "prompt": "chat" },
+        "output": "{ result.llm }"
+      }
+    }
+  }
+}

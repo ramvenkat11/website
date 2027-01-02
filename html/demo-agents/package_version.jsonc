@@ -1,0 +1,54 @@
+// npm package version - ollama_cloud.
+// Shows: var, ask, for, progress, api, if, continue, llm, output.
+{
+  "functions": {
+    "main": {
+      "commands": {
+        // 'facts' is read by the 'chat' prompt; it is filled in after the loop.
+        "var": { "facts": "" },
+
+        "ask": {
+          "profile": "ollama_cloud",
+          "prompt": "chat",
+          "message": "Which npm packages?",
+          "inputs": [
+            { "name": "packages", "label": "Packages", "description": "Every npm package the text names, in lower case, separated by commas" }
+          ]
+        },
+        // At most five packages in one run.
+        "var_inputs": {
+          "names": "{ [n for n in re.split('[, ]+', re.sub('[^a-z0-9@/._, -]', '', result.ask.packages.lower())) if n and n != 'and'][:5] }",
+          "found": [],
+          "missing": []
+        },
+
+        // One registry call per package. A package the registry does not know is noted and skipped.
+        "for": {
+          "iter": "{ names }",
+          "loopVar": "pkg",
+          "do": {
+            "progress": "{ f'Looking up {pkg}' }",
+            "api": { "profile": "npm", "path": "{ f'/{pkg}/latest' }" },
+            "var": { "info": "{ result.api }" },
+            "if": {
+              "condition": "{ not isinstance(info, dict) or 'version' not in info }",
+              "then": { "var": { "missing": "{ missing + [pkg] }" } }
+            },
+            "continue": "{ pkg in missing }",
+            "var_line": {
+              "license": "{ str(info.get('license') or 'no license stated') }",
+              "summary": "{ str(info.get('description') or 'no description') }",
+              "found": "{ found + [f'{pkg} {info.version}, license {license}: {summary}'] }"
+            }
+          }
+        },
+
+        "var_facts": {
+          "facts": "{ (' Latest versions on npm: ' + '; '.join(found) + '.' if found else ' No package was found on npm.') + (' Not found on npm: ' + ', '.join(missing) + '.' if missing else '') }"
+        },
+        "llm": { "profile": "ollama_cloud", "prompt": "chat" },
+        "output": "{ result.llm }"
+      }
+    }
+  }
+}

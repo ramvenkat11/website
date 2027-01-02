@@ -1,0 +1,81 @@
+// Crypto price - openai_mini.
+// Shows: var, ask, trace, parallel, func, while, api with onError, break, return, llm, output.
+{
+  "functions": {
+    // One price lookup, tried up to three times when the service cannot be reached.
+    "spot": {
+      "args": { "coin": {}, "currency": {} },
+      "commands": {
+        "var": { "tries": 0, "reached": false, "reply": null },
+        "while": {
+          "condition": "{ tries < 3 }",
+          "do": {
+            "var": { "tries": "{ tries + 1 }", "reached": true },
+            "api": {
+              "profile": "coinbase",
+              "path": "{ f'/prices/{coin}-{currency}/spot' }",
+              "timeout": 10,
+              "onError": {
+                "log": "{ f'Coinbase call {tries} failed: {result.exc}' }",
+                "var": { "reached": false }
+              }
+            },
+            "var_reply": { "reply": "{ result.api if reached else None }" },
+            // An answer, found or not, ends the loop. Only a failed call is tried again.
+            "break": "{ reached }"
+          }
+        },
+        "return": "{ {'currency': currency, 'amount': reply.data.amount if isinstance(reply, dict) and 'data' in reply else None} }"
+      }
+    },
+
+    // A parallel command names a function only once. To run 'spot' twice at the same time,
+    // this second function calls it.
+    "spot_again": {
+      "args": { "coin": {}, "currency": {} },
+      "commands": {
+        "func": { "name": "spot", "args": { "coin": "{ coin }", "currency": "{ currency }" } },
+        "return": "{ result.func }"
+      }
+    },
+
+    "main": {
+      "commands": {
+        // 'facts' is read by the 'chat' prompt; it is filled in after the lookups.
+        "var": { "facts": "" },
+
+        "ask": {
+          "profile": "openai_mini",
+          "prompt": "chat",
+          "message": "Which cryptocurrency?",
+          "inputs": [
+            { "name": "coin", "label": "Coin", "description": "The coin, as its ticker symbol" },
+            { "name": "currency", "label": "Currency", "description": "The currency to price it in, as its three-letter ISO code", "default": "USD" }
+          ]
+        },
+        // The second currency is US dollars, or euros when the first one is US dollars.
+        "var_inputs": {
+          "answers": "{ result.ask }",
+          "coin": "{ re.sub('[^A-Za-z0-9]', '', answers.coin).upper() }",
+          "first": "{ re.sub('[^A-Za-z]', '', answers.currency or 'USD').upper() }",
+          "second": "{ 'EUR' if first == 'USD' else 'USD' }"
+        },
+        // Seen only in the trace when a developer validates the agent.
+        "trace": "{ f'Pricing {coin} in {first} and {second}' }",
+
+        // Both lookups run at the same time. The branches make no LLM call:
+        // two llm commands that run at the same time cannot share a prompt.
+        "parallel": {
+          "spot": { "coin": "{ coin }", "currency": "{ first }" },
+          "spot_again": { "coin": "{ coin }", "currency": "{ second }" }
+        },
+        "var_prices": {
+          "prices": "{ [p for p in [result.parallel.spot, result.parallel.spot_again] if p.amount is not None] }",
+          "facts": "{ (' Spot prices from Coinbase: ' + '; '.join([f'1 {coin} = {p.amount} {p.currency}' for p in prices]) + '.') if prices else f' Coinbase has no price for {coin} in {first} or {second}.' }"
+        },
+        "llm": { "profile": "openai_mini", "prompt": "chat" },
+        "output": "{ result.llm }"
+      }
+    }
+  }
+}

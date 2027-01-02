@@ -1,0 +1,54 @@
+// Country statistics - ollama_cloud.
+// Shows: var, ask, api with a profile that sets query parameters, if, fail, for, llm, output.
+{
+  "functions": {
+    "main": {
+      "commands": {
+        // 'facts' is read by the 'chat' prompt; it is filled in after the API call.
+        "var": { "facts": "", "lines": [] },
+
+        "ask": {
+          "profile": "ollama_cloud",
+          "prompt": "chat",
+          "message": "Which country?",
+          "inputs": [
+            { "name": "country", "label": "Country", "description": "The country, as its two-letter ISO code" }
+          ]
+        },
+        "var_inputs": {
+          "country": "{ re.sub('[^A-Za-z]', '', result.ask.country).upper() }"
+        },
+
+        // One call returns the latest value of all three indicators. The profile adds the
+        // query parameters. An unknown country answers with a message, not with figures.
+        "api": {
+          "profile": "worldbank",
+          "path": "{ f'/country/{country}/indicator/SP.POP.TOTL;NY.GDP.MKTP.CD;NY.GDP.PCAP.CD' }"
+        },
+        "var_reply": { "reply": "{ result.api }" },
+        "if": {
+          "condition": "{ not isinstance(reply, list) or len(reply) < 2 or not reply[1] }",
+          "then": {
+            "fail": "I could not find figures for that country. Use a two-letter country code such as DE, JP or BR."
+          }
+        },
+
+        // One line per figure, with the year it is for.
+        "for": {
+          "iter": "{ reply[1] }",
+          "loopVar": "row",
+          "do": {
+            "continue": "{ row.value is None }",
+            "var": { "lines": "{ lines + [f'{row.indicator.value}: {round(row.value):,} ({row.date})'] }" }
+          }
+        },
+
+        "var_facts": {
+          "facts": "{ f' World Bank figures for {reply[1][0].country.value}: ' + '; '.join(lines) + '.' }"
+        },
+        "llm": { "profile": "ollama_cloud", "prompt": "chat" },
+        "output": "{ result.llm }"
+      }
+    }
+  }
+}

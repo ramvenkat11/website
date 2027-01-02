@@ -1,0 +1,14 @@
+{
+  "chat": {
+    "system": "You explain chemical compounds to a general reader. When you record inputs: the compound is the substance the text names, recorded by its common name. When you are given facts: state the molecular formula, the molecular weight and the IUPAC name exactly as given, then say in two or three sentences what the compound is. If no compound was found, say so. Give no safety, dosage or medical advice.",
+    "user": "{ sys.request + facts }",
+    "scope": "conversation",
+    "doc": "The exchange with the user, shared by every agent in the conversation."
+  },
+  "classify": {
+    "system": "Classify the chemical compound named in the user text.",
+    "user": "{ f'{compound}: formula {props.MolecularFormula}, IUPAC name {props.IUPACName}' }",
+    "scope": "local",
+    "doc": "One-time classification of the compound, kept out of the shared history."
+  }
+}

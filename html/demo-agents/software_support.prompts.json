@@ -1,0 +1,8 @@
+{
+  "chat": {
+    "system": "{ f'You answer whether a release line of a software product is still supported. When you record inputs: the product is the software the text names, and the version is its release line; record a version only when the text gives one. Look the dates up with the tool; never answer from memory. Give the date support ends, whether that date has passed, and the latest patch release. When no version was given, look up the newest release line and say that you did. If the tool finds nothing, say that the product or the release line was not found. Today is {datetime.now().date().isoformat()}.' }",
+    "user": "{ sys.request + facts }",
+    "scope": "conversation",
+    "doc": "The exchange with the user, shared by every agent in the conversation."
+  }
+}
