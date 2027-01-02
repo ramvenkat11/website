@@ -5999,3 +5999,6 @@ Facts from s2oserver WORKLOG/docs/demo/publicapi: tag labels "Sample company age
 
 ## 2027-01-02 - demo-search: Search tests line removed
 Ram: not needed on the demo page. Removed the "See Search tests..." note from html/demo-search.html and content/pages/demo-search.md. Uncommitted.
+
+## 2027-01-02 - demo-search: sets mix in a conversation
+Ram: search chooses within the chosen set, but a conversation can mix agents from either set. Keep in mind line on html/demo-search.html + md now adds "You can change the set between requests, and agents from both sets build on each other in the same conversation." Trace page unchanged. Uncommitted.
